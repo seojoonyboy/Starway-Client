@@ -1,4 +1,4 @@
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Collections.Generic;
 using UnityEngine;
 using com.snowballs.SWHJ.client.model;
@@ -9,12 +9,12 @@ using System;
 using Snowballs.Client.Scene;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Foundation;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Linq;
 using Snowballs.Sheets.Data;
 using EnhancedUI;
 using Random = UnityEngine.Random;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 
 public static class ViewController
 {

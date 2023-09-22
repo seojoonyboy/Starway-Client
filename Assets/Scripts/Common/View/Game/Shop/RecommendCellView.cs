@@ -8,7 +8,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class RecommendCellView : EnhancedScrollerCellView
     {

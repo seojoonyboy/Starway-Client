@@ -1,7 +1,7 @@
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;
 using UnityEngine.Video;
@@ -10,7 +10,7 @@ using UnityEngine.UI;
 using com.snowballs.SWHJ.Foundation;
 using TMPro;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class SelectCardView : View
     {

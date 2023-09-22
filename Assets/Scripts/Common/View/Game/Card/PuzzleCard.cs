@@ -2,7 +2,7 @@ using com.snowballs.SWHJ.Ext.Event;
 using UnityEngine;
 using UnityEngine.UI;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 
 using NaughtyAttributes;
 

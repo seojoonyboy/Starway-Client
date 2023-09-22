@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static Popup;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     //Event 처리 관련
     public partial class View : MonoBehaviour

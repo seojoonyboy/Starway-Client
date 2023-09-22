@@ -1,6 +1,6 @@
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class ShopSubView : View
     {

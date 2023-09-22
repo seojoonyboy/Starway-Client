@@ -1,8 +1,8 @@
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using UnityEngine;
 using TMPro;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class FlowTitle : View
     {

@@ -13,7 +13,7 @@ using UnityEngine.UI;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class LoadingIndicator : View
     {

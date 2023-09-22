@@ -1,6 +1,6 @@
 using UnityEngine;
-using Snowballs.Client.view;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
+using Snowballs.Client.View;
 using System.Collections.Generic;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;

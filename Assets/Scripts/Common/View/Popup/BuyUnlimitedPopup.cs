@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using NaughtyAttributes;
 using Snowballs.Sheets.Data;

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using NaughtyAttributes;
 
 public class MyCardSortPopup : Popup

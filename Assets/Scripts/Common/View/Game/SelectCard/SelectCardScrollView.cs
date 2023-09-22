@@ -2,10 +2,10 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using UnityEngine;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class SelectCardScrollView : View, IEnhancedScrollerDelegate
     {

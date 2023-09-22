@@ -14,9 +14,9 @@ using Snowballs.Util;
 
 using TMPro;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Network.Dto;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using NaughtyAttributes;
 
 public class BuyGoldPopup : Popup

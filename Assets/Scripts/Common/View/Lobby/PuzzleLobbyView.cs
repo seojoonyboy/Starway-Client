@@ -1,5 +1,5 @@
 using UnityEngine;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 
 public class PuzzleLobbyView : View

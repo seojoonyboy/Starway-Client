@@ -5,7 +5,7 @@ using Snowballs.Client.Type;
 using DG.Tweening;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     
     public class MenuView : View

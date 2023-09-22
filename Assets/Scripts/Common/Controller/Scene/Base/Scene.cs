@@ -1,13 +1,11 @@
 using System;
 using UnityEngine;
-using Snowballs.Client.view;
-
 
 namespace Snowballs.Client.Scene
 {
     public class Scene : MonoBehaviour
     {
-        [SerializeField] protected View mainSceneView;
+        [SerializeField] protected Snowballs.Client.View.View mainSceneView;
 
         int state;
         public int State { get { return this.state; } }

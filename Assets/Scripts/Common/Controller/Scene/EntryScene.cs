@@ -3,7 +3,7 @@ using System.Collections;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using UnityEngine.SceneManagement;
 
 #if UNITY_ANDROID

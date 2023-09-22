@@ -11,7 +11,7 @@ using BestHTTP;
 
 using Artistar.Puzzle.Network;
 using com.snowballs.Controller.LogMonitor;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.Type;
 #if UNITY_ANDROID

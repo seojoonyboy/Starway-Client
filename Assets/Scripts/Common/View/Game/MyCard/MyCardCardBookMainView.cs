@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MyCardCardBookMainView : View, IEnhancedScrollerDelegate
     {

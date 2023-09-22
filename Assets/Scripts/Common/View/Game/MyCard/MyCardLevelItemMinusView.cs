@@ -11,7 +11,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MyCardLevelItemMinusView : View, IPointerDownHandler, IPointerUpHandler
     {

@@ -9,7 +9,7 @@ using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Type;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.Scene;

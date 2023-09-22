@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;

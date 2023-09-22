@@ -6,7 +6,7 @@ using TMPro;
 using System;
 using Snowballs.Client.Type;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class CellViewHeader : CellView
     {

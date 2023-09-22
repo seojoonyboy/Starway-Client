@@ -14,7 +14,7 @@ using Snowballs.Util;
 
 using TMPro;
 using Random = UnityEngine.Random;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Type;

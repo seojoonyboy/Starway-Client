@@ -14,7 +14,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.Ext.Event;

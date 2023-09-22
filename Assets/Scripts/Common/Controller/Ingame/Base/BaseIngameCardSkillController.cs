@@ -6,7 +6,7 @@ using UnityEngine;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Sheets.Data;
 using System.Linq;
 using System.Threading;

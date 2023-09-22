@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using System;
 using Snowballs.Client.Type;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class CellViewRow2 : CellView
     {

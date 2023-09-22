@@ -5,7 +5,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class RewardItemView : View
     {

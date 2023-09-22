@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using EnhancedUI.EnhancedScroller;

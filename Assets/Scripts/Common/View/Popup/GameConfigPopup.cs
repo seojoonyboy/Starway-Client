@@ -7,7 +7,7 @@ using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using System.Collections;
 using Snowballs.Network.Dto;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Threading.Tasks;
 using Snowballs.Network;
 using com.snowballs.SWHJ.client.model;

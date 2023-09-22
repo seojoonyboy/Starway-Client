@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using EnhancedUI.EnhancedScroller;
 using EnhancedUI;
 using NaughtyAttributes;

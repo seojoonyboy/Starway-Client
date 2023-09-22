@@ -1,4 +1,4 @@
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Type;
 using DG.Tweening;
@@ -12,7 +12,7 @@ using Image = UnityEngine.UI.Image;
 using System.Runtime.InteropServices;
 using Assets.Scripts.Particle;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class SelectEventCardRowCellView : View
     {

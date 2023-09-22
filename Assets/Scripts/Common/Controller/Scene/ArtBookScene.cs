@@ -1,5 +1,5 @@
 using UnityEngine;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Sheets;
 using System;
 using com.snowballs.SWHJ.client.model;
@@ -8,7 +8,6 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 using Snowballs.Client.Type;
 using Snowballs.Sheets.Data;
-using Assets.Scripts.Particle;
 
 namespace Snowballs.Client.Scene
 {

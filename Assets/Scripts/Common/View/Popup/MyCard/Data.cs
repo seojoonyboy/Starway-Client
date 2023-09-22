@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using Snowballs.Client.Type;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 { 
     public class Data
     {

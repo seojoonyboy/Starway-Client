@@ -8,7 +8,7 @@ using Snowballs.Network;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class LobbyView : View
     {

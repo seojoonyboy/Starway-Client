@@ -7,9 +7,9 @@ using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
-using Assist = Snowballs.Client.view.IdCardAssist;
+using Assist = Snowballs.Client.View.IdCardAssist;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class IdCardAssist
     {

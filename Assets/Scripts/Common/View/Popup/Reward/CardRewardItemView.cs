@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using Snowballs.Client.Type;
 using com.snowballs.SWHJ.Foundation;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class CardRewardItemView : View
     {

@@ -1,5 +1,5 @@
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;

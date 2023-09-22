@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MyCardDeckNormalView : View
     {

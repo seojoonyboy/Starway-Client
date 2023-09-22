@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 using DG.Tweening;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Unity.VisualScripting;
 

@@ -2,11 +2,11 @@ using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class ArtBookView : View
     {

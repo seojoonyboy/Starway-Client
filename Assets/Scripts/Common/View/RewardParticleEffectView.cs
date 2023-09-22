@@ -1,5 +1,5 @@
 using System;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 

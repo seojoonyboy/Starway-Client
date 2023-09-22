@@ -1,6 +1,6 @@
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System;
@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class PassPackageItemView : View
     {

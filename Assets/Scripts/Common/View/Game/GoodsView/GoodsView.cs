@@ -8,9 +8,9 @@ using com.snowballs.SWHJ.Foundation;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.Type;
 using Snowballs.Client.Scene;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class GoodsView : View
     {

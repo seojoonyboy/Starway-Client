@@ -1,5 +1,5 @@
 using BestHTTP;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
 using Snowballs.Util;

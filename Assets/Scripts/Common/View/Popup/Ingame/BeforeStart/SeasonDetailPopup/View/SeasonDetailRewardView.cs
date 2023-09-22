@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 using TMPro;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Sheets.Data;
 
 public class SeasonDetailRewardView : View

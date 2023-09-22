@@ -1,4 +1,4 @@
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class GameSceneView : View
     {

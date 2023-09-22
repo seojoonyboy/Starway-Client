@@ -1,11 +1,11 @@
 using System;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
 using EnhancedScrollerDemos.FlickSnap;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 
 public class LobbyBannerView : View, IEnhancedScrollerDelegate
 {    

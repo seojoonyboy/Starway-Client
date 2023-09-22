@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;

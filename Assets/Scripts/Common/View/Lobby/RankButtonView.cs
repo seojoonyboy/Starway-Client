@@ -2,7 +2,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class RankButtonView : View
     {

@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MenuItemView : View
     {

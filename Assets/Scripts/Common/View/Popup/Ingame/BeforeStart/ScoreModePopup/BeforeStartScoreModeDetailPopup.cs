@@ -14,7 +14,7 @@ using Newtonsoft.Json.Linq;
 using Snowballs.Client.Controller;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;

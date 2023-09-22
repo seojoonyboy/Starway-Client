@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;
 using NaughtyAttributes;

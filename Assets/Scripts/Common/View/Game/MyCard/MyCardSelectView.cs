@@ -4,12 +4,12 @@ using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MyCardSelectView : View
     {

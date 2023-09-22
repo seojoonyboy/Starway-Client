@@ -12,7 +12,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Type;
 using UnityEngine.UI;
 using EnhancedUI.EnhancedScroller;

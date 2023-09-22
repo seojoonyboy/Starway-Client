@@ -1,6 +1,6 @@
 using System;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Ext.Event;
 using DG.Tweening;
 using Snowballs.Sheets.Data;

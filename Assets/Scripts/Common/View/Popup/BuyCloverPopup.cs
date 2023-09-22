@@ -14,7 +14,7 @@ using Snowballs.Util;
 
 using TMPro;
 using Snowballs.Client.Type;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.Ext.Event;
 using NaughtyAttributes;
 using Snowballs.Network.Dto;

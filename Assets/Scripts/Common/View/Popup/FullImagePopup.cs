@@ -1,5 +1,5 @@
 using System;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;

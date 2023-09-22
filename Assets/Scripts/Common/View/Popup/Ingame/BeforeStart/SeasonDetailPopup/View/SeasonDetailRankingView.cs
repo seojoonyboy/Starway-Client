@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using System.Collections.Generic;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Sheets;

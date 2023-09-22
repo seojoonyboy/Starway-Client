@@ -16,7 +16,7 @@ using Snowballs.Util;
 using Snowballs.Client.Scene;
 using Coffee.UIEffects;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class LobbySubMenuButtonView : View
     {

@@ -5,7 +5,7 @@ using DG.Tweening;
 using Snowballs.Client.Type;
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using GameObject = UnityEngine.GameObject;
 using Random = UnityEngine.Random;

@@ -9,7 +9,7 @@ using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Video;
 
 using Snowballs.Client.Controller.Tutorial;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Client.Type;

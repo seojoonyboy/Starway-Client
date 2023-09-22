@@ -1,7 +1,7 @@
 ﻿using EnhancedUI.EnhancedScroller;
 using System.Collections.Generic;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class IdCardCellView : EnhancedScrollerCellView
     {

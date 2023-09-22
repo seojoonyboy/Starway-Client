@@ -4,7 +4,7 @@ using System.Linq;
 using Artistar.Puzzle.Core;
 using com.snowballs.SWHJ.client.model;
 using UnityEngine;
-using Snowballs.Client.view.ingame;
+using Snowballs.Client.View.ingame;
 using NaughtyAttributes;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;

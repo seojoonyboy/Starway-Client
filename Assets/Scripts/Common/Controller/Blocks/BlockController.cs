@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
-using Snowballs.Client.view;
+using Snowballs.Client.View;
 using Unity.VisualScripting;
 using Cysharp.Threading.Tasks;
 

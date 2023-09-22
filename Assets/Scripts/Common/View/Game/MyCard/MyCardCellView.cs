@@ -2,7 +2,7 @@ using EnhancedUI.EnhancedScroller;
 using System;
 using UnityEngine;
 
-namespace Snowballs.Client.view
+namespace Snowballs.Client.View
 {
     public class MyCardCellView : EnhancedScrollerCellView
     {
