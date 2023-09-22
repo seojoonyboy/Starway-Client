@@ -14,7 +14,7 @@ public class PuzzleLobbyResolutionController : ResolutionControllerBase
 
     private void ResizeBackgroundImage()
     {
-        //¼¼·Î·Î ±ä °æ¿ì
+        //ì„¸ë¡œë¡œ ê¸´ ê²½ìš°
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
             if (Screen.width < 1920)
@@ -23,13 +23,13 @@ public class PuzzleLobbyResolutionController : ResolutionControllerBase
             }
             else
             {
-                //°¡·Î ¼¼·Î ºñÀ²À» 9:22(2.22) ºñÀ²¿¡ ¸ÂÃá´Ù.
+                //ê°€ë¡œ ì„¸ë¡œ ë¹„ìœ¨ì„ 9:22(2.22) ë¹„ìœ¨ì— ë§žì¶˜ë‹¤.
                 float targetWidth = Screen.width;
                 float targetHeight = targetWidth * this.longSizeResizeLimitRatio;
                 this.backgroundRect.sizeDelta = new Vector2(targetWidth, targetHeight);
             }
         }
-        //°¡·Î·Î ±ä °æ¿ì
+        //ê°€ë¡œë¡œ ê¸´ ê²½ìš°
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide)
         {
             float targetWidth = Screen.width;
