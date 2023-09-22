@@ -1619,8 +1619,8 @@ public class PuzzleLobbyScene : Scene
 
     public void OnAutoEquipButton()
     {
-        if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
-            return;
+        //if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+        //    return;
 
         GameStorage.MyCardStorage.PreAutoEuqip();
 
