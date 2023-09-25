@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using Snowballs.Client.View;
 
 using NaughtyAttributes;
+using UnityEngine.Serialization;
 
 namespace Snowballs.Client.Controller
 {
@@ -31,6 +32,8 @@ namespace Snowballs.Client.Controller
         
         [Tooltip("인게임 카드 사용 가능 상태가 된 경우 사용되는 Glow Particle Effect")]
         [SerializeField] private GameObject skillCardParticleObj;
+
+        [SerializeField] private Texture2D emptySlotBackground;         //빈 슬롯 배경 이미지
         
         public int CardIndex { get; set; } = 0;
         public CardSmallView CardView => this.cardSmallView;
@@ -39,6 +42,8 @@ namespace Snowballs.Client.Controller
         {
             public int cardIndex;
             public int? cardSkillCode;
+
+            public bool showCardSkillIcon;
             
             public CardSmallView.Params cardViewParams;
             public Texture2D skillIconTexture;
@@ -51,6 +56,16 @@ namespace Snowballs.Client.Controller
         public void OnRefresh(Params p)
         {
             this.cardSmallView.OnRefresh(p.cardViewParams);
+
+            if (p.showCardSkillIcon)
+            {
+                this.skillIconImage.gameObject.SetActive(true);
+                this.skillIconImage.texture = p.skillIconTexture;
+            }
+            else
+            {
+                this.skillIconImage.gameObject.SetActive(false);
+            }
         }
         
         public void OnClickCard()
@@ -99,7 +114,7 @@ namespace Snowballs.Client.Controller
         /// </summary>
         public void SetEmptyCard()
         {
-            this.cardSmallView.SetEmptyCardFormat();
+            this.cardSmallView.SetEmptyCardFormat(this.emptySlotBackground);
         }
 
         public void RemoveCardListeners()

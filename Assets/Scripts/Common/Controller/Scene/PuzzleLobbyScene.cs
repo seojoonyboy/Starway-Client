@@ -21,6 +21,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Newtonsoft.Json.Linq;
+using Snowballs.Client.Controller;
 using TMPro;
 
 public class PuzzleLobbyScene : Scene
@@ -61,7 +62,7 @@ public class PuzzleLobbyScene : Scene
     [SerializeField] protected TextMeshProUGUI headerText;
     [SerializeField] private Image headerIcon;
     [SerializeField] private Image hardHeaderIcon;
-    [SerializeField] private CardSmallWithSkillView[] cardSmallWithSkillViews;
+    [SerializeField] private PuzzleCard[] cardSmallWithSkillViews;
     [SerializeField] private BoosterItemView[] boosterItemViews;
     [SerializeField] private RawImage[] missionIcons;    
 
@@ -1153,8 +1154,8 @@ public class PuzzleLobbyScene : Scene
             for (int i = 0; i < 3; i++)
             {
                 this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView = this.cardSmallWithSkillViews[i];
-                cardView.SetEmptySlot();
+                PuzzleCard puzzleCard = this.cardSmallWithSkillViews[i];
+                puzzleCard.SetEmptyCard();
             }
         }
         else
@@ -1162,36 +1163,31 @@ public class PuzzleLobbyScene : Scene
             for (int i = 0; i < leaderCards.Count; i++)
             {
                 this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView = this.cardSmallWithSkillViews[i];
+                PuzzleCard cardView = this.cardSmallWithSkillViews[i];
                 if (leaderCards[i] == null)
                 {
-                    cardView.SetEmptySlot();
+                    cardView.SetEmptyCard();
                 }
                 else
                 {
-                    cardView.Reset();
-
-                    MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
-                    var cardViewParam = ViewController.GetSmallCardView(cardItem);
-
-                    cardView.Refresh(cardViewParam);
-
-                    CardSmallWithSkillView.Params cardParam = new CardSmallWithSkillView.Params();
+                    PuzzleCard.Params cardParam = new PuzzleCard.Params();
 
                     int cardID = leaderCards[i].CardData.Code;
-
-                    //�ش� CardID�� SkillSet�� ã�´�.
+                    
                     List<CardSkillSetSon> cardSkillSet = SBDataSheet.Instance
                         .CardInfoSon[cardID].GetCardSkillSet();
-
-                    //SkillSet���� �� ��޿� �ش��ϴ� Skill ������ ã�´�.
+                    
                     CardSkillSetSon targetSkillSet = cardSkillSet.Find(
                         x => x.GradeType == 1
                     );
 
                     Snowballs.Sheets.Data.CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
 
-                    cardParam.skillCode = cardSkill.Code;
+                    CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(leaderCards[i]);
+                    cardParam.cardViewParams = cardViewParam;
+                    cardParam.cardSkillCode = cardSkill.Code;
+                    cardParam.showCardSkillIcon = true;
+                    
                     string localeAddress = SBDataSheet.Instance
                         .CardExtraResource[cardSkill.IconImage]
                         .Address;
@@ -1208,7 +1204,7 @@ public class PuzzleLobbyScene : Scene
                         {
                             Debug.Log("Image�� ã�� �� ����. path : " + fileAddress);
                         }
-                        cardView.Refresh(cardParam);
+                        cardView.OnRefresh(cardParam);
                     });
                 }
             }
@@ -1216,8 +1212,8 @@ public class PuzzleLobbyScene : Scene
             for (int i = leaderCards.Count; i < 3; i++)
             {
                 this.cardSmallWithSkillViews[i].gameObject.SetActive(true);
-                CardSmallWithSkillView cardView = this.cardSmallWithSkillViews[i];
-                cardView.SetEmptySlot();
+                PuzzleCard cardView = this.cardSmallWithSkillViews[i];
+                cardView.SetEmptyCard();
             }
         }
     }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,7 +35,7 @@ namespace Snowballs.Client.View
         [SerializeField] protected RawImage LB;
         [SerializeField] protected RawImage RB;
 
-        [SerializeField] private Texture noneBackground;
+        [SerializeField] private Texture2D noneBackground;              //배경을 지정하지 않은 상태에서 Default 배경
 
         public void Refresh(Params p)
         {
@@ -52,18 +53,14 @@ namespace Snowballs.Client.View
                     this.artist.SetTexture(p.artistPath, true);
                 }
 
-
                 if (p.backgroundPath != null)
                 {
-                   // this.background.gameObject.SetActive(true);
                     this.background.SetTexture(p.backgroundPath, true);
                 }
                 else
                 {
-                    this.background.texture = noneBackground;
-                   // this.background.gameObject.SetActive(false);
+                    this.background.texture = this.noneBackground;
                 }
-
 
                 if (p.backgroundSubPath != null)
                 {
@@ -75,7 +72,6 @@ namespace Snowballs.Client.View
                     this.backgroundSub.gameObject.SetActive(false);
                 }
 
-
                 if (p.decorationPath != null)
                 {
                     this.decoration.gameObject.SetActive(true);
@@ -85,7 +81,6 @@ namespace Snowballs.Client.View
                 {
                     this.decoration.gameObject.SetActive(false);
                 }
-
 
                 if (p.LTPath != null)
                 {
@@ -97,7 +92,6 @@ namespace Snowballs.Client.View
                     this.LT.gameObject.SetActive(false);
                 }
 
-
                 if (p.RTPath != null)
                 {
                     this.RT.gameObject.SetActive(true);
@@ -108,7 +102,6 @@ namespace Snowballs.Client.View
                     this.RT.gameObject.SetActive(false);
                 }
 
-
                 if (p.LBPath != null)
                 {
                     this.LB.gameObject.SetActive(true);
@@ -118,7 +111,6 @@ namespace Snowballs.Client.View
                 {
                     this.LB.gameObject.SetActive(false);
                 }
-
 
                 if (p.RBPath != null)
                 {
@@ -141,8 +133,12 @@ namespace Snowballs.Client.View
             this.RT.enabled = false;
             this.LB.enabled = false;
             this.RB.enabled = false;
-            
-            this.background.gameObject.SetActive(true);
+        }
+
+        public void SetEmptyCardFormat(Texture2D emptySprite)
+        {
+            this.SetEmptyCardFormat();
+            this.ChangeBackground(emptySprite);
         }
 
         public void ChangeBackground(Texture2D texture)
