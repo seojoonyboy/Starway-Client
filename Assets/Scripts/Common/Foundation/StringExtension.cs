@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-namespace com.snowballs.SWHJ.Foundation
+namespace Snowballs.Client.Foundation
 {
     public static class StringExtension
     {

@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;

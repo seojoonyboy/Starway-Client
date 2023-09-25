@@ -1,4 +1,4 @@
-namespace com.snowballs.SWHJ.client.model
+namespace Snowballs.Client.Model
 {
     public static class Constant
     {

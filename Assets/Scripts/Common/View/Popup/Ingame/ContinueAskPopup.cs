@@ -6,7 +6,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -15,7 +15,7 @@ using Snowballs.Util;
 using TMPro;
 using Random = UnityEngine.Random;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Type;
 using NaughtyAttributes;

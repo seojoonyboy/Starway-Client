@@ -8,7 +8,7 @@ using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.View.ingame;
 using Cysharp.Threading.Tasks;

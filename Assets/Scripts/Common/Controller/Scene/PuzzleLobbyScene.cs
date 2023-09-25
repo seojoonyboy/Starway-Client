@@ -8,10 +8,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Ext.Event;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Network.API;

@@ -12,7 +12,7 @@ using BestHTTP;
 using Artistar.Puzzle.Network;
 using com.snowballs.Controller.LogMonitor;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;

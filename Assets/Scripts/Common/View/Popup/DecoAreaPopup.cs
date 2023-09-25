@@ -1,5 +1,5 @@
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;

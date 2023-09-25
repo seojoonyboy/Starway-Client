@@ -3,14 +3,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using TMPro;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using System.Collections;
 using Snowballs.Network.Dto;
 using Snowballs.Client.View;
 using System.Threading.Tasks;
 using Snowballs.Network;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using Snowballs.Client.Type;

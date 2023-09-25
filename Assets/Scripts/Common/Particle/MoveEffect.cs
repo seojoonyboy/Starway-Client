@@ -1,6 +1,6 @@
 ﻿using BestHTTP.Extensions;
 using Coffee.UIEffects;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using DG.Tweening;
 using UnityEngine;
 using Sequence = DG.Tweening.Sequence;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-namespace com.snowballs.SWHJ.Foundation
+namespace Snowballs.Client.Foundation
 {
     // UI 확장 메소드.
     public static class UIExtention

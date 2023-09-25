@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;

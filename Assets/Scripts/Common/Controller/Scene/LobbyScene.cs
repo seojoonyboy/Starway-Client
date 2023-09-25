@@ -10,7 +10,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Util;
 
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Type;
 using Newtonsoft.Json.Linq;
@@ -18,7 +18,7 @@ using Snowballs.Network.API;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using DG.Tweening;
 using Assets.Scripts.Particle;
 using MissionType = Snowballs.Client.Type.MissionType;

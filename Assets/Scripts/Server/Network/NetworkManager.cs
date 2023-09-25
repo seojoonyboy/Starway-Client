@@ -8,7 +8,7 @@ using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using static Snowballs.Network.SBHttp;
 using Snowballs.Client.Scene;

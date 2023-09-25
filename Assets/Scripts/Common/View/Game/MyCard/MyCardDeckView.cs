@@ -1,7 +1,7 @@
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;

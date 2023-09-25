@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Snowballs.Client.Type;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 
 namespace Snowballs.Client.View
 {

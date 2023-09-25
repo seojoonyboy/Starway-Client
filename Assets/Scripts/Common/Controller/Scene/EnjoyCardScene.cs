@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using System.Collections;
 using Snowballs.Client.Type;

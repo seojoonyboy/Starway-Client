@@ -19,7 +19,7 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using Snowballs.Client.Ext.Event;
 
-namespace com.snowballs.SWHJ.client.model
+namespace Snowballs.Client.Model
 {
     /// <summary>
     /// GameStorage는 Resource Data 에 대한 Storage 개념이다.

@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Model;
+using Snowballs.Client.Foundation;
 using DG.Tweening;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;

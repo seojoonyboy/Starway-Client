@@ -13,7 +13,7 @@ using Artistar.Puzzle.Core;
 
 using com.snowballs.Controller;
 using com.snowballs.Controller.LogMonitor;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.View.ingame;
 using Snowballs.Client.Ext.Event;

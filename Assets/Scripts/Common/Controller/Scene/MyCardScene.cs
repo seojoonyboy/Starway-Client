@@ -1,9 +1,9 @@
 using UnityEngine;
 using Snowballs.Client.View;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using System;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using System.Collections;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;

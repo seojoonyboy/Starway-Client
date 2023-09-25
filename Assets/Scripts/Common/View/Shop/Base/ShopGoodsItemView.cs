@@ -1,7 +1,7 @@
 using System;
 using Assets.Scripts.Particle;
 using BestHTTP.Extensions;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using DG.Tweening;
 using System.Collections;

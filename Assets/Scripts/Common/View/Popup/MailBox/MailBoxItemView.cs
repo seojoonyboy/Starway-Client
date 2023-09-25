@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using UnityEngine;
 using UnityEngine.UI;

@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

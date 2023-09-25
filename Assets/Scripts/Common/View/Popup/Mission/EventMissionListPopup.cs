@@ -1,4 +1,4 @@
-﻿using com.snowballs.SWHJ.client.model;
+﻿using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
@@ -14,7 +14,7 @@ using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static com.snowballs.SWHJ.Foundation.UIExtention;
+using static Snowballs.Client.Foundation.UIExtention;
 using static MissionPopup;
 using MissionType = Snowballs.Client.Type.MissionType;
 

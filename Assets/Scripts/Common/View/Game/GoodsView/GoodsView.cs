@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-using com.snowballs.SWHJ.Foundation;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Foundation;
+using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using Snowballs.Client.Scene;
 using Snowballs.Client.View;

@@ -3,7 +3,7 @@ using Snowballs.Sheets;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using NaughtyAttributes;
 
 public class TextInpupPopup : Popup

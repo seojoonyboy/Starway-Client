@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 using TMPro;
 
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;

@@ -1,12 +1,12 @@
 using System;
 using System.Text;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using UnityEngine;
 using UnityEngine.UI;
 
 using TMPro;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 
 public class BeforeStartScoreModeUserInfoView : View
 {

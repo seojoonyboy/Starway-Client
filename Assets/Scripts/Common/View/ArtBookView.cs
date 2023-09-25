@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;

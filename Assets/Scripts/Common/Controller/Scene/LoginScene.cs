@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 using Snowballs.Client.Scene;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;

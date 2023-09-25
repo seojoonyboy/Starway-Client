@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 using Snowballs.Sheets.Data;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Network.Dto;
 using System.Collections.Generic;
 using Snowballs.Client.Scene;

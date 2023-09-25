@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Artistar.Puzzle.Core;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using TMPro;
 
 namespace Snowballs.Client.View.ingame

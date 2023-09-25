@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Assets.Scripts.Particle;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using UnityEngine;
 
 using EnhancedUI.EnhancedScroller;

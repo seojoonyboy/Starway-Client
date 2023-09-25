@@ -9,7 +9,7 @@ using DG.Tweening;
 
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
 
 namespace com.snowballs.Controller

@@ -1,5 +1,5 @@
 ﻿using Assets.Scripts.Particle;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
@@ -16,7 +16,7 @@ using UnityEngine.UI;
 using MissionType = Snowballs.Client.Type.MissionType;
 using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using EnhancedScrollerDemos.SelectionDemo;
 using NaughtyAttributes;
 

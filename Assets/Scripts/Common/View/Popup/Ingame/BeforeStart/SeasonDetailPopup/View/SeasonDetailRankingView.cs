@@ -4,9 +4,9 @@ using TMPro;
 
 using Snowballs.Client.View;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Sheets;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Network.Dto;
 using System;
 using Snowballs.Network.API;

@@ -1,6 +1,6 @@
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Sheets;

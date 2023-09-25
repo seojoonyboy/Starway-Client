@@ -2,7 +2,7 @@ using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
@@ -12,7 +12,7 @@ using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
 using System.Linq;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using MissionType = Snowballs.Client.Type.MissionType;
 #if UNITY_IOS
 using Unity.Advertisement.IosSupport;

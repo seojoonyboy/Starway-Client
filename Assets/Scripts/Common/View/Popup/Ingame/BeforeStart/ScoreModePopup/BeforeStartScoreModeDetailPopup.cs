@@ -8,7 +8,7 @@ using UnityEngine;
 
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using NaughtyAttributes;
 using Newtonsoft.Json.Linq;
 using Snowballs.Client.Controller;

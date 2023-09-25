@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using Artistar.Puzzle.Core;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using UnityEngine;
 using Snowballs.Client.View.ingame;
 using NaughtyAttributes;

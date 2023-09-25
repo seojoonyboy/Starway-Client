@@ -5,7 +5,7 @@ using UnityEngine;
 using EnhancedUI.EnhancedScroller;
 using TMPro;
 
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Sheets.Data;
 

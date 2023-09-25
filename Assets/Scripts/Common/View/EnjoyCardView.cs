@@ -1,4 +1,4 @@
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using Snowballs.Client.View;
 using System.Collections;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using BestHTTP;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Newtonsoft.Json;
 using Snowballs.Network;
 using UnityEngine;

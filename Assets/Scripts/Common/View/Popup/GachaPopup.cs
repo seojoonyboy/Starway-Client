@@ -1,12 +1,12 @@
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

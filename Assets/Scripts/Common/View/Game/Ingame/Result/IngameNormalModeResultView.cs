@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Artistar.Puzzle.Core;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using DG.Tweening;
 using Snowballs.Sheets;
 using TMPro;

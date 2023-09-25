@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace com.snowballs.SWHJ.Foundation
+namespace Snowballs.Client.Foundation
 {
     public class SpriteMulti : MonoBehaviour
     {

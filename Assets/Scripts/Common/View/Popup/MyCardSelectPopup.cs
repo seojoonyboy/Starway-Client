@@ -2,14 +2,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EnhancedUI.EnhancedScroller;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;
 using System.Globalization;
 using TMPro;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using System.Linq;
 using NaughtyAttributes;
 

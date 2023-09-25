@@ -11,10 +11,10 @@ using Snowballs.Util;
 
 using Snowballs.Client.View;
 using Snowballs.Client.Type;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using System;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using NaughtyAttributes;
 
 public class LanguageSettingsPopup : Popup

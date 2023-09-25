@@ -1,6 +1,6 @@
 using UnityEngine;
 using System;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using DG.Tweening;
 using UnityEngine.UI;

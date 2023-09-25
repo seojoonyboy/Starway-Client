@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using TMPro;
 
 using UnityEngine;

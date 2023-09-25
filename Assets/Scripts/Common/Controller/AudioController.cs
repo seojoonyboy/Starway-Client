@@ -4,7 +4,7 @@ using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
-using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Model;
 using DG.Tweening;
 using Newtonsoft.Json.Linq;
 using UnityEngine;

@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Video;
 using Snowballs.Client.Type;
 using UnityEngine.UI;
-using com.snowballs.SWHJ.Foundation;
+using Snowballs.Client.Foundation;
 using TMPro;
 
 namespace Snowballs.Client.View
