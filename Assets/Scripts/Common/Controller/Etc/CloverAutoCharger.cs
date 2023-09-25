@@ -3,7 +3,7 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Type;
 using Snowballs.Sheets;
 using Snowballs.Util;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Assets.Scripts.Particle;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using com.snowballs.SWHJ.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;

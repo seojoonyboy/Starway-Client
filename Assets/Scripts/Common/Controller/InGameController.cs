@@ -16,7 +16,7 @@ using com.snowballs.Controller.LogMonitor;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.View;
 using Snowballs.Client.View.ingame;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Client.View;

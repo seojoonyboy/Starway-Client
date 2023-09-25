@@ -8,7 +8,7 @@ using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.View;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Cysharp.Threading.Tasks;
 using Snowballs.Client.Controller;
 using Snowballs.Sheets;

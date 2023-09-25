@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Sheets;

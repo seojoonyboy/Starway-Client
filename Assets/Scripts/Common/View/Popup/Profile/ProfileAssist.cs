@@ -8,7 +8,7 @@ using Snowballs.Util;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Assist = ProfileAssist;
 using Snowballs.Sheets.Data;
 

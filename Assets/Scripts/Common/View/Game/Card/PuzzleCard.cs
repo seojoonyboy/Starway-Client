@@ -1,6 +1,6 @@
 using System;
 using Coffee.UIEffects;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;

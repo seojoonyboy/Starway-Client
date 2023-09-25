@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace com.snowballs.SWHJ.Ext.Event
+namespace Snowballs.Client.Ext.Event
 {
     public static class BroadcastTunnel<K, V>
     {

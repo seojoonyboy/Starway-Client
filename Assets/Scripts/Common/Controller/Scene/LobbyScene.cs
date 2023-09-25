@@ -11,7 +11,7 @@ using Snowballs.Util;
 
 using Snowballs.Client.View;
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Type;
 using Newtonsoft.Json.Linq;
 using Snowballs.Network.API;

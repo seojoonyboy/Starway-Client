@@ -17,7 +17,7 @@ using Snowballs.Client.Type;
 using Snowballs.Client.View;
 using Snowballs.Network.API;
 using Snowballs.Util;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 
 namespace com.snowballs.SWHJ.client.model
 {

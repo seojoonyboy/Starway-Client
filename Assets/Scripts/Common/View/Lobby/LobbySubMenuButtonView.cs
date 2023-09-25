@@ -8,7 +8,7 @@ using TMPro;
 using DG.Tweening;
 
 using com.snowballs.SWHJ.client.model;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;

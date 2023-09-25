@@ -3,7 +3,7 @@ using Snowballs.Client.Type;
 using Snowballs.Sheets.Data;
 using System;
 using System.Collections.Generic;
-using com.snowballs.SWHJ.Ext.Event;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
