@@ -460,10 +460,10 @@ public class InGameController : BaseController
                 }
                 else
                 {
-                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<IngameCardSmallView>();
-                    foreach (IngameCardSmallView cardView in cardViews)
+                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<PuzzleCard>();
+                    foreach (PuzzleCard cardView in cardViews)
                     {
-                        if (!cardView.isUsed)
+                        if (!cardView.IsUsed)
                         {
                             cardView.SetAvailableState();
                         }
@@ -481,15 +481,15 @@ public class InGameController : BaseController
 
                 if (!isScoreModeSelected)
                 {
-                    // foreach (IngameCardSmallView cardView in this.CardViews)
-                    // {
-                    //     cardView.SetUnavailableState();
-                    // }
+                    foreach (PuzzleCard cardView in this.puzzleCards)
+                    {
+                        cardView.SetUnavailableState();
+                    }
                 }
                 else
                 {
-                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<IngameCardSmallView>();
-                    foreach (IngameCardSmallView cardView in cardViews)
+                    var cardViews = this.rotationCardSkillController.GetComponentsInChildren<PuzzleCard>();
+                    foreach (PuzzleCard cardView in cardViews)
                     {
                         cardView.SetUnavailableState();
                     }
@@ -554,7 +554,7 @@ public class InGameController : BaseController
     }
 
     private bool isWorkCardSkill = false;       //이미 카드 스킬 발동중인가?
-    private void OnClickCard(IngameCardSmallView.Params cardParam)
+    private void OnClickCard(PuzzleCard.IngameParams cardParam)
     {
         // 정지상태
         if(!InGameController.isScoreModeSelected)
@@ -574,13 +574,13 @@ public class InGameController : BaseController
         }
         
         //Note. 인게임 카드 스킬 발동 연출용 CardView 따로 만들 예정
-        cardParam.cardViewBaseParam.backgroundPath = null;
-        cardParam.cardViewBaseParam.backgroundSubPath = null;
-        cardParam.cardViewBaseParam.decorationPath = null;
-        cardParam.cardViewBaseParam.LBPath = null;
-        cardParam.cardViewBaseParam.LTPath = null;
-        cardParam.cardViewBaseParam.RBPath = null;
-        cardParam.cardViewBaseParam.RTPath = null;
+        // cardParam.cardViewBaseParam.backgroundPath = null;
+        // cardParam.cardViewBaseParam.backgroundSubPath = null;
+        // cardParam.cardViewBaseParam.decorationPath = null;
+        // cardParam.cardViewBaseParam.LBPath = null;
+        // cardParam.cardViewBaseParam.LTPath = null;
+        // cardParam.cardViewBaseParam.RBPath = null;
+        // cardParam.cardViewBaseParam.RTPath = null;
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
 
         if (!isScoreModeSelected)
@@ -588,9 +588,9 @@ public class InGameController : BaseController
             if (cardParam.cardSkillCode.HasValue)
             {
                 this.normalCardSkillController.OnClick(
-                    cardParam.cardSlotIndex,
+                    cardParam.cardIndex,
                     cardParam.cardSkillCode.Value,
-                    cardParam.cardSkillSet,
+                    cardParam.cardSkillSetSon,
                     cardParam.cardTransform,
                     cardParam.blockGlowPrefab,
                     cardParam.skillBlockTexture,
@@ -612,7 +612,7 @@ public class InGameController : BaseController
                         
                         this.rotationCardSkillController.OnClickCard(
                             cardParam.cardSkillCode.Value,
-                            cardParam.cardSkillSet,
+                            cardParam.cardSkillSetSon,
                             cardParam.cardTransform,
                             cardParam.blockGlowPrefab,
                             cardParam.skillBlockTexture,
@@ -2370,7 +2370,7 @@ public class InGameController : BaseController
     /// </summary>
     /// <param name="cardIndex">클릭한 카드의 Index</param>
     /// <param name="cells">타겟팅 가능한 Cell 목록</param>
-    public void SkillFocusModeOn(IngameCardSmallView selectedCardView, List<Cell> cells, Action onClosed)
+    public void SkillFocusModeOn(PuzzleCard selectedCardView, List<Cell> cells, Action onClosed)
     {
         if(this.dimmedCanvas.gameObject.activeSelf){ return; }
         
@@ -2392,7 +2392,7 @@ public class InGameController : BaseController
         }
 
         this.prevPos = selectedCardView.transform.localPosition;
-        // this.prevCardGroupParent = this.CardViews[0].transform.parent;
+        this.prevCardGroupParent = this.puzzleCards[0].transform.parent;
         this.selectedCardView = selectedCardView;
 
         this.selectedCardView.transform.SetParent(this.highlightCanvas.transform);
@@ -2407,7 +2407,7 @@ public class InGameController : BaseController
     private List<Cell> targetCells;
     private Action onClosed;
 
-    private IngameCardSmallView selectedCardView;
+    private PuzzleCard selectedCardView;
     public void SkillFocusModeOff(bool isForceToClose = false)
     {
         TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
@@ -2443,7 +2443,7 @@ public class InGameController : BaseController
             Transform cardTf = this.selectedCardView.transform;
         
             cardTf.SetParent(this.prevCardGroupParent);
-            cardTf.localScale = Vector3.one;
+            cardTf.localScale = new Vector3(1.2f, 1.2f, 1.2f);
             cardTf.localPosition = this.prevPos;
         }
     }

@@ -10,6 +10,7 @@ using DG.Tweening;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using com.snowballs.SWHJ.client.model;
+using Snowballs.Client.Controller;
 
 namespace com.snowballs.Controller
 {
@@ -49,7 +50,7 @@ namespace com.snowballs.Controller
                 GameObject cardObj = Instantiate(poolObj, this.deckArea);
                 this.cardObjs[i] = cardObj;
                 
-                IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
+                PuzzleCard cardView = cardObj.GetComponent<PuzzleCard>();
 
                 cardObj.name = this.battleCards[i].cardID.ToString();
                 int cardID = battleCards[i].CardData.Code;
@@ -71,17 +72,17 @@ namespace com.snowballs.Controller
                 
                 //card image Param 세팅
                 MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(battleCards[i].Raw);
-                var cardViewParam = ViewController.GetLargeCardView(cardItem);
-                cardView.Refresh(cardViewParam);
+                var cardViewParam = ViewController.GetSmallCardView(cardItem);
+                // cardView.OnRefresh(cardViewParam);
                 
                 //skill 관련 Param 세팅
-                IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
+                PuzzleCard.IngameParams cardSkillViewParam = new PuzzleCard.IngameParams();
                 cardSkillViewParam.onClick = this.OnClickCard;
-                cardSkillViewParam.cardSlotIndex = i;
+                cardSkillViewParam.cardIndex = i;
                 cardSkillViewParam.cardSkillCode = cardSkill.Code;
-                cardSkillViewParam.cardSkillSet = targetSkillSet;
+                cardSkillViewParam.cardSkillSetSon = targetSkillSet;
                 // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
-                cardSkillViewParam.cardViewBaseParam = cardViewParam;
+                cardSkillViewParam.cardViewParams = cardViewParam;
                 cardSkillViewParam.ingameController = p.inGameController;
                 
                 //skill 관련 프리팹 찾아 전달하기
@@ -133,7 +134,7 @@ namespace com.snowballs.Controller
                             {
                                 cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
                             }
-                            cardView.Refresh(cardSkillViewParam);
+                            cardView.OnRefresh(cardSkillViewParam);
                         });
                     });
                 });
@@ -147,14 +148,14 @@ namespace com.snowballs.Controller
                 emptyIndex -= 1;
                 this.cardObjs[i] = cardObj;
                 
-                IngameCardSmallView cardView = cardObj.GetComponent<IngameCardSmallView>();
-                cardView.SetEmptySlot();
+                PuzzleCard cardView = cardObj.GetComponent<PuzzleCard>();
+                cardView.SetEmptyCard();
                 cardView.ButtonComp.onClick.AddListener(() =>
                 {
                     this.OnClickCard(cardObj, null);
                 });
                 
-                cardView.Refresh();
+                // cardView.OnRefresh();
             }
             
             for (int i = 0; i < this.battleCards.Count; i++)
@@ -164,7 +165,7 @@ namespace com.snowballs.Controller
             }
         }
 
-        private void OnClickCard(GameObject cardObj, IngameCardSmallView.Params obj)
+        private void OnClickCard(GameObject cardObj, PuzzleCard.IngameParams obj)
         {
             int cardIndex = -100;
             int.TryParse(cardObj.name, out cardIndex);
@@ -188,8 +189,8 @@ namespace com.snowballs.Controller
             var targetCardObj = this.cardObjs.ToList().Find(x => x.name == prevCardID.ToString());
             if(targetCardObj == null) yield break;
 
-            var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
-            cardView.isUsed = true;
+            var cardView = targetCardObj.GetComponent<PuzzleCard>();
+            cardView.IsUsed = true;
             
             float posX = targetCardObj.transform.localPosition.x;
             float endPosX = -1000f;
@@ -224,11 +225,11 @@ namespace com.snowballs.Controller
                 {
                     targetCardObj.gameObject.SetActive(true);
 
-                    var cardView = targetCardObj.GetComponent<IngameCardSmallView>();
+                    var cardView = targetCardObj.GetComponent<PuzzleCard>();
                     
                     if (i == 0)
                     {
-                        cardView.isUsed = false;
+                        cardView.IsUsed = false;
                         
                         targetCardObj.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
                         targetCardObj.transform.SetParent(this.frontArea.GetChild(0));
@@ -246,7 +247,7 @@ namespace com.snowballs.Controller
                     }
                     else
                     {
-                        cardView.isUsed = true;
+                        cardView.IsUsed = true;
                         
                         targetCardObj.transform.localScale = new Vector3(0.9f, 0.9f, 0.9f);
                         targetCardObj.transform.SetParent(

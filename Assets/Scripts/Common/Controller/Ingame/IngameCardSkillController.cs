@@ -10,6 +10,7 @@ using com.snowballs.SWHJ.client.model;
 using Snowballs.Client.View;
 using com.snowballs.SWHJ.Ext.Event;
 using Cysharp.Threading.Tasks;
+using Snowballs.Client.Controller;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace com.snowballs.Controller
     public class IngameCardSkillController : BaseIngameCardSkillController
     {
         [SerializeField] 
-        private IngameCardSmallView[] cardSmallViews;
+        private PuzzleCard[] puzzleCards;
         private Cell selectedCell;
         private CancellationTokenSource explodeCts;
         public override void Init(Params p)
@@ -33,11 +34,11 @@ namespace com.snowballs.Controller
 
             for (int i = 0; i < this.leaderCards.Count; i++)
             {
-                this.cardSmallViews[i].gameObject.SetActive(true);
+                this.puzzleCards[i].gameObject.SetActive(true);
 
                 if (this.leaderCards[i] == null)
                 {
-                    this.cardSmallViews[i].SetEmptySlot();
+                    this.puzzleCards[i].SetEmptyCard();
                 }
                 else
                 {
@@ -51,7 +52,7 @@ namespace com.snowballs.Controller
                     
                     //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
                     CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                        x => x.GradeType == (int)leaderCards[i].grade
+                        x => x.GradeType == 1
                     );
 
                     if(targetSkillSet == null) continue;
@@ -60,19 +61,19 @@ namespace com.snowballs.Controller
                     
                     //card image Param 세팅
                     MyCardStorage.CardItem cardItem = new MyCardStorage.CardItem(leaderCards[i].Raw);
-                    var cardViewParam = ViewController.GetLargeCardView(cardItem);
-                    CardView cardView = this.cardSmallViews[i];
+                    var cardViewParam = ViewController.GetSmallCardView(cardItem);
+                    CardView cardView = this.puzzleCards[i].CardView;
                     cardView.Refresh(cardViewParam);
                     
                     //skill 관련 Param 세팅
-                    IngameCardSmallView.Params cardSkillViewParam = new IngameCardSmallView.Params();
+                    PuzzleCard.IngameParams cardSkillViewParam = new PuzzleCard.IngameParams();
                     cardSkillViewParam.onClick = this.OnClickCard;
-                    cardSkillViewParam.cardSlotIndex = i;
+                    cardSkillViewParam.cardIndex = i;
                     cardSkillViewParam.cardSkillCode = cardSkill.Code;
-                    cardSkillViewParam.cardSkillSet = targetSkillSet;
+                    cardSkillViewParam.cardSkillSetSon = targetSkillSet;
                     cardSkillViewParam.ingameController = p.inGameController;
                     // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
-                    cardSkillViewParam.cardViewBaseParam = cardViewParam;
+                    cardSkillViewParam.cardViewParams = cardViewParam;
                     
                     //skill 관련 프리팹 찾아 전달하기
                     string effectFileLocaleName = "CardSkillEffect_04";
@@ -84,6 +85,7 @@ namespace com.snowballs.Controller
                     
                     cardSkillViewParam.blockGlowPrefab = Resources.Load(idlePrefabPath.ToString()) as GameObject;
                     cardSkillViewParam.cardSkillDesc = LocaleController.GetCardProfileLocale(cardSkill.DesLocale);
+                    cardSkillViewParam.showCardSkillIcon = true;
                     
                     //card skill icon 세팅
                     string localeAddress = SBDataSheet.Instance
@@ -124,7 +126,7 @@ namespace com.snowballs.Controller
                                 {
                                     cardSkillViewParam.skillBlockBeforeRemoveEffectTexture = __texture;
                                 }
-                                this.cardSmallViews[tmp].Refresh(cardSkillViewParam);
+                                this.puzzleCards[tmp].OnRefresh(cardSkillViewParam);
                             });
                         });
                     });
@@ -133,12 +135,12 @@ namespace com.snowballs.Controller
             
             for (int i = this.leaderCards.Count; i < 3; i++)
             {
-                this.cardSmallViews[i].gameObject.SetActive(true);
-                this.cardSmallViews[i].SetEmptySlot();
+                this.puzzleCards[i].gameObject.SetActive(true);
+                this.puzzleCards[i].SetEmptyCard();
             }
         }
 
-        private void OnClickCard(GameObject cardObj, IngameCardSmallView.Params obj)
+        private void OnClickCard(GameObject cardObj, PuzzleCard.IngameParams obj)
         {
             if (BaseController.stageController.isIdling && !this.ingameController.isGameOverPopupAppeared)
                 this.onClickCard?.Invoke(obj);
@@ -185,17 +187,17 @@ namespace com.snowballs.Controller
             if (0 < cells.Count)
             {
                 this.stageController.lockInput = true;
-                this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = false;
-                // this.ingameController.SkillFocusModeOn(
-                //     this.ingameController.CardViews[args.cardSlotIndex], 
-                //     cells, 
-                //     () =>
-                // {
-                //     SBDebug.Log("Cancel Skill");
-                //     isSkillCanceled = true;
-                //     this.stageController.lockInput = false;
-                //     this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
-                // });
+                this.puzzleCards[args.cardSlotIndex].ButtonComp.interactable = false;
+                this.ingameController.SkillFocusModeOn(
+                    this.ingameController.puzzleCards[args.cardSlotIndex], 
+                    cells, 
+                    () =>
+                {
+                    SBDebug.Log("Cancel Skill");
+                    isSkillCanceled = true;
+                    this.stageController.lockInput = false;
+                    this.puzzleCards[args.cardSlotIndex].ButtonComp.interactable = true;
+                });
 
                 await UniTask.WaitUntil(() => CheckBlock(cells) || isSkillCanceled);
 
@@ -204,17 +206,17 @@ namespace com.snowballs.Controller
                 if (!isSkillCanceled)
                 {
                     this.stage.skillFever = 0;
-                    this.cardSmallViews[args.cardSlotIndex].SetUsedState();
+                    this.puzzleCards[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(
                         () =>
                         {
                             SkillLog.Instance.UseCard(args.cardSkillSet);
                             SetCardSkillBlock(BlockType.CardSkill, args, this.selectedCell).Forget();
 
-                            this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
-                            this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                            this.puzzleCards[args.cardSlotIndex].transform.localScale = Vector3.one;
+                            this.puzzleCards[args.cardSlotIndex].ButtonComp.interactable = true;
                             
-                            this.cardSmallViews[args.cardSlotIndex].ActiveGlowEffect();
+                            this.puzzleCards[args.cardSlotIndex].ActiveGlowEffect();
                             
                             //포커스 상태 종료
                             this.ingameController.SkillFocusModeOff();
@@ -227,8 +229,8 @@ namespace com.snowballs.Controller
                 else
                 {
                     this.stageController.isSkillPlaying = false;
-                    this.cardSmallViews[args.cardSlotIndex].transform.localScale = Vector3.one;
-                    this.cardSmallViews[args.cardSlotIndex].ButtonComp.interactable = true;
+                    this.puzzleCards[args.cardSlotIndex].transform.localScale = Vector3.one;
+                    this.puzzleCards[args.cardSlotIndex].ButtonComp.interactable = true;
                     
                     BroadcastTunnel<string, int>.Notify("com.snowballs.CancelSkillCard", args.cardSlotIndex);
                     this.ingameController.SkillFocusModeOff();

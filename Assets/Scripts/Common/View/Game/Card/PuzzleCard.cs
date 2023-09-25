@@ -1,10 +1,14 @@
+using System;
 using com.snowballs.SWHJ.Ext.Event;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
 using Snowballs.Client.View;
 
 using NaughtyAttributes;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using UnityEngine.Serialization;
 
 namespace Snowballs.Client.Controller
@@ -37,6 +41,17 @@ namespace Snowballs.Client.Controller
         
         public int CardIndex { get; set; } = 0;
         public CardSmallView CardView => this.cardSmallView;
+
+        [SerializeField] private Button _buttonComp;
+        public Button ButtonComp => this._buttonComp;
+        
+        private Action<GameObject, IngameParams> onClick;
+        private InGameController inGameController;
+        private string cardSkillDesc;
+        
+        [SerializeField] private GameObject cardGlowObj;
+        
+        private IngameParams _params;
         
         public class Params
         {
@@ -44,13 +59,31 @@ namespace Snowballs.Client.Controller
             public int? cardSkillCode;
 
             public bool showCardSkillIcon;
+            public CardSkillSetSon cardSkillSetSon = null;
             
             public CardSmallView.Params cardViewParams;
             public Texture2D skillIconTexture;
+        }
 
+        public class IngameParams : Params
+        {
+            public InGameController ingameController;
+            
+            public Action<GameObject, IngameParams> onClick = null;
+            
+            public string cardSkillDesc;
+            
             public GameObject hitPrefab = null;
             public GameObject tailPrefab = null;
             public GameObject flashPrefab = null;
+            
+            public Texture2D skillBlockTexture;                     //스킬 블록의 텍스쳐
+            public Texture2D skillIconTexture;                      //카드 좌측 하단의 스킬 아이콘 텍스쳐
+            public Texture2D skillBlockBeforeRemoveEffectTexture;   //블록 제거 직전 깜빡이는 효과 텍스쳐
+            
+            public Transform cardTransform;
+            
+            public GameObject blockGlowPrefab;
         }
         
         public void OnRefresh(Params p)
@@ -60,17 +93,72 @@ namespace Snowballs.Client.Controller
             if (p.showCardSkillIcon)
             {
                 this.skillIconImage.gameObject.SetActive(true);
-                this.skillIconImage.texture = p.skillIconTexture;
+                this.SetSkillIcon(p.cardSkillSetSon);
             }
             else
             {
                 this.skillIconImage.gameObject.SetActive(false);
             }
+
+            this.AddCardListeners();
+        }
+
+        private void SetSkillIcon(CardSkillSetSon cardSkillSetSon)
+        {
+            CardSkill cardSkill = cardSkillSetSon.GetCardSkillBySkillType();
+
+            string localeAddress = SBDataSheet.Instance
+                .CardExtraResource[cardSkill.IconImage]
+                .Address;
+            string fileAddress = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, fileAddress);
+            TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+            {
+                if (boolRes)
+                {
+                    this.skillIconImage.texture = texture;
+                }
+            });
         }
         
-        public void OnClickCard()
+        private void ClickButtonEvent(bool scoreModeSelected)
         {
+            if (!scoreModeSelected)
+            {
+                if (!DOTween.IsTweening(this.transform) && !this.transform.parent.name.Contains("Highlight"))
+                {
+                    this.transform.DOPunchScale(
+                        new Vector3(0.2f, -0.2f, -0.2f),
+                        0.2f,
+                        1,
+                        0.2f);
+                }
+            }
+        
+            if(this.IsUsed) return;                              
+            if(!this.inGameController.CanSkillActive) return;
+
+            if ((!scoreModeSelected && inGameController.StageController.isIdling) || scoreModeSelected)
+            {
+                this.onClick?.Invoke(gameObject, this._params);
+            }
+            if (scoreModeSelected) this.IsUsed = true;
+        }
+
+        public void OnRefresh(IngameParams p)
+        {
+            PuzzleCard.Params _p = p as PuzzleCard.Params;
+            this.OnRefresh(_p);
+
+            this.inGameController = p.ingameController;
+            this.onClick = p.onClick;
+            this._params = p;
             
+            this.ButtonComp.onClick.AddListener(() =>
+            {
+                ClickButtonEvent(InGameController.isScoreModeSelected);
+            });
         }
     }
 
@@ -105,8 +193,15 @@ namespace Snowballs.Client.Controller
 
         private void OnCardSkillUse(int cardSlotIndex)
         {
-            if (cardSlotIndex != this.CardIndex) return;
+            if (cardSlotIndex == this.CardIndex)
+            {
+                DeActiveGlowEffect();
             
+                if (!InGameController.isScoreModeSelected)
+                {
+                    this.GrayCard();
+                }
+            }
         }
 
         /// <summary>
@@ -126,6 +221,57 @@ namespace Snowballs.Client.Controller
         private void OnDestroy()
         {
             this.RemoveCardListeners();
+        }
+        
+        public void SetUsedState()
+        {
+            this.IsUsed = true;
+        }
+        
+        public void ActiveGlowEffect()
+        {
+            if(this.cardGlowObj == null) return;
+        
+            this.cardGlowObj.SetActive(true);
+        }
+
+        private void DeActiveGlowEffect()
+        {
+            if(this.cardGlowObj == null) return;
+        
+            this.cardGlowObj.SetActive(false);
+        }
+
+        private void GrayCard()
+        {
+            
+        }
+        
+        public string GetCardSkillDesc()
+        {
+            return this.cardSkillDesc;
+        }
+        
+        public void SetAvailableState()
+        {
+            var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        
+            if(clipInfo.Length == 0) return;
+            if (clipInfo[0].clip.name != "Glow")
+            {
+                GetComponent<Animator>().Play("Glow");
+            }
+        }
+
+        public void SetUnavailableState()
+        {
+            var clipInfo = GetComponent<Animator>().GetCurrentAnimatorClipInfo(0);
+        
+            if(clipInfo.Length == 0) return;
+            if (clipInfo[0].clip.name != "Default")
+            {
+                GetComponent<Animator>().Play("Default");
+            }
         }
     }
 }

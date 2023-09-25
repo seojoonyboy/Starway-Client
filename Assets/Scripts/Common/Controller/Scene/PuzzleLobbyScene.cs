@@ -597,8 +597,9 @@ public class PuzzleLobbyScene : Scene
             List<MyCardStorage.CardItem> leaderCards = GameStorage.MyCardStorage.LeaderCards;
             foreach (MyCardStorage.CardItem cardItem in leaderCards)
             {
-                if (cardItem == null) continue;
-                skillCodes.Add(cardItem.cardID);
+                //Note. 작업을 위해 Dummy로 장착시킨 상태이기 때문에 프로토콜에 장착 정보를 강제로 전달하지 않는다.
+                //if (cardItem == null) continue;
+                //skillCodes.Add(cardItem.cardID);
             }
             //������ ��ų ī�� ����� Request ������ ���Խ�Ų��.
             requestDto.data.skillCards = skillCodes.ToArray();
@@ -1186,6 +1187,7 @@ public class PuzzleLobbyScene : Scene
                     CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(leaderCards[i]);
                     cardParam.cardViewParams = cardViewParam;
                     cardParam.cardSkillCode = cardSkill.Code;
+                    cardParam.cardSkillSetSon = targetSkillSet;
                     cardParam.showCardSkillIcon = true;
                     
                     string localeAddress = SBDataSheet.Instance

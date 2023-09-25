@@ -11,12 +11,13 @@ using Snowballs.Sheets.Data;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Snowballs.Client.Controller;
 
 public class BaseIngameCardSkillController : BaseController
 {
     protected List<MyCardStorage.CardItem> leaderCards;
     protected List<MyCardStorage.CardItem> battleCards;
-    protected Action<IngameCardSmallView.Params> onClickCard;
+    protected Action<PuzzleCard.IngameParams> onClickCard;
     private System.Random Random = new System.Random();
     private CancellationTokenSource explodeCts;
     
@@ -26,7 +27,7 @@ public class BaseIngameCardSkillController : BaseController
         public int cardSlotIndex;
         
         public InGameController inGameController;
-        public Action<IngameCardSmallView.Params> onClickCard;
+        public Action<PuzzleCard.IngameParams> onClickCard;
         
         public int cardSkillCode;
         public CardSkillSetSon cardSkillSet;
