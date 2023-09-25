@@ -9,6 +9,7 @@ using Newtonsoft.Json.Linq;
 using Artistar.Puzzle.Core;
 using com.snowballs.Etc;
 using com.snowballs.SWHJ.client.model;
+using com.snowballs.SWHJ.Ext.Event;
 using Snowballs.Client.View.ingame;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -2010,6 +2011,14 @@ public class StageController : BaseController
 
                     await UniTask.Delay(TimeSpan.FromSeconds(0.8f));
 
+                    if (me.block.skillCardIndex.HasValue)
+                    {
+                        BroadcastTunnel<string, int>.Notify(
+                            "com.snowballs.UseSkillCard", 
+                            me.block.skillCardIndex.Value
+                        );
+                    }
+                    
                     foreach (Cell cell in result2.cells)
                     {
                         if (cell.block == null)

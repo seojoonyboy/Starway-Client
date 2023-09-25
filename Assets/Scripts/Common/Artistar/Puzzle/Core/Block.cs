@@ -42,6 +42,8 @@ namespace Artistar.Puzzle.Core
 
         // 카드 스킬용
         public int cardSkillCode = 0;           //CardSkill Table의 Code 값
+        public Int32? skillCardIndex;           //해당 Card의 Index 값
+        
         public Texture2D skillBlockTexture;
         public Texture2D skillBlockBeforeRemoveEffectTexture;
         public int cardGrade = 1;

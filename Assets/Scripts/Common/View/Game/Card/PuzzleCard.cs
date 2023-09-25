@@ -90,6 +90,7 @@ namespace Snowballs.Client.Controller
         
         public void OnRefresh(Params p)
         {
+            this.CardIndex = p.cardIndex;
             this.cardSmallView.OnRefresh(p.cardViewParams);
 
             if (p.showCardSkillIcon)
@@ -217,7 +218,7 @@ namespace Snowballs.Client.Controller
         public void RemoveCardListeners()
         {
             BroadcastTunnel<string, int>.Remove("com.snowballs.UseSkillCard", this.OnCardSkillUse);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.CancelSkillCard", this.OnCardSkillUse);
+            BroadcastTunnel<string, int>.Remove("com.snowballs.CancelSkillCard", this.OnCancelCardSkill);
         }
 
         private void OnDestroy()
@@ -246,7 +247,10 @@ namespace Snowballs.Client.Controller
 
         private void GrayCard()
         {
-            
+            if(this == null) return;
+
+            this.skillIconImage.material = inGameController.MaterialGrey;
+            this.cardSmallView.SetGrayCard(inGameController.MaterialGrey);
         }
         
         public string GetCardSkillDesc()

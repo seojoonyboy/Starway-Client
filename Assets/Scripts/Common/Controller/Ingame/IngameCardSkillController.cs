@@ -220,8 +220,6 @@ namespace com.snowballs.Controller
                             
                             //포커스 상태 종료
                             this.ingameController.SkillFocusModeOff();
-                            
-                            BroadcastTunnel<string, int>.Notify("com.snowballs.UseSkillCard", args.cardSlotIndex);
                         }
                     );
                 }
@@ -274,7 +272,8 @@ namespace com.snowballs.Controller
 
                 // 카드 스킬 블록을 생성한 후.
                 Block newBlock = Block.FactorySpecial(type);
-
+                newBlock.skillCardIndex = args.cardSlotIndex;
+                
                 // 셀에 넣어준다.
                 newBlock.skillBlockTexture = args?.skillBlockTexture;
                 newBlock.skillBlockBeforeRemoveEffectTexture = args?.skillBlockBeforeRemoveEffectTexture;
