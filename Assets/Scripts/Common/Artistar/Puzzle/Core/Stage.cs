@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using com.snowballs.Etc;
+using Snowballs.Client.Etc;
 using UnityEngine.Assertions;
 using Newtonsoft.Json.Linq;
 

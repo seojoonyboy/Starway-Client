@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Snowballs.Sheets.Data;
 using UnityEngine;
 
-namespace com.snowballs.Etc
+namespace Snowballs.Client.Etc
 {
     public class SkillLog : MonoBehaviour
     {

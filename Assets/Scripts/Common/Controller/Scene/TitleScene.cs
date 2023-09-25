@@ -10,7 +10,7 @@ using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
 
 using Artistar.Puzzle.Network;
-using com.snowballs.Controller.LogMonitor;
+using Snowballs.Client.Controller.LogMonitor;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;

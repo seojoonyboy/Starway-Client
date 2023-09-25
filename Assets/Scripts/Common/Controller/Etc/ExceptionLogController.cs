@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 using Snowballs.Network;
 using UnityEngine;
 
-namespace com.snowballs.Controller.LogMonitor
+namespace Snowballs.Client.Controller.LogMonitor
 {
     public class ExceptionLogController : MonoBehaviour
     {

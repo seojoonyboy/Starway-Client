@@ -12,7 +12,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
 
-namespace com.snowballs.Controller
+namespace Snowballs.Client.Controller
 {
     public class IngameRotationCardSkillController : BaseIngameCardSkillController
     {

@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 using Artistar.Puzzle.Core;
-using com.snowballs.Etc;
+using Snowballs.Client.Etc;
 using Snowballs.Client.View;
 using Unity.VisualScripting;
 using Cysharp.Threading.Tasks;

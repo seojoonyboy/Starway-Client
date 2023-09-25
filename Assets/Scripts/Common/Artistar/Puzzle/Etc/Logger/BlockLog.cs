@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 using Snowballs.Network.Dto;
 using UnityEngine;
 
-namespace com.snowballs.Etc
+namespace Snowballs.Client.Etc
 {
     public class BlockLog : MonoBehaviour
     {

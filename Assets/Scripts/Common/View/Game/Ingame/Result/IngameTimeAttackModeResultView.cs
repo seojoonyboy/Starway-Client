@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Artistar.Puzzle.Core;
-using com.snowballs.Etc;
+using Snowballs.Client.Etc;
 using Snowballs.Client.Model;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using Artistar.Puzzle.Core;
-using com.snowballs.Etc;
+using Snowballs.Client.Etc;
 using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Ext.Event;
@@ -16,7 +16,7 @@ using Snowballs.Sheets.Data;
 using UnityEngine;
 using CardSkill = Snowballs.Sheets.Data.CardSkill;
 
-namespace com.snowballs.Controller
+namespace Snowballs.Client.Controller
 {
     public class IngameCardSkillController : BaseIngameCardSkillController
     {

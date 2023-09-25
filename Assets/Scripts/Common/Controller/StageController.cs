@@ -7,7 +7,7 @@ using UnityEngine;
 using Newtonsoft.Json.Linq;
 
 using Artistar.Puzzle.Core;
-using com.snowballs.Etc;
+using Snowballs.Client.Etc;
 using Snowballs.Client.Model;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.View.ingame;
