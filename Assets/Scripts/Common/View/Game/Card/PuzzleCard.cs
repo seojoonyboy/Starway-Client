@@ -1,4 +1,5 @@
 using System;
+using Coffee.UIEffects;
 using com.snowballs.SWHJ.Ext.Event;
 using DG.Tweening;
 using UnityEngine;
@@ -9,6 +10,7 @@ using Snowballs.Client.View;
 using NaughtyAttributes;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using Unity.VisualScripting;
 using UnityEngine.Serialization;
 
 namespace Snowballs.Client.Controller
@@ -102,6 +104,21 @@ namespace Snowballs.Client.Controller
 
             this.AddCardListeners();
         }
+        
+        public void OnRefresh(IngameParams p)
+        {
+            PuzzleCard.Params _p = p as PuzzleCard.Params;
+            this.OnRefresh(_p);
+
+            this.inGameController = p.ingameController;
+            this.onClick = p.onClick;
+            this._params = p;
+            
+            this.ButtonComp.onClick.AddListener(() =>
+            {
+                ClickButtonEvent(InGameController.isScoreModeSelected);
+            });
+        }
 
         private void SetSkillIcon(CardSkillSetSon cardSkillSetSon)
         {
@@ -144,21 +161,6 @@ namespace Snowballs.Client.Controller
                 this.onClick?.Invoke(gameObject, this._params);
             }
             if (scoreModeSelected) this.IsUsed = true;
-        }
-
-        public void OnRefresh(IngameParams p)
-        {
-            PuzzleCard.Params _p = p as PuzzleCard.Params;
-            this.OnRefresh(_p);
-
-            this.inGameController = p.ingameController;
-            this.onClick = p.onClick;
-            this._params = p;
-            
-            this.ButtonComp.onClick.AddListener(() =>
-            {
-                ClickButtonEvent(InGameController.isScoreModeSelected);
-            });
         }
     }
 

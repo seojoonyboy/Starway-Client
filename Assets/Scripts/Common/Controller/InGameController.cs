@@ -450,11 +450,11 @@ public class InGameController : BaseController
                     {
                         if (!cardView.IsUsed)
                         {
-                            // cardView.SetAvailableState();
+                            cardView.SetAvailableState();
                         }
                         else
                         {
-                            // cardView.SetUnavailableState();
+                            cardView.SetUnavailableState();
                         }
                     }
                 }
