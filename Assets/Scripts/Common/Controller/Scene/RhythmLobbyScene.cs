@@ -3,17 +3,17 @@ using Snowballs.Client.View;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
-using Snowballs.Client.View;
 using Snowballs.Sheets;
 using System;
 using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.View.Lobby;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class RhythmLobbyScene : Scene
 {
-
+    private LobbyView myLobbyView;
+    
     [SerializeField] private RhythmLobbyResolutionController resolutionController;
 
     [SerializeField] private RoundPortraitView portraitView;
@@ -39,6 +39,8 @@ public class RhythmLobbyScene : Scene
 
     void Awake()
     {
+        this.myLobbyView = (LobbyView)this.mainSceneView;
+        
         instance = this;
         this.lobbyBackground.texture = Resources.Load<Texture2D>("NewUI_StarWay/06.LobbyUI/default_bg");
 
@@ -47,19 +49,25 @@ public class RhythmLobbyScene : Scene
         this.StateChange(STATE.ResizingCanvas);
         Application.targetFrameRate = 60;
     }
-
-    // Start is called before the first frame update
+    
     void Start()
     {
-        
+        this.BindMainViewEvents();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void BindMainViewEvents()
     {
-        
+        this.myLobbyView.AlbumView.clickDelegate += ( arg) => { this.OnClick((GameObject)arg); };
     }
 
+    public void OnClick(GameObject arg)
+    {
+        // 클릭에 대한 처리
+        RhythmLobbyAlbumCellView itemScript = arg.GetComponent<RhythmLobbyAlbumCellView>();
+        
+        // 선택한 데이터 인덱스
+        SBDebug.Log(itemScript.di);
+    }
 
     private void StateChange(STATE to)
     {
