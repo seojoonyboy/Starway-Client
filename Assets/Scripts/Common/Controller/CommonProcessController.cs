@@ -805,6 +805,10 @@ public static class CommonProcessController
             case "EventMission":
                 OnEventMissionUri(subUri);
                 break;
+            
+            case "Pass":
+                BroadcastTunnel<string, int>.Notify("Snowballs.Client.OpenPass", 0);
+                break;
         }
     }
 

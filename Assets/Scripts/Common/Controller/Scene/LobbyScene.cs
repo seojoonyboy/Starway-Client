@@ -128,8 +128,6 @@ namespace Snowballs.Client.Scene
             //timeAttack.GetComponent<Image>().sprite = GameScene.Instance
             //EventResource eventResource = GameStorage.Instance.
             //timeAttack.GetComponent<Image>().sprite = SBDataSheet.Instance.ScoreModeInfoSon[10000];
-
-
         }
 
         private void Start()
@@ -828,6 +826,16 @@ namespace Snowballs.Client.Scene
         {
             BroadcastTunnel<string, bool>.Add("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenPass", this.OpenPassPopup);
+        }
+
+        private void OpenPassPopup(int passID)
+        {
+            var lobbyPassIcon = this.GetPassIcon();
+            if(lobbyPassIcon == null) return;
+
+            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            if (lobbyView != null) lobbyView.OnPassBtn(lobbyPassIcon);
         }
 
         private void OnProfileChanged(int profileCode)
@@ -851,6 +859,7 @@ namespace Snowballs.Client.Scene
             BroadcastTunnel<string, bool>.Remove("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.DayChanged", this.CheckNewEvents);
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.OpenPass", this.OpenPassPopup);
         }
 
         private void ResourceChanged(bool isReload = true)
@@ -2377,6 +2386,20 @@ namespace Snowballs.Client.Scene
                 .OrderBy(x => x.OrderIndex)
                 .ToList();
             lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
+        }
+
+        public LobbyIcon GetPassIcon()
+        {
+            LobbyView lobbyView = (LobbyView)this.mainSceneView;
+            if (lobbyView.leftSubMenu.IsPassIconExist())
+            {
+                return lobbyView.leftSubMenu.GetPassIcon();
+            }
+            else if (lobbyView.rightSubMenu.IsPassIconExist())
+            {
+                return lobbyView.rightSubMenu.GetPassIcon();
+            }
+            return null;
         }
 
         private void AddDummyEvent(ref List<LobbyIcon> iconList)

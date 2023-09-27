@@ -323,6 +323,10 @@ public class MailBoxItemView : EnhancedScrollerCellView
         {
             _popup.Close();
         }
+        else
+        {
+            _popup.Show();
+        }
         //notice는 웹뷰라고 가정함.
         /*if (postDto.type == PostType.NOTICE)
         {

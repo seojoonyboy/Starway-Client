@@ -19,6 +19,8 @@ namespace Snowballs.Client.View
     {
         [SerializeField] private GameObject subIconPrefab;
 
+        private List<LobbyIcon> iconDatas;
+        
         public class Params
         {
             public LobbyView lobbyView;
@@ -29,6 +31,8 @@ namespace Snowballs.Client.View
         private LobbyView lobbyView;
         public void Refresh(Params p, Action<int, LobbyIcon> onClick)
         {
+            this.iconDatas = p.iconDatas;
+            
             foreach (Transform tf in transform)
             {
                 p.lobbyView.lobbyIconObjs.Remove(tf.gameObject);
@@ -191,39 +195,21 @@ namespace Snowballs.Client.View
                     buttonViewParams.timeFunc = () => { return SBTime.Instance.ServerTime; };
                     buttonView.Refresh(buttonViewParams);
                 }
-
-                //Note. SWAT의 경우 우편함이 상단 UI로 빠짐
-                // 우편함일경우
-                // if (lobbyIconData.LobbyIconType == 2)
-                // {
-                //     buttonView.AddListener();
-                //
-                //     if (GameStorage.MailBoxStorage.UnreadMailBoxCount > 0 && GameStorage.MailBoxStorage.UnreadMailBoxCount > GameStorage.MailBoxStorage.LastMailBoxCount)
-                //     {                        
-                //         buttonView.ActiveNewMarkWithNoNumber();                                        
-                //     }
-                //     else
-                //     {
-                //         if (GameStorage.ADStorage.IsEnable(type.ADType.Message))
-                //         {
-                //             var now = SBTime.Instance.ServerTime;
-                //
-                //             if (GameStorage.MailBoxStorage.MessageADViewDate.Year != now.Year && GameStorage.MailBoxStorage.MessageADViewDate.Month != now.Month && GameStorage.MailBoxStorage.MessageADViewDate.Day != now.Day)
-                //             {                                
-                //                 buttonView.ActiveNewMarkWithNoNumber();                                
-                //             }
-                //             else
-                //             {
-                //                 buttonView.DeActiveNewMark();                                                                
-                //             }
-                //         }
-                //         else
-                //         {
-                //             buttonView.DeActiveNewMark();                            
-                //         }
-                //     }
-                // }
             }
+        }
+
+        public LobbyIcon GetPassIcon()
+        {
+            if (this.iconDatas == null) return null;
+
+            return this.iconDatas.Find(x => x.LobbyIconType == 4);
+        }
+
+        public bool IsPassIconExist()
+        {
+            if (this.iconDatas == null) return false;
+
+            return this.iconDatas.Find(x => x.LobbyIconType == 4) != null;
         }
     }
 }
