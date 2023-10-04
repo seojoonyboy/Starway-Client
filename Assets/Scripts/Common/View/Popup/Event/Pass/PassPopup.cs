@@ -33,6 +33,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] public Slider topGauge;
     [SerializeField] public TextMeshProUGUI topGaugeValueText;
+    [SerializeField] public TextMeshProUGUI topGaugeShadowValueText;
     [SerializeField] private TextMeshProUGUI topGaugeLevelValueText;
     [SerializeField] private TextMeshProUGUI topGaugeInfiniteValueText;
     
@@ -82,6 +83,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public int passCode;
         public PassDto passDto;
         public PassInfo passInfo;
+        public Texture gaugeTexture;
 
         public GameObject passIconObj;
         
@@ -143,6 +145,33 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 this.goldInfiniteTexture = texture;
             });
+        }
+
+        //스킬 게이지 바 텍스쳐 로딩...
+        {
+            string subPath = LocaleController.GetEventResource(110);
+            string gaugeImagePath = AssetPathController.PATH_FOLDER_ASSETS +
+                                    subPath;
+
+            WWWFile.DownloadPath downloadPath =
+                new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, gaugeImagePath);
+            
+            TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            {
+                if (isSuccess)
+                {
+                    this.topGauge.fillRect.GetComponent<Image>().sprite = Sprite.Create(
+                        texture,
+                        new Rect(0f, 0f, texture.width, texture.height),
+                        new Vector2(0.5f, 0.5f)
+                    );
+                }
+                else
+                {
+                    SBDebug.Log("Slider Image texture init failed");
+                }
+            });
+            
         }
 
         this.showUITask = CoroutineTaskManager.AddTask(ShowUI(0.5f));
@@ -346,6 +375,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             .Append(totalExp);
 
         this.topGaugeValueText.text = sb.ToString();
+        this.topGaugeShadowValueText.text = this.topGaugeValueText.text;
 
         if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
         else this.topGaugeLevelValueText.text = (passDto.level + 1).ToString();
