@@ -16,7 +16,7 @@ namespace Snowballs.Client.View.Lobby
         private void Start()
         {
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
+            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);           
         }
         
         // SuperScroll 기본함수
@@ -71,6 +71,8 @@ namespace Snowballs.Client.View.Lobby
 
             data.code = index;
             data.data = "비버";
+            index = index + 1;
+            data.albumTitle = "앨범 이름 " + index.ToString();
 
             return data;
         }
@@ -91,14 +93,10 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.4f, 1);
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    
-                    // 테스트 // 이러면 확대된 데이터를 알수있다.
-                    if (!loopListView.IsDraging && itemScript.di == loopListView.CurSnapNearestItemIndex)
-                    {
-                        //itemScript.TestSay();
-                    }
+
+                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);                   
                 }
             }
-        }
+        }       
     }
 }

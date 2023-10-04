@@ -25,6 +25,7 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource[] shootingStarChannel;
     [SerializeField] private AudioSource[] missionBlockChannel;
     [SerializeField] private AudioSource[] normalBlockChannel;
+    [SerializeField] private AudioSource[] previewChannel;
     
     [SerializeField] private AudioSource[] lobbyRankBtnChannel;
     [SerializeField] private AudioSource[] menuBtnChannel;
@@ -132,11 +133,19 @@ public class AudioController : MonoBehaviour
                         audioBGM.Play();
                     }
                     break;
+                case SceneController.Scene.RhythmLobby:
+                    if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
+                    {
+                        audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
+                        audioBGM.Stop();
+                    }
+                    this.SetBgmMixerVolume(-4);
+                    audioBGM.volume = 0f;
+                    break;
                 case SceneController.Scene.MyCard:
                 case SceneController.Scene.ArtBook:
                 case SceneController.Scene.SelectLobby:
-                case SceneController.Scene.PuzzleLobby:
-                case SceneController.Scene.RhythmLobby:
+                case SceneController.Scene.PuzzleLobby:                
                 case SceneController.Scene.SelectCard:
                 case SceneController.Scene.Shop:
                     if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
