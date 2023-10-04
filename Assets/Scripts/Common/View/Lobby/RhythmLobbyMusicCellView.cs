@@ -16,13 +16,16 @@ namespace Snowballs.Client.View.Lobby
         {
             public int code;
             public string data;
+            public AudioClip previewMusic;
         }
 
         [SerializeField] private GameObject mainIcon;
         public GameObject MainIcon => this.mainIcon;
 
-        public GameObject lockIcon;
-        
+        public AudioSource preview;
+
+        //public GameObject lockIcon;
+
         private Params musicData;
         
         // 데이터 인덱스 일단 더미
@@ -33,8 +36,9 @@ namespace Snowballs.Client.View.Lobby
         {
             musicData = data;
             mItemDataIndex = itemIndex;
+            preview.clip = data.previewMusic;            
         }
-        
+       
         public void OnClick(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);

@@ -106,6 +106,7 @@ namespace Snowballs.Client.View
 
                 case SceneController.Scene.RhythmLobby:
                     this.gameObject.SetActive(true);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                     this.selectLobby.color = Color.white;
                     this.puzzleLobby.color = Color.white;
                     this.rhythmLobby.color = Color.cyan;

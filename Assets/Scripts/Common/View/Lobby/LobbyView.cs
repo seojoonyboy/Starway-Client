@@ -16,7 +16,11 @@ namespace Snowballs.Client.View
         [SerializeField] private RhythmLobbyAlbumView albumView;
 
         public RhythmLobbyAlbumView AlbumView => this.albumView;
-        
+
+        [SerializeField] private RhythmLobbyMusicView musicView;
+
+        public RhythmLobbyMusicView MusicView => this.musicView;
+
         [SerializeField] private Button profileButton, startButton;
         public GameObject StartButtonObj => this.startButton.gameObject;
 

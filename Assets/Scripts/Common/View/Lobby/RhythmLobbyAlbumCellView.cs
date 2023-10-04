@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace Snowballs.Client.View.Lobby
@@ -14,11 +15,13 @@ namespace Snowballs.Client.View.Lobby
         {
             public int code;
             public string data;
+            public string albumTitle;            
         }
 
         [SerializeField] private GameObject mainIcon;
         public GameObject MainIcon => this.mainIcon;
-        
+        public TextMeshProUGUI albumTitle;
+
         private Params albumData;
         
         // 데이터 인덱스 일단 더미
@@ -29,11 +32,12 @@ namespace Snowballs.Client.View.Lobby
         {
             albumData = data;
             mItemDataIndex = itemIndex;
+            albumTitle.text = data.albumTitle;
         }
         
         public void OnClick(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);
-        }
+        }       
     }
 }

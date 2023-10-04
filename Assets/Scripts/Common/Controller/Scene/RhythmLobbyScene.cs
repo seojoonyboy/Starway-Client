@@ -27,14 +27,14 @@ public class RhythmLobbyScene : Scene
     public enum STATE
     {
         None = 0,
-        ResizingCanvas = 1,             //runtime ĵ���� �ػ� ����
-        ResizingCanvasFinished = 2,     //�ػ� ���� �Ϸ�
-        UpdatePlayerInfo = 3,           //�÷��̾� ���� ������Ʈ        
+        ResizingCanvas = 1,             //runtime 캔버스 해상도 대응
+        ResizingCanvasFinished = 2,     //해상도 대응 완료
+        UpdatePlayerInfo = 3,           //플레이어 정보 업데이트
         CheckStageModeChangeEvent = 4,
-        DateCheck = 5,                  //��¥�� �ٲ������ Ȯ��
+        DateCheck = 5,                  //날짜가 바뀌었는지 확인
         UpdateStageButton = 6,
-        CheckTutorialVideo = 7,         //Ʃ�丮�� ���� üũ
-        Done = 8,                      //��� ó�� �Ϸ�
+        CheckTutorialVideo = 7,         //튜토리얼 영상 체크
+        Done = 8,                      //모든 처리 완료
     }
 
     void Awake()
@@ -46,7 +46,7 @@ public class RhythmLobbyScene : Scene
 
         SceneController.SetSceneInstance(this);
 
-        this.StateChange(STATE.ResizingCanvas);
+        //this.StateChange(STATE.ResizingCanvas);
         Application.targetFrameRate = 60;
     }
     
@@ -57,16 +57,17 @@ public class RhythmLobbyScene : Scene
 
     private void BindMainViewEvents()
     {
-        this.myLobbyView.AlbumView.clickDelegate += ( arg) => { this.OnClick((GameObject)arg); };
+        this.myLobbyView.AlbumView.clickDelegate += ( arg) => { this.OnClick((GameObject)arg); };        
+        this.myLobbyView.MusicView.clickDelegate += (arg) => { this.OnClick((GameObject)arg); };
     }
 
     public void OnClick(GameObject arg)
     {
         // 클릭에 대한 처리
-        RhythmLobbyAlbumCellView itemScript = arg.GetComponent<RhythmLobbyAlbumCellView>();
-        
+        RhythmLobbyAlbumCellView itemScript = arg.GetComponent<RhythmLobbyAlbumCellView>();        
+        RhythmLobbyMusicCellView itemScript2 = arg.GetComponent<RhythmLobbyMusicCellView>();        
         // 선택한 데이터 인덱스
-        SBDebug.Log(itemScript.di);
+        //SBDebug.Log(itemScript.di);
     }
 
     private void StateChange(STATE to)
@@ -78,7 +79,7 @@ public class RhythmLobbyScene : Scene
             case STATE.ResizingCanvas:
                 //lobbyView.HideUI();
 
-                GameScene.Instance.LockBackButton();
+                //GameScene.Instance.LockBackButton();
                 resolutionController.Open((() =>
                 {
                     this.StateChange(STATE.ResizingCanvasFinished);
@@ -178,7 +179,7 @@ public class RhythmLobbyScene : Scene
         }
     }
 
-    // ������ ���� �ʱ�ȭ
+    // 프로필 초기화
     private void ProfileInit()
     {
         GameStorage.Instance.OpenSubStorage(new ProfileStorage());
