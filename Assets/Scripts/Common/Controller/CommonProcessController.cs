@@ -12,6 +12,7 @@ using Snowballs.Util;
 using Snowballs.Network.API;
 using Snowballs.Sheets.Data;
 using System.Linq;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Foundation;
 using MissionType = Snowballs.Client.Type.MissionType;
 #if UNITY_IOS
