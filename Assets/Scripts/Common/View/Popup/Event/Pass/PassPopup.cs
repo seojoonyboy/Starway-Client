@@ -33,7 +33,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] public Slider topGauge;
     [SerializeField] public TextMeshProUGUI topGaugeValueText;
-    [SerializeField] public TextMeshProUGUI topGaugeShadowValueText;
     [SerializeField] private TextMeshProUGUI topGaugeLevelValueText;
     [SerializeField] private TextMeshProUGUI topGaugeInfiniteValueText;
     
@@ -149,7 +148,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         //스킬 게이지 바 텍스쳐 로딩...
         {
-            string subPath = LocaleController.GetEventResource(110);
+            string subPath = LocaleController.GetEventResource(113);
             string gaugeImagePath = AssetPathController.PATH_FOLDER_ASSETS +
                                     subPath;
 
@@ -375,7 +374,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             .Append(totalExp);
 
         this.topGaugeValueText.text = sb.ToString();
-        this.topGaugeShadowValueText.text = this.topGaugeValueText.text;
 
         if (passDto.level == 0) this.topGaugeLevelValueText.text = "1";
         else this.topGaugeLevelValueText.text = (passDto.level + 1).ToString();

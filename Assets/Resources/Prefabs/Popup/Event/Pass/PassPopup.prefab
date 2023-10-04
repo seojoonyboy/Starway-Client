@@ -2397,6 +2397,7 @@ MonoBehaviour:
   remainTimeValueText: {fileID: 7281518236974353022}
   topGauge: {fileID: 2799636806238524768}
   topGaugeValueText: {fileID: 3371337000748149164}
+  topGaugeShadowValueText: {fileID: 0}
   topGaugeLevelValueText: {fileID: 1295526436904284049}
   topGaugeInfiniteValueText: {fileID: 8747328340563557712}
   topBg: {fileID: 9068576708618210825}
