@@ -8,19 +8,6 @@ namespace Snowballs.Client.View.Lobby
 {
     public class RhythmLobbyMusicView : View
     {
-        public LoopListView2 loopListView;
-
-        // 더미 데이터
-        public int dataMaxCount = 5; // 생성될 데이터 수에서 2를 뺀다
-        
-        public Action<GameObject> clickDelegate;
-        
-        // 지워야함
-        public Texture2D testImage;
-
-        public AudioClip[] musicAudio;
-        
-        
         private enum State
         {
             Start,          // 처음시작할때
@@ -28,8 +15,20 @@ namespace Snowballs.Client.View.Lobby
             EndMoving,      // 드래그가 끝날때
             Stop,           // 멈춰있을때
         }
-
+        
+        [SerializeField] private LoopListView2 loopListView;
+        
         private State state;
+        
+        public Action<GameObject> clickAction;
+        
+        
+        // 더미 데이터
+        public int dataMaxCount = 5; // 생성될 데이터 수에서 2를 뺀다
+        // 지워야함
+        public Texture2D testImage;
+        // 더미
+        public AudioClip[] musicAudio;
         
         private void Start()
         {
@@ -80,7 +79,7 @@ namespace Snowballs.Client.View.Lobby
             {
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
-                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickDelegate((GameObject)arg); });
+                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });
             }
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);

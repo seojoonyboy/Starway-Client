@@ -57,8 +57,8 @@ public class RhythmLobbyScene : Scene
 
     private void BindMainViewEvents()
     {
-        this.myLobbyView.AlbumView.clickDelegate += ( arg) => { this.OnClick((GameObject)arg); };        
-        this.myLobbyView.MusicView.clickDelegate += (arg) => { this.OnClick((GameObject)arg); };
+        this.myLobbyView.AlbumView.clickAction += ( arg) => { this.OnClick((GameObject)arg); };        
+        this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
     }
 
     public void OnClick(GameObject arg)
