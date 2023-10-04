@@ -6,20 +6,18 @@ using Snowballs.Util;
 namespace Snowballs.Sheets.Data
 {
 	[Serializable]
-	public class CollectingEventReward
+	public class CardGradeRewardSon
 	{
 		public Int32 Code;
 		public Int32 Bundle;
-		public Int32 CollectingLevel;
-		public Int32 RewardBgRes;
+		public Int32 GradeType;
 		public Int32 Item;
 		public Int32 Value;
-		public Int32 NeedExp;
 
-		public EventResource GetEventResourceByRewardBgRes()
+		public CardGradeSon GetCardGradeSonByGradeType()
 		{
-			if (RewardBgRes == default) return null;
-			return SBDataSheet.Instance.EventResource[RewardBgRes];
+			if (GradeType == default) return null;
+			return SBDataSheet.Instance.CardGradeSon[GradeType];
 		}
 		public ItemProduction GetItemProductionByItem()
 		{
