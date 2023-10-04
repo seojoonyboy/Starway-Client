@@ -7,6 +7,7 @@ using AYellowpaper.SerializedCollections;
 using Snowballs.Client.Model;
 using DG.Tweening;
 using Newtonsoft.Json.Linq;
+using Oboe.Clip;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
@@ -42,13 +43,11 @@ public class AudioController : MonoBehaviour
     
     public void Awake()
     {
-        int randomCode = Random.Range(1, 9);
-
         StartCoroutine(InitTitleBGM());
         
-        this.SetMasterMixerVolume(0.0f);
-        this.SetBgmMixerVolume(0);
-        this.SetSoundEffectMixerVolume(0.0f);
+        // this.SetMasterMixerVolume(0.0f);
+        // this.SetBgmMixerVolume(0);
+        // this.SetSoundEffectMixerVolume(0.0f);
     }
 
     public static bool SoundBGMAvailable
@@ -184,12 +183,12 @@ public class AudioController : MonoBehaviour
 
     public void SetBgmMixerVolume(int volume)
     {
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                this.audioMixer.SetBgmMixerVolume(volume);
-                break;
-        }
+        // switch (CommonProcessController.GetNameString())
+        // {
+        //     case CommonProcessController.KWONEUNBIINFO:
+        //         this.audioMixer.SetBgmMixerVolume(volume);
+        //         break;
+        // }
     }
 
     public IEnumerator InitTitleBGM()
@@ -376,7 +375,6 @@ public class AudioController : MonoBehaviour
             {
                 AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                 if (muteAudioClip.Contains(targetClip)) { return; }
-                
                 AudioSource audioSource = this.GetAvailableAudioSource(sheetName, id);
                 audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                 audioSource.volume = volume;
