@@ -18,8 +18,6 @@ namespace Snowballs.Sheets.Data
 		public Int32 GradeRatio;
 		public Int32 DefaultCardPower;
 		public Int32 LvUpPower;
-		public Boolean IsFullPartsCard;
-		public Int32 FullPartsCardFrame;
 		public Int32 GradeRewardBundle;
 		public Int32 CardItem;
 		public Int32 StarUpItem;
@@ -28,6 +26,8 @@ namespace Snowballs.Sheets.Data
 		{
 			get { return SBTime.Instance.ecma262ToServerTime(CardOpen); }
 		}
+		public Boolean IsFullPartsCard;
+		public Int32 FullPartsCardFrame;
 
 		public ArtistInfoSon GetArtistInfoSonByArtistCode()
 		{
@@ -59,11 +59,6 @@ namespace Snowballs.Sheets.Data
 			if (GradeRatio == default) return null;
 			return SBDataSheet.Instance.GetCardGradeSonListByBundle(GradeRatio);
 		}
-		public CardFrameSetSon GetCardFrameSetSonByFullPartsCardFrame()
-		{
-			if (FullPartsCardFrame == default) return null;
-			return SBDataSheet.Instance.CardFrameSetSon[FullPartsCardFrame];
-		}
 		public List<CardGradeRewardSon> GetGradeRewardBundle()
 		{
 			if (GradeRewardBundle == default) return null;
@@ -78,6 +73,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (StarUpItem == default) return null;
 			return SBDataSheet.Instance.ItemProduction[StarUpItem];
+		}
+		public CardFrameSetSon GetCardFrameSetSonByFullPartsCardFrame()
+		{
+			if (FullPartsCardFrame == default) return null;
+			return SBDataSheet.Instance.CardFrameSetSon[FullPartsCardFrame];
 		}
 	}
 }
