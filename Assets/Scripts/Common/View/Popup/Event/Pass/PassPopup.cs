@@ -52,7 +52,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     //이미지 관련
     [SerializeField] private Image topBg;                   //최상단 헤더 이미지
     [SerializeField] private Image innerBg;
-    [SerializeField] private Image innerHeaderBg1;          //게이지 있는 영역 헤더 이미지
+    [SerializeField] private RawImage innerHeaderBg1;          //게이지 있는 영역 헤더 이미지
     [SerializeField] private Image innerHeaderBg2;          //무료 & 프리미엄 헤더 이미지
     [SerializeField] private Image topGaugeHeaderIcon;
     [SerializeField] private Image topGaugeInfiniteRewardIcon;
@@ -604,31 +604,22 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             });
         }
 
-        //패스 보상 영역 이미지
+        //패스 상단 영역 배경 이미지
         {
-            int middle1Res = passInfo.Middle1Res;
-            string middle1ResAddress = String.Empty;
+            int middleResCode = passInfo.Middle4Res;
+            string bottomResAddress = String.Empty;
 
-            middle1ResAddress = LocaleController.GetEventResource(middle1Res);
-
-            string middle1ResFilePath = AssetPathController.PATH_FOLDER_ASSETS + middle1ResAddress;
+            bottomResAddress = LocaleController.GetEventResource(middleResCode);
             
-            WWWFile.DownloadPath middle1ResDownloadPath = new WWWFile.DownloadPath(
+            string bottomResFilePath = AssetPathController.PATH_FOLDER_ASSETS + bottomResAddress;
+            
+            WWWFile.DownloadPath middle2ResDownloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, 
                 String.Empty, 
-                middle1ResFilePath
+                bottomResFilePath
             );
             
-            TextureController.GetTexture(middle1ResDownloadPath, false, (isSuccess, texture) =>
-            {
-                this.innerHeaderBg1.sprite = Sprite.Create(
-                    texture, 
-                    new Rect(0, 0, texture.width, texture.height), 
-                    new Vector2(0.5f, 0.5f), 100.0f
-                );
-                
-                this.innerHeaderBg1.SetNativeSize();
-            });
+            this.innerHeaderBg1.SetTexture(middle2ResDownloadPath);
         }
 
         {
@@ -659,10 +650,10 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         //스크롤 영역 배경
         {
-            int middle4Res = passInfo.Middle4Res;
+            int bottomResCode = passInfo.BottomRes;
             string middle4ResAddress = String.Empty;
 
-            middle4ResAddress = LocaleController.GetEventResource(middle4Res);
+            middle4ResAddress = LocaleController.GetEventResource(bottomResCode);
             
             string middle4ResFilePath = AssetPathController.PATH_FOLDER_ASSETS + middle4ResAddress;
             
