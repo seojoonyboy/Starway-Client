@@ -1,7 +1,8 @@
 using System;
-using System.Collections;
+using Cysharp.Threading.Tasks;
 using SuperScrollView;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -13,21 +14,34 @@ namespace Snowballs.Client.View.Lobby
         public int dataMaxCount = 5; // 생성될 데이터 수에서 2를 뺀다
         
         public Action<GameObject> clickDelegate;
-
-        public int curSnapNearestItemIndex;
+        
+        // 지워야함
+        public Texture2D testImage;
 
         public AudioClip[] musicAudio;
+        
+        
+        private enum State
+        {
+            Start,          // 처음시작할때
+            StartMoving,    // 드래그를 시작할때
+            EndMoving,      // 드래그가 끝날때
+            Stop,           // 멈춰있을때
+        }
 
-        float time = 0;
-
-        bool test;
-
+        private State state;
+        
         private void Start()
         {
+            state = State.Start;
+            
             // 기존 데이터 갯수 + 4 무조건
             loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
-
-            test = true;            
+            
+            loopListView.mOnEndDragAction += () => { state = State.EndMoving; };
+            loopListView.mOnBeginDragAction += () => { state = State.StartMoving; };
+            
+            StartSettingMusic().Forget();
         }
         
         LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -92,12 +106,20 @@ namespace Snowballs.Client.View.Lobby
                 data.previewMusic = musicAudio[index + 1];                      
             return data;
         }
+
+        async UniTask StartSettingMusic()
+        {
+            while (true)
+            {
+                await UniTask.WaitUntil(() => state != State.Stop );
+                SetMusicGraphics();
+            }
+        }
         
-        void LateUpdate()
+        private void SetMusicGraphics()
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
-            time += Time.deltaTime;       
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
@@ -107,20 +129,24 @@ namespace Snowballs.Client.View.Lobby
                     // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
                     scale = Mathf.Clamp(scale, 0.4f, 1);
+                    if (scale > 0.99f && state==State.EndMoving)
+                    {
+                        state = State.Stop;
+                    }
+                    
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
+                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    if(test && !itemScript.preview.playOnAwake)
+                    if (state==State.Start && scale>0.99f)
                     {
-                        Debug.Log("111111");
+                        state = State.Stop;
                         itemScript.preview.PlayDelayed(1.0f);
-                        Debug.Log("222222");
-                        test = false;                        
-                        Debug.Log("33333");
                     }
-                    //itemScript.preview.playOnAwake = true;
+
+                    itemScript.preview.Play();
                 }
-            }                            
-        }        
+            }   
+        }
     }
 }

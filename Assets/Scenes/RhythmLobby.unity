@@ -19699,6 +19699,7 @@ MonoBehaviour:
   loopListView: {fileID: 2074019826}
   dataMaxCount: 5
   curSnapNearestItemIndex: 0
+  testImage: {fileID: 2800000, guid: c8c1186f0050444fb92cac163d6b6614, type: 3}
   musicAudio:
   - {fileID: 8300000, guid: c8a64233129d9b74bb1858a4a5fec3d2, type: 3}
   - {fileID: 8300000, guid: df4bc0c586c2a2d46bdcdd757c2f9290, type: 3}
