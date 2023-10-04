@@ -271,22 +271,22 @@ public class InGameController : BaseController
 
     void RefreshBGMButton()
     {
-        this.bgmImage.color = (AudioController.IsSoundBGM) ?
+        this.bgmImage.color = (AudioController.SoundBGMAvailable) ?
             new Color32(255, 255, 255, 255) :
             new Color32(90, 90, 90, 255);
 
-        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundBGM) ?
+        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.SoundBGMAvailable) ?
             new Color32(0, 0, 0, 255) :
             new Color32(255, 255, 255, 255);
     }
 
     void RefreshSoundEffectButton()
     {
-        this.soundEffectImage.color = (AudioController.IsSoundEffect) ?
+        this.soundEffectImage.color = (AudioController.SoundEffectAvailable) ?
             new Color32(255, 255, 255, 255) :
             new Color32(90, 90, 90, 255);
 
-        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.IsSoundEffect) ?
+        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.SoundEffectAvailable) ?
             new Color32(0, 0, 0, 255) :
             new Color32(255, 255, 255, 255);
     }
@@ -1759,11 +1759,11 @@ public class InGameController : BaseController
         });
     }
 
-    public void OnClickBGM()
+    public void ToggleBgm()
     {
         CommonProcessController.PlayButtonSound();
 
-        if (AudioController.IsSoundBGM)
+        if (AudioController.SoundBGMAvailable)
         {
             GameScene.Instance.StopBGM();
         }
@@ -1775,17 +1775,17 @@ public class InGameController : BaseController
         this.RefreshBGMButton();
     }
 
-    public void OnClickSoundEffect()
+    public void ToggleSoundEffect()
     {
         CommonProcessController.PlayButtonSound();
 
-        if (AudioController.IsSoundEffect)
+        if (AudioController.SoundEffectAvailable)
         {
             GameScene.Instance.StopSoundEffect();
         }
         else
         {
-            GameScene.Instance.OnSoundEffect();
+            GameScene.Instance.SetSoundEffectAvailable();
         }
 
         this.RefreshSoundEffectButton();

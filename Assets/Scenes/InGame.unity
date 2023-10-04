@@ -9188,7 +9188,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 120423322}
         m_TargetAssemblyTypeName: InGameController, Assembly-CSharp
-        m_MethodName: OnClickSoundEffect
+        m_MethodName: ToggleSoundEffect
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10456,7 +10456,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 120423322}
         m_TargetAssemblyTypeName: InGameController, Assembly-CSharp
-        m_MethodName: OnClickBGM
+        m_MethodName: ToggleBgm
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

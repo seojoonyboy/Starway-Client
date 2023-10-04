@@ -272,14 +272,14 @@ public class GameConfigPopup : Popup
 
         if (isKwonEunbi)
         {
-            int bgIndex = (AudioController.IsSoundBGM) ? 1 : 0;
-            int iconIndex = (AudioController.IsSoundBGM) ? 3 : 2;
+            int bgIndex = (AudioController.SoundBGMAvailable) ? 1 : 0;
+            int iconIndex = (AudioController.SoundBGMAvailable) ? 3 : 2;
             this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(bgIndex);
             this.bgmToggleIconImage.sprite = this.bgmToggleSprites.GetSprite(iconIndex);
         }
         else
         {
-            int value = (AudioController.IsSoundBGM) ? 1 : 0;
+            int value = (AudioController.SoundBGMAvailable) ? 1 : 0;
             this.bgmToggleBackground.sprite = this.bgmToggleSprites.GetSprite(value);
         }
     }
@@ -290,14 +290,14 @@ public class GameConfigPopup : Popup
 
         if (isKwonEunbi)
         {
-            int bgIndex = (AudioController.IsSoundEffect) ? 1 : 0;
-            int iconIndex = (AudioController.IsSoundEffect) ? 3 : 2;
+            int bgIndex = (AudioController.SoundEffectAvailable) ? 1 : 0;
+            int iconIndex = (AudioController.SoundEffectAvailable) ? 3 : 2;
             this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(bgIndex);
             this.masterVolumeIconImage.sprite = this.masterVolumeSprites.GetSprite(iconIndex);
         }
         else
         {
-            int value = (AudioController.IsSoundEffect) ? 1 : 0;
+            int value = (AudioController.SoundEffectAvailable) ? 1 : 0;
             this.masterVolumeBackground.sprite = this.masterVolumeSprites.GetSprite(value);
         }
     }
@@ -336,7 +336,7 @@ public class GameConfigPopup : Popup
 
     public void OnBGMButton()
     {
-        if (AudioController.IsSoundBGM)
+        if (AudioController.SoundBGMAvailable)
         {
             GameScene.Instance.StopBGM();
         }
@@ -350,13 +350,13 @@ public class GameConfigPopup : Popup
 
     public void OnEffectSoundButton()
     {
-        if (AudioController.IsSoundEffect)
+        if (AudioController.SoundEffectAvailable)
         {
             GameScene.Instance.StopSoundEffect();
         }
         else
         {
-            GameScene.Instance.OnSoundEffect();
+            GameScene.Instance.SetSoundEffectAvailable();
         }
 
         this.RefreshMasterVolumeButton();

@@ -1234,9 +1234,9 @@ namespace Snowballs.Client.Scene
             this.audioController.StopSoundEffect();
         }
 
-        public void OnSoundEffect()
+        public void SetSoundEffectAvailable()
         {
-            this.audioController.OnSoundEffect();
+            this.audioController.SetSoundEffectAvailable();
         }
 
         public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)

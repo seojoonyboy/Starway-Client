@@ -51,13 +51,13 @@ public class AudioController : MonoBehaviour
         this.SetSoundEffectMixerVolume(0.0f);
     }
 
-    public static bool IsSoundBGM
+    public static bool SoundBGMAvailable
     {
         get { return (PlayerPrefs.GetInt("SoundBGM", 1) == 1); }
         set { PlayerPrefs.SetInt("SoundBGM", value ? 1 : 0); }
     }
 
-    public static bool IsSoundEffect
+    public static bool SoundEffectAvailable
     {
         get { return (PlayerPrefs.GetInt("SoundEffect", 1) == 1); }
         set { PlayerPrefs.SetInt("SoundEffect", value ? 1 : 0); }
@@ -122,7 +122,7 @@ public class AudioController : MonoBehaviour
         
         this.SetBgmMixerVolume(0);
         
-        if (IsSoundBGM)
+        if (SoundBGMAvailable)
         {
             switch (scene)
             {
@@ -258,14 +258,14 @@ public class AudioController : MonoBehaviour
     // 배경 음악 STOP.
     public void StopBGM()
     {
-        IsSoundBGM = false;
+        SoundBGMAvailable = false;
         this.audioBGM.Stop();
     }
 
     // 배경 음악 PLAY.
     public void PlayBGM()
     {
-        IsSoundBGM = true;
+        SoundBGMAvailable = true;
 
         if(SceneController.currentSceneSceneId == SceneController.Scene.InGame)
         {
@@ -280,7 +280,7 @@ public class AudioController : MonoBehaviour
     // 효과음 STOP
     public void StopSoundEffect()
     {
-        IsSoundEffect = false;
+        SoundEffectAvailable = false;
 
         foreach (AudioSource audioSource in audioSoundEffects)
         {
@@ -289,9 +289,9 @@ public class AudioController : MonoBehaviour
     }
 
     // 효과음 PLAY.
-    public void OnSoundEffect()
+    public void SetSoundEffectAvailable()
     {
-        IsSoundEffect = true;
+        SoundEffectAvailable = true;
     }
 
     private List<AudioClip> muteAudioClip = new List<AudioClip>();
@@ -370,7 +370,7 @@ public class AudioController : MonoBehaviour
 
     public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
     {
-        if (IsSoundEffect)
+        if (SoundEffectAvailable)
         {
             try
             {
@@ -453,10 +453,8 @@ public class AudioController : MonoBehaviour
             if (id == 0 || id == 1 || id == 2)
             {
                 targetChannel = normalBlockChannel;
-                
-                //일반 블록 Explode FadeOut 처리
-                // if (id == 0) { this.FadeOutBlockExplodeSounds(targetChannel); }
             }
+            
             //폭탄 SE
             if (id == 3 || id == 4 || id == 5)
             {
@@ -536,20 +534,11 @@ public class AudioController : MonoBehaviour
                 var targetClip = this.ingameAudioClipInfos.Find(x => x.clip == source.clip);
                 if (targetClip != null)
                 {
-                    // SBDebug.Log("SJW remain clip time : " + targetClip.remainTime);
-                    //source.Stop();
-                    
                     source
                         .DOFade(0, targetClip.remainTime)
                         .SetEase(Ease.OutQuint);
                 }
             }
-        }
-
-        void StopAudioSource(AudioSource audioSource)
-        {
-            audioSource.Stop();
-            audioSource.clip = null;
         }
     }
 
@@ -606,7 +595,7 @@ public class AudioController : MonoBehaviour
 
     public void PlayVoice(VoiceBundle bundle, int artistCode)
     {
-        if (!IsSoundEffect)
+        if (!SoundEffectAvailable)
         {
             return;
         }
