@@ -13,7 +13,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 RhythmSongLevel;
 		public Boolean RhythmSongLevelVisible;
 		public Int32 RhythmStartRank;
-		public Int32 RhythmBackgroundBundle;
+		public Int32 RhythmBackground;
 		public Int32 RhythmSongLocale;
 		public String PattenAddress;
 
@@ -32,10 +32,10 @@ namespace Snowballs.Sheets.Data
 			if (RhythmStartRank == default) return null;
 			return SBDataSheet.Instance.RhythmScoreRank[RhythmStartRank];
 		}
-		public RhythmBackgroundBundle GetRhythmBackgroundBundleByRhythmBackgroundBundle()
+		public List<RhythmBackgroundBundle> GetRhythmBackground()
 		{
-			if (RhythmBackgroundBundle == default) return null;
-			return SBDataSheet.Instance.RhythmBackgroundBundle[RhythmBackgroundBundle];
+			if (RhythmBackground == default) return null;
+			return SBDataSheet.Instance.GetRhythmBackgroundBundleListByBundle(RhythmBackground);
 		}
 		public RhythmSongLocale GetRhythmSongLocaleByRhythmSongLocale()
 		{

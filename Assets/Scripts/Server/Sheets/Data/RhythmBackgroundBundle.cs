@@ -9,6 +9,7 @@ namespace Snowballs.Sheets.Data
 	public class RhythmBackgroundBundle
 	{
 		public Int32 Code;
+		public Int32 Bundle;
 		public Int32 RhythmPlayBackgound;
 
 		public RhythmPlayBackgoundResource GetRhythmPlayBackgoundResourceByRhythmPlayBackgound()
