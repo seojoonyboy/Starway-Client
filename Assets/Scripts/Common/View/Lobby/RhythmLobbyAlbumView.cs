@@ -1,47 +1,62 @@
 using System;
 using Cysharp.Threading.Tasks;
+using Snowballs.Sheets.Data;
+using Snowballs.Sheets;
 using SuperScrollView;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 namespace Snowballs.Client.View.Lobby
 {
     public class RhythmLobbyAlbumView : View
     {
-        public LoopListView2 loopListView;
 
-        // 더미 데이터
-        public int dataMaxCount = 20;
-        
+        private enum State
+        {
+            Idle,           // 맨 처음 기본상태
+            Start,          // 처음에 음악이 정상적인 위치에 도달했을때
+            Move,           // 움직일때
+            Stop,           // 멈춰있을때
+        }
+
+        public LoopListView2 loopListView;
+                        
         public Action<GameObject> clickAction;
+
+        [SerializeField] RhythmLobbyMusicView rhythmLobbyMusic;
 
         // 지워야함
         public Texture2D testImage;
 
-
-        private enum State
-        {
-            Start,          // 처음시작할때
-            StartMoving,    // 드래그를 시작할때
-            EndMoving,      // 드래그가 끝날때
-            Stop,           // 멈춰있을때
-        }
-
+        List<RhythmAlbumTheme> rhythmAlbumTheme = new List<RhythmAlbumTheme>();
+               
         private State state;
 
         private void Start()
         {
 
-            state = State.Start;
+            state = State.Idle;
 
+
+            foreach (RhythmAlbumTheme rhythmAlbum in SBDataSheet.Instance.RhythmAlbumTheme.Values)
+            {
+                rhythmAlbumTheme.Add(rhythmAlbum);
+            }
+
+            //dataMaxCount = rhythmAlbumTheme.Count;
+            Debug.Log("RhythmAlbumTheme : " + rhythmAlbumTheme.Count);
+            //dataMaxCount = dataMaxCount - 2;
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
+            loopListView.InitListView((rhythmAlbumTheme.Count) + 2, OnGetItemByIndex);
 
 
-            loopListView.mOnEndDragAction += () => { state = State.EndMoving; };
-            loopListView.mOnBeginDragAction += () => { state = State.StartMoving; };
+            loopListView.mOnEndDragAction += () => { state = State.Move; };
+            loopListView.mOnBeginDragAction += () => { state = State.Move; };
 
-            StartSettingMusic().Forget();
+            loopListView.mOnSnapItemFinished += (arg, _) => { state = state == State.Idle ? State.Start : State.Stop; };
+
+            StartSettingAlbum().Forget();
         }
         
         // SuperScroll 기본함수
@@ -58,17 +73,20 @@ namespace Snowballs.Client.View.Lobby
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("AlbumCell2");
                 return itemEmpty;
             }
-            index = index - 2;
             
             // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
-            if (index == dataMaxCount+1)
+            if (index == rhythmAlbumTheme.Count + 1 )
             {
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("AlbumCell2");
                 return itemEmpty;
             }
-            
-            // 데이터 추가!
-            RhythmLobbyAlbumCellView.Params itemData = GetData(index);
+
+            RhythmLobbyAlbumCellView.Params itemData = null;
+            if (index != 0 && index != rhythmAlbumTheme.Count + 1)
+            {
+                // 데이터 추가!
+                itemData = GetData(index);
+            }                        
             if (itemData == null)
             {
                 return null;
@@ -96,13 +114,13 @@ namespace Snowballs.Client.View.Lobby
 
             data.code = index;
             data.data = "비버";
-            index = index + 1;
-            data.albumTitle = "앨범 이름 " + index.ToString();
-
+            index = index - 1;
+            Debug.Log("앨범 이름 : " + SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR);
+            data.albumTitle = SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR;
             return data;
         }
 
-        async UniTask StartSettingMusic()
+        async UniTask StartSettingAlbum()
         {
             while (true)
             {
@@ -124,16 +142,24 @@ namespace Snowballs.Client.View.Lobby
                 {
                     // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.4f, 1);
-                    if (scale > 0.99f && state == State.EndMoving)
-                    {
-                        state = State.Stop;
-                    }
-
+                    scale = Mathf.Clamp(scale, 0.4f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
-                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+
+                    if(itemScript.albumTitle.gameObject.activeSelf)
+                    {
+                        
+                    }
+                    switch (state)
+                    {
+                        case State.Start:                            
+                            state = State.Stop;
+                            break;
+                        case State.Move:                            
+                            break;
+                    }
                 }
             }
         }                     

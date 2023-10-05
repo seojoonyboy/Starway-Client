@@ -62,6 +62,7 @@ public class RhythmLobbyScene : Scene
     {
         this.myLobbyView.AlbumView.clickAction += ( arg) => { this.OnClick((GameObject)arg); };        
         this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
+        this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
     }
 
     public void OnClick(GameObject arg)
@@ -71,6 +72,11 @@ public class RhythmLobbyScene : Scene
         RhythmLobbyMusicCellView itemScript2 = arg.GetComponent<RhythmLobbyMusicCellView>();        
         // 선택한 데이터 인덱스
         //SBDebug.Log(itemScript.di);
+    }
+
+    public void OnSelectSong(GameObject arg)
+    {
+        Debug.Log("선택");
     }
 
     private void StateChange(STATE to)
