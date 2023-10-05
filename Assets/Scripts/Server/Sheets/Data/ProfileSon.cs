@@ -34,5 +34,12 @@ namespace Snowballs.Sheets.Data
 			if (DesLocale == default) return null;
 			return SBDataSheet.Instance.CardProfileLocale[DesLocale];
 		}
+		
+		public bool GetArtistInfoSonArtistInfoUse()
+		{
+			if (ArtistCode == default) return false;
+			return SBDataSheet.Instance.ArtistInfoSon[ArtistCode].UseBool;
+
+		}
 	}
 }
