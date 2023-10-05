@@ -1,14 +1,17 @@
+using System;
+using System.Collections;
+
+using UnityEngine;
+using UnityEngine.UI;
+
 using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
-using Snowballs.Sheets;
-using System;
-using System.Collections;
+using Snowballs.Client.Controller;
 using Snowballs.Client.View.Lobby;
-using UnityEngine;
-using UnityEngine.UI;
+using Snowballs.Sheets;
 
 public class RhythmLobbyScene : Scene
 {

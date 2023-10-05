@@ -1,20 +1,24 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using DG.Tweening;
+using TMPro;
+
 using Artistar.Puzzle.Core;
+
 using Snowballs.Client.Etc;
 using Snowballs.Client.Model;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
-using DG.Tweening;
+using Snowballs.Client.Controller;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
 namespace Snowballs.Client.View.ingame
 {

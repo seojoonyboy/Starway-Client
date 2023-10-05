@@ -1,20 +1,22 @@
 using System;
+using System.Collections;
+using System.Threading.Tasks;
+
 using UnityEngine;
 using UnityEngine.UI;
 
 using TMPro;
+using NaughtyAttributes;
+
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
-using System.Collections;
-using Snowballs.Network.Dto;
 using Snowballs.Client.View;
-using System.Threading.Tasks;
-using Snowballs.Network;
 using Snowballs.Client.Model;
+using Snowballs.Client.Controller;
+using Snowballs.Network;
+using Snowballs.Network.Dto;
 using Snowballs.Network.API;
 using Snowballs.Util;
-using Snowballs.Client.Type;
-using NaughtyAttributes;
 using Snowballs.Sheets;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;

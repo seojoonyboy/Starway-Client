@@ -7,629 +7,730 @@ using AYellowpaper.SerializedCollections;
 using Snowballs.Client.Model;
 using DG.Tweening;
 using Newtonsoft.Json.Linq;
-using Oboe.Clip;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
 
-public class AudioController : MonoBehaviour
+namespace Snowballs.Client.Controller
 {
-    [SerializeField] private AudioSource audioBGM;
-    [SerializeField] private AudioClip[] audioBGMClips;
-
-    [SerializeField] private AudioSource[] lobbyRankBtnChannel;
-    [SerializeField] private AudioSource[] menuBtnChannel;
-    [SerializeField] private AudioSource[] playBtnChannel;
-
-    [SerializeField] private AudioSource audioVoice;
-    [SerializeField] private AudioClip[] audioVoiceClips;
-
-    List<VoiceResource> voiceList;
-    const string TitleDefaultBGM = "Sounds/download_eunbi_master";
-
-    [SerializedDictionary("Sheet Name", "Sheet List")]
-    public SerializedDictionary<string, List<AudioSheetData>> audioDict;
-
-    private Dictionary<Channel, List<AudioSource>> audioSourcePool;
-    
-    public enum Channel
+    public class AudioController : MonoBehaviour
     {
-        Common = 0,
+        [SerializeField] private AudioSource audioBGM;
+        [SerializeField] private AudioClip[] audioBGMClips;
+
+        [SerializeField] private AudioSource[] lobbyRankBtnChannel;
+        [SerializeField] private AudioSource[] menuBtnChannel;
+        [SerializeField] private AudioSource[] playBtnChannel;
+
+        [SerializeField] private AudioSource audioVoice;
+        [SerializeField] private AudioClip[] audioVoiceClips;
+
+        List<VoiceResource> voiceList;
+        const string TitleDefaultBGM = "Sounds/download_eunbi_master";
+
+        [SerializedDictionary("Sheet Name", "Sheet List")]
+        public SerializedDictionary<string, List<AudioSheetData>> audioDict;
+
+        private Dictionary<Channel, List<AudioSource>> audioSourcePool;
         
-        NormalBlock_Explode = 10,
-        Puzzle_Rocket = 11,
-        Puzzle_Meteor = 12,
-        Puzzle_Bomb = 13,
-        Puzzle_BlackHole = 14,
-        Puzzle_ShootingStar = 15,
-        Puzzle_Mission = 16
-    }
-
-    public void Awake()
-    {
-        StartCoroutine(InitTitleBGM());
-        
-        //로비(+기타) 관련 오디오 풀 초기화
+        public enum Channel
         {
-            this.InitAudioSourcePool(Channel.Common, 10);
-        }
-
-        //퍼즐 인게임 관련 오디오 풀 초기화
-        {
-            this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
-            this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
-            this.InitAudioSourcePool(Channel.Puzzle_Meteor, 10);
-            this.InitAudioSourcePool(Channel.Puzzle_Bomb, 10);
-            this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
-            this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
-            this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
-        }
-    }
-
-    private void InitAudioSourcePool(Channel channel, int poolSize)
-    {
-        if (this.audioSourcePool == null) this.audioSourcePool = new Dictionary<Channel, List<AudioSource>>();
-
-        if (!this.audioSourcePool.ContainsKey(channel))
-        {
-            this.audioSourcePool.Add(channel, new List<AudioSource>());
-        }
-        else
-        {
-            this.audioSourcePool[channel].Clear();
-            this.audioSourcePool.Add(channel, new List<AudioSource>());
-        }
-
-        for (int i = 0; i < poolSize; i++)
-        {
-            string objName = channel + "_" + i;
-            GameObject obj = new GameObject(objName);
-            obj.transform.SetParent(transform.Find("SoundEffect"));
-            var audioSource = obj.AddComponent<AudioSource>();
-            this.audioSourcePool[channel].Add(audioSource);
-        }
-    }
-
-    private void ClearAudioSourcePool()
-    {
-        if(this.audioSourcePool != null) this.audioSourcePool.Clear();
-    }
-
-    public static bool SoundBGMAvailable
-    {
-        get { return (PlayerPrefs.GetInt("SoundBGM", 1) == 1); }
-        set { PlayerPrefs.SetInt("SoundBGM", value ? 1 : 0); }
-    }
-
-    public static bool SoundEffectAvailable
-    {
-        get { return (PlayerPrefs.GetInt("SoundEffect", 1) == 1); }
-        set { PlayerPrefs.SetInt("SoundEffect", value ? 1 : 0); }
-    }
-
-    public enum BGM
-    {
-        Title,
-        Lobby,
-        InGame,
-    }
-
-    public enum VoiceBundle
-    {
-        FirstLobby = 1,                       //로비 첫 진입 시
-        ProfileEquip = 2,                     // 프로필 장착 버튼 터치 시
-        GetMagazine = 3,                   // 로비에서 매거진 획득 연출 시 출력.
-        EntryMagazine = 4,                // 매거진 씬 진입 시 
-        SetLobbyBackground = 5,       // 화보 사진의 로비 장착 버튼 터치 시 출력
-        EntryShop = 6,                      // 상점 씬 진입 시
-        EntrySelectCard = 7,              // 뽑기 씬 진입 시
-        EntryMyCard = 8,                  // 내 카드 씬 진입 시
-        EntryDeco = 9,                     // 카드 꾸미기 씬 진입 시 
-        CardUpgrade = 10,               // 카드 등급 업 팝업 등장 시
-        StageStart = 11,                  // 게임 시작 버튼 터치 시
-        StageClear = 12,                  // 스테이지 클리어 연출 등장 시
-        StageFail = 13,                    // 레벨 실패 팝업 등장 시
-        SkillGaugeMax = 14,            // 스킬 게이지가 MAX가 되었을 때 
-        UseSkill = 15,                      // 스킬 사용 연출 등장 시
-        Exit = 16,                           // 게임 종료 팝업 등장 시
-    }
-
-    private List<AudioClipInfo> ingameAudioClipInfos = new List<AudioClipInfo>();
-    
-    public class AudioClipInfo
-    {
-        public AudioSource audioSource;
-        public AudioClip clip;
-        
-        public float remainTime;
-
-        public AudioClipInfo(AudioSource audioSource, AudioClip clip)
-        {
-            this.clip = clip;
-            this.audioSource = audioSource;
+            Common = 0,
             
-            remainTime = 0.0f;
+            NormalBlock_Explode = 10,
+            Puzzle_Rocket = 11,
+            Puzzle_Meteor = 12,
+            Puzzle_Bomb = 13,
+            Puzzle_BlackHole = 14,
+            Puzzle_ShootingStar = 15,
+            Puzzle_Mission = 16
         }
-    }
 
-    private void Update()
-    {
-        foreach (AudioClipInfo clipInfo in this.ingameAudioClipInfos)
+        public void Awake()
         {
-            clipInfo.remainTime = clipInfo.clip.length - clipInfo.audioSource.time;
-        }
-    }
-
-    public void SceneChangePlay(SceneController.Scene scene)
-    {
-        audioBGM.volume = 1.0f;
-        
-        if (SoundBGMAvailable)
-        {
-            switch (scene)
+            StartCoroutine(InitTitleBGM());
+            
+            //로비(+기타) 관련 오디오 풀 초기화
             {
-                case SceneController.Scene.Title:
-                    if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
-                    {
-                        audioBGM.clip = audioBGMClips[(int)BGM.Title];
-                        audioBGM.Play();
-                    }
-                    break;
-                case SceneController.Scene.RhythmLobby:
-                    if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
-                    {
-                        audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
-                        audioBGM.Stop();
-                    }
-                    audioBGM.volume = 0f;
-                    break;
-                case SceneController.Scene.MyCard:
-                case SceneController.Scene.ArtBook:
-                case SceneController.Scene.SelectLobby:
-                case SceneController.Scene.PuzzleLobby:                
-                case SceneController.Scene.SelectCard:
-                case SceneController.Scene.Shop:
-                    if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
-                    {
-                        audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
-                        audioBGM.Play();
-                    }
-                    audioBGM.volume = 0.5f;
-                    break;
+                this.InitAudioSourcePool(Channel.Common, 10);
+            }
 
-                case SceneController.Scene.InGame:
-                    if (audioBGM.clip != audioBGMClips[(int)BGM.InGame] || !audioBGM.isPlaying)
-                    {
-                        StartCoroutine(LoadIngameBGM());
-                    }
-                    audioBGM.volume = 0.7f;
-                    break;
+            //퍼즐 인게임 관련 오디오 풀 초기화
+            {
+                this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
+                this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Meteor, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Bomb, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
             }
         }
-    }
 
-    public IEnumerator InitTitleBGM()
-    {
-        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
+        private void InitAudioSourcePool(Channel channel, int poolSize)
         {
-            yield return www.SendWebRequest();
+            if (this.audioSourcePool == null) this.audioSourcePool = new Dictionary<Channel, List<AudioSource>>();
 
-            // SBDebug.Log("InitTitleBGM res : " + www.result);
-            if (www.result == UnityWebRequest.Result.Success)
+            if (!this.audioSourcePool.ContainsKey(channel))
             {
-                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-                
-                audioBGMClips[(int)BGM.Title] = myClip;
-                GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
-            }
-            //Asset Title 배경음이 존재하지 않는 경우 (최초) 
-            else
-            {
-                var defaultBGMClip = Resources.Load<AudioClip>(TitleDefaultBGM);
-                audioBGMClips[(int)BGM.Title] = defaultBGMClip;
-            }
-        }
-    }
-
-    public IEnumerator InitLobbyBGM()
-    {
-        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetLobbyBGMUri, AudioType.OGGVORBIS))
-        {
-            yield return www.SendWebRequest();
-
-            // SBDebug.Log("InitLobbyBGM res : " + www.result);
-            if (www.result == UnityWebRequest.Result.Success)
-            {
-                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-                
-                audioBGMClips[(int)BGM.Lobby] = myClip;
-            }
-        }
-    }
-
-
-    IEnumerator LoadIngameBGM()
-    {    
-        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetCurrentStageBGMUri, AudioType.OGGVORBIS))
-        {
-            yield return www.SendWebRequest();
-
-            if (www.result == UnityWebRequest.Result.ConnectionError)
-            {
-                Debug.Log(www.error);
-                audioBGM.clip = audioBGMClips[(int)BGM.InGame];
-                audioBGM.Play();
+                this.audioSourcePool.Add(channel, new List<AudioSource>());
             }
             else
             {
-                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-
-                audioBGM.clip = myClip;
-                audioBGM.Play();
+                this.audioSourcePool[channel].Clear();
+                this.audioSourcePool.Add(channel, new List<AudioSource>());
             }
-        }
-    }
 
-
-    // 배경 음악 STOP.
-    public void StopBGM()
-    {
-        SoundBGMAvailable = false;
-        this.audioBGM.Stop();
-    }
-
-    // 배경 음악 PLAY.
-    public void PlayBGM()
-    {
-        SoundBGMAvailable = true;
-
-        if(SceneController.currentSceneSceneId == SceneController.Scene.InGame)
-        {
-            this.SceneChangePlay(SceneController.Scene.InGame);
-        }
-        else 
-        {
-            this.SceneChangePlay(SceneController.Scene.SelectLobby);
-        }
-    }
-
-    // 효과음 STOP
-    public void StopSoundEffect()
-    {
-        SoundEffectAvailable = false;
-
-        foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
-        {
-            foreach (AudioSource audioSource in pair.Value)
+            for (int i = 0; i < poolSize; i++)
             {
-                audioSource.Stop();
+                string objName = channel + "_" + i;
+                GameObject obj = new GameObject(objName);
+                obj.transform.SetParent(transform.Find("SoundEffect"));
+                var audioSource = obj.AddComponent<AudioSource>();
+                this.audioSourcePool[channel].Add(audioSource);
             }
         }
-    }
 
-    // 효과음 PLAY.
-    public void SetSoundEffectAvailable()
-    {
-        SoundEffectAvailable = true;
-    }
+        private void ClearAudioSourcePool()
+        {
+            if(this.audioSourcePool != null) this.audioSourcePool.Clear();
+        }
 
-    private List<AudioClip> muteAudioClip = new List<AudioClip>();
-    
-    public void MuteSoundEffect(string sheetName, int id, float duration = 0.3f)
-    {
-        var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-        if(targetClip == null) return;
+        public static bool SoundBGMAvailable
+        {
+            get { return (PlayerPrefs.GetInt("SoundBGM", 1) == 1); }
+            set { PlayerPrefs.SetInt("SoundBGM", value ? 1 : 0); }
+        }
+
+        public static bool SoundEffectAvailable
+        {
+            get { return (PlayerPrefs.GetInt("SoundEffect", 1) == 1); }
+            set { PlayerPrefs.SetInt("SoundEffect", value ? 1 : 0); }
+        }
+
+        public enum BGM
+        {
+            Title,
+            Lobby,
+            InGame,
+        }
+
+        public enum VoiceBundle
+        {
+            FirstLobby = 1,                       //로비 첫 진입 시
+            ProfileEquip = 2,                     // 프로필 장착 버튼 터치 시
+            GetMagazine = 3,                   // 로비에서 매거진 획득 연출 시 출력.
+            EntryMagazine = 4,                // 매거진 씬 진입 시 
+            SetLobbyBackground = 5,       // 화보 사진의 로비 장착 버튼 터치 시 출력
+            EntryShop = 6,                      // 상점 씬 진입 시
+            EntrySelectCard = 7,              // 뽑기 씬 진입 시
+            EntryMyCard = 8,                  // 내 카드 씬 진입 시
+            EntryDeco = 9,                     // 카드 꾸미기 씬 진입 시 
+            CardUpgrade = 10,               // 카드 등급 업 팝업 등장 시
+            StageStart = 11,                  // 게임 시작 버튼 터치 시
+            StageClear = 12,                  // 스테이지 클리어 연출 등장 시
+            StageFail = 13,                    // 레벨 실패 팝업 등장 시
+            SkillGaugeMax = 14,            // 스킬 게이지가 MAX가 되었을 때 
+            UseSkill = 15,                      // 스킬 사용 연출 등장 시
+            Exit = 16,                           // 게임 종료 팝업 등장 시
+        }
+
+        private List<AudioClipInfo> ingameAudioClipInfos = new List<AudioClipInfo>();
         
-        var SE_Type = this.GetTargetChannel(sheetName, id);
-        if(!this.audioSourcePool.ContainsKey(SE_Type)) return;
-
-        var targetAudioSources = this.audioSourcePool[SE_Type]
-            .FindAll(x => x.clip != null && x.isPlaying);
-        foreach (AudioSource audioSource in targetAudioSources)
+        public class AudioClipInfo
         {
-            if (audioSource.clip == targetClip)
+            public AudioSource audioSource;
+            public AudioClip clip;
+            
+            public float remainTime;
+
+            public AudioClipInfo(AudioSource audioSource, AudioClip clip)
             {
-                audioSource.volume = 1.0f;
-                audioSource.Stop();
-                audioSource.clip = null;
+                this.clip = clip;
+                this.audioSource = audioSource;
+                
+                remainTime = 0.0f;
             }
         }
-    }
 
-    public void ResetSoundEffect()
-    {
-        foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
+        private void Update()
         {
-            foreach (AudioSource audioSource in pair.Value)
+            foreach (AudioClipInfo clipInfo in this.ingameAudioClipInfos)
             {
-                audioSource.Stop();
-                audioSource.volume = 1.0f;
-                audioSource.clip = null;
+                clipInfo.remainTime = clipInfo.clip.length - clipInfo.audioSource.time;
             }
         }
-    }
+
+        public void SceneChangePlay(SceneController.Scene scene)
+        {
+            audioBGM.volume = 1.0f;
+            
+            if (SoundBGMAvailable)
+            {
+                switch (scene)
+                {
+                    case SceneController.Scene.Title:
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
+                        {
+                            audioBGM.clip = audioBGMClips[(int)BGM.Title];
+                            audioBGM.Play();
+                        }
+                        break;
+                    case SceneController.Scene.RhythmLobby:
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
+                        {
+                            audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
+                            audioBGM.Stop();
+                        }
+                        audioBGM.volume = 0f;
+                        break;
+                    case SceneController.Scene.MyCard:
+                    case SceneController.Scene.ArtBook:
+                    case SceneController.Scene.SelectLobby:
+                    case SceneController.Scene.PuzzleLobby:                
+                    case SceneController.Scene.SelectCard:
+                    case SceneController.Scene.Shop:
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
+                        {
+                            audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
+                            audioBGM.Play();
+                        }
+                        audioBGM.volume = 0.5f;
+                        break;
+
+                    case SceneController.Scene.InGame:
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.InGame] || !audioBGM.isPlaying)
+                        {
+                            StartCoroutine(LoadIngameBGM());
+                        }
+                        audioBGM.volume = 0.7f;
+                        break;
+                }
+            }
+        }
+
+        public IEnumerator InitTitleBGM()
+        {
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
+            {
+                yield return www.SendWebRequest();
+
+                // SBDebug.Log("InitTitleBGM res : " + www.result);
+                if (www.result == UnityWebRequest.Result.Success)
+                {
+                    AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                    
+                    audioBGMClips[(int)BGM.Title] = myClip;
+                    GameStorage.TitleBGMFilePath = CommonProcessController.GetTitleBGMUri;
+                }
+                //Asset Title 배경음이 존재하지 않는 경우 (최초) 
+                else
+                {
+                    var defaultBGMClip = Resources.Load<AudioClip>(TitleDefaultBGM);
+                    audioBGMClips[(int)BGM.Title] = defaultBGMClip;
+                }
+            }
+        }
+
+        public IEnumerator InitLobbyBGM()
+        {
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetLobbyBGMUri, AudioType.OGGVORBIS))
+            {
+                yield return www.SendWebRequest();
+
+                // SBDebug.Log("InitLobbyBGM res : " + www.result);
+                if (www.result == UnityWebRequest.Result.Success)
+                {
+                    AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                    
+                    audioBGMClips[(int)BGM.Lobby] = myClip;
+                }
+            }
+        }
 
 
-    private Coroutine fadeInOutCor = null;
-    public void FadeInOutBGM(float duration, float startVolume, float minVolume)
-    {
-        if(fadeInOutCor != null) StopCoroutine(fadeInOutCor);
-        fadeInOutCor = StartCoroutine(_Task(duration));
+        IEnumerator LoadIngameBGM()
+        {    
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetCurrentStageBGMUri, AudioType.OGGVORBIS))
+            {
+                yield return www.SendWebRequest();
+
+                if (www.result == UnityWebRequest.Result.ConnectionError)
+                {
+                    Debug.Log(www.error);
+                    audioBGM.clip = audioBGMClips[(int)BGM.InGame];
+                    audioBGM.Play();
+                }
+                else
+                {
+                    AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+
+                    audioBGM.clip = myClip;
+                    audioBGM.Play();
+                }
+            }
+        }
+
+
+        // 배경 음악 STOP.
+        public void StopBGM()
+        {
+            SoundBGMAvailable = false;
+            this.audioBGM.Stop();
+        }
+
+        // 배경 음악 PLAY.
+        public void PlayBGM()
+        {
+            SoundBGMAvailable = true;
+
+            if(SceneController.currentSceneSceneId == SceneController.Scene.InGame)
+            {
+                this.SceneChangePlay(SceneController.Scene.InGame);
+            }
+            else 
+            {
+                this.SceneChangePlay(SceneController.Scene.SelectLobby);
+            }
+        }
+
+        // 효과음 STOP
+        public void StopSoundEffect()
+        {
+            SoundEffectAvailable = false;
+
+            foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
+            {
+                foreach (AudioSource audioSource in pair.Value)
+                {
+                    audioSource.Stop();
+                }
+            }
+        }
+
+        // 효과음 PLAY.
+        public void SetSoundEffectAvailable()
+        {
+            SoundEffectAvailable = true;
+        }
+
+        private List<AudioClip> muteAudioClip = new List<AudioClip>();
         
-        IEnumerator _Task(float duration)
+        public void MuteSoundEffect(string sheetName, int id, float duration = 0.3f)
         {
-            if (audioBGM != null) { audioBGM.volume = minVolume; }
-            yield return new WaitForSeconds(duration);
-            if (audioBGM != null) { audioBGM.volume = startVolume; }
+            var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+            if(targetClip == null) return;
             
-            // float startVal = startVolume;
-            // float currVal = startVal;
-            // while (currVal > minVolume)
-            // {
-            //     currVal -= startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
-            //     if (audioBGM != null) { audioBGM.volume = currVal; }
-            //     yield return null;
-            // }
-            //
-            // while (currVal < startVal)
-            // {
-            //     currVal += startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
-            //     if (audioBGM != null) { audioBGM.volume = currVal; }
-            //     yield return null;
-            // }
-            //
-            fadeInOutCor = null;
+            var SE_Type = this.GetTargetChannel(sheetName, id);
+            if(!this.audioSourcePool.ContainsKey(SE_Type)) return;
+
+            var targetAudioSources = this.audioSourcePool[SE_Type]
+                .FindAll(x => x.clip != null && x.isPlaying);
+            foreach (AudioSource audioSource in targetAudioSources)
+            {
+                if (audioSource.clip == targetClip)
+                {
+                    audioSource.volume = 1.0f;
+                    audioSource.Stop();
+                    audioSource.clip = null;
+                }
+            }
         }
-    }
 
-    public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
-    {
-        if (SoundEffectAvailable)
+        public void ResetSoundEffect()
         {
-            try
+            foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
             {
-                AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-                if (muteAudioClip.Contains(targetClip)) { return; }
-
-                var SE_Type = this.GetTargetChannel(sheetName, id);
-
-                AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
-                if(audioSource == null) return;
-                
-                //Note. Android Oboe Asset 연동 예정
-                audioSource.clip = targetClip;
-                audioSource.volume = volume;
-                audioSource.Play();
-
-                //Sound 중첩에 따른 증폭음 밸런싱...
-                this.NormalizeSounds(SE_Type);
-
-                if (IsSpecialBlockSE(sheetName, id))
+                foreach (AudioSource audioSource in pair.Value)
                 {
-                    this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
+                    audioSource.Stop();
+                    audioSource.volume = 1.0f;
+                    audioSource.clip = null;
                 }
-                else if (IsNormalBlockExplodeSE(sheetName, id))
-                {
-                    this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
-                }
-                
-                CoroutineTaskManager.AddTask(_InvokeAfter(
-                    onFinished, 
-                    audioSource.clip.length + 1.0f, 
-                    audioSource, 
-                    sheetName, 
-                    id)
-                );
             }
-            catch (Exception ex)
-            {
-                SBDebug.Log(
-                    string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
-                );
-                
-                onFinished?.Invoke();
-            }
+        }
+
+
+        private Coroutine fadeInOutCor = null;
+        public void FadeInOutBGM(float duration, float startVolume, float minVolume)
+        {
+            if(fadeInOutCor != null) StopCoroutine(fadeInOutCor);
+            fadeInOutCor = StartCoroutine(_Task(duration));
             
-            IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
+            IEnumerator _Task(float duration)
             {
-                yield return new WaitForSeconds(sec);
-                audioSource.Stop();
-                audioSource.volume = 1.0f;
-                audioSource.clip = null;
+                if (audioBGM != null) { audioBGM.volume = minVolume; }
+                yield return new WaitForSeconds(duration);
+                if (audioBGM != null) { audioBGM.volume = startVolume; }
+                
+                // float startVal = startVolume;
+                // float currVal = startVal;
+                // while (currVal > minVolume)
+                // {
+                //     currVal -= startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+                //     if (audioBGM != null) { audioBGM.volume = currVal; }
+                //     yield return null;
+                // }
+                //
+                // while (currVal < startVal)
+                // {
+                //     currVal += startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+                //     if (audioBGM != null) { audioBGM.volume = currVal; }
+                //     yield return null;
+                // }
+                //
+                fadeInOutCor = null;
+            }
+        }
 
-                if (this.IsSpecialBlockSE(sheetName, id))
+        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
+        {
+            if (SoundEffectAvailable)
+            {
+                try
                 {
-                    var targetItem = this.ingameAudioClipInfos.Find(
-                        x => x.clip == audioSource.clip
+                    AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                    if (muteAudioClip.Contains(targetClip)) { return; }
+
+                    var SE_Type = this.GetTargetChannel(sheetName, id);
+
+                    AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
+                    if(audioSource == null) return;
+                    
+                    //Note. Android Oboe Asset 연동 예정
+                    audioSource.clip = targetClip;
+                    audioSource.volume = volume;
+                    audioSource.Play();
+
+                    //Sound 중첩에 따른 증폭음 밸런싱...
+                    this.NormalizeSounds(SE_Type);
+
+                    if (IsSpecialBlockSE(sheetName, id))
+                    {
+                        this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
+                    }
+                    else if (IsNormalBlockExplodeSE(sheetName, id))
+                    {
+                        this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
+                    }
+                    
+                    CoroutineTaskManager.AddTask(_InvokeAfter(
+                        onFinished, 
+                        audioSource.clip.length + 1.0f, 
+                        audioSource, 
+                        sheetName, 
+                        id)
+                    );
+                }
+                catch (Exception ex)
+                {
+                    SBDebug.Log(
+                        string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
                     );
                     
-                    if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    onFinished?.Invoke();
                 }
-                cb?.Invoke();
-            }
-        }
-        else
-        {
-            onFinished?.Invoke();
-        }
-    }
-
-    private void NormalizeSounds(Channel type)
-    {
-        var targetList = this.audioSourcePool[type];
-        int playingCount = targetList.FindAll(x => x.isPlaying).Count;
-        float targetVolume = 1.0f - ((playingCount - 1) * 0.15f);
-        
-        foreach (AudioSource audioSource in targetList)
-        {
-            audioSource.volume = targetVolume;
-        }
-    }
-
-    private bool IsSpecialBlockSE(string sheetName, int id)
-    {
-        if (sheetName != "Ingame") return false;
-        return id is >= 3 and <= 17;
-    }
-
-    private bool IsNormalBlockExplodeSE(string sheetName, int id)
-    {
-        if (sheetName != "Ingame") return false;
-        return id == 0;
-    }
-
-    private Channel GetTargetChannel(string sheetName, int id)
-    {
-        if (sheetName != "Ingame")
-        {
-            return Channel.Common;
-        }
-        else
-        {
-            switch (id)
-            {
-                case 0:
-                case 1:
-                case 2:
-                    return Channel.NormalBlock_Explode;
-                case 3:
-                case 4:
-                case 5:
-                    return Channel.Puzzle_Bomb;
-                case 6:
-                case 7:
-                    return Channel.Puzzle_Rocket;
-                case 8:
-                case 9:
-                case 10:
-                case 11:
-                    return Channel.Puzzle_Meteor;
-                case 12:
-                case 13:
-                    return Channel.Puzzle_BlackHole;
-                case 14:
-                case 15:
-                case 16:
-                case 17:
-                    return Channel.Puzzle_ShootingStar;
-                case 18:
-                case 19:
-                case 20:
-                    return Channel.Puzzle_Mission;
-            }
-        }
-        return Channel.Common;
-    }
-
-    private AudioSource GetAvailableAudioSource(Channel channel)
-    {
-        return this.audioSourcePool[channel].Find(x => x.clip == null);
-    }
-
-    //음원이 중첩되었을 때 처리를 위한 기존 음원 FadeOut 처리 
-    public void FadeOutBlockExplodeSounds(AudioSource[] targetChannel)
-    {
-        foreach (AudioSource source in targetChannel)
-        {
-            if (source.clip != null && source.isPlaying)
-            {
-                var targetClip = this.ingameAudioClipInfos.Find(x => x.clip == source.clip);
-                if (targetClip != null)
+                
+                IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
                 {
-                    source
-                        .DOFade(0, targetClip.remainTime)
-                        .SetEase(Ease.OutQuint);
+                    yield return new WaitForSeconds(sec);
+                    audioSource.Stop();
+                    audioSource.volume = 1.0f;
+                    audioSource.clip = null;
+
+                    if (this.IsSpecialBlockSE(sheetName, id))
+                    {
+                        var targetItem = this.ingameAudioClipInfos.Find(
+                            x => x.clip == audioSource.clip
+                        );
+                        
+                        if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    }
+                    cb?.Invoke();
                 }
-            }
-        }
-    }
-
-    public Dictionary<int, List<VoiceInfo>> VoiceMap { get; private set; }
-
-    public class VoiceInfo
-    {
-        public VoiceResource voiceResource;
-        public ArtistVoice artistVoice;
-
-        public VoiceInfo(VoiceResource voiceResource, ArtistVoice artistVoice)
-        {
-            this.voiceResource = voiceResource;
-            this.artistVoice = artistVoice;
-        }
-    }
-
-    public void SetVoiceAudio()
-    {
-        int count = 0;
-
-        this.VoiceMap = new Dictionary<int, List<VoiceInfo>>();
-
-        foreach (ArtistVoice data in SBDataSheet.Instance.ArtistVoice.Values)
-        {
-            string path = AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.VoiceResource[data.VoiceRes].Address;
-
-            if (VoiceMap.ContainsKey(data.VoiceBundle))
-            {
-                VoiceMap[data.VoiceBundle].Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
             }
             else
             {
-                List<VoiceInfo> pathList = new List<VoiceInfo>();
-                pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+                onFinished?.Invoke();
+            }
+        }
 
-                VoiceMap.Add(data.VoiceBundle, pathList);
+        private void NormalizeSounds(Channel type)
+        {
+            var targetList = this.audioSourcePool[type];
+            int playingCount = targetList.FindAll(x => x.isPlaying).Count;
+            float targetVolume = 1.0f - ((playingCount - 1) * 0.15f);
+            
+            foreach (AudioSource audioSource in targetList)
+            {
+                audioSource.volume = targetVolume;
+            }
+        }
+
+        private bool IsSpecialBlockSE(string sheetName, int id)
+        {
+            if (sheetName != "Ingame") return false;
+            return id is >= 3 and <= 17;
+        }
+
+        private bool IsNormalBlockExplodeSE(string sheetName, int id)
+        {
+            if (sheetName != "Ingame") return false;
+            return id == 0;
+        }
+
+        private Channel GetTargetChannel(string sheetName, int id)
+        {
+            if (sheetName != "Ingame")
+            {
+                return Channel.Common;
+            }
+            else
+            {
+                switch (id)
+                {
+                    case 0:
+                    case 1:
+                    case 2:
+                        return Channel.NormalBlock_Explode;
+                    case 3:
+                    case 4:
+                    case 5:
+                        return Channel.Puzzle_Bomb;
+                    case 6:
+                    case 7:
+                        return Channel.Puzzle_Rocket;
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                        return Channel.Puzzle_Meteor;
+                    case 12:
+                    case 13:
+                        return Channel.Puzzle_BlackHole;
+                    case 14:
+                    case 15:
+                    case 16:
+                    case 17:
+                        return Channel.Puzzle_ShootingStar;
+                    case 18:
+                    case 19:
+                    case 20:
+                        return Channel.Puzzle_Mission;
+                }
+            }
+            return Channel.Common;
+        }
+
+        private AudioSource GetAvailableAudioSource(Channel channel)
+        {
+            return this.audioSourcePool[channel].Find(x => x.clip == null);
+        }
+
+        //음원이 중첩되었을 때 처리를 위한 기존 음원 FadeOut 처리 
+        public void FadeOutBlockExplodeSounds(AudioSource[] targetChannel)
+        {
+            foreach (AudioSource source in targetChannel)
+            {
+                if (source.clip != null && source.isPlaying)
+                {
+                    var targetClip = this.ingameAudioClipInfos.Find(x => x.clip == source.clip);
+                    if (targetClip != null)
+                    {
+                        source
+                            .DOFade(0, targetClip.remainTime)
+                            .SetEase(Ease.OutQuint);
+                    }
+                }
+            }
+        }
+
+        public Dictionary<int, List<VoiceInfo>> VoiceMap { get; private set; }
+
+        public class VoiceInfo
+        {
+            public VoiceResource voiceResource;
+            public ArtistVoice artistVoice;
+
+            public VoiceInfo(VoiceResource voiceResource, ArtistVoice artistVoice)
+            {
+                this.voiceResource = voiceResource;
+                this.artistVoice = artistVoice;
+            }
+        }
+
+        public void SetVoiceAudio()
+        {
+            int count = 0;
+
+            this.VoiceMap = new Dictionary<int, List<VoiceInfo>>();
+
+            foreach (ArtistVoice data in SBDataSheet.Instance.ArtistVoice.Values)
+            {
+                string path = AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.VoiceResource[data.VoiceRes].Address;
+
+                if (VoiceMap.ContainsKey(data.VoiceBundle))
+                {
+                    VoiceMap[data.VoiceBundle].Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+                }
+                else
+                {
+                    List<VoiceInfo> pathList = new List<VoiceInfo>();
+                    pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+
+                    VoiceMap.Add(data.VoiceBundle, pathList);
+                }
+
+                count++;
             }
 
-            count++;
+            voiceList = new List<VoiceResource>();
+            foreach (VoiceResource data in SBDataSheet.Instance.VoiceResource.Values)
+            {
+                voiceList.Add(data);
+            }
+
+            //audioVoiceClips = new AudioClip[count];
+
+            audioVoiceClips = new AudioClip[SBDataSheet.Instance.VoiceResource.Values.Count];
+
         }
 
-        voiceList = new List<VoiceResource>();
-        foreach (VoiceResource data in SBDataSheet.Instance.VoiceResource.Values)
+        public void PlayVoice(VoiceBundle bundle, int artistCode)
         {
-            voiceList.Add(data);
+            if (!SoundEffectAvailable)
+            {
+                return;
+            }
+
+            var Infolist = VoiceMap[(int)bundle];
+
+            Infolist = Infolist.FindAll(x => x.artistVoice.ArtistCode == artistCode);
+
+            int index = Random.Range(0, Infolist.Count);
+            var data = Infolist[index];
+
+            string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
+
+    #if (UNITY_ANDROID || UNITY_IOS)
+            path = string.Format("file://{0}", path);
+    #endif
+
+            int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
+
+            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
         }
 
-        //audioVoiceClips = new AudioClip[count];
+        Coroutine AutofadeInCoroutine;
+        Coroutine fadeOutCoroutine;
+        Coroutine fadeInCoroutine;
 
-        audioVoiceClips = new AudioClip[SBDataSheet.Instance.VoiceResource.Values.Count];
-
-    }
-
-    public void PlayVoice(VoiceBundle bundle, int artistCode)
-    {
-        if (!SoundEffectAvailable)
+        IEnumerator GetAudioClip(string uri, int index)
         {
-            return;
+            if (audioVoiceClips[index] != null)
+            {
+                audioVoice.clip = audioVoiceClips[index];
+
+                if (fadeInCoroutine != null)
+                {
+                    StopCoroutine(fadeInCoroutine);
+                }
+                if (AutofadeInCoroutine != null)
+                {
+                    StopCoroutine(AutofadeInCoroutine);
+                }
+                if (fadeOutCoroutine != null)
+                {
+                    StopCoroutine(fadeOutCoroutine);
+                }
+                fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                audioVoice.Play();
+            }
+            else
+            {
+                using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.OGGVORBIS))
+                {
+                    yield return www.SendWebRequest();
+
+                    if (www.result == UnityWebRequest.Result.ConnectionError)
+                    {
+                        Debug.Log(www.error);
+                    }
+                    else
+                    {
+                        AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+
+                        audioVoice.clip = audioVoiceClips[index] = myClip;
+
+                        if (fadeInCoroutine != null)
+                        {
+                            StopCoroutine(fadeInCoroutine);
+                        }
+                        if (AutofadeInCoroutine != null)
+                        {
+                            StopCoroutine(AutofadeInCoroutine);
+                        }
+                        if (fadeOutCoroutine != null)
+                        {
+                            StopCoroutine(fadeOutCoroutine);
+                        }
+                        fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                        AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                        audioVoice.Play();
+                    }
+                }
+            }
         }
 
-        var Infolist = VoiceMap[(int)bundle];
 
-        Infolist = Infolist.FindAll(x => x.artistVoice.ArtistCode == artistCode);
-
-        int index = Random.Range(0, Infolist.Count);
-        var data = Infolist[index];
-
-        string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
-
-#if (UNITY_ANDROID || UNITY_IOS)
-        path = string.Format("file://{0}", path);
-#endif
-
-        int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
-
-        CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
-    }
-
-    Coroutine AutofadeInCoroutine;
-    Coroutine fadeOutCoroutine;
-    Coroutine fadeInCoroutine;
-
-    IEnumerator GetAudioClip(string uri, int index)
-    {
-        if (audioVoiceClips[index] != null)
+        IEnumerator ControllVoiceVolume()
         {
-            audioVoice.clip = audioVoiceClips[index];
+            do
+            {
+                yield return null;
+            }
+            while (audioVoice.isPlaying);
 
+            if (fadeInCoroutine != null)
+            {
+                StopCoroutine(fadeInCoroutine);
+            }
+            fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.4f));
+        }
+
+
+        public IEnumerator BGMFadeOut(AudioSource audioSource, float FadeTime)
+        {
+            float startVolume = audioSource.volume;
+
+            while (audioSource.volume > 0.15f)
+            {
+                audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
+
+                yield return null;
+            }
+            audioSource.volume = 0.15f;
+        }
+
+        public IEnumerator BGMFadeIn(AudioSource audioSource, float FadeTime)
+        {
+            float startVolume = 0.15f;
+
+            while (audioSource.volume < 0.4f)
+            {
+                audioSource.volume += startVolume * Time.deltaTime / FadeTime;
+
+                yield return null;
+            }
+
+            audioSource.volume = 0.4f;
+        }
+
+        public void AllStopCourutine()
+        {
             if (fadeInCoroutine != null)
             {
                 StopCoroutine(fadeInCoroutine);
@@ -642,171 +743,72 @@ public class AudioController : MonoBehaviour
             {
                 StopCoroutine(fadeOutCoroutine);
             }
-            fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-            AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
-
-            audioVoice.Play();
         }
-        else
+
+        public void SetBGMVolume(float value)
         {
-            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.OGGVORBIS))
+            audioBGM.volume = value;
+        }
+
+        public bool ReadAudioExcelSheetData()
+        {
+            try
             {
-                yield return www.SendWebRequest();
+                string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Intro", "Lobby" };
 
-                if (www.result == UnityWebRequest.Result.ConnectionError)
+                audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
+                foreach (var sheetName in filteredSheetNames)
                 {
-                    Debug.Log(www.error);
+                    List<AudioSheetData> dataList = new List<AudioSheetData>();
+                    var data = Resources.Load("Sounds/Sheets/" + sheetName) as TextAsset;
+                    // SBDebug.Log("Audio Controller 03");
+                    if (data != null)
+                    {
+                        var jArray = JArray.Parse(data.text);
+                        // SBDebug.Log("Audio Controller 04");
+                        foreach (JObject item in jArray)
+                        {
+                            string id = item.GetValue("id").ToString();
+                            string keyName = item.GetValue("keyName").ToString();
+                            string path = item.GetValue("path").ToString().Split('.')[0];
+
+                            // SBDebug.Log("Audio Controller id : " + id);
+                            // SBDebug.Log("Audio Controller keyName : " + keyName);
+                            // SBDebug.Log("Audio Controller path : " + path);
+                        
+                            AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
+                            dataList.Add(audioSheetData);
+                        }
+                    }
+
+                    this.audioDict.Add(sheetName, dataList);
                 }
-                else
-                {
-                    AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-
-                    audioVoice.clip = audioVoiceClips[index] = myClip;
-
-                    if (fadeInCoroutine != null)
-                    {
-                        StopCoroutine(fadeInCoroutine);
-                    }
-                    if (AutofadeInCoroutine != null)
-                    {
-                        StopCoroutine(AutofadeInCoroutine);
-                    }
-                    if (fadeOutCoroutine != null)
-                    {
-                        StopCoroutine(fadeOutCoroutine);
-                    }
-                    fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
-
-                    audioVoice.Play();
-                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                SBDebug.LogWarning("Audio Controller Init Error : " + ex.Message);
+                return false;
             }
         }
     }
 
-
-    IEnumerator ControllVoiceVolume()
+    [System.Serializable]
+    public class AudioSheetData
     {
-        do
+        public Int32 ID;
+        public string keyName;
+        public string path;
+
+        public AudioClip audioClip;
+        
+        public AudioSheetData(string code, string keyName, string path)
         {
-            yield return null;
+            Int32.TryParse(code, out this.ID);
+            this.keyName = keyName;
+            this.path = path;
+                
+            this.audioClip = Resources.Load(this.path) as AudioClip;
         }
-        while (audioVoice.isPlaying);
-
-        if (fadeInCoroutine != null)
-        {
-            StopCoroutine(fadeInCoroutine);
-        }
-        fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.4f));
-    }
-
-
-    public IEnumerator BGMFadeOut(AudioSource audioSource, float FadeTime)
-    {
-        float startVolume = audioSource.volume;
-
-        while (audioSource.volume > 0.15f)
-        {
-            audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
-
-            yield return null;
-        }
-        audioSource.volume = 0.15f;
-    }
-
-    public IEnumerator BGMFadeIn(AudioSource audioSource, float FadeTime)
-    {
-        float startVolume = 0.15f;
-
-        while (audioSource.volume < 0.4f)
-        {
-            audioSource.volume += startVolume * Time.deltaTime / FadeTime;
-
-            yield return null;
-        }
-
-        audioSource.volume = 0.4f;
-    }
-
-    public void AllStopCourutine()
-    {
-        if (fadeInCoroutine != null)
-        {
-            StopCoroutine(fadeInCoroutine);
-        }
-        if (AutofadeInCoroutine != null)
-        {
-            StopCoroutine(AutofadeInCoroutine);
-        }
-        if (fadeOutCoroutine != null)
-        {
-            StopCoroutine(fadeOutCoroutine);
-        }
-    }
-
-    public void SetBGMVolume(float value)
-    {
-        audioBGM.volume = value;
-    }
-
-    public bool ReadAudioExcelSheetData()
-    {
-        try
-        {
-            string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Intro", "Lobby" };
-
-            audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
-            foreach (var sheetName in filteredSheetNames)
-            {
-                List<AudioSheetData> dataList = new List<AudioSheetData>();
-                var data = Resources.Load("Sounds/Sheets/" + sheetName) as TextAsset;
-                // SBDebug.Log("Audio Controller 03");
-                if (data != null)
-                {
-                    var jArray = JArray.Parse(data.text);
-                    // SBDebug.Log("Audio Controller 04");
-                    foreach (JObject item in jArray)
-                    {
-                        string id = item.GetValue("id").ToString();
-                        string keyName = item.GetValue("keyName").ToString();
-                        string path = item.GetValue("path").ToString().Split('.')[0];
-
-                        // SBDebug.Log("Audio Controller id : " + id);
-                        // SBDebug.Log("Audio Controller keyName : " + keyName);
-                        // SBDebug.Log("Audio Controller path : " + path);
-                    
-                        AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
-                        dataList.Add(audioSheetData);
-                    }
-                }
-
-                this.audioDict.Add(sheetName, dataList);
-            }
-            return true;
-        }
-        catch (Exception ex)
-        {
-            SBDebug.LogWarning("Audio Controller Init Error : " + ex.Message);
-            return false;
-        }
-    }
-}
-
-[System.Serializable]
-public class AudioSheetData
-{
-    public Int32 ID;
-    public string keyName;
-    public string path;
-
-    public AudioClip audioClip;
-    
-    public AudioSheetData(string code, string keyName, string path)
-    {
-        Int32.TryParse(code, out this.ID);
-        this.keyName = keyName;
-        this.path = path;
-            
-        this.audioClip = Resources.Load(this.path) as AudioClip;
     }
 }

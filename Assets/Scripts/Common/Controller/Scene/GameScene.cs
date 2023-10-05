@@ -8,6 +8,7 @@ using Random = UnityEngine.Random;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Video;
 
+using Snowballs.Client.Controller;
 using Snowballs.Client.Controller.Tutorial;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;

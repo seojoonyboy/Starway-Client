@@ -1,16 +1,18 @@
-﻿using Snowballs.Client.Model;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
+using Snowballs.Client.Controller;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
-using Snowballs.Util;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Snowballs.Client.Ext.Event;
-using Assist = ProfileAssist;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
+using Assist = ProfileAssist;
 
 public class ProfileAssist 
 {
