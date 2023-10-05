@@ -100,6 +100,9 @@ namespace Snowballs.Sheets
 		private SheetData<CardEnhanceItemInfoSon> _CardEnhanceItemInfoSon;
 		public SheetData<CardEnhanceItemInfoSon> CardEnhanceItemInfoSon { get { return _CardEnhanceItemInfoSon; } }
 
+		private SheetData<CardExpKim> _CardExpKim;
+		public SheetData<CardExpKim> CardExpKim { get { return _CardExpKim; } }
+
 		private SheetData<CardExpSon> _CardExpSon;
 		public SheetData<CardExpSon> CardExpSon { get { return _CardExpSon; } }
 
@@ -181,6 +184,9 @@ namespace Snowballs.Sheets
 
 		private SheetData<CardFrameParts> _CardFrameParts;
 		public SheetData<CardFrameParts> CardFrameParts { get { return _CardFrameParts; } }
+
+		private SheetData<CardFramePartsKim> _CardFramePartsKim;
+		public SheetData<CardFramePartsKim> CardFramePartsKim { get { return _CardFramePartsKim; } }
 
 		private SheetData<CardFramePartsSon> _CardFramePartsSon;
 		public SheetData<CardFramePartsSon> CardFramePartsSon { get { return _CardFramePartsSon; } }
@@ -349,6 +355,22 @@ namespace Snowballs.Sheets
 
 		private SheetData<CardInfo> _CardInfo;
 		public SheetData<CardInfo> CardInfo { get { return _CardInfo; } }
+
+		private SheetData<CardInfoKim> _CardInfoKim;
+		public SheetData<CardInfoKim> CardInfoKim { get { return _CardInfoKim; } }
+		public List<CardInfoKim> GetCardInfoKimListByThemeCode(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardInfoKim>();
+			foreach (CardInfoKim data in CardInfoKim.Values)
+			{
+				if (data.ThemeCode == key)
+				{
+					if (CardInfoKim.ContainsCode(data.Code))
+						list.Add(data.Code, CardInfoKim[data.Code]);
+				}
+			}
+			return new List<CardInfoKim>(list.Values);
+		}
 
 		private SheetData<CardInfoSon> _CardInfoSon;
 		public SheetData<CardInfoSon> CardInfoSon { get { return _CardInfoSon; } }
@@ -754,6 +776,64 @@ namespace Snowballs.Sheets
 		private SheetData<RecommendStore> _RecommendStore;
 		public SheetData<RecommendStore> RecommendStore { get { return _RecommendStore; } }
 
+		private SheetData<RhythmAlbumCoverResource> _RhythmAlbumCoverResource;
+		public SheetData<RhythmAlbumCoverResource> RhythmAlbumCoverResource { get { return _RhythmAlbumCoverResource; } }
+
+		private SheetData<RhythmAlbumLocale> _RhythmAlbumLocale;
+		public SheetData<RhythmAlbumLocale> RhythmAlbumLocale { get { return _RhythmAlbumLocale; } }
+
+		private SheetData<RhythmAlbumTheme> _RhythmAlbumTheme;
+		public SheetData<RhythmAlbumTheme> RhythmAlbumTheme { get { return _RhythmAlbumTheme; } }
+
+		private SheetData<RhythmBackgroundBundle> _RhythmBackgroundBundle;
+		public SheetData<RhythmBackgroundBundle> RhythmBackgroundBundle { get { return _RhythmBackgroundBundle; } }
+		public List<RhythmBackgroundBundle> GetRhythmBackgroundBundleListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, RhythmBackgroundBundle>();
+			foreach (RhythmBackgroundBundle data in RhythmBackgroundBundle.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (RhythmBackgroundBundle.ContainsCode(data.Code))
+						list.Add(data.Code, RhythmBackgroundBundle[data.Code]);
+				}
+			}
+			return new List<RhythmBackgroundBundle>(list.Values);
+		}
+
+		private SheetData<RhythmBackgroundType> _RhythmBackgroundType;
+		public SheetData<RhythmBackgroundType> RhythmBackgroundType { get { return _RhythmBackgroundType; } }
+
+		private SheetData<RhythmComboScore> _RhythmComboScore;
+		public SheetData<RhythmComboScore> RhythmComboScore { get { return _RhythmComboScore; } }
+
+		private SheetData<RhythmHit> _RhythmHit;
+		public SheetData<RhythmHit> RhythmHit { get { return _RhythmHit; } }
+
+		private SheetData<RhythmLevelType> _RhythmLevelType;
+		public SheetData<RhythmLevelType> RhythmLevelType { get { return _RhythmLevelType; } }
+
+		private SheetData<RhythmNoteInfo> _RhythmNoteInfo;
+		public SheetData<RhythmNoteInfo> RhythmNoteInfo { get { return _RhythmNoteInfo; } }
+
+		private SheetData<RhythmNoteSpeedInfo> _RhythmNoteSpeedInfo;
+		public SheetData<RhythmNoteSpeedInfo> RhythmNoteSpeedInfo { get { return _RhythmNoteSpeedInfo; } }
+
+		private SheetData<RhythmPlayBackgoundResource> _RhythmPlayBackgoundResource;
+		public SheetData<RhythmPlayBackgoundResource> RhythmPlayBackgoundResource { get { return _RhythmPlayBackgoundResource; } }
+
+		private SheetData<RhythmScoreRank> _RhythmScoreRank;
+		public SheetData<RhythmScoreRank> RhythmScoreRank { get { return _RhythmScoreRank; } }
+
+		private SheetData<RhythmSongList> _RhythmSongList;
+		public SheetData<RhythmSongList> RhythmSongList { get { return _RhythmSongList; } }
+
+		private SheetData<RhythmSongLocale> _RhythmSongLocale;
+		public SheetData<RhythmSongLocale> RhythmSongLocale { get { return _RhythmSongLocale; } }
+
+		private SheetData<RhythmUseItemInfo> _RhythmUseItemInfo;
+		public SheetData<RhythmUseItemInfo> RhythmUseItemInfo { get { return _RhythmUseItemInfo; } }
+
 		private SheetData<ScoreBuffCardSon> _ScoreBuffCardSon;
 		public SheetData<ScoreBuffCardSon> ScoreBuffCardSon { get { return _ScoreBuffCardSon; } }
 		public List<ScoreBuffCardSon> GetScoreBuffCardSonListByBundle(Int32 key)
@@ -901,6 +981,22 @@ namespace Snowballs.Sheets
 		private SheetData<SystemResource> _SystemResource;
 		public SheetData<SystemResource> SystemResource { get { return _SystemResource; } }
 
+		private SheetData<ThemeBonusKim> _ThemeBonusKim;
+		public SheetData<ThemeBonusKim> ThemeBonusKim { get { return _ThemeBonusKim; } }
+		public List<ThemeBonusKim> GetThemeBonusKimListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ThemeBonusKim>();
+			foreach (ThemeBonusKim data in ThemeBonusKim.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ThemeBonusKim.ContainsCode(data.Code))
+						list.Add(data.Code, ThemeBonusKim[data.Code]);
+				}
+			}
+			return new List<ThemeBonusKim>(list.Values);
+		}
+
 		private SheetData<ThemeBonusSon> _ThemeBonusSon;
 		public SheetData<ThemeBonusSon> ThemeBonusSon { get { return _ThemeBonusSon; } }
 		public List<ThemeBonusSon> GetThemeBonusSonListByBundle(Int32 key)
@@ -1007,6 +1103,11 @@ namespace Snowballs.Sheets
 					_CardEnhanceItemInfoSon = new SheetData<CardEnhanceItemInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardExpKim": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardExpKim>>(json);
+					_CardExpKim = new SheetData<CardExpKim>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "CardExpSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardExpSon>>(json);
 					_CardExpSon = new SheetData<CardExpSon>(sheet.rows.ToDictionary(m => m.Code));
@@ -1055,6 +1156,11 @@ namespace Snowballs.Sheets
 				case "CardFrameParts": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameParts>>(json);
 					_CardFrameParts = new SheetData<CardFrameParts>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardFramePartsKim": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardFramePartsKim>>(json);
+					_CardFramePartsKim = new SheetData<CardFramePartsKim>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardFramePartsSon": {
@@ -1140,6 +1246,11 @@ namespace Snowballs.Sheets
 				case "CardInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardInfo>>(json);
 					_CardInfo = new SheetData<CardInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "CardInfoKim": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardInfoKim>>(json);
+					_CardInfoKim = new SheetData<CardInfoKim>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardInfoSon": {
@@ -1447,6 +1558,81 @@ namespace Snowballs.Sheets
 					_RecommendStore = new SheetData<RecommendStore>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "RhythmAlbumCoverResource": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmAlbumCoverResource>>(json);
+					_RhythmAlbumCoverResource = new SheetData<RhythmAlbumCoverResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmAlbumLocale": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmAlbumLocale>>(json);
+					_RhythmAlbumLocale = new SheetData<RhythmAlbumLocale>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmAlbumTheme": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmAlbumTheme>>(json);
+					_RhythmAlbumTheme = new SheetData<RhythmAlbumTheme>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmBackgroundBundle": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmBackgroundBundle>>(json);
+					_RhythmBackgroundBundle = new SheetData<RhythmBackgroundBundle>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmBackgroundType": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmBackgroundType>>(json);
+					_RhythmBackgroundType = new SheetData<RhythmBackgroundType>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmComboScore": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmComboScore>>(json);
+					_RhythmComboScore = new SheetData<RhythmComboScore>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmHit": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmHit>>(json);
+					_RhythmHit = new SheetData<RhythmHit>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmLevelType": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmLevelType>>(json);
+					_RhythmLevelType = new SheetData<RhythmLevelType>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmNoteInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmNoteInfo>>(json);
+					_RhythmNoteInfo = new SheetData<RhythmNoteInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmNoteSpeedInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmNoteSpeedInfo>>(json);
+					_RhythmNoteSpeedInfo = new SheetData<RhythmNoteSpeedInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmPlayBackgoundResource": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmPlayBackgoundResource>>(json);
+					_RhythmPlayBackgoundResource = new SheetData<RhythmPlayBackgoundResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmScoreRank": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmScoreRank>>(json);
+					_RhythmScoreRank = new SheetData<RhythmScoreRank>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmSongList": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmSongList>>(json);
+					_RhythmSongList = new SheetData<RhythmSongList>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmSongLocale": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmSongLocale>>(json);
+					_RhythmSongLocale = new SheetData<RhythmSongLocale>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmUseItemInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmUseItemInfo>>(json);
+					_RhythmUseItemInfo = new SheetData<RhythmUseItemInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "ScoreBuffCardSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ScoreBuffCardSon>>(json);
 					_ScoreBuffCardSon = new SheetData<ScoreBuffCardSon>(sheet.rows.ToDictionary(m => m.Code));
@@ -1560,6 +1746,11 @@ namespace Snowballs.Sheets
 				case "SystemResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<SystemResource>>(json);
 					_SystemResource = new SheetData<SystemResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "ThemeBonusKim": {
+					var sheet = JsonUtility.FromJson<SheetInfo<ThemeBonusKim>>(json);
+					_ThemeBonusKim = new SheetData<ThemeBonusKim>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ThemeBonusSon": {
