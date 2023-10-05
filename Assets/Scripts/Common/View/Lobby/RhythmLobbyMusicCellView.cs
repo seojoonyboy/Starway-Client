@@ -24,10 +24,17 @@ namespace Snowballs.Client.View.Lobby
 
         public AudioSource preview;
 
+        public GameObject selectSong;
+
+        [SerializeField] private GameObject playListOff;
+        [SerializeField] private GameObject playListOn;
+
         //public GameObject lockIcon;
 
         private Params musicData;
-        
+
+        bool action = true;
+
         // 데이터 인덱스 일단 더미
         private int mItemDataIndex = -1;
         public int di => mItemDataIndex;
@@ -38,10 +45,30 @@ namespace Snowballs.Client.View.Lobby
             mItemDataIndex = itemIndex;
             preview.clip = data.previewMusic;            
         }
-       
+              
         public void OnClick(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);
+        }
+
+        public void OnSelectSong(GameObject go)
+        {
+            this.DoEvent(EVENT.Click, go);
+        }
+
+        public void OnPlayList()
+        {            
+
+            playListOff.SetActive(!action);
+            playListOn.SetActive(action);
+            action = !action;
+        }
+
+        public void Refresh(Params data, int itemIndex)
+        {
+            musicData = data;
+            mItemDataIndex = itemIndex;
+            preview.clip = null;
         }
     }
 }
