@@ -123,23 +123,28 @@ namespace Snowballs.Client.View.Lobby
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+                
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
                 {
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.4f, 1);                    
+                    
+                    scale = Mathf.Clamp(scale, 0.4f, 1);
+
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    if (state==State.Start)
+                    switch (state)
                     {
-                        itemScript.preview.PlayDelayed(1.0f);
-                        state = State.Stop;
+                        case State.Start :
+                            itemScript.preview.PlayDelayed(1.0f);
+                            state = State.Stop;
+                            break;
+                        case State.Move :
+                            itemScript.preview.playOnAwake = true;
+                            break;
                     }
-
-                    itemScript.preview.Play();                    
                 }
             }   
         }
