@@ -96,9 +96,7 @@ namespace Snowballs.Client.View.Lobby
             RhythmLobbyMusicCellView.Params data = new();
 
             data.code = index;
-            data.data = "비버";
-
-            SBDebug.Log(index);
+            data.data = "비버";            
 
             if (musicAudio.Length - 2 < index)
             {
@@ -129,19 +127,19 @@ namespace Snowballs.Client.View.Lobby
                 if (itemScript != null)
                 {
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.4f, 1);
-                    
+                    scale = Mathf.Clamp(scale, 0.4f, 1);                    
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
                     if (state==State.Start)
                     {
                         itemScript.preview.PlayDelayed(1.0f);
                         state = State.Stop;
                     }
 
-                    itemScript.preview.Play();
+                    itemScript.preview.Play();                    
                 }
             }   
         }
