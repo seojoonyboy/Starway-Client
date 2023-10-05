@@ -10,9 +10,9 @@ namespace Snowballs.Client.View.Lobby
     {
         private enum State
         {
-            Start,          // 처음시작할때
-            StartMoving,    // 드래그를 시작할때
-            EndMoving,      // 드래그가 끝날때
+            Idle,           // 맨 처음 기본상태
+            Start,          // 처음에 음악이 정상적인 위치에 도달했을때
+            Move,           // 움직일때
             Stop,           // 멈춰있을때
         }
         
@@ -21,8 +21,8 @@ namespace Snowballs.Client.View.Lobby
         private State state;
         
         public Action<GameObject> clickAction;
-        
-        
+
+
         // 더미 데이터
         public int dataMaxCount = 5; // 생성될 데이터 수에서 2를 뺀다
         // 지워야함
@@ -32,17 +32,20 @@ namespace Snowballs.Client.View.Lobby
         
         private void Start()
         {
-            state = State.Start;
+            state = State.Idle;
             
             // 기존 데이터 갯수 + 4 무조건
             loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
             
-            loopListView.mOnEndDragAction += () => { state = State.EndMoving; };
-            loopListView.mOnBeginDragAction += () => { state = State.StartMoving; };
+            loopListView.mOnEndDragAction += () => { state = State.Move; };
+            loopListView.mOnBeginDragAction += () => { state = State.Move; };
+            
+            // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
+            loopListView.mOnSnapItemFinished += (arg,_) => { state = state == State.Idle ? State.Start : State.Stop; };
             
             StartSettingMusic().Forget();
         }
-        
+
         LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
         {
             if (index < 0)
@@ -93,9 +96,7 @@ namespace Snowballs.Client.View.Lobby
             RhythmLobbyMusicCellView.Params data = new();
 
             data.code = index;
-            data.data = "비버";
-
-            SBDebug.Log(index);
+            data.data = "비버";            
 
             if (musicAudio.Length - 2 < index)
             {
@@ -122,28 +123,28 @@ namespace Snowballs.Client.View.Lobby
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+                
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
                 {
-                    // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.4f, 1);
-                    if (scale > 0.99f && state==State.EndMoving)
-                    {
-                        state = State.Stop;
-                    }
                     
+                    scale = Mathf.Clamp(scale, 0.4f, 1);
+
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    if (state==State.Start && scale>0.99f)
+                    switch (state)
                     {
-                        state = State.Stop;
-                        itemScript.preview.PlayDelayed(1.0f);
+                        case State.Start :
+                            itemScript.preview.PlayDelayed(1.0f);
+                            state = State.Stop;
+                            break;
+                        case State.Move :
+                            itemScript.preview.playOnAwake = true;
+                            break;
                     }
-
-                    itemScript.preview.Play();
                 }
             }   
         }
