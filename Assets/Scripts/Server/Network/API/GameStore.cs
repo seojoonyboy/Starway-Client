@@ -10,7 +10,7 @@ namespace Snowballs.Network.API
 	/// </summary>
 	public static class GameStore
 	{
-		
+
 		/// 인앱 상품 구매 프로세스 전 체크
 		/// <summary>
 		/// <para>인앱 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
@@ -44,7 +44,7 @@ namespace Snowballs.Network.API
 				cb(response);
 			});
 		}
-		
+
 		/// 추천 상점 구매
 		/// <summary>
 		/// <para>추천 상점 구매 정보를 서버에 전달 한다.</para>
