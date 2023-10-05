@@ -17,16 +17,6 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource audioBGM;
     [SerializeField] private AudioClip[] audioBGMClips;
 
-    [SerializeField] private AudioSource[] audioSoundEffects;
-    [SerializeField] private AudioSource[] rocketSEChannel;
-    [SerializeField] private AudioSource[] bombSEChannel;
-    [SerializeField] private AudioSource[] paperPlaneMeteorChannel;
-    [SerializeField] private AudioSource[] mirrorballBlackHollChannel;
-    [SerializeField] private AudioSource[] shootingStarChannel;
-    [SerializeField] private AudioSource[] missionBlockChannel;
-    [SerializeField] private AudioSource[] normalBlockChannel;
-    [SerializeField] private AudioSource[] previewChannel;
-    
     [SerializeField] private AudioSource[] lobbyRankBtnChannel;
     [SerializeField] private AudioSource[] menuBtnChannel;
     [SerializeField] private AudioSource[] playBtnChannel;
@@ -34,21 +24,75 @@ public class AudioController : MonoBehaviour
     [SerializeField] private AudioSource audioVoice;
     [SerializeField] private AudioClip[] audioVoiceClips;
 
-    [SerializeField] private AudioMixerManager audioMixer;
-
     List<VoiceResource> voiceList;
     const string TitleDefaultBGM = "Sounds/download_eunbi_master";
 
     [SerializedDictionary("Sheet Name", "Sheet List")]
     public SerializedDictionary<string, List<AudioSheetData>> audioDict;
+
+    private Dictionary<Channel, List<AudioSource>> audioSourcePool;
     
+    public enum Channel
+    {
+        Common = 0,
+        
+        NormalBlock_Explode = 10,
+        Puzzle_Rocket = 11,
+        Puzzle_Meteor = 12,
+        Puzzle_Bomb = 13,
+        Puzzle_BlackHole = 14,
+        Puzzle_ShootingStar = 15,
+        Puzzle_Mission = 16
+    }
+
     public void Awake()
     {
         StartCoroutine(InitTitleBGM());
         
-        // this.SetMasterMixerVolume(0.0f);
-        // this.SetBgmMixerVolume(0);
-        // this.SetSoundEffectMixerVolume(0.0f);
+        //로비(+기타) 관련 오디오 풀 초기화
+        {
+            this.InitAudioSourcePool(Channel.Common, 10);
+        }
+
+        //퍼즐 인게임 관련 오디오 풀 초기화
+        {
+            this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
+            this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
+            this.InitAudioSourcePool(Channel.Puzzle_Meteor, 10);
+            this.InitAudioSourcePool(Channel.Puzzle_Bomb, 10);
+            this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
+            this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
+            this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
+        }
+    }
+
+    private void InitAudioSourcePool(Channel channel, int poolSize)
+    {
+        if (this.audioSourcePool == null) this.audioSourcePool = new Dictionary<Channel, List<AudioSource>>();
+
+        if (!this.audioSourcePool.ContainsKey(channel))
+        {
+            this.audioSourcePool.Add(channel, new List<AudioSource>());
+        }
+        else
+        {
+            this.audioSourcePool[channel].Clear();
+            this.audioSourcePool.Add(channel, new List<AudioSource>());
+        }
+
+        for (int i = 0; i < poolSize; i++)
+        {
+            string objName = channel + "_" + i;
+            GameObject obj = new GameObject(objName);
+            obj.transform.SetParent(transform.Find("SoundEffect"));
+            var audioSource = obj.AddComponent<AudioSource>();
+            this.audioSourcePool[channel].Add(audioSource);
+        }
+    }
+
+    private void ClearAudioSourcePool()
+    {
+        if(this.audioSourcePool != null) this.audioSourcePool.Clear();
     }
 
     public static bool SoundBGMAvailable
@@ -120,8 +164,6 @@ public class AudioController : MonoBehaviour
     {
         audioBGM.volume = 1.0f;
         
-        this.SetBgmMixerVolume(0);
-        
         if (SoundBGMAvailable)
         {
             switch (scene)
@@ -139,7 +181,6 @@ public class AudioController : MonoBehaviour
                         audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
                         audioBGM.Stop();
                     }
-                    this.SetBgmMixerVolume(-4);
                     audioBGM.volume = 0f;
                     break;
                 case SceneController.Scene.MyCard:
@@ -153,8 +194,6 @@ public class AudioController : MonoBehaviour
                         audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
                         audioBGM.Play();
                     }
-                    
-                    this.SetBgmMixerVolume(-4);
                     audioBGM.volume = 0.5f;
                     break;
 
@@ -163,41 +202,10 @@ public class AudioController : MonoBehaviour
                     {
                         StartCoroutine(LoadIngameBGM());
                     }
-                    this.SetBgmMixerVolume(-4);
                     audioBGM.volume = 0.7f;
                     break;
             }
         }
-    }
-    
-    public void SetMasterMixerVolume(float volume)
-    {
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                this.audioMixer.SetMasterMixerVolume(volume);
-                break;
-        }
-    }
-
-    public void SetSoundEffectMixerVolume(float volume)
-    {
-        switch (CommonProcessController.GetNameString())
-        {
-            case CommonProcessController.KWONEUNBIINFO:
-                this.audioMixer.SetSoundEffectMixerVolume(volume);
-                break;
-        }
-    }
-
-    public void SetBgmMixerVolume(int volume)
-    {
-        // switch (CommonProcessController.GetNameString())
-        // {
-        //     case CommonProcessController.KWONEUNBIINFO:
-        //         this.audioMixer.SetBgmMixerVolume(volume);
-        //         break;
-        // }
     }
 
     public IEnumerator InitTitleBGM()
@@ -290,9 +298,12 @@ public class AudioController : MonoBehaviour
     {
         SoundEffectAvailable = false;
 
-        foreach (AudioSource audioSource in audioSoundEffects)
+        foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
         {
-            audioSource.Stop();
+            foreach (AudioSource audioSource in pair.Value)
+            {
+                audioSource.Stop();
+            }
         }
     }
 
@@ -306,40 +317,35 @@ public class AudioController : MonoBehaviour
     
     public void MuteSoundEffect(string sheetName, int id, float duration = 0.3f)
     {
-        foreach (AudioSource audioSource in audioSoundEffects)
-        {
-            var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-            if (targetClip != null)
-            {
-                muteAudioClip.Add(targetClip);
-                
-                CoroutineTaskManager.AddTask(_InvokeAfter(duration, targetClip));
-                
-                if (audioSource.clip == targetClip)
-                {
-                    audioSource.volume = 1.0f;
-                    audioSource.Stop();
-                    audioSource.clip = null;
-                }
-            }
-        }
+        var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+        if(targetClip == null) return;
         
-        IEnumerator _InvokeAfter(float sec, AudioClip clip)
+        var SE_Type = this.GetTargetChannel(sheetName, id);
+        if(!this.audioSourcePool.ContainsKey(SE_Type)) return;
+
+        var targetAudioSources = this.audioSourcePool[SE_Type]
+            .FindAll(x => x.clip != null && x.isPlaying);
+        foreach (AudioSource audioSource in targetAudioSources)
         {
-            yield return new WaitForSeconds(sec);
-            muteAudioClip.Remove(clip);
+            if (audioSource.clip == targetClip)
+            {
+                audioSource.volume = 1.0f;
+                audioSource.Stop();
+                audioSource.clip = null;
+            }
         }
     }
 
     public void ResetSoundEffect()
     {
-        foreach (AudioSource audioSource in audioSoundEffects)
+        foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
         {
-            if(audioSource == null) continue;
-            
-            audioSource.Stop();
-            audioSource.volume = 1.0f;
-            audioSource.clip = null;
+            foreach (AudioSource audioSource in pair.Value)
+            {
+                audioSource.Stop();
+                audioSource.volume = 1.0f;
+                audioSource.clip = null;
+            }
         }
     }
 
@@ -384,10 +390,19 @@ public class AudioController : MonoBehaviour
             {
                 AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
                 if (muteAudioClip.Contains(targetClip)) { return; }
-                AudioSource audioSource = this.GetAvailableAudioSource(sheetName, id);
-                audioSource.clip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+
+                var SE_Type = this.GetTargetChannel(sheetName, id);
+
+                AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
+                if(audioSource == null) return;
+                
+                //Note. Android Oboe Asset 연동 예정
+                audioSource.clip = targetClip;
                 audioSource.volume = volume;
                 audioSource.Play();
+
+                //Sound 중첩에 따른 증폭음 밸런싱...
+                this.NormalizeSounds(SE_Type);
 
                 if (IsSpecialBlockSE(sheetName, id))
                 {
@@ -439,10 +454,22 @@ public class AudioController : MonoBehaviour
         }
     }
 
+    private void NormalizeSounds(Channel type)
+    {
+        var targetList = this.audioSourcePool[type];
+        int playingCount = targetList.FindAll(x => x.isPlaying).Count;
+        float targetVolume = 1.0f - ((playingCount - 1) * 0.15f);
+        
+        foreach (AudioSource audioSource in targetList)
+        {
+            audioSource.volume = targetVolume;
+        }
+    }
+
     private bool IsSpecialBlockSE(string sheetName, int id)
     {
         if (sheetName != "Ingame") return false;
-        return (id >= 3) && (id <= 17);
+        return id is >= 3 and <= 17;
     }
 
     private bool IsNormalBlockExplodeSE(string sheetName, int id)
@@ -451,84 +478,52 @@ public class AudioController : MonoBehaviour
         return id == 0;
     }
 
-    private AudioSource GetAvailableAudioSource(string sheetName, int id)
+    private Channel GetTargetChannel(string sheetName, int id)
     {
-        AudioSource[] targetChannel = null;
-        if (sheetName == "Ingame")
+        if (sheetName != "Ingame")
         {
-            //일반블록 SE
-            if (id == 0 || id == 1 || id == 2)
-            {
-                targetChannel = normalBlockChannel;
-            }
-            
-            //폭탄 SE
-            if (id == 3 || id == 4 || id == 5)
-            {
-                targetChannel = bombSEChannel;
-                this.FadeOutBlockExplodeSounds(targetChannel);
-            }
-            //로켓 SE
-            else if (id == 6 || id == 7)
-            {
-                targetChannel = rocketSEChannel;
-                this.FadeOutBlockExplodeSounds(targetChannel);
-            }
-            //비행기&메테오 SE
-            else if (id == 8 || id == 9 || id == 10 || id == 11)
-            {
-                targetChannel = paperPlaneMeteorChannel;
-                this.FadeOutBlockExplodeSounds(targetChannel);
-            }
-            //블랙홀&미려볼 SE
-            else if (id == 12 || id == 13)
-            {
-                targetChannel = mirrorballBlackHollChannel;
-                this.FadeOutBlockExplodeSounds(targetChannel);
-            }
-            //슈팅스타 SE
-            else if (id == 14 || id == 15 || id == 16 || id == 17)
-            {
-                targetChannel = shootingStarChannel;
-            }
-            //미션 관련 SE
-            else if (id == 18 || id == 19 || id == 20)
-            {
-                targetChannel = missionBlockChannel;
-                this.FadeOutBlockExplodeSounds(targetChannel);
-            }
+            return Channel.Common;
         }
         else
         {
-            if (sheetName == "Lobby" && id == 1)
+            switch (id)
             {
-                targetChannel = this.menuBtnChannel;
-            }
-            else if (sheetName == "Lobby" && id == 2)
-            {
-                targetChannel = this.playBtnChannel;
-            }
-            else if (sheetName == "Lobby" && id == 3)
-            {
-                targetChannel = this.lobbyRankBtnChannel;
-            }
-            else
-            {
-                targetChannel = audioSoundEffects;   
+                case 0:
+                case 1:
+                case 2:
+                    return Channel.NormalBlock_Explode;
+                case 3:
+                case 4:
+                case 5:
+                    return Channel.Puzzle_Bomb;
+                case 6:
+                case 7:
+                    return Channel.Puzzle_Rocket;
+                case 8:
+                case 9:
+                case 10:
+                case 11:
+                    return Channel.Puzzle_Meteor;
+                case 12:
+                case 13:
+                    return Channel.Puzzle_BlackHole;
+                case 14:
+                case 15:
+                case 16:
+                case 17:
+                    return Channel.Puzzle_ShootingStar;
+                case 18:
+                case 19:
+                case 20:
+                    return Channel.Puzzle_Mission;
             }
         }
+        return Channel.Common;
+    }
 
-        if (targetChannel != null)
-        {
-            foreach (AudioSource audioSource in targetChannel)
-            {
-                if (audioSource.clip == null)
-                {
-                    return audioSource;
-                }
-            }
-        }
-        return null;
+    private AudioSource GetAvailableAudioSource(Channel channel)
+    {
+        return this.audioSourcePool[channel].Find(x => x.clip == null);
     }
 
     //음원이 중첩되었을 때 처리를 위한 기존 음원 FadeOut 처리 
@@ -794,40 +789,6 @@ public class AudioController : MonoBehaviour
             SBDebug.LogWarning("Audio Controller Init Error : " + ex.Message);
             return false;
         }
-    }
-
-    /// <summary>
-    /// AudioSheets.xlsx 파일 기준으로 해당하는 AudioClip을 찾아 반환
-    /// </summary>
-    /// <param name="key1">시트 이름</param>
-    /// <param name="key2">시트 내부 KeyName 컬럼 값</param>
-    /// <returns>AudioClip 음원 파일</returns>
-    public AudioClip GetTargetAudioClip(string key1, string key2)
-    {
-        if (this.audioDict == null) return null;
-        if (!this.audioDict.ContainsKey(key1)) return null;
-
-        var targetAudioSheet = this.audioDict[key1].Find(x => x.keyName == key2);
-        if (targetAudioSheet == null) return null;
-        
-        return targetAudioSheet.audioClip;
-    }
-
-    /// <summary>
-    /// AudioSheets.xlsx 파일 기준으로 해당하는 AudioClip을 찾아 반환
-    /// </summary>
-    /// <param name="key">시트 이름</param>
-    /// <param name="code">시트 내부 ID 컬럼 값</param>
-    /// <returns>AudioClip 음원 파일</returns>
-    public AudioClip GetTargetAudioClip(string key, int code)
-    {
-        if (this.audioDict == null) return null;
-        if (!this.audioDict.ContainsKey(key)) return null;
-
-        var targetAudioSheet = this.audioDict[key].Find(x => x.ID == code);
-        if (targetAudioSheet == null) return null;
-        
-        return targetAudioSheet.audioClip;
     }
 }
 
