@@ -1,6 +1,8 @@
 using System;
+using Cysharp.Threading.Tasks;
 using SuperScrollView;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -13,10 +15,33 @@ namespace Snowballs.Client.View.Lobby
         
         public Action<GameObject> clickAction;
 
+        // 지워야함
+        public Texture2D testImage;
+
+
+        private enum State
+        {
+            Start,          // 처음시작할때
+            StartMoving,    // 드래그를 시작할때
+            EndMoving,      // 드래그가 끝날때
+            Stop,           // 멈춰있을때
+        }
+
+        private State state;
+
         private void Start()
         {
+
+            state = State.Start;
+
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);           
+            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
+
+
+            loopListView.mOnEndDragAction += () => { state = State.EndMoving; };
+            loopListView.mOnBeginDragAction += () => { state = State.StartMoving; };
+
+            StartSettingMusic().Forget();
         }
         
         // SuperScroll 기본함수
@@ -76,9 +101,18 @@ namespace Snowballs.Client.View.Lobby
 
             return data;
         }
-        
-        // superScroller 기본 함수
-        void LateUpdate()
+
+        async UniTask StartSettingMusic()
+        {
+            while (true)
+            {
+                await UniTask.WaitUntil(() => state != State.Stop);
+                SetMusicGraphics();
+            }
+        }
+
+
+        private void SetMusicGraphics()
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
@@ -86,17 +120,22 @@ namespace Snowballs.Client.View.Lobby
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
                 RhythmLobbyAlbumCellView itemScript = item.GetComponent<RhythmLobbyAlbumCellView>();
-                if(itemScript != null)
+                if (itemScript != null)
                 {
                     // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
                     scale = Mathf.Clamp(scale, 0.4f, 1);
+                    if (scale > 0.99f && state == State.EndMoving)
+                    {
+                        state = State.Stop;
+                    }
+
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-
-                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);                   
+                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
                 }
             }
-        }       
+        }                     
     }
 }
