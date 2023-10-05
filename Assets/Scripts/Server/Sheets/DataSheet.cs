@@ -787,6 +787,19 @@ namespace Snowballs.Sheets
 
 		private SheetData<RhythmBackgroundBundle> _RhythmBackgroundBundle;
 		public SheetData<RhythmBackgroundBundle> RhythmBackgroundBundle { get { return _RhythmBackgroundBundle; } }
+		public List<RhythmBackgroundBundle> GetRhythmBackgroundBundleListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, RhythmBackgroundBundle>();
+			foreach (RhythmBackgroundBundle data in RhythmBackgroundBundle.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (RhythmBackgroundBundle.ContainsCode(data.Code))
+						list.Add(data.Code, RhythmBackgroundBundle[data.Code]);
+				}
+			}
+			return new List<RhythmBackgroundBundle>(list.Values);
+		}
 
 		private SheetData<RhythmBackgroundType> _RhythmBackgroundType;
 		public SheetData<RhythmBackgroundType> RhythmBackgroundType { get { return _RhythmBackgroundType; } }
