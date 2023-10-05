@@ -11,7 +11,7 @@ namespace Snowballs.Client.View.Lobby
         // 더미 데이터
         public int dataMaxCount = 20;
         
-        public Action<GameObject> clickDelegate;
+        public Action<GameObject> clickAction;
 
         private void Start()
         {
@@ -56,7 +56,7 @@ namespace Snowballs.Client.View.Lobby
             {
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
-                itemScript.BindEvent(RhythmLobbyAlbumCellView.EVENT.Click, (evt, arg) => { clickDelegate((GameObject)arg); });
+                itemScript.BindEvent(RhythmLobbyAlbumCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });
             }
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
