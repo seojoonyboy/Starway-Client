@@ -306,7 +306,7 @@ public class PurchaseController : IStoreListener
 
     public void OnInitializeFailed(InitializationFailureReason error)
     {
-        Debug.Log($"In-App Purchasing initialize failed: {error}");
+        SBDebug.Log($"In-App Purchasing initialize failed: {error}");
         if(PurchaseController.initializeCallback != null)
         {
             PurchaseController.initializeCallback(false);
@@ -314,7 +314,15 @@ public class PurchaseController : IStoreListener
         }
     }
 
-    public void OnInitializeFailed(InitializationFailureReason error, string message) { }
+    public void OnInitializeFailed(InitializationFailureReason error, string message)
+    {
+        SBDebug.Log($"In-App Purchasing initialize failed case 02 : {error}");
+        if(PurchaseController.initializeCallback != null)
+        {
+            PurchaseController.initializeCallback(false);
+            PurchaseController.initializeCallback = null;
+        }
+    }
 
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
     {
@@ -565,7 +573,7 @@ public class PurchaseController : IStoreListener
     public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
     {
         LoadingIndicator.Hide();
-        Debug.Log($"Purchase failed - Product: '{product.definition.id}', PurchaseFailureReason: {failureReason}");
+        SBDebug.Log($"Purchase failed - Product: '{product.definition.id}', PurchaseFailureReason: {failureReason}");
     }
 
 
