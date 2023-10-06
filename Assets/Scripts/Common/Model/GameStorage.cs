@@ -7415,7 +7415,11 @@ namespace Snowballs.Client.Model
 
                 if(seasonCode > 1)
                 {
-                    this.LastExpiredSeason = SBDataSheet.Instance.ScoreModeInfoSon[seasonCode - 1];
+                    //바로 직전 시즌은 현재 SeasonCode와 가장 차이가 작은 시즌을 찾는다.
+                    this.LastExpiredSeason = SBDataSheet.Instance.ScoreModeInfoSon.Values
+                        .Where(x => x.Code < seasonCode)
+                        .OrderByDescending(x => x.Code)
+                        .FirstOrDefault();
                 }
             }
         }
