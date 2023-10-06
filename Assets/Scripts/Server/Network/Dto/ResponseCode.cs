@@ -242,6 +242,14 @@ namespace Snowballs.Network.Dto
 		GameIsGuest = 1103,
 
 		/// <summary>
+		/// <para>GamePlayerNicknameIsTooShortOrTooLong</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GamePlayerNicknameIsTooShortOrTooLong = 1104,
+
+		/// <summary>
 		/// <para>GameTimeToReceiveHasPassed</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
@@ -275,7 +283,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectItemValue</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -283,7 +291,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectBuyNo</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -343,7 +351,23 @@ namespace Snowballs.Network.Dto
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameAlreadyPremiumPass = 1210,
+		GameAlreadyPremiumPass = 1211,
+
+		/// <summary>
+		/// <para>GameNotPremiumPass</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotPremiumPass = 1212,
+
+		/// <summary>
+		/// <para>GameNotSubscription</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotSubscription = 1240,
 
 		/// <summary>
 		/// <para>GameInvalidGoogleReceipt</para>
@@ -355,8 +379,8 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameVerifyGoogleReceiptRequestFail</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameVerifyGoogleReceiptRequestFail = 1251,
@@ -364,22 +388,22 @@ namespace Snowballs.Network.Dto
 		/// <summary>
 		/// <para>GameGoogleReceiptIsCancel</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameGoogleReceiptIsCancel = 1252,
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsPending</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameGoogleReceiptIsPending = 1253,
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsConsumed</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -387,7 +411,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameGoogleReceiptIsAcknowledged</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -395,7 +419,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameGoogleSubscriptionStateUnspecified</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -411,16 +435,16 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameInvalidAppleReceiptRequest</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameInvalidAppleReceiptRequest = 1271,
 
 		/// <summary>
 		/// <para>GameVerifyAppleReceiptRequestFail</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: true</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameVerifyAppleReceiptRequestFail = 1272,
@@ -474,8 +498,48 @@ namespace Snowballs.Network.Dto
 		GameAlreadyReceivedCardUpgradeReward = 1303,
 
 		/// <summary>
-		/// <para>GameNoCollectingEvent</para>
+		/// <para>GameNotCorrectCardLevel</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardLevel = 1304,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardExp</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardExp = 1305,
+
+		/// <summary>
+		/// <para>GameCanNotCardLevelUp</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotCardLevelUp = 1306,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardRank</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardRank = 1308,
+
+		/// <summary>
+		/// <para>GameCanNotFoundRankUpItem</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundRankUpItem = 1309,
+
+		/// <summary>
+		/// <para>GameNoCollectingEvent</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -483,7 +547,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameNotCorrectCollectingEventLevel</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -491,7 +555,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameAlreadyReceivedCollectingEventReward</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -499,7 +563,7 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameAlreadyReceivedPassReward</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
@@ -507,11 +571,59 @@ namespace Snowballs.Network.Dto
 
 		/// <summary>
 		/// <para>GameCanNotReceivePassBonus</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameCanNotReceivePassBonus = 1314,
+
+		/// <summary>
+		/// <para>GameDailyTryOverADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameDailyTryOverADReward = 1320,
+
+		/// <summary>
+		/// <para>GameWaitingResponseADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: false</para>
+		/// </summary>
+		GameWaitingResponseADReward = 1321,
+
+		/// <summary>
+		/// <para>GameRevokeADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameRevokeADReward = 1322,
+
+		/// <summary>
+		/// <para>GameAlreadyReceivedADReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameAlreadyReceivedADReward = 1323,
+
+		/// <summary>
+		/// <para>GameMessageIsTooLong</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameMessageIsTooLong = 1330,
+
+		/// <summary>
+		/// <para>GameMessageNotAvailableWord</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameMessageNotAvailableWord = 1331,
 
 		/// <summary>
 		/// <para>GameAlreadyStageStart</para>
@@ -520,6 +632,38 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameAlreadyStageStart = 1400,
+
+		/// <summary>
+		/// <para>GameNotPlayablePeriod</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotPlayablePeriod = 1401,
+
+		/// <summary>
+		/// <para>GameAlreadyReceivedStageScoreReward</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameAlreadyReceivedStageScoreReward = 1402,
+
+		/// <summary>
+		/// <para>GameCanNotFoundMission</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundMission = 1500,
+
+		/// <summary>
+		/// <para>GameMissionCountShortfall</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameMissionCountShortfall = 1501,
 
 		/// <summary>
 		/// <para>DatabaseError</para>
@@ -616,6 +760,30 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		UndefinedException = 1999,
+
+		/// <summary>
+		/// <para>SSOInvalidHeader</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOInvalidHeader = 4000,
+
+		/// <summary>
+		/// <para>SSOUnmatchedAppKey</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOUnmatchedAppKey = 4001,
+
+		/// <summary>
+		/// <para>SSOUnmatchedAppID</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		SSOUnmatchedAppID = 4002,
 
 #if SBDebug
 		/// <summary>
@@ -1067,6 +1235,114 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameCanNotFoundMileageStoreInfoFromSheet = 5049,
+
+		/// <summary>
+		/// <para>GameCanNotFoundAdvertisementFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundAdvertisementFromSheet = 5050,
+
+		/// <summary>
+		/// <para>GameNotFoundSpecialMagazinePicture</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotFoundSpecialMagazinePicture = 5051,
+
+		/// <summary>
+		/// <para>GameInvalidSheetDataVersion</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameInvalidSheetDataVersion = 5052,
+
+		/// <summary>
+		/// <para>GameCanNotFoundIDCard</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundIDCard = 5053,
+
+		/// <summary>
+		/// <para>GameInvalidEquipKind</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameInvalidEquipKind = 5054,
+
+		/// <summary>
+		/// <para>GameNotCorrectCardGachaEvent</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotCorrectCardGachaEvent = 5055,
+
+		/// <summary>
+		/// <para>GameUnmatchedCardGachaEventCode</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameUnmatchedCardGachaEventCode = 5056,
+
+		/// <summary>
+		/// <para>GameCanNotFoundScoreModeInfoSonFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundScoreModeInfoSonFromSheet = 5057,
+
+		/// <summary>
+		/// <para>GameCanNotFoundScoreModeStageSonFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundScoreModeStageSonFromSheet = 5058,
+
+		/// <summary>
+		/// <para>GameNotConditionToReceiveReward</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNotConditionToReceiveReward = 5059,
+
+		/// <summary>
+		/// <para>GameCanNotFoundMissionBundle</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundMissionBundle = 5060,
+
+		/// <summary>
+		/// <para>GameCanNotFoundMissionReward</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundMissionReward = 5061,
 
 #endif
 	}

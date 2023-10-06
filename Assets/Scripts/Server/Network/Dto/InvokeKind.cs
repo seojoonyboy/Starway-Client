@@ -22,6 +22,8 @@ namespace Snowballs.Network.Dto
 		COUNTING = 3,
 		/// <summary>UNCONFIRMED: 4</summary>
 		UNCONFIRMED = 4,
+		/// <summary>MAILBOX: 5</summary>
+		MAILBOX = 5,
 		/// <summary>CARD: 10</summary>
 		CARD = 10,
 		/// <summary>USABLE_ITEM: 11</summary>
@@ -32,8 +34,8 @@ namespace Snowballs.Network.Dto
 		PROFILE = 13,
 		/// <summary>DAILY_EVENT: 20</summary>
 		DAILY_EVENT = 20,
-		/// <summary>COLLECTING_EVENT: 21</summary>
-		COLLECTING_EVENT = 21,
+		/// <summary>MISSION: 21</summary>
+		MISSION = 21,
 		/// <summary>PASS: 22</summary>
 		PASS = 22,
 		/// <summary>CP: 999</summary>

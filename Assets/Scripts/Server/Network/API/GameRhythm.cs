@@ -1,0 +1,48 @@
+using System;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using UnityEngine;
+
+namespace Snowballs.Network.API
+{
+	/// <summary>
+	/// GameRhythm
+	/// </summary>
+	public static class GameRhythm
+	{
+
+		/// 리듬 모드 시작
+		/// <summary>
+		/// <para>리듬 모드 시작을 서버에 알린다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ScoreStart(RequestDto<RhythmStartDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/start]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<RhythmStartDto, RhythmResponseDto>(BestHTTP.HTTPMethods.Post, "/api/rhythm/start", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 리듬 모드 결과
+		/// <summary>
+		/// <para>리듬 모드 결과를 서버에 보낸다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ScoreSubmit(RequestDto<RhythmResultDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/submit]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<RhythmResultDto, RhythmResponseDto>(BestHTTP.HTTPMethods.Post, "/api/rhythm/submit", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+	}
+}

@@ -11,11 +11,15 @@ namespace Snowballs.Network.Dto
 	public class AcquiredItemDto
 	{
 		/// <summary>획득한 아이템 중 사용 가능 아이템이 있다면 해당 사용 가능 아이템의 정보</summary>
+		public ItemDto[] items;
+		/// <summary>획득한 아이템 중 사용 가능 아이템이 있다면 해당 사용 가능 아이템의 정보</summary>
 		public UsableItemDto[] usableItems;
 		/// <summary>획득한 아이템 중 활성화 아이템이 있다면 해당 활성화 아이템의 정보</summary>
 		public ActiveItemDto[] activeItems;
 		/// <summary>획득한 아이템 중 카드가 있다면 해당 카드의 정보</summary>
 		public CardDto[] cards;
+		/// <summary>획득한 아이템 중 카드가 있다면 해당 카드의 정보</summary>
+		public SonCardDto[] sonCards;
 		/// <summary>지불한 아이템 정보</summary>
 		public VariationItemDto[] consumeItems;
 		/// <summary>획득한 아이템 정보</summary>

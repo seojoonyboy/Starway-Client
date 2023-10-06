@@ -24,6 +24,8 @@ namespace Snowballs.Network.Dto
 		public CardDto[] delegateCards;
 		/// <summary>대표 화보 사진</summary>
 		public UInt32 delegatePhoto;
+		/// <summary>대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</summary>
+		public MagazineKind delegatePhotoKind;
 		/// <summary>보유한 카드 종류 수</summary>
 		public UInt32 collectCount;
 		/// <summary>스테이지 연속 클리어 수</summary>
@@ -38,8 +40,8 @@ namespace Snowballs.Network.Dto
 		public StageDto[] stages;
 		/// <summary>일일 보상 이벤트 리스트</summary>
 		public DailyDto[] dailyEvents;
-		/// <summary>수집 이벤트 리스트</summary>
-		public CollectingDto[] collectingEvents;
+		/// <summary>활성화된 미션 리스트</summary>
+		public MissionDto[] missions;
 		/// <summary>패스 진행 상황</summary>
 		public PassDto pass;
 		/// <summary>구독 정보</summary>
@@ -56,6 +58,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="profiles">소유하고 있는 프로필 이미지 코드 리스트</param>
 		/// <param name="delegateCards">대표카드</param>
 		/// <param name="delegatePhoto">대표 화보 사진</param>
+		/// <param name="delegatePhotoKind">대표 화보 사진의 매거진 종류      (스테이지, 스페셜)</param>
 		/// <param name="collectCount">보유한 카드 종류 수</param>
 		/// <param name="stageContinuousClear">스테이지 연속 클리어 수</param>
 		/// <param name="usableItems">사용 가능한 소지 아이템</param>
@@ -63,9 +66,10 @@ namespace Snowballs.Network.Dto
 		/// <param name="countings">리소스 카운팅 내역</param>
 		/// <param name="stages">스테이지 진행 상황</param>
 		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
+		/// <param name="missions">활성화된 미션 리스트</param>
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
-		public PlayerDto(UInt32 uid, String name, String locale, Int32 profile, Int32[] profiles, CardDto[] delegateCards, UInt32 delegatePhoto, UInt32 collectCount, UInt32 stageContinuousClear, UsableItemDto[] usableItems, ActiveItemDto[] activeItems, CountingDto[] countings, StageDto[] stages, DailyDto[] dailyEvents, SubscriptionDto subscription, BuffDto[] buffs)
+		public PlayerDto(UInt32 uid, String name, String locale, Int32 profile, Int32[] profiles, CardDto[] delegateCards, UInt32 delegatePhoto, MagazineKind delegatePhotoKind, UInt32 collectCount, UInt32 stageContinuousClear, UsableItemDto[] usableItems, ActiveItemDto[] activeItems, CountingDto[] countings, StageDto[] stages, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs)
 		{
 			this.uid = uid;
 			this.name = name;
@@ -74,6 +78,7 @@ namespace Snowballs.Network.Dto
 			this.profiles = profiles;
 			this.delegateCards = delegateCards;
 			this.delegatePhoto = delegatePhoto;
+			this.delegatePhotoKind = delegatePhotoKind;
 			this.collectCount = collectCount;
 			this.stageContinuousClear = stageContinuousClear;
 			this.usableItems = usableItems;
@@ -81,6 +86,7 @@ namespace Snowballs.Network.Dto
 			this.countings = countings;
 			this.stages = stages;
 			this.dailyEvents = dailyEvents;
+			this.missions = missions;
 			this.subscription = subscription;
 			this.buffs = buffs;
 		}

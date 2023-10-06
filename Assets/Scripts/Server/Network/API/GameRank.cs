@@ -27,5 +27,40 @@ namespace Snowballs.Network.API
 				cb(response);
 			});
 		}
+
+		/// 스코어 모드 랭킹 조회
+		/// <summary>
+		/// <para>상위 랭킹 100위까지의 정보와 플레이어의 스코어모드 랭킹을 조회한다.</para>
+		/// <para>플레이어의 랭킹이 1000위 밖이면 -1로 전달한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void GetScoreRank100(RequestDto<CodeDto> data, Action<ResponseDto<ScoreRankDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rank/score]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, ScoreRankDto>(BestHTTP.HTTPMethods.Post, "/api/rank/score", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 개인 시즌 랭킹 정보 요청
+		/// <summary>
+		/// <para>개인 시즌 랭킹 정보를 요청한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SeasonRank(RequestDto<CodeDto> data, Action<ResponseDto<SeasonScoreRankDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rank/score/season]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, SeasonScoreRankDto>(BestHTTP.HTTPMethods.Post, "/api/rank/score/season", data, (response) =>
+			{
+				cb(response);
+			});
+		}
 	}
 }
