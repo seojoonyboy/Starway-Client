@@ -14,6 +14,8 @@ namespace Snowballs.Network.Dto
 		public Int32 code;
 		/// <summary>갖고 있는 티켓 수</summary>
 		public Int32 ticket;
+		/// <summary>노트 속도</summary>
+		public Float speed;
 		/// <summary>장착한 스킬 카드 코드</summary>
 		public Int32[] skillCards;
 		/// <summary>
@@ -21,10 +23,12 @@ namespace Snowballs.Network.Dto
 		/// </summary>
 		/// <param name="code">곡 코드</param>
 		/// <param name="ticket">갖고 있는 티켓 수</param>
-		public RhythmStartDto(Int32 code, Int32 ticket)
+		/// <param name="speed">노트 속도</param>
+		public RhythmStartDto(Int32 code, Int32 ticket, Float speed)
 		{
 			this.code = code;
 			this.ticket = ticket;
+			this.speed = speed;
 		}
 	}
 }
