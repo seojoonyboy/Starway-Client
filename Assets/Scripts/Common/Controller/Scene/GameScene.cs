@@ -1262,7 +1262,11 @@ namespace Snowballs.Client.Scene
 
         public void MuteSoundEffect(string sheetName, int id)
         {
+#if !UNITY_EDITOR && UNITY_ANDROID
+            
+#else
             this.audioController.MuteSoundEffect(sheetName, id);
+#endif
         }
 
 

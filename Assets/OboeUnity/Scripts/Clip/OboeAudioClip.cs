@@ -21,7 +21,7 @@ namespace Oboe.Clip
         /// <summary>
         /// The unity audioclip that this clip use.
         /// </summary>
-        public AudioClip AudioClip { get; private set; }
+        public AudioClip AudioClip { get; set; }
         /// <summary>
         /// The total sample count of the audio clip.
         /// </summary>

@@ -20,7 +20,7 @@ namespace Oboe.Clip
         /// <summary>
         /// The clip that is playing.
         /// </summary>
-        public OboeAudioClip OboeAudioClip { get; private set; }
+        public OboeAudioClip OboeAudioClip { get; set; }
         /// <summary>
         /// If everything works fine, returns true.
         /// Else, check the MalfunctionCode and Message.

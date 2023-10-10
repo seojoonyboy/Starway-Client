@@ -7,6 +7,7 @@ using AYellowpaper.SerializedCollections;
 using Snowballs.Client.Model;
 using DG.Tweening;
 using Newtonsoft.Json.Linq;
+using Oboe.Clip;
 using UnityEngine;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
@@ -32,10 +33,15 @@ namespace Snowballs.Client.Controller
         public SerializedDictionary<string, List<AudioSheetData>> audioDict;
 
         private Dictionary<Channel, List<AudioSource>> audioSourcePool;
-        
+        private AndroidAudioController androidAudioController;
         public enum Channel
         {
-            Common = 0,
+            Intro = 0,
+            Lobby = 1,
+            BGM = 2,
+            Card = 3,
+            
+            Common = 4,
             
             NormalBlock_Explode = 10,
             Puzzle_Rocket = 11,
@@ -50,6 +56,8 @@ namespace Snowballs.Client.Controller
         {
             StartCoroutine(InitTitleBGM());
             
+#if !UNITY_EDITOR && UNITY_ANDROID
+#else
             //로비(+기타) 관련 오디오 풀 초기화
             {
                 this.InitAudioSourcePool(Channel.Common, 10);
@@ -65,6 +73,7 @@ namespace Snowballs.Client.Controller
                 this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
                 this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
             }
+#endif
         }
 
         private void InitAudioSourcePool(Channel channel, int poolSize)
@@ -393,7 +402,31 @@ namespace Snowballs.Client.Controller
                     if (muteAudioClip.Contains(targetClip)) { return; }
 
                     var SE_Type = this.GetTargetChannel(sheetName, id);
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
+                        .GetAvailableAudioPlayer(SE_Type, id);
+                    
+                    SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
 
+                    if (oboeAudioClipPlayer == null)
+                    {
+                        SBDebug.Log("OboeAudioClipPlayer is null");
+                    }
+
+                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(targetClip);
+                    
+                    SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip name : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
+                    );
+                    SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip length : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.Length
+                    );
+                    
+                    oboeAudioClipPlayer.Play();
+#else
                     AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
                     if(audioSource == null) return;
                     
@@ -401,10 +434,14 @@ namespace Snowballs.Client.Controller
                     audioSource.clip = targetClip;
                     audioSource.volume = volume;
                     audioSource.Play();
+#endif
 
                     //Sound 중첩에 따른 증폭음 밸런싱...
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    androidAudioController.NormalizeSounds(SE_Type, id);
+#else
                     this.NormalizeSounds(SE_Type);
-
+                    
                     if (IsSpecialBlockSE(sheetName, id))
                     {
                         this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
@@ -413,7 +450,17 @@ namespace Snowballs.Client.Controller
                     {
                         this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
                     }
-                    
+#endif
+
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
+                        onFinished,
+                        oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
+                        oboeAudioClipPlayer,
+                        sheetName,
+                        id)
+                    );
+#else
                     CoroutineTaskManager.AddTask(_InvokeAfter(
                         onFinished, 
                         audioSource.clip.length + 1.0f, 
@@ -421,6 +468,8 @@ namespace Snowballs.Client.Controller
                         sheetName, 
                         id)
                     );
+#endif
+                    
                 }
                 catch (Exception ex)
                 {
@@ -428,7 +477,30 @@ namespace Snowballs.Client.Controller
                         string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
                     );
                     
+                    SBDebug.Log("PlaySoundEffect Exception : " + ex.Message);
+                    
                     onFinished?.Invoke();
+                }
+
+                IEnumerator _InvokeAndroidAfter(
+                    Action cb, 
+                    float sec, 
+                    OboeAudioClipPlayer audioClipPlayer,
+                    string sheetName, 
+                    int id)
+                {
+                    yield return new WaitForSeconds(sec);
+                    audioClipPlayer.Stop();
+                    
+                    // if (this.IsSpecialBlockSE(sheetName, id))
+                    // {
+                    //     var targetItem = this.ingameAudioClipInfos.Find(
+                    //         x => x.clip == audioSource.clip
+                    //     );
+                    //     
+                    //     if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    // }
+                    cb?.Invoke();
                 }
                 
                 IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
@@ -479,11 +551,22 @@ namespace Snowballs.Client.Controller
             return id == 0;
         }
 
+        private Channel GetTargetChannel(string sheetName, string id)
+        {
+            int parsedInt = -1; 
+            int.TryParse(id, out parsedInt);
+
+            return GetTargetChannel(sheetName, parsedInt);
+        }
+
         private Channel GetTargetChannel(string sheetName, int id)
         {
             if (sheetName != "Ingame")
             {
-                return Channel.Common;
+                Channel targetChannel = (Channel)Enum.Parse(typeof(Channel), sheetName);
+                SBDebug.Log("GetTargetChannel sheetName : " + sheetName);
+                SBDebug.Log("targetChannel : " + targetChannel);
+                return targetChannel;
             }
             else
             {
@@ -755,7 +838,13 @@ namespace Snowballs.Client.Controller
             try
             {
                 string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Intro", "Lobby" };
-
+                
+#if !UNITY_EDITOR && UNITY_ANDROID
+                this.androidAudioController = new AndroidAudioController();
+                this.androidAudioController.InitAudioSource();
+#else
+#endif
+                
                 audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
                 foreach (var sheetName in filteredSheetNames)
                 {
@@ -778,9 +867,17 @@ namespace Snowballs.Client.Controller
                         
                             AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
                             dataList.Add(audioSheetData);
+                            
+#if !UNITY_EDITOR && UNITY_ANDROID
+                            androidAudioController.InitAudioClipPlayers(
+                                this.GetTargetChannel(sheetName, id), 
+                                id, 
+                                audioSheetData.audioClip
+                            );
+#else
+#endif
                         }
                     }
-
                     this.audioDict.Add(sheetName, dataList);
                 }
                 return true;
