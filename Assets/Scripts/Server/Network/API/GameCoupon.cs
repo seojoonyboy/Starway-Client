@@ -24,7 +24,7 @@ namespace Snowballs.Network.API
 			SBHttp.RequestAPI<String>(BestHTTP.HTTPMethods.Get, "/api/coupon", (response) =>
 			{
 				cb(response);
-			}, false);
+			});
 		}
 	}
 }
