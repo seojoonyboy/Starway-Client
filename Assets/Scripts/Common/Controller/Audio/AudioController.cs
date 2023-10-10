@@ -60,7 +60,13 @@ namespace Snowballs.Client.Controller
 #else
             //로비(+기타) 관련 오디오 풀 초기화
             {
+                this.InitAudioSourcePool(Channel.Intro, 2);
+                this.InitAudioSourcePool(Channel.Card, 5);
+                this.InitAudioSourcePool(Channel.Lobby, 5);
+                this.InitAudioSourcePool(Channel.BGM, 1);
+                
                 this.InitAudioSourcePool(Channel.Common, 10);
+                
             }
 
             //퍼즐 인게임 관련 오디오 풀 초기화
