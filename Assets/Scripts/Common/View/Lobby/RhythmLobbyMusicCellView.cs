@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -17,6 +18,7 @@ namespace Snowballs.Client.View.Lobby
             public int code;
             public string data;
             public AudioClip previewMusic;
+            public Texture2D image;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -44,6 +46,7 @@ namespace Snowballs.Client.View.Lobby
             musicData = data;
             mItemDataIndex = itemIndex;
             preview.clip = data.previewMusic;            
+            MainIcon.GetComponent<RawImage>().texture = data.image;
         }
               
         public void OnClick(GameObject go)
