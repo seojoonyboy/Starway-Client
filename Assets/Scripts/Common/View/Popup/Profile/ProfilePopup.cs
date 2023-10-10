@@ -60,11 +60,11 @@ namespace Snowballs.Client.View.Profile
             this.screenCount = (this.scroller.EndDataIndex + 1) * ProfilePopup.numberOfCellsPerRow;
             this.screenMaxCount =
                 System.Math.Truncate(this.scroller.ScrollRectSize / 180) * ProfilePopup.numberOfCellsPerRow;
-            SetShadow(ProfileController.Instance().data);
+            SetShadow(ProfileController.Instance.data);
         }
 
         public int GetNumberOfCells(EnhancedScroller scroller) =>
-            Mathf.CeilToInt(ProfileController.Instance().data.Count / (float)ProfilePopup.numberOfCellsPerRow);
+            Mathf.CeilToInt(ProfileController.Instance.data.Count / (float)ProfilePopup.numberOfCellsPerRow);
 
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {
@@ -80,7 +80,7 @@ namespace Snowballs.Client.View.Profile
 
             cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + ProfilePopup.numberOfCellsPerRow - 1).ToString();
 
-            cellView.SetData(ProfileController.Instance().data, di);
+            cellView.SetData(ProfileController.Instance.data, di);
 
             return cellView;
         }

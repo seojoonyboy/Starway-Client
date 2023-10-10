@@ -16,10 +16,7 @@ namespace Snowballs.Client.Controller.IdCard
     {
         private static IdCardController instance;
 
-        public static IdCardController Instance()
-        {
-            return instance ??= new IdCardController();
-        }
+        public static IdCardController Instance => instance ??= new IdCardController();
         
         private SortType state = SortType.IdCardNone;
 
@@ -184,7 +181,7 @@ namespace Snowballs.Client.Controller.IdCard
             
             Popup.Load(myIdCardSelectPopupPath,manageParams,null, (_) =>
             {
-                this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
+                this.idCardManagePopup.BindEvent(IdCardManagePopup.Event.Equip, (_, _) => { this.EquipIdCard(manageParams); });
             });
         }
         private void EquipIdCard(IdCardManagePopup.Params param)

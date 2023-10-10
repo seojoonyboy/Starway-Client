@@ -19,7 +19,7 @@ namespace Snowballs.Client.View.Profile
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileController.Instance().OpenProfileSelectPopup(this._data));
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileController.Instance.OpenProfileSelectPopup(this._data));
         public void Refresh(ProfileController.Params data)
         {
             this._data = data;

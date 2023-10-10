@@ -8,7 +8,7 @@ namespace Snowballs.Client.View.Profile
 {
     public class ProfileManagePopup : Popup
     {
-        public enum EVENT
+        public enum Event
         {
             Equip,
         }
@@ -37,7 +37,7 @@ namespace Snowballs.Client.View.Profile
             var param = (Params)this.paramBuffer;
             this.Refresh(param);
 
-            ProfileController.Instance().SetSelectView(this);
+            ProfileController.Instance.SetSelectView(this);
 
             this.profileImage.SetTexture(param.path, true);
             ViewController.ButtonImageSetting(this.manageBuffer);
@@ -54,6 +54,6 @@ namespace Snowballs.Client.View.Profile
             this.manageBuffer.isEquipped = data.isEquipped;
         }
 
-        public void OnEquip(GameObject go) => this.DoEvent(EVENT.Equip, go);
+        public void OnEquip(GameObject go) => this.DoEvent(Event.Equip, go);
     }
 }

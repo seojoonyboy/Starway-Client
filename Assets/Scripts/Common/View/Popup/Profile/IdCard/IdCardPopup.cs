@@ -64,11 +64,11 @@ namespace Snowballs.Client.View.IdCard
             yield return null;
             this.maxCurrentCell = (this.scroller.EndDataIndex + 1) * IdCardPopup.numberOfCellsPerRow;
             this.maxRectPerCell = (System.Math.Truncate(this.scroller.ScrollRectSize / 260)) * IdCardPopup.numberOfCellsPerRow;
-            SetShadow(IdCardController.Instance().data);
+            SetShadow(IdCardController.Instance.data);
         }
 
         public int GetNumberOfCells(EnhancedScroller scroller) =>
-            Mathf.CeilToInt(IdCardController.Instance().data.Count / (float)IdCardPopup.numberOfCellsPerRow);
+            Mathf.CeilToInt(IdCardController.Instance.data.Count / (float)IdCardPopup.numberOfCellsPerRow);
 
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {
@@ -85,7 +85,7 @@ namespace Snowballs.Client.View.IdCard
 
             cellView!.name = "Cell " + (di).ToString() + " to " + ((di) + IdCardPopup.numberOfCellsPerRow - 1).ToString();
 
-            cellView.SetData(IdCardController.Instance().data, di);
+            cellView.SetData(IdCardController.Instance.data, di);
 
             return cellView;
         }

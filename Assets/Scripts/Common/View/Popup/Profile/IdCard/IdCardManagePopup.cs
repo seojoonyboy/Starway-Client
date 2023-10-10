@@ -10,7 +10,7 @@ namespace Snowballs.Client.View.IdCard
 {
     public class IdCardManagePopup : Popup
     {
-        public enum EVENT
+        public enum Event
         {
             Equip,
         }
@@ -49,7 +49,7 @@ namespace Snowballs.Client.View.IdCard
             var param = (Params)this.paramBuffer;
             this.Refresh(param);
 
-            IdCardController.Instance().SetSelectView(this);
+            IdCardController.Instance.SetSelectView(this);
 
             this.idCardImage.SetTexture(param.path, true);
             ViewController.ButtonImageSetting(this.manageBuffer);
@@ -66,6 +66,6 @@ namespace Snowballs.Client.View.IdCard
             this.manageBuffer.isEquipped = data.isEquipped;
         }
 
-        public void OnEquip(GameObject go) => this.DoEvent(EVENT.Equip, go);
+        public void OnEquip(GameObject go) => this.DoEvent(Event.Equip, go);
     }
 }

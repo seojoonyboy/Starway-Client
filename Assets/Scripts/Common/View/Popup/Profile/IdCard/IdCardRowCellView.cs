@@ -20,7 +20,7 @@ namespace Snowballs.Client.View.IdCard
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => IdCardController.Instance().OpenIdCardSelectPopup(this.dataParams));
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => IdCardController.Instance.OpenIdCardSelectPopup(this.dataParams));
         public void Refresh(IdCardController.Params data)
         {
             this.dataParams = data;

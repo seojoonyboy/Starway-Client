@@ -19,10 +19,8 @@ namespace Snowballs.Client.Controller.Profile
     {
         private static ProfileController instance;
 
-        public static ProfileController Instance()
-        {
-            return instance ??= new ProfileController();
-        }
+        public static ProfileController Instance => instance ??= new ProfileController();
+        
 
         private ProfileSortType state = ProfileSortType.ProfileNone;
         private int beforeEquipNum = -1;
@@ -231,7 +229,7 @@ namespace Snowballs.Client.Controller.Profile
             Popup.Load(myProfileSelectPopupPath, manageParams, null,
                 (_) =>
                 {
-                    this.myProfileSelectView.BindEvent(ProfileManagePopup.EVENT.Equip,
+                    this.myProfileSelectView.BindEvent(ProfileManagePopup.Event.Equip,
                         (_, _) => { this.EquipProfile(manageParams); });
                 });
         }

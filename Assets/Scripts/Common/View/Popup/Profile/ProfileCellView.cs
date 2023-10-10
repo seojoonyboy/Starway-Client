@@ -3,12 +3,13 @@
 using Snowballs.Client.Controller.Profile;
 
 using EnhancedUI.EnhancedScroller;
+using UnityEngine;
 
 namespace Snowballs.Client.View.Profile
 {
     public class ProfileCellView : EnhancedScrollerCellView
     {
-        public ProfileRowCellView[] rowCellViews;
+        [SerializeField] private ProfileRowCellView[] rowCellViews;
         public void SetData(List <ProfileController.Params> data, int di)
         {
             for (var i = 0; i < this.rowCellViews.Length; i++)
