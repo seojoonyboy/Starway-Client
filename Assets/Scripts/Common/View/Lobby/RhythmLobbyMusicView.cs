@@ -92,8 +92,9 @@ namespace Snowballs.Client.View.Lobby
             {
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
-                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });
+                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });                
             }
+            itemScript.Init();
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
             itemScript2.SetAnimationType(mAnimaionType);
@@ -145,7 +146,7 @@ namespace Snowballs.Client.View.Lobby
 
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                   // itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
                     
                     switch (state)
@@ -165,20 +166,43 @@ namespace Snowballs.Client.View.Lobby
 
         public void MusicRefresh(int index)
         {
-            dataMaxCount = index+1;
-            //loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);            
-            loopListView.ClearSnapData();
+            dataMaxCount = index+1;            
+            
+            loopListView.UpdateAllShownItemSnapData();
+
             loopListView.SetListItemCount(index+1, true);
-
-
+                       
             loopListView.MovePanelToItemIndex(0, 0);
-            loopListView.RefreshAllShownItem();            
-            loopListView.FinishSnapImmediately();
 
-            state = State.Start;
-            StartSettingMusic().Forget();
-            //loopListView.RefreshAllShownItemWithFirstIndex(0);
-            //loopListView.RefreshItemByItemIndex(dataMaxCount);
+
+            inIt();
+
+            loopListView.FinishSnapImmediately();           
         }
+
+        void inIt()
+        {
+            loopListView.UpdateAllShownItemSnapData();
+            int count = loopListView.ShownItemCount;
+            for (int i = 0; i < count; ++i)
+            {
+                LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+
+                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                if (itemScript != null)
+                {
+                    float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
+
+                    scale = Mathf.Clamp(scale, 0.4f, 1);
+
+                    itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
+                    itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
+                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    itemScript.preview.PlayDelayed(1.0f);
+                }
+            }
+        }
+       
     }
 }
