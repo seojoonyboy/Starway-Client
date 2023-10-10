@@ -33,6 +33,8 @@ namespace Snowballs.Client.View.Lobby
                
         private State state;
 
+        int musicIndex;
+
         private void Start()
         {
 
@@ -54,8 +56,13 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; };
 
-            loopListView.mOnSnapItemFinished += (arg, _) => { state = state == State.Idle ? State.Start : State.Stop; };
-
+            loopListView.mOnSnapItemFinished += (arg, _) => 
+            { 
+                state = state == State.Idle ? State.Start : State.Stop;
+                musicIndex = musicIndex + 1;
+                rhythmLobbyMusic.MusicRefresh(musicIndex);
+            };
+                                 
             StartSettingAlbum().Forget();
         }
         
@@ -70,14 +77,14 @@ namespace Snowballs.Client.View.Lobby
             // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
             if(index == 0 )
             {
-                LoopListViewItem2 itemEmpty = listView.NewListViewItem("AlbumCell2");
+                LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
             
             // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
             if (index == rhythmAlbumTheme.Count + 1 )
             {
-                LoopListViewItem2 itemEmpty = listView.NewListViewItem("AlbumCell2");
+                LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
 
@@ -117,6 +124,7 @@ namespace Snowballs.Client.View.Lobby
             index = index - 1;
             Debug.Log("앨범 이름 : " + SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR);
             data.albumTitle = SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR;
+            //musicIndex = index;
             return data;
         }
 
@@ -124,7 +132,7 @@ namespace Snowballs.Client.View.Lobby
         {
             while (true)
             {
-                await UniTask.WaitUntil(() => state != State.Stop);
+                await UniTask.WaitUntil(() => state != State.Stop);                
                 SetMusicGraphics();
             }
         }
@@ -134,6 +142,7 @@ namespace Snowballs.Client.View.Lobby
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
+            
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
@@ -147,19 +156,27 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-
-                    if(itemScript.albumTitle.gameObject.activeSelf)
+                    
+                    if(loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
-                        
+                        musicIndex = loopListView.CurSnapNearestItemIndex;
+                    }
+                    if (itemScript.albumTitle.gameObject.activeSelf)
+                    {
+                        Debug.Log("AAAAAAAAAAAAAAAAAAAAAAA");
+                        //  rhythmLobbyMusic.MusicRefresh();
                     }
                     switch (state)
                     {
                         case State.Start:                            
                             state = State.Stop;
                             break;
-                        case State.Move:                            
+                        case State.Stop:
+                            var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
+                            loopMusic.RefreshAllShownItem();
+                            Debug.Log("ddddd");
                             break;
-                    }
+                    }                                        
                 }
             }
         }                     

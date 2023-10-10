@@ -1,20 +1,23 @@
+using System;
+using System.Collections.Generic;
+
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using Snowballs.Sheets.Data;
-using System;
-using System.Collections.Generic;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
+using Snowballs.Client.View.IdCard;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
-using Assist = Snowballs.Client.View.IdCardAssist;
 
-namespace Snowballs.Client.View
+namespace Snowballs.Client.Controller.IdCard
 {
-    public class IdCardAssist
+    public class IdCardController
     {
-        public static Assist instance;
+        private static IdCardController instance;
 
+        public static IdCardController Instance => instance ??= new IdCardController();
+        
         private SortType state = SortType.IdCardNone;
 
         private int beforeEquipNum = -1;
@@ -51,13 +54,13 @@ namespace Snowballs.Client.View
         }
         public static void Open(CompleteCallback callback = null)
         {
-            Assist.instance ??= new Assist();
+            IdCardController.instance ??= new IdCardController();
             
-            Assist.instance.data = new ();
+            IdCardController.instance.data = new ();
             
-            Assist.instance.Start(callback);
+            IdCardController.instance.Start(callback);
         }
-        private static void Close() => Assist.instance = null;
+        private static void Close() => IdCardController.instance = null;
         private void Complete(bool isOk)
         {
             var callback = this.completeCallback;
@@ -65,7 +68,7 @@ namespace Snowballs.Client.View
 
             this.completeCallback = null;
 
-            Assist.Close();
+            IdCardController.Close();
         }
         private void Start(CompleteCallback callback)
         {
@@ -109,23 +112,23 @@ namespace Snowballs.Client.View
             
             SetData(idCardStorage, playerStorage);
         
-            if (IdCardPopup.instance != null)
+            if (idCardPopup != null)
             {
-                IdCardPopup.instance.Scroller.ReloadData();
+                idCardPopup.Scroller.ReloadData();
             }
         }
         
         private void SetData(IDCardInfoStorage idCardInfoStorage,PlayerStorage playerStorage)
         {
-            foreach (var idCardList in idCardPools)
+            foreach (var cardList in idCardPools)
             {
                 Params otherPlayerItem = new ()
                 {
-                    idCode = idCardList.Code,
-                    idIndex = idCardList.OderIndex,
-                    desLocale = idCardList.DesLocale,
+                    idCode = cardList.Code,
+                    idIndex = cardList.OderIndex,
+                    desLocale = cardList.DesLocale,
                     path = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, String.Empty, idCardInfoStorage.GetIDCardImagePath(idCardList.Code)) 
+                        WWWFile.TYPE.Bytes, String.Empty, idCardInfoStorage.GetIDCardImagePath(cardList.Code)) 
                 };
                 
                 otherPlayerItem.isLocked= !playerStorage.CheckMyIdCard(otherPlayerItem.idCode);
@@ -134,19 +137,22 @@ namespace Snowballs.Client.View
                 switch (state)                                                                  
                 {                                                                                   
                     case SortType.IdCardGet when !otherPlayerItem.isLocked:
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                        this.data.Add(otherPlayerItem);
+                        AddData(this.data, otherPlayerItem);
                         break;                                                                      
                     case SortType.IdCardNotGet when otherPlayerItem.isLocked:
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
-                        this.data.Add(otherPlayerItem);
+                        AddData(this.data, otherPlayerItem);
                         break;                                                                      
                     case SortType.IdCardNone:
-                        this.data.Add(otherPlayerItem);
-                        otherPlayerItem.isEquipped = otherPlayerItem.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+                        AddData(this.data, otherPlayerItem);
                         break;                                                                      
                 }
             }
+        }
+
+        private void AddData(List<Params> info, Params p)
+        {
+            p.isEquipped = p.idCode.Equals(GameStorage.PlayerStorage.PlayerDto.idCard);
+            info.Add(p);
         }
         
         private IdCardPopup.Params GetMyIdCardViewParam()
@@ -175,7 +181,7 @@ namespace Snowballs.Client.View
             
             Popup.Load(myIdCardSelectPopupPath,manageParams,null, (_) =>
             {
-                this.idCardManagePopup.BindEvent(IdCardManagePopup.EVENT.Equip, (_, _) => { this.EquipIdCard(manageParams); });
+                this.idCardManagePopup.BindEvent(IdCardManagePopup.Event.Equip, (_, _) => { this.EquipIdCard(manageParams); });
             });
         }
         private void EquipIdCard(IdCardManagePopup.Params param)
@@ -193,7 +199,7 @@ namespace Snowballs.Client.View
             var dataIndex = this.data.FindIndex(target => target.idCode.Equals(param.idCode));
             this.data[dataIndex].isEquipped = true;
 
-            IdCardPopup.instance.Scroller.ReloadData();
+            idCardPopup.Scroller.ReloadData();
         }
         #endregion
         
@@ -246,7 +252,7 @@ namespace Snowballs.Client.View
             }
         
             // 필터 적용 아이콘은 필터 적용할때 바꿔준다.
-            IdCardPopup.instance.SetFilter(state);
+            idCardPopup.SetFilter(state);
             this.Refresh();
         }
         #endregion

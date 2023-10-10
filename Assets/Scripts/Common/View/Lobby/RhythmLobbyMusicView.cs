@@ -20,23 +20,27 @@ namespace Snowballs.Client.View.Lobby
         
         private State state;
         
-        public Action<GameObject> clickAction;
+        public Action<GameObject> clickAction;        
 
 
         // 더미 데이터
-        public int dataMaxCount = 5; // 생성될 데이터 수에서 2를 뺀다
+        public int dataMaxCount = 0; // 생성될 데이터 수에서 2를 뺀다
         // 지워야함
         public Texture2D testImage;
+        public Texture2D initImage;
         // 더미
         public AudioClip[] musicAudio;
+
+        public AnimationType mAnimaionType = AnimationType.Clip;
         
         private void Start()
         {
             state = State.Idle;
-            
+
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);
-            
+            loopListView.InitListView(dataMaxCount + 1, OnGetItemByIndex);
+            //loopListView.InitListView(dataMaxCount, OnGetItemByIndex);
+
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; };
             
@@ -46,28 +50,33 @@ namespace Snowballs.Client.View.Lobby
             StartSettingMusic().Forget();
         }
 
-        LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
+        public LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
         {
             if (index < 0)
             {
                 return null;
             }
-            
+
             // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
-            if(index == 0 )
+            if (index == 0)
             {
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
             index = index - 2;
-            
+
             // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
-            if (index == dataMaxCount+1)
+            if (index == dataMaxCount-3)
             {
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
-            
+
+            //if (index < 0 || index >= dataMaxCount)
+            //{
+            //    return null;
+            //}
+
             // 데이터 추가!
             RhythmLobbyMusicCellView.Params itemData = GetData(index);
             if (itemData == null)
@@ -78,6 +87,7 @@ namespace Snowballs.Client.View.Lobby
             //And all the prefabs should be listed in ItemPrefabList in LoopListView2 Inspector Setting
             LoopListViewItem2 item = listView.NewListViewItem("MusicCell");
             RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+            AddAnimationItem itemScript2 = item.GetComponent<AddAnimationItem>();
             if (item.IsInitHandlerCalled == false)
             {
                 item.IsInitHandlerCalled = true;
@@ -86,6 +96,7 @@ namespace Snowballs.Client.View.Lobby
             }
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
+            itemScript2.SetAnimationType(mAnimaionType);
 
             return item;
         }
@@ -96,14 +107,15 @@ namespace Snowballs.Client.View.Lobby
             RhythmLobbyMusicCellView.Params data = new();
 
             data.code = index;
-            data.data = "비버";            
+            data.data = "비버";
+            data.image = this.initImage;
 
             if (musicAudio.Length - 2 < index)
             {
                 data.previewMusic = null;
             }
             else
-                data.previewMusic = musicAudio[index + 1];                      
+                data.previewMusic = musicAudio[index + 1];
             return data;
         }
 
@@ -133,8 +145,9 @@ namespace Snowballs.Client.View.Lobby
 
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                   // itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    
                     switch (state)
                     {
                         case State.Start :
@@ -142,11 +155,30 @@ namespace Snowballs.Client.View.Lobby
                             state = State.Stop;
                             break;
                         case State.Move :
-                            itemScript.preview.playOnAwake = true;
+                            //itemScript.preview.playOnAwake = true;
+                            itemScript.preview.Play();
                             break;
-                    }
+                    }                    
                 }
             }   
+        }
+
+        public void MusicRefresh(int index)
+        {
+            dataMaxCount = index+1;
+            //loopListView.InitListView(dataMaxCount + 4, OnGetItemByIndex);            
+            loopListView.ClearSnapData();
+            loopListView.SetListItemCount(index+1, true);
+
+
+            loopListView.MovePanelToItemIndex(0, 0);
+            loopListView.RefreshAllShownItem();            
+            loopListView.FinishSnapImmediately();
+
+            state = State.Start;
+            StartSettingMusic().Forget();
+            //loopListView.RefreshAllShownItemWithFirstIndex(0);
+            //loopListView.RefreshItemByItemIndex(dataMaxCount);
         }
     }
 }

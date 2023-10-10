@@ -13,7 +13,11 @@ using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Controller;
+using Snowballs.Client.Controller.IdCard;
+using Snowballs.Client.Controller.Profile;
 using Snowballs.Client.Foundation;
+using Snowballs.Client.View.IdCard;
+using Snowballs.Client.View.Profile;
 using Snowballs.Util;
 using Snowballs.Sheets.Data;
 
@@ -1956,7 +1960,7 @@ public static class ViewController
         {
             case myinfoType.Profile:
                 var param = (Data as ProfileManagePopup.Params);
-                var _data = (beforeData as ProfileAssist.Params);
+                var _data = (beforeData as ProfileController.Params);
 
                 param.profileCode = _data.profileCode;
                 param.desLocale = _data.desLocale;
@@ -1995,7 +1999,7 @@ public static class ViewController
                 return param;
             default:
                 var idCardData = (Data as IdCardManagePopup.Params);
-                var data = (beforeData as IdCardAssist.Params);
+                var data = (beforeData as IdCardController.Params);
 
                 idCardData.idCode = data.idCode;
                 idCardData.desLocale = data.desLocale;

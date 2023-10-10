@@ -18,6 +18,8 @@ using System.Collections.Generic;
 using Snowballs.Sheets;
 using Assets.Scripts.Particle;
 using NaughtyAttributes;
+using Snowballs.Client.Controller.IdCard;
+using Snowballs.Client.Controller.Profile;
 
 public class RenewMyinfoPopup : Popup
 {
@@ -567,13 +569,13 @@ public class RenewMyinfoPopup : Popup
         CommonProcessController.PlayButtonSound();
         TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
-        ProfileAssist.Open();
+        ProfileController.Open();
     }
 
     public void IdCard()
     {
         CommonProcessController.PlayButtonSound();
-        IdCardAssist.Open();
+        IdCardController.Open();
     }
 
     public void OnNoticeButton()

@@ -1,12 +1,16 @@
-﻿using EnhancedUI.EnhancedScroller;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
-namespace Snowballs.Client.View
+using Snowballs.Client.Controller.IdCard;
+
+using EnhancedUI.EnhancedScroller;
+using UnityEngine;
+
+namespace Snowballs.Client.View.IdCard
 {
     public class IdCardCellView : EnhancedScrollerCellView
     {
-        public IdCardRowCellView[] rowCellViews;
-        public void SetData(List <IdCardAssist.Params> data, int di)
+        [SerializeField] private IdCardRowCellView[] rowCellViews;
+        public void SetData(List <IdCardController.Params> data, int di)
         {
             for (var i = 0; i < this.rowCellViews.Length; i++)
             {

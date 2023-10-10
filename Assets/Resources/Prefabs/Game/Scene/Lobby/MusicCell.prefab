@@ -1044,6 +1044,7 @@ GameObject:
   - component: {fileID: 4471250868371364900}
   - component: {fileID: -2473755162851974528}
   - component: {fileID: 2927619394913726430}
+  - component: {fileID: 6098666392496377503}
   m_Layer: 5
   m_Name: MusicCell
   m_TagString: Untagged
@@ -1210,6 +1211,21 @@ MonoBehaviour:
   selectSong: {fileID: 2531441619218056103}
   playListOff: {fileID: 4808206687239635288}
   playListOn: {fileID: 7887199919872689749}
+--- !u!114 &6098666392496377503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5383316120092928791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f986e6e3b2f9e34f9c4bdbfc0afc52a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mNameText: {fileID: 0}
+  mImageSelect: {fileID: 0}
+  mContentRootTrans: {fileID: 0}
 --- !u!1 &5892371450163928879
 GameObject:
   m_ObjectHideFlags: 0
