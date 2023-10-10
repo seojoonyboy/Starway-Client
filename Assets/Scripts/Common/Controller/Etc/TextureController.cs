@@ -611,12 +611,12 @@ public static class TextureController
 
         ThumbnailStorage thumbnailStorage = GameStorage.Instance.GetStorage<ThumbnailStorage>();
         var displayScoreModeCodes = thumbnailStorage.GetDisplayedScoreModeCodes();
-        
         foreach (int scoreModeCode in displayScoreModeCodes)
         {
+            int bundleCode = SBDataSheet.Instance.ScoreModeInfoSon[scoreModeCode].SeasonStage;
             var targetStages = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
-                .FindAll(x => x.Bundle == scoreModeCode);
+                .FindAll(x => x.Bundle == bundleCode);
             
             foreach (ScoreModeStageSon scoreModeStage in targetStages)
             {
