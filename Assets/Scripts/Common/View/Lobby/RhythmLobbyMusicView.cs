@@ -93,8 +93,7 @@ namespace Snowballs.Client.View.Lobby
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
                 itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });                
-            }
-            itemScript.Init();
+            }            
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
             itemScript2.SetAnimationType(mAnimaionType);
