@@ -1,7 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.View
+using Snowballs.Client.Controller.Profile;
+
+namespace Snowballs.Client.View.Profile
 {
     public class ProfileRowCellView : View
     {
@@ -11,14 +13,14 @@ namespace Snowballs.Client.View
 
         [SerializeField] private RawImage mainIconImage;
         [SerializeField] private Button button;
-        private ProfileAssist.Params _data;
+        private ProfileController.Params _data;
 
         private enum EVENT
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileAssist.instance.OpenProfileSelectPopup(this._data));
-        public void Refresh(ProfileAssist.Params data)
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => ProfileController.Instance().OpenProfileSelectPopup(this._data));
+        public void Refresh(ProfileController.Params data)
         {
             this._data = data;
 

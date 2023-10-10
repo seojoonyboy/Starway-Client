@@ -1,12 +1,15 @@
-﻿using EnhancedUI.EnhancedScroller;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
-namespace Snowballs.Client.View
+using Snowballs.Client.Controller.Profile;
+
+using EnhancedUI.EnhancedScroller;
+
+namespace Snowballs.Client.View.Profile
 {
     public class ProfileCellView : EnhancedScrollerCellView
     {
         public ProfileRowCellView[] rowCellViews;
-        public void SetData(List <ProfileAssist.Params> data, int di)
+        public void SetData(List <ProfileController.Params> data, int di)
         {
             for (var i = 0; i < this.rowCellViews.Length; i++)
             {

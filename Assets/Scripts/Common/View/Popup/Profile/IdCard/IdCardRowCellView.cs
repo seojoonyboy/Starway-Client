@@ -1,7 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Snowballs.Client.View
+using Snowballs.Client.Controller.IdCard;
+
+namespace Snowballs.Client.View.IdCard
 {
     public class IdCardRowCellView : View
     {
@@ -18,8 +20,8 @@ namespace Snowballs.Client.View
         {
             Click,
         }
-        private void Start() => this.BindEvent(EVENT.Click, (_, _) => IdCardAssist.instance.OpenIdCardSelectPopup(this.dataParams));
-        public void Refresh(IdCardAssist.Params data)
+        private void Start() => this.BindEvent(EVENT.Click, (_, _) => IdCardController.Instance().OpenIdCardSelectPopup(this.dataParams));
+        public void Refresh(IdCardController.Params data)
         {
             this.dataParams = data;
             
