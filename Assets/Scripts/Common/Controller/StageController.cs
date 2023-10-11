@@ -2638,8 +2638,10 @@ public class StageController : BaseController
             this.Snap();
 
             // 마지막턴이면 인풋락을 걸어준다.
-            if (1 == this.stage.remainTurn)
+            if (1 == this.stage.remainTurn && !cells[0].block.IsSkill && !cells[1].block.IsSkill )
+            {
                 this.lockInput = true;
+            }
 
             // 일단 교체한 후 특수블록을 터트려야 한다.
             this.stage.ChangeBlocks(cells[0], cells[1]);
@@ -2746,7 +2748,11 @@ public class StageController : BaseController
             this.stage.ChangeBlocks(cells[0], cells[1]);
 
             // 턴 감소
-            this.stage.TurnCountDown();
+            if ((cells[1].block != null) && (!cells[1].block.IsSkill))
+            {
+                this.stage.TurnCountDown();
+            }
+
             this.UpdateDashboard();
 
             this.isIdling = false;
