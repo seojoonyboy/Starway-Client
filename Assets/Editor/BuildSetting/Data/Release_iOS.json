@@ -12,6 +12,6 @@
   "keystorePass": null,
   "keyaliasName": null,
   "keyaliasPass": null,
-  "selectedDefineString": "APP_GUARD",
+  "selectedDefineString": "",
   "customBuildPiplineScriptPath": ""
 }

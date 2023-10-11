@@ -57,12 +57,7 @@ namespace com.snowballs.SWHJ.presenter
             this.SetState(STATE.ResizingCanvas);
             resolutionController.Open(() =>
             {
-                if (GameStorage.UID != 0)
-                {
-#if APP_GUARD
-                     AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
-#endif
-                }
+                if (GameStorage.UID != 0) { }
                 StartCoroutine(this.Initialize());
             });
         }

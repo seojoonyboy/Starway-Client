@@ -33,10 +33,6 @@ public static class PostBuildTrigger
 
         proj.AddFrameworkToProject(projectTarget, "Security.framework", false);
         proj.AddFrameworkToProject(projectTarget, "UserNotifications.framework", false);
-#if APP_GUARD
-        proj.AddBuildProperty(projectTarget, "OTHER_LDFLAGS", "-lstdc++");
-        proj.AddBuildProperty(projectTarget, "OTHER_LDFLAGS", "-lz");
-#endif
         proj.AddCapability(projectTarget, PBXCapabilityType.PushNotifications);
 
         proj.SetBuildProperty(projectTarget, "ENABLE_BITCODE", "NO");
@@ -68,46 +64,6 @@ public static class PostBuildTrigger
         }
 
         File.WriteAllText(plistPath, plist.WriteToString());
-
-#if APP_GUARD
-        PostBuildTrigger.AddAppGuardFile(target, path);
-#endif
-#endif
-
-
-
-    }
-
-    public static void AddAppGuardFile(BuildTarget target, string path)
-    {
-#if UNITY_IPHONE || UNITY_IOS
-        if (target == BuildTarget.iOS)
-        {
-           string projPath = PBXProject.GetPBXProjectPath(path);
-
-            PBXProject proj = new PBXProject();
-
-			proj.ReadFromString (File.ReadAllText (projPath));
-
-            string targetProject = proj.GetUnityMainTargetGuid ();
-
-			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard106000" , path + "/" + "appguard106000");
-			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard106000", "appguard106000", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
-
-            
-			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard" , path + "/" + "appguard");
-			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard", "appguard", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
-
-            
-			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard.crt" , path + "/" + "appguard.crt");
-			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard.crt", "appguard.crt", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
-
-            
-			FileUtil.CopyFileOrDirectory ("Assets/Plugins/iOS/AppGuard/appguard.mf" , path + "/" + "appguard.mf");
-			proj.AddFileToBuild (targetProject, proj.AddFile ("appguard.mf", "appguard.mf", UnityEditor.iOS.Xcode.PBXSourceTree.Source));
-
-			File.WriteAllText (projPath, proj.WriteToString ());
-        }
 #endif
     }
 
@@ -231,68 +187,6 @@ public static class PostBuildTrigger
 
     enum Position { Begin, End, Pause, Return };
     static string rn = "\n";
-
-    private static void InsertIntoControllerClass(string projectPath)
-    {
-        string filepath = projectPath + "/Classes/UnityAppController.mm";
-
-        string[] import = { "#import <AppGuardCore/AppGuard.h>" + rn + "#import <AppGuardCore/AppGuardDefine.h>" };
-        var methodSignatures = new string[]
-        {
-            "- (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:(NSDictionary*)launchOptions",
-        };
-        var valuesToAppend = new string[]
-        {
-            rn + "     APPGUARD_INIT(APPGUARDAPPCALLBACK);" + rn
-        };
-        var positionsInMethod = new Position[]
-        {
-            Position.Begin,
-        };
-
-        PostBuildTrigger.InsertCodeIntoClass(filepath, import, methodSignatures, valuesToAppend, positionsInMethod);
-    }
-
-    private static void InsertIntoControllerClass2(string projectPath)
-    {
-        string filepath = projectPath + "/Classes/UnityAppController.mm";
-
-        string[] import = { };
-        var methodSignatures = new string[]
-        {
-            "- (void)applicationDidEnterBackground:(UIApplication*)application",
-        };
-        var valuesToAppend = new string[]
-        {
-            rn + "     APPGUARD_DIDENTERBACKGROUND;" + rn
-        };
-        var positionsInMethod = new Position[]
-        {
-            Position.Begin,
-        };
-
-        PostBuildTrigger.InsertCodeIntoClass(filepath, import, methodSignatures, valuesToAppend, positionsInMethod);
-    }
-
-
-    private static void UserAddmethods(string projectPath)
-    {
-        string filepath = projectPath + "/Classes/UnityAppController.mm";
-
-        var beforeCode = new string[]
-        {
-            "- (void)applicationDidEnterBackground:(UIApplication*)application",
-        };
-        var afterCode = new string[]
-        {
-            "static void APPGUARDAPPCALLBACK(int type,  int code,  const char *desc) {" + rn + "if (type == APPGUARD_TYPE_KILL) {" + rn + "}" + rn +
-            "}" + rn +rn +
-
-             "- (void) applicationDidEnterBackground:(UIApplication*) application"
-         };
-
-        PostBuildTrigger.ReplaceCode(filepath, beforeCode, afterCode);
-    }
 
 
     private static void InsertCodeIntoClass(string filePath, string[] imports, string[] methodSignatures, string[] valuesToAppend, Position[] positionsInMethod)

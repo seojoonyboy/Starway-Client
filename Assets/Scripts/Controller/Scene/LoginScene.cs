@@ -112,9 +112,6 @@ public class LoginScene : Scene
                 if (response.data.uid != 0)
                 {
                     GameStorage.UID = (int)response.data.uid;
-#if APP_GUARD
-                AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
-#endif
                     IronSource.Agent.setUserId(GameStorage.UID.ToString());
                 }
 

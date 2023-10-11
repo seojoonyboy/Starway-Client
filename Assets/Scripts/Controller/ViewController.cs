@@ -1867,23 +1867,6 @@ public static class ViewController
     }
 
 
-    public static void OpenAppGuardKillPopup(Action<bool> callback = null)
-    {
-        ConfirmPopup.Params popup = new ConfirmPopup.Params();
-
-        popup.dummyHeaderText = LocaleController.GetBuiltInLocale(6);
-        popup.dummyContext = LocaleController.GetBuiltInLocale(14);
-        popup.dummyYesBtnContext = LocaleController.GetBuiltInLocale(7);
-        popup.isCloseBtnNeed = false;
-
-        Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
-        {
-            if (callback != null)
-                callback(result.isOnOk);
-        });
-    }
-
-
     public static void OpenFullImagePopup(WWWFile.DownloadPath path, Action<bool> callback = null)
     {
         FullImagePopup.Params popup = new FullImagePopup.Params();
