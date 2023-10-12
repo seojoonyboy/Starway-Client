@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Client.Scene;
 using Snowballs.Sheets.Data;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -17,6 +18,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
     private float _lastPadderSize;
 
     public BeforeStartScoreModePopup scoreModePopup;
+    public PuzzleLobbyScene scoreMode;
     
     public class Data
     {
@@ -125,7 +127,14 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
 
     private void OnClickStartBtn(Data data)
     {
-        this.scoreModePopup.OnStartButton(data);
+        if(scoreModePopup != null)
+        {
+            this.scoreModePopup.OnStartButton(data);
+        }        
+        if(scoreMode != null)
+        {
+            this.scoreMode.OnStartButton(data);
+        }        
     }
 
     private void TweenEnd(int dataIndex, int cellViewIndex)

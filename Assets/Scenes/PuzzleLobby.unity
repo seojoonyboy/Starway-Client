@@ -2311,12 +2311,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 526628363}
-  - {fileID: 1338764928}
-  - {fileID: 1629700527}
-  - {fileID: 507401882}
-  - {fileID: 987520929}
-  - {fileID: 754486144}
+  - {fileID: 1034766418}
   m_Father: {fileID: 1117661538}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2458,8 +2453,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BeforeStartScoreModePopup, Assembly-CSharp
+      - m_Target: {fileID: 500358144}
+        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
         m_MethodName: SeasonInfoLeft
         m_Mode: 1
         m_Arguments:
@@ -6221,8 +6216,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BeforeStartScoreModePopup, Assembly-CSharp
+      - m_Target: {fileID: 500358144}
+        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
         m_MethodName: OnClickShowReward
         m_Mode: 1
         m_Arguments:
@@ -7174,6 +7169,7 @@ MonoBehaviour:
   infiniteBoxKey: {fileID: 158976087}
   gameStart: {fileID: 348557575}
   box: {fileID: 773503238}
+  lobbyView: {fileID: 0}
   BeforeStart: {fileID: 1117661537}
   middle: {fileID: 1397909197}
   adConfirmButton: {fileID: 1250563574}
@@ -7200,6 +7196,8 @@ MonoBehaviour:
   - {fileID: 1547219683}
   - {fileID: 1249937569}
   - {fileID: 954186526}
+  seasonInfoScroller: {fileID: 1629700528}
+  stageViewScroller: {fileID: 874444645}
   seasonInfoScrollView: {fileID: 526628364}
   arrowObj: {fileID: 987520928}
   leftButton: {fileID: 177050268}
@@ -7207,6 +7205,11 @@ MonoBehaviour:
   stageObj: {fileID: 874444643}
   footerObj: {fileID: 754486143}
   finishText: {fileID: 89573518}
+  allClearRewardButton: {fileID: 1251751299}
+  allClearReceivedButton: {fileID: 2020658062}
+  rightTopHeaderText: {fileID: 358464051}
+  footerMissionText: {fileID: 1761805761}
+  footerMissionButtonText: {fileID: 32984253}
 --- !u!1 &507401881
 GameObject:
   m_ObjectHideFlags: 0
@@ -7243,7 +7246,7 @@ RectTransform:
   - {fileID: 1470019216}
   - {fileID: 828492622}
   - {fileID: 1008535455}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -7527,7 +7530,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1600686373}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -14495,7 +14498,7 @@ RectTransform:
   - {fileID: 1251751298}
   - {fileID: 2020658063}
   - {fileID: 420224590}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -15273,6 +15276,7 @@ MonoBehaviour:
   scroller: {fileID: 874444650}
   cellViewPrefab: {fileID: 4030908211943277916, guid: b51f1229de00b8746977f55e6feb50ae, type: 3}
   scoreModePopup: {fileID: 0}
+  scoreMode: {fileID: 500358144}
 --- !u!114 &874444646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21561,7 +21565,7 @@ RectTransform:
   m_Children:
   - {fileID: 177050269}
   - {fileID: 1829485905}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -21878,6 +21882,88 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1033094632}
+  m_CullTransparentMesh: 1
+--- !u!1 &1034766417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1034766418}
+  - component: {fileID: 1034766420}
+  - component: {fileID: 1034766419}
+  m_Layer: 5
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1034766418
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034766417}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 526628363}
+  - {fileID: 1338764928}
+  - {fileID: 1629700527}
+  - {fileID: 507401882}
+  - {fileID: 987520929}
+  - {fileID: 754486144}
+  m_Father: {fileID: 168772932}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1034766419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034766417}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1034766420
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034766417}
   m_CullTransparentMesh: 1
 --- !u!1 &1036811613
 GameObject:
@@ -22859,6 +22945,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1075493716}
+  - component: {fileID: 1075493717}
   m_Layer: 5
   m_Name: placeholder
   m_TagString: Untagged
@@ -22886,6 +22973,14 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 331}
   m_SizeDelta: {x: 555, y: 363}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &1075493717
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075493715}
+  m_CullTransparentMesh: 1
 --- !u!1 &1078545606
 GameObject:
   m_ObjectHideFlags: 0
@@ -24573,8 +24668,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BeforeStartScoreModePopup, Assembly-CSharp
+      - m_Target: {fileID: 500358144}
+        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
         m_MethodName: OnClickAllClearReward
         m_Mode: 1
         m_Arguments:
@@ -25172,7 +25267,7 @@ RectTransform:
   m_Children:
   - {fileID: 874444644}
   - {fileID: 89573517}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
@@ -28481,7 +28576,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 261774626}
-  m_Father: {fileID: 168772932}
+  m_Father: {fileID: 1034766418}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -29996,6 +30091,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1773194274}
+  - component: {fileID: 1773194275}
+  - component: {fileID: 1773194277}
+  - component: {fileID: 1773194276}
   m_Layer: 5
   m_Name: placeholder
   m_TagString: Untagged
@@ -30023,6 +30121,57 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1773194275
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773194273}
+  m_CullTransparentMesh: 1
+--- !u!114 &1773194276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773194273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShowMaskGraphic: 1
+--- !u!114 &1773194277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773194273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1774053575
 GameObject:
   m_ObjectHideFlags: 0
@@ -30559,8 +30708,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BeforeStartScoreModePopup, Assembly-CSharp
+      - m_Target: {fileID: 500358144}
+        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
         m_MethodName: SeasonInfoRight
         m_Mode: 1
         m_Arguments:

@@ -24,6 +24,8 @@ using Newtonsoft.Json.Linq;
 using Snowballs.Client.Controller;
 using TMPro;
 using UnityEngine.UI.Extensions;
+using EnhancedUI.EnhancedScroller;
+using DG.Tweening;
 
 namespace Snowballs.Client.Scene
 {
@@ -42,6 +44,8 @@ namespace Snowballs.Client.Scene
 
         [SerializeField] private GameObject box;
 
+        [SerializeField] private PuzzleLobbyView lobbyView;
+
         public GameObject keyEnd => this.box;
 
         public static PuzzleLobbyScene instance = null;
@@ -50,7 +54,8 @@ namespace Snowballs.Client.Scene
 
         private PlayerStorage.LoadNextPlayInfoResult _nextPlayInfo;
 
-        [Header("인게임 진입 전 팝업 창")] [SerializeField]
+        [Header("인게임 진입 전 팝업 창")]
+        [SerializeField]
         private GameObject BeforeStart;
 
         [SerializeField] private GameObject middle;
@@ -71,16 +76,25 @@ namespace Snowballs.Client.Scene
         [SerializeField] private RawImage[] missionIcons;
 
 
-        [Header("스코어모드")] [SerializeField] private SeasonInfoScrollView seasonInfoScrollView;
+        [Header("스코어모드")]
+        [SerializeField] private HorizontalScrollSnap seasonInfoScroller;
+        [SerializeField] private BeforeStartScroeModeStageScroller stageViewScroller;
+        [SerializeField] private SeasonInfoScrollView seasonInfoScrollView;
         [SerializeField] private GameObject arrowObj;
         [SerializeField] private GameObject leftButton;
         [SerializeField] private GameObject rightButton;
         [SerializeField] private GameObject stageObj;
         [SerializeField] private GameObject footerObj;
         [SerializeField] private TextMeshProUGUI finishText;
+        [SerializeField] private Button allClearRewardButton;
+        [SerializeField] private GameObject allClearReceivedButton;
+        [SerializeField] private TextMeshProUGUI rightTopHeaderText;
+        [SerializeField] private TextMeshProUGUI footerMissionText;
+        [SerializeField] private TextMeshProUGUI footerMissionButtonText;
 
         private int currentInfoDataIndex = 0;
         bool isFirstSeason = false;
+        bool isTween = false;
 
 
 
@@ -114,7 +128,7 @@ namespace Snowballs.Client.Scene
         void Start()
         {
             PuzzleLobbyView lobbyView = mainSceneView as PuzzleLobbyView;
-            
+
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
         }
@@ -138,8 +152,8 @@ namespace Snowballs.Client.Scene
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
+            //this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
+            this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.NormalMissionBtnClicked, this.OnNormalMissionBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.EventMissionBtnClicked, this.OnEventMissionBtnClicked);
         }
@@ -217,12 +231,17 @@ namespace Snowballs.Client.Scene
                     }
 
                     this.InitStartButton(lobbyView);
+                    //일반 모드
                     BeforeStartDate();
-                    if (lobbyView.isScoeMode)
-                    {
-                        Debug.Log("sssssssssss");
-                        SetSeasonData();
-                    }
+                    //일반 모드
+                    // 스코어 모드
+                    SetSeasonData();
+                    SetRewardButton(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
+                    InitLocales(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
+                    SetStageData(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
+                    PlayTutorialVideo();
+                    // 스코어 모드
+                    lobbyView.OnPuzzleMode(false);
 
                     break;
 
@@ -424,7 +443,7 @@ namespace Snowballs.Client.Scene
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
         }
 
-
+        //일반 모드//
         public void OnClickNormalConfirmBtn()
         {
             CommonProcessController.PlayButtonSound();
@@ -1721,6 +1740,7 @@ namespace Snowballs.Client.Scene
                 }
             });
         }
+        //일반 모드//
 
         private void CheckTutorial()
         {
@@ -1766,6 +1786,8 @@ namespace Snowballs.Client.Scene
             else this.StateChange(STATE.Done);
         }
 
+
+        //스코어 모드//
         private void SetSeasonData()
         {
 
@@ -2027,10 +2049,563 @@ namespace Snowballs.Client.Scene
 
                     Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
                     {
-                        //this.Show();
-                    });
+                    //this.Show();
+                });
                 }
             });
         }
+
+        public void SeasonInfoLeft()
+        {
+            if (this.isTween)
+                return;
+
+            if (seasonInfoScrollView.Scroller.IsTweening)
+                return;
+
+            if (currentInfoDataIndex == 0)
+            {
+                return;
+            }
+
+            currentInfoDataIndex = 0;
+            this.isTween = true;
+            seasonInfoScrollView.Scroller.JumpToDataIndex(0, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Up, jumpComplete: () =>
+            {
+                StartCoroutine(ScorllEnd());
+            });
+
+            this.CheckArrowButton(currentInfoDataIndex);
+            //this.RefreshSeasonInfo(currentInfoDataIndex);
+            CommonProcessController.PlayButtonSound();
+        }
+
+        IEnumerator ScorllEnd()
+        {
+            yield return new WaitForSeconds(0.1f);
+            this.isTween = false;
+        }
+
+        public void SeasonInfoRight()
+        {
+            if (this.isTween)
+                return;
+
+            if (seasonInfoScrollView.Scroller.IsTweening)
+                return;
+
+            if (currentInfoDataIndex == 1)
+            {
+                return;
+            }
+
+            currentInfoDataIndex = 1;
+            this.isTween = true;
+            seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false, EnhancedScroller.TweenType.easeInQuad, 0.2f, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Down, jumpComplete: () =>
+            {
+                StartCoroutine(ScorllEnd());
+            });
+
+            this.CheckArrowButton(currentInfoDataIndex);
+            //this.RefreshSeasonInfo(currentInfoDataIndex);
+            CommonProcessController.PlayButtonSound();
+        }
+
+        public void OnClickAllClearReward()
+        {
+            CommonProcessController.PlayButtonSound();
+            //Params param = this.paramBuffer as Params;
+
+            LoadingIndicator.Show();
+
+            var networkManager = GameScene.Instance.NetworkManager;
+            var param = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+            CodeDto dto = new CodeDto(param);
+
+            RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager.AllClearReward(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                //this.Hide();
+                ViewController.OpenRewardPopup(response.data, () =>
+                    {
+                    //this.Show();
+                    GameStorage.ItemStorage.GetReward(response.data);
+                    });
+
+                    GameStorage.ScoreModeStorage.AddAllClearReward(param);
+                    this.SetRewardButton(param);
+                }
+                else
+                {
+
+                }
+            });
+        }
+
+        public void SetRewardButton(int p)
+        {
+            var stageDataList = SBDataSheet.Instance.ScoreModeInfoSon[p].GetSeasonStage();
+
+            var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p);
+
+            bool isAllClearReward = true;
+
+            if (stageScoreData != null && stageScoreData.stages != null)
+            {
+                for (int i = 0; i < stageDataList.Count; i++)
+                {
+                    var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == i + 1);
+                    if (stage == null)
+                    {
+                        isAllClearReward = false;
+                        break;
+                    }
+                    else
+                    {
+                        if (stage.score <= 0)
+                        {
+                            isAllClearReward = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                isAllClearReward = false;
+            }
+
+            if (isAllClearReward)
+            {
+                if (GameStorage.ScoreModeStorage.CheckAllClearReward(p))
+                {
+                    this.allClearRewardButton.gameObject.SetActive(false);
+                    this.allClearReceivedButton.gameObject.SetActive(true);
+                }
+                else
+                {
+                    this.allClearRewardButton.gameObject.SetActive(true);
+                    this.allClearRewardButton.interactable = true;
+
+                    this.allClearReceivedButton.gameObject.SetActive(false);
+                }
+            }
+            else
+            {
+                this.allClearRewardButton.gameObject.SetActive(true);
+                this.allClearRewardButton.interactable = false;
+
+                this.allClearReceivedButton.gameObject.SetActive(false);
+            }
+        }
+
+        public void OnClickShowReward()
+        {
+            CommonProcessController.PlayButtonSound();
+            RewardShowPopup.Params popup = new RewardShowPopup.Params();
+
+            int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+            var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+            popup.itemParam = new List<RewardItemView.Param>();
+
+            bool isBoxItem = ((ItemDataItemType)data.GetItemProductionByAllClearReward().ItemType == ItemDataItemType.ItemBox || (ItemDataItemType)data.GetItemProductionByAllClearReward().ItemType == ItemDataItemType.ItemRandomBox);
+
+            if (isBoxItem)
+            {
+                var boxItems = data.GetItemProductionByAllClearReward().GetBoxBundle();
+
+                for (int i = 0; i < boxItems.Count; i++)
+                {
+                    var item = boxItems[i].GetItemProductionByItemProduction();
+
+                    RewardItemView.Param itemParam = new RewardItemView.Param();
+                    itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
+                    itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
+                    itemParam.count = string.Format("X{0}", boxItems[i].ItemQuantity);
+
+                    popup.itemParam.Add(itemParam);
+                }
+            }
+            else
+            {
+                RewardItemView.Param itemParam = new RewardItemView.Param();
+                itemParam.itemPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+                itemParam.itemName = LocaleController.GetLocale(data.GetItemProductionByAllClearReward().GetItemLocaleByNameLocale());
+                itemParam.count = string.Format("X{0}", data.Value);
+
+                popup.itemParam.Add(itemParam);
+            }
+
+            //popup.iconPath = TextureController.GetTexturePath(data.GetItemProductionByAllClearReward().GetItemResourceByIconImage());
+            //popup.count = data.Value.ConvertCommaString();
+
+            //GoodsView.Instance.Hide();
+            Popup.Load("RewardShowPopup", popup, (pop, result) =>
+            {
+            // GoodsView.Instance.Show();
+        });
+        }
+
+        private void InitLocales(int p)
+        {
+            this.rightTopHeaderText.text = LocaleController.GetSystemLocale(400);
+
+            int eventLocaleCode = GameStorage.ScoreModeStorage.GetScoreModeInfo(p).AllClearLocale;
+            this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
+            this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
+            this.finishText.text = LocaleController.GetSystemLocale(406);
+        }
+
+        public void PlayTutorialVideo()
+        {
+
+            if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(58) && SBDataSheet.Instance.TutorialResource.ContainsCode(58))
+            {
+                GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(58, () =>
+                {
+
+                });
+            }
+
+            //switch (CommonProcessController.GetNameString())
+            //{
+            //    case CommonProcessController.KWONEUNBIINFO:
+
+            //        break;
+
+            //    default:
+            //        break;
+            //}
+        }
+
+        private void SetStageData(int pB)
+        {
+            int seasonStageBundle = SBDataSheet.Instance.ScoreModeInfoSon[pB].SeasonStage;
+
+            var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
+                .ToList()
+                .FindAll(x => x.Bundle == seasonStageBundle)        //TODO pB.ScoreMode로 변경
+                .ToList();
+
+            List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
+
+            for (int i = 0; i < stageDataList.Count; i++)
+            {
+                string fileFullPath = AssetPathController.PATH_FOLDER_ASSETS + stageDataList[i].CollectionAddress;
+                SubTask(stageDataList[i], fileFullPath, i);
+            }
+
+            //this.stageViewScroller.scoreModePopup = this;
+            this.stageViewScroller.Refresh(data);
+
+            void SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
+            {
+                System.IO.FileInfo fi = null;
+
+                BeforeStartScroeModeStageScroller.Data newData = new BeforeStartScroeModeStageScroller.Data();
+                newData.headerAreaStageNameHeaderText = LocaleController
+                    .GetSystemLocale(411)
+                    .Replace("{0}", (dataIndex + 1).ToString());
+
+                var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(pB);
+
+                int rank1Score = 0;
+                int myScore = 0;
+                long playtime = 0;
+                bool isLock = false;
+
+                if (stageScoreData != null && stageScoreData.stages != null)
+                {
+                    var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex + 1);
+
+                    if (stage != null)
+                    {
+                        rank1Score = stage.top1Score;
+                        myScore = stage.score;
+                        playtime = stage.playtime;
+                    }
+                    else
+                    {
+
+                    }
+                }
+
+                if (dataIndex == 0)
+                {
+                    isLock = false;
+                }
+                else
+                {
+                    if (stageScoreData != null && stageScoreData.stages != null)
+                    {
+                        var stage = stageScoreData.stages.FirstOrDefault(x => x.stage == dataIndex);
+
+                        if (stage != null)
+                        {
+                            if (stage.score <= 0)
+                            {
+                                isLock = true;
+                            }
+                            else
+                            {
+                                isLock = false;
+                            }
+                        }
+                        else
+                        {
+                            isLock = true;
+                        }
+                    }
+                }
+
+                newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
+                newData.rank1ScoreText = rank1Score.ConvertCommaString();
+
+                newData.myScoreHeaderText = LocaleController.GetSystemLocale(414);
+                newData.myScoreText = myScore.ConvertCommaString();
+
+                newData.startButtonText = LocaleController.GetSystemLocale(415);
+
+                newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
+
+                newData.tweenType = Ease.OutQuint;
+                newData.collapsedSize = 140;
+                newData.expandedSize = 500;
+
+                newData.isExpanded = false;
+
+                newData.stageData = stageData;
+
+                newData.isNotStart = (GetSeasonInfoViewState() == SeasonInfoCellView.ViewState.Adjust);
+                newData.isLock = isLock;
+
+                try
+                {
+                    newData.stageJsonText = System.IO.File.ReadAllText(stageFullPath);
+
+                    fi = new System.IO.FileInfo(stageFullPath);
+                    var fileName = System.IO.Path.GetFileName(fi.FullName);
+
+                    string imageFullPath = AssetPathController.PATH_FOLDER_ASSET_THUMBNAILE_IMAGES + System.IO.Path.GetFileNameWithoutExtension(fileName) + ".jpg";
+                    if (System.IO.File.Exists(imageFullPath))
+                    {
+                        WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                            WWWFile.TYPE.Bytes,
+                            String.Empty,
+                            imageFullPath
+                        );
+
+                        TextureController.GetTexture(downloadPath, false, (boolRes, texture) =>
+                        {
+                            newData.thumbnailTexture = texture;
+                        });
+                    }
+                    else
+                    {
+
+                    }
+                }
+                catch (System.IO.FileNotFoundException e)
+                {
+                    SBDebug.LogWarning(e.Message);
+                }
+
+                data.Add(newData);
+            }
+
+        }
+
+        SeasonInfoCellView.ViewState GetSeasonInfoViewState()
+        {
+            SeasonInfoCellView.ViewState state = SeasonInfoCellView.ViewState.Playing;
+
+            int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+            var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+            if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+            {
+                state = SeasonInfoCellView.ViewState.Playing;
+            }
+            else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+            {
+                state = SeasonInfoCellView.ViewState.Adjust;
+            }
+            else
+            {
+                state = SeasonInfoCellView.ViewState.Finish;
+            }
+
+            return state;
+        }
+
+        public void OnStartButton(BeforeStartScroeModeStageScroller.Data data)
+        {
+            BeforeStartScoreModeDetailPopup.Params popupParam = new BeforeStartScoreModeDetailPopup.Params();
+            popupParam.scoreModeCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+            popupParam.scoreModeStageSon = data.stageData;
+            popupParam.thumbnailTexure = data.thumbnailTexture;
+            popupParam.stageJsonData = data.stageJsonText;
+            popupParam.myHighestScoreStrValue = data.myScoreText;
+            popupParam.rank1HighestScoreStrValue = data.rank1ScoreText;
+
+            //popupParam.parentPopup = this;
+
+            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    popup.OnTriggerOk();
+                    InGameController.prevRecordedScoreStrValue = data.myScoreText;
+                    lobbyView.OnScoreModeStartBtn();
+                }
+            });
+        }
+
+        private void OnScoreModeStartBtnClicked(int arg, object selfObj)
+        {
+            if (GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count < 1)
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌 플레이 가능 시간이 지났습니다.", (isOk) =>
+                {
+                //진행중인 스코어모드 다시 계산하고 View Refresh.
+                GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+            }
+
+            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+            if (SBTime.Instance.ServerTime >= data.DT_StartAt && SBTime.Instance.ServerTime <= data.DT_EndAt)
+            {
+
+            }
+            else
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌 플레이 가능 시간이 지났습니다.", (isOk) =>
+                {
+                //진행중인 스코어모드 다시 계산하고 View Refresh.
+                GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }
+
+            GameScene.Instance.GoodsView.gameObject.SetActive(false);
+
+            //인게임 진입시작...
+            GameScene.Instance.MaskController.OnFadeIn(false, () =>
+            {
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                int loadingImageIndex = UnityEngine.Random.Range(17, 20);
+                var imagePath = TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                pathList.Add(imagePath);
+
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                //로비로 이동
+                IngameDesPopup.Params p = new IngameDesPopup.Params();
+                    p.interval = 2f;
+                    p.stageLevel = this._nextPlayInfo.stageLevel;
+                    p.imagePath = imagePath;
+
+                    SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                    {
+                        GameScene.Instance.MaskController.OffMask();
+                        Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                        {
+                            GameScene.Instance.UnLockBackButton();
+
+                            GameScene.Instance.sceneCam.enabled = false;
+                            InGameController.IsInGameCameraOn = true;
+
+                            GoodsView.Instance.canChangeView = true;
+                        });
+                    });
+                });
+            });
+        }
+
+        public void CheckScoreModeButtonState()
+        {
+
+            var lobbyView = this.mainSceneView as PuzzleLobbyView;
+
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
+            {
+                int state = SBDataSheet.Instance.GameConfig[18].integerValue;
+                //신규 모드 활성화 / 비활성화
+                //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
+
+                // 안전하게 적용하려고 따로 코드적용. 나중에 정리필요.
+                switch (state)
+                {
+                    case 1:
+
+                        bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+
+                        if (isSeasonExist)
+                        {
+                            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                            //lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                        }
+
+                        //if (lobbyView != null)
+                        //lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+
+                        break;
+
+                    case 2:
+
+                        bool isExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+
+                        if (isExist)
+                        {
+                            var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                            //lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                        }
+
+                        //if (lobbyView != null)
+                        //{
+                        //lobbyView.ScoreModeButtonObj.SetActive(isExist);
+                        //lobbyView.ScoreModeButtonObj.GetComponent<Button>().interactable = false;
+                        //}
+
+                        break;
+
+
+                    case 3:
+
+                        //if (lobbyView != null)
+                        //lobbyView.ScoreModeButtonObj.SetActive(false);
+
+                        break;
+                }
+
+            }
+            else
+            {
+                bool isSeasonExist = GameStorage.ScoreModeStorage.CanActivateScoreModeButton();
+
+                if (isSeasonExist)
+                {
+                    var data = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+                    //lobbyView.SetScoreModeButton(TextureController.GetTexturePath(data.GetEventResourceByButtonImage()));
+                }
+
+                //if (lobbyView != null)
+                //lobbyView.ScoreModeButtonObj.SetActive(isSeasonExist);
+
+            }
+
+        }
+        //스코어 모드//
     }
 }
