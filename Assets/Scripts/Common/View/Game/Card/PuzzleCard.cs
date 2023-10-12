@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using Snowballs.Client.View;
 
 using NaughtyAttributes;
+using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Unity.VisualScripting;
@@ -102,8 +103,14 @@ namespace Snowballs.Client.Controller
             {
                 this.skillIconImage.gameObject.SetActive(false);
             }
-
-            this.AddCardListeners();
+            
+            if (SceneController.SceneInstance == PuzzleLobbyScene.instance)
+            {
+                this.ButtonComp.onClick.AddListener(() =>
+                {
+                    ClickBeforeGameCardEvent();
+                });
+            }
         }
         
         public void OnRefresh(IngameParams p)
@@ -119,6 +126,8 @@ namespace Snowballs.Client.Controller
             {
                 ClickButtonEvent(InGameController.isScoreModeSelected);
             });
+            
+            this.AddCardListeners();
         }
 
         private void SetSkillIcon(CardSkillSetSon cardSkillSetSon)
@@ -162,6 +171,15 @@ namespace Snowballs.Client.Controller
                 this.onClick?.Invoke(gameObject, this._params);
             }
             if (scoreModeSelected) this.IsUsed = true;
+        }
+
+        private void ClickBeforeGameCardEvent()
+        {
+            MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
+            
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
+            {
+            }));
         }
     }
 

@@ -25,7 +25,15 @@ namespace Snowballs.Client.Scene
     {
         [SerializeField] private ResolutionControllerBase resolutionController;
         MyCardView myCardView;
+        
+        public enum ViewState
+        {
+            ClickCard,
+            ClickMenu,
+        }
 
+        public static MyCardScene.ViewState myCardForcedState = ViewState.ClickMenu;
+        
         STATE previousState;
         public enum STATE
         {
@@ -66,13 +74,17 @@ namespace Snowballs.Client.Scene
 
         private void Awake()
         {
-            //MoveEffect.SceneChangeEffect(LoadingIndicator.instance.survivalTime);
-
             this.myCardView = (MyCardView)this.mainSceneView;
 
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
+
+            // OnDeck에서 조절해주는 부분이 있기때문에
+            if (myCardForcedState == ViewState.ClickCard)
+            {
+                OnDeck(null);
+            }
 
             Application.targetFrameRate = 60;
         }
@@ -1288,15 +1300,28 @@ namespace Snowballs.Client.Scene
 
         public void OnDeckBack(GameObject go)
         {
-            this.myCardView.MyCardMainView.gameObject.SetActive(true);
-            this.myCardView.MyCardSelectView.gameObject.SetActive(false);
-            this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
-            this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+            if (myCardForcedState == ViewState.ClickCard)
+            {
+                OpenPuzzleLobby();
+            }
+            else
+            {
+                this.myCardView.MyCardMainView.gameObject.SetActive(true);
+                this.myCardView.MyCardSelectView.gameObject.SetActive(false);
+                this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
+                this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+            
+                this.StateChange(STATE.Main);
+            }
+        }
 
-
-
-            this.StateChange(STATE.Main);
-
+        public void OpenPuzzleLobby()
+        {
+            SceneController.OpenScene(SceneController.Scene.PuzzleLobby,(() =>
+            {
+                // 초기 상태로 원복
+                MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;
+            }));
         }
         public void OnDeckLobby(GameObject go)
         {

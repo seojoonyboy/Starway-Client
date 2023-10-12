@@ -98,6 +98,14 @@ namespace Snowballs.Client.View
 
                 case SceneController.Scene.PuzzleLobby:
                     this.gameObject.SetActive(true);
+                    
+                    // 퍼즐씬으로 돌아올 때 원복
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
+                    
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                     this.selectLobby.color = Color.white;
                     this.puzzleLobby.color = Color.cyan;
