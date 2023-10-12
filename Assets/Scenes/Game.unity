@@ -1423,11 +1423,11 @@ RectTransform:
   m_Father: {fileID: 1894466597}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -198, y: 319.00168}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -195, y: 350}
   m_SizeDelta: {x: 200, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &176000168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4189,13 +4189,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Gold: {fileID: 2800000, guid: 8850f34c93446734f8b2f4a843e31e3c, type: 3}
   FreeDiamond: {fileID: 2800000, guid: 79ea6dbde3a8a3d46a73eefedef135c2, type: 3}
-  Mileage: {fileID: 2800000, guid: d7baee5396da3ae4cb31fea7a112cd81, type: 3}
+  Mileage: {fileID: 2800000, guid: 4147d90abacdb994689bc04b89d82cd2, type: 3}
   Heart: {fileID: 2800000, guid: 65082c3cb38e1dd45b18159c751f5e5a, type: 3}
   BrokenHeart: {fileID: 2800000, guid: e07576ab5a3b7db4dab99c074f339a0f, type: 3}
   UnlimitedHeart: {fileID: 2800000, guid: 8d92ccba1a4a57f4580f1c0e1d32c1d6, type: 3}
-  NormalTicket: {fileID: 2800000, guid: 09830e928b43bbc438f892ef6e65e3ed, type: 3}
-  EventTicket: {fileID: 2800000, guid: a61e2e16a83a7324f96213b3500a668f, type: 3}
-  DecoTicket: {fileID: 2800000, guid: cf29bb8c1ca68e8499691e13358ace3a, type: 3}
+  NormalTicket: {fileID: 2800000, guid: 9937af352cc651d42bc1007d4a227201, type: 3}
+  EventTicket: {fileID: 2800000, guid: a38299a188860da4ea89faad25db14bd, type: 3}
+  DecoTicket: {fileID: 2800000, guid: 72a57b5ccebbdcc4fa687eadabfe1339, type: 3}
   Bomb: {fileID: 2800000, guid: 73b3f9010083b4672a418c937b0c9f97, type: 3}
   MirrorBall: {fileID: 2800000, guid: 115a85976b5ad4c3ebb81c1e4092ed82, type: 3}
   Cross: {fileID: 2800000, guid: 789956b7f7ec645ed972da0efa3b113a, type: 3}
@@ -4954,11 +4954,11 @@ RectTransform:
   m_Father: {fileID: 1894466597}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 198, y: 319.00168}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 195, y: 350}
   m_SizeDelta: {x: 200, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &759978532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7255,11 +7255,11 @@ RectTransform:
   m_Father: {fileID: 1894466597}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 426.00168}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 450}
   m_SizeDelta: {x: 200, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1051302450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14240,8 +14240,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 176000167}
   - {fileID: 1051302449}
+  - {fileID: 176000167}
   - {fileID: 759978531}
   m_Father: {fileID: 926901965}
   m_RootOrder: -1
