@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Scene;
+using Snowballs.Client.View;
 using Snowballs.Sheets.Data;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -17,11 +18,12 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
     private bool _lastPadderActive;
     private float _lastPadderSize;
 
-    public BeforeStartScoreModePopup scoreModePopup;
-    public PuzzleLobbyScene scoreMode;
+    public PuzzleLobbyView puzzleLobbyView;
     
     public class Data
     {
+        public PuzzleLobbyView puzzleLobbyView;
+        
         public DG.Tweening.Ease tweenType;
         
         public bool isExpanded;
@@ -79,8 +81,10 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         }
     }
 
-    public void Refresh(List<Data> data)
+    public void Refresh(List<Data> data, PuzzleLobbyView puzzleLobbyView)
     {
+        this.puzzleLobbyView = puzzleLobbyView;
+        
         this._data = data;
         this.scroller.Delegate = this;
 
@@ -127,14 +131,8 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
 
     private void OnClickStartBtn(Data data)
     {
-        if(scoreModePopup != null)
-        {
-            this.scoreModePopup.OnStartButton(data);
-        }        
-        if(scoreMode != null)
-        {
-            this.scoreMode.OnStartButton(data);
-        }        
+        if(this.puzzleLobbyView == null) return;
+        this.puzzleLobbyView.OnScoreModeStartBtn();
     }
 
     private void TweenEnd(int dataIndex, int cellViewIndex)

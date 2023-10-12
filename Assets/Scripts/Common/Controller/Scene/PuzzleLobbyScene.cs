@@ -2300,7 +2300,8 @@ namespace Snowballs.Client.Scene
             }
 
             //this.stageViewScroller.scoreModePopup = this;
-            this.stageViewScroller.Refresh(data);
+            PuzzleLobbyView puzzleLobbyView = this.mainSceneView as  PuzzleLobbyView;
+            this.stageViewScroller.Refresh(data, puzzleLobbyView);
 
             void SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
             {
@@ -2361,7 +2362,6 @@ namespace Snowballs.Client.Scene
                         }
                     }
                 }
-
                 newData.rank1ScoreHeaderText = LocaleController.GetSystemLocale(413);
                 newData.rank1ScoreText = rank1Score.ConvertCommaString();
 

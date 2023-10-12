@@ -605,7 +605,6 @@ namespace Snowballs.Client.Scene
                 }
             }
             
-            BeforeStartScoreModePopup.Params p = new BeforeStartScoreModePopup.Params();
             if (GameStorage.ScoreModeStorage.NotExpiredSeasons == null || GameStorage.ScoreModeStorage.NotExpiredSeasons.Count == 0)
             {
                 ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
@@ -628,50 +627,7 @@ namespace Snowballs.Client.Scene
 
                 CommonProcessController.SeasonRank(data.Code, (success) =>
                 {
-                    if (success)
-                    {
-                        p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-                        p.lobbyView = this.mainSceneView as LobbyView;
-
-                        if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
-                        {
-                            LoadingIndicator.Hide();
-
-                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                            
-                            Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
-                            {
-                                GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                            });
-                        }
-                        else
-                        {
-                            CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
-                            {
-                                LoadingIndicator.Hide();
-
-                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
-                                
-                                if (success)
-                                {
-                                    Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModePopup", p, (popup, result) =>
-                                    {
-                                        GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                                    });
-                                }
-                                else
-                                {
-                           
-                                    SBDebug.Log("실패.");
-                                }
-                            });
-                        }
-                    }
-                    else
-                    {
-                        LoadingIndicator.Hide();
-                        SBDebug.Log("실패.");
-                    }
+                    
                 });
             }
             else

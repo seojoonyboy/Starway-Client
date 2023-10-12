@@ -34,7 +34,6 @@ public class SeasonInfoView : MonoBehaviour
     
     public Func<DateTime> timeFunc;
 
-    private BeforeStartScoreModePopup parentPopup;
     private Action<int> onClickRewardButtonCallback;
     private ScoreModeInfoSon data;
     private State state;
@@ -47,7 +46,6 @@ public class SeasonInfoView : MonoBehaviour
         public int itemIndex = 0;
 
         public ScoreModeInfoSon data;
-        public BeforeStartScoreModePopup parentPopup;
         
         public string headerText;
         public string seasonTerm;
@@ -74,7 +72,6 @@ public class SeasonInfoView : MonoBehaviour
     public void Refresh(Param p)
     {
         this.data = p.data;
-        this.parentPopup = p.parentPopup;
         this.state = p.state;
         this.onClickRewardButtonCallback = p.onClickRewardButtonCallback;
         
@@ -221,7 +218,6 @@ public class SeasonInfoView : MonoBehaviour
     {
         SBDebug.Log("On End time in SeasonInfoView");
         GameStorage.ScoreModeStorage.UpdateDisplayList();
-        if(this.parentPopup != null) this.parentPopup.RefreshSeasonInfoView();
     }
 
     private void SetLocales(Param p)
@@ -263,7 +259,6 @@ public class SeasonInfoView : MonoBehaviour
         SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
         p.scoreModeInfoCode = scoreModeInfo.Code;
         p.data = scoreModeInfo;
-        p.parentPopup = this.parentPopup;
         p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
         p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
         
