@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +23,7 @@ using Snowballs.Util;
 using Newtonsoft.Json.Linq;
 using Snowballs.Client.Controller;
 using TMPro;
+using UnityEngine.UI.Extensions;
 
 public class PuzzleLobbyScene : Scene
 {
@@ -47,7 +48,7 @@ public class PuzzleLobbyScene : Scene
 
     private PlayerStorage.LoadNextPlayInfoResult _nextPlayInfo;
 
-    [Header("���� ���� ������")]
+    [Header("인게임 진입 전 팝업 창")]
     [SerializeField] private GameObject BeforeStart;
     [SerializeField] private GameObject middle;
     [SerializeField] private GameObject adConfirmButton;
@@ -64,20 +65,35 @@ public class PuzzleLobbyScene : Scene
     [SerializeField] private Image hardHeaderIcon;
     [SerializeField] private PuzzleCard[] cardSmallWithSkillViews;
     [SerializeField] private BoosterItemView[] boosterItemViews;
-    [SerializeField] private RawImage[] missionIcons;    
+    [SerializeField] private RawImage[] missionIcons;
+
+
+    [Header("스코어모드")]
+    [SerializeField] private SeasonInfoScrollView seasonInfoScrollView;
+    [SerializeField] private GameObject arrowObj;
+    [SerializeField] private GameObject leftButton;
+    [SerializeField] private GameObject rightButton;
+    [SerializeField] private GameObject stageObj;
+    [SerializeField] private GameObject footerObj;
+    [SerializeField] private TextMeshProUGUI finishText;
+
+    private int currentInfoDataIndex = 0;
+    bool isFirstSeason = false;
+
+
 
     public enum STATE
     {
         None = 0,
-        ResizingCanvas = 1,             //runtime ĵ���� �ػ� ����
-        ResizingCanvasFinished = 2,     //�ػ� ���� �Ϸ�
-        UpdatePlayerInfo = 3,           //�÷��̾� ���� ������Ʈ        
+        ResizingCanvas = 1,             //runtime 캔버스 해상도 대응
+        ResizingCanvasFinished = 2,     //해상도 대응 완료
+        UpdatePlayerInfo = 3,           //플레이어 정보 업데이트
         CheckStageModeChangeEvent = 4,
-        DateCheck = 5,                  //��¥�� �ٲ������ Ȯ��
+        DateCheck = 5,                  //날짜가 바뀌었는지 확인
         UpdateStageButton = 6,
-        AckCheck = 7,                   //��ȹ�� ���� ó��
-        CheckTutorialVideo = 8,         //Ʃ�丮�� ���� üũ
-        Done = 9,                      //��� ó�� �Ϸ�
+        AckCheck = 7,                   //미획득 보상 처리
+        CheckTutorialVideo = 8,         //튜토리얼 영상 체크
+        Done = 9,                      //모든 처리 완료
     }
 
     void Awake()
@@ -206,7 +222,10 @@ public class PuzzleLobbyScene : Scene
                 }
 
                 this.InitStartButton(lobbyView);
-                BeforeStartDate();                
+                BeforeStartDate();
+                SetSeasonData();
+                lobbyView.OnPuzzleMode(false);
+
                 break;
 
             case STATE.ResizingCanvasFinished:
@@ -928,7 +947,7 @@ public class PuzzleLobbyScene : Scene
         }
         else if (this._nextPlayInfo.stageMode == StageMode.INFINITE)
         {
-            //���Ѹ��� ���� ��� �� ������ �������� �ϳ��� �÷����Ѵ�.
+            //무한모드는 도전 모드 중 무작위 스테이지 하나를 플레이한다.
             string stageFileLocaleAddress = SBDataSheet.Instance
                 .ChallengeStage[this._nextPlayInfo.stageLevel]
                 .CollectionAddress;
@@ -1028,21 +1047,21 @@ public class PuzzleLobbyScene : Scene
             case StageMode.NORMAL:
                 if (stageDifficult.Equals(2))
                 {                    
-                    this.headerIcon.gameObject.SetActive(false);
-                    this.hardHeaderIcon.gameObject.SetActive(true);                                        
+                    //this.headerIcon.gameObject.SetActive(false);
+                    //this.hardHeaderIcon.gameObject.SetActive(true);                                        
                     this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
 
                     this.hardHeaderText.text = !string.IsNullOrEmpty(localeHeaderText)
                         ? (headerArgs != null && headerArgs.Length > 0) ? string.Format(localeHeaderText, headerArgs) : localeHeaderText
                         : dummyHeaderText;
-                    this.hardHeaderText.gameObject.SetActive(true);
+                    //this.hardHeaderText.gameObject.SetActive(true);
                     this.headerText.gameObject.SetActive(false);
                 }
                 else
                 {
-                    this.headerIcon.gameObject.SetActive(true);
-                    this.hardHeaderIcon.gameObject.SetActive(false);
-                    this.hardHeaderText.gameObject.SetActive(false);
+                    //this.headerIcon.gameObject.SetActive(true);
+                    //this.hardHeaderIcon.gameObject.SetActive(false);
+                    //this.hardHeaderText.gameObject.SetActive(false);
                     this.headerText.text = !string.IsNullOrEmpty(localeHeaderText)
                         ? (headerArgs != null && headerArgs.Length > 0) ? string.Format(localeHeaderText, headerArgs) : localeHeaderText
                         : dummyHeaderText;
@@ -1052,26 +1071,26 @@ public class PuzzleLobbyScene : Scene
                 var infiniteLocaleCode = 12002;
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
                 this.headerText.text = LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
-                this.headerIcon.gameObject.SetActive(false);
-                this.hardHeaderIcon.gameObject.SetActive(true);
+                //this.headerIcon.gameObject.SetActive(false);
+                //this.hardHeaderIcon.gameObject.SetActive(true);
                 this.hardHeaderText.text = String.Empty;                
                 this.headerText.gameObject.SetActive(false);
                 break;
             case StageMode.HARD:                
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
-                this.headerIcon.gameObject.SetActive(false);
-                this.hardHeaderIcon.gameObject.SetActive(true);
+                //this.headerIcon.gameObject.SetActive(false);
+                //this.hardHeaderIcon.gameObject.SetActive(true);
                 this.hardHeaderText.text = this.headerText.text;
-                this.hardHeaderText.gameObject.SetActive(true);
+                //this.hardHeaderText.gameObject.SetActive(true);
                 this.headerText.gameObject.SetActive(false);
                 break;
             case StageMode.CHALLENGE:
                 var starwayLocaleCode = 12044;
                 this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
-                this.headerIcon.gameObject.SetActive(false);
-                this.hardHeaderIcon.gameObject.SetActive(true);
-                this.hardHeaderText.gameObject.SetActive(true);
-                this.hardHeaderText.text = this.headerText.text;
+                //this.headerIcon.gameObject.SetActive(false);
+                //this.hardHeaderIcon.gameObject.SetActive(true);
+                //this.hardHeaderText.gameObject.SetActive(true);
+                //this.hardHeaderText.text = this.headerText.text;
                 this.headerText.gameObject.SetActive(false);
                 break;
         }
@@ -1204,7 +1223,7 @@ public class PuzzleLobbyScene : Scene
                         }
                         else
                         {
-                            Debug.Log("Image�� ã�� �� ����. path : " + fileAddress);
+                            Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                         }
                         cardView.OnRefresh(cardParam);
                     });
@@ -1225,14 +1244,14 @@ public class PuzzleLobbyScene : Scene
         PlayerStorage.LoadNextPlayInfoResult nextPlayInfo = null;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-        //playerDto.stages = �������� ���� ���� ��Ȳ
-        //[Ÿ��Ʋ -> �κ�]�� ������ ��Ȳ�̶�� ���� ���� ��Ȳ���� �����Ѵ�!
-        //[�ΰ��� -> �κ�]�� ������ ��Ȳ�̶�� ���� ���������� ã�´�!
+        //playerDto.stages = 스테이지 현재 진행 상황
+        //[타이틀 -> 로비]로 진입한 상황이라면 현재 진행 상황으로 세팅한다!
+        //[인게임 -> 로비]로 진입한 상황이라면 다음 스테이지를 찾는다!
         if (SceneController.previousSceneId == SceneController.Scene.InGame)
         {
-            //[�ΰ��� -> �κ�]�� ���ƿ� ��Ȳ
-            //Ŭ��� �ϰ� ���ƿ� ��� ���� ���������� ã�� �����Ѵ�.
-            //Ŭ��� �ƴ� ��� ���� ���������� ã�� �����Ѵ�.
+            //[인게임 -> 로비]로 돌아온 상황
+            //클리어를 하고 돌아온 경우 다음 스테이지를 찾아 세팅한다.
+            //클리어가 아닌 경우 현재 스테이지를 찾아 세팅한다.
             if (playerStorage.prevIngameResult != null)
             {
                 if (playerStorage.newStageInfo != null)
@@ -1252,7 +1271,7 @@ public class PuzzleLobbyScene : Scene
                     );
                 }
             }
-            //�κ�� �߰��� �������� ���
+            //로비로 중간에 빠져나간 경우
             else
             {
                 nextPlayInfo = playerStorage.LoadNextPlayInfo();
@@ -1260,7 +1279,7 @@ public class PuzzleLobbyScene : Scene
         }
         else
         {
-            //[Ÿ��Ʋ -> �κ�]�� ������ ��Ȳ
+            //[타이틀 -> 로비]로 진입한 상황
             nextPlayInfo = playerStorage.LoadNextPlayInfo();
         }
 
@@ -1312,7 +1331,7 @@ public class PuzzleLobbyScene : Scene
             yield return RequestUnreceivedADRewards();
             yield return RequestUnreceivedCardGachaRewards();
 
-            // ��밡�� �� �κ������� QA�� �ʿ��� �κ��̶� �ϴ� �ּ�.
+            // 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
             /*
             yield return RequestUnreceivedEtcRewards();
             */
@@ -1400,7 +1419,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] �����⼮ �̼��� ���� ���� �Ϸ�</color>");
+                                SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
                             }
                             else
                             {
@@ -1449,7 +1468,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] �н� �̼��� ���� ���� �Ϸ�</color>");
+                                SBDebug.Log("<color=red>[INVOKE] 일일출석 미수령 보상 수령 완료</color>");
                             }
                             else
                             {
@@ -1498,7 +1517,7 @@ public class PuzzleLobbyScene : Scene
                                 GameStorage.ItemStorage.GetReward(responseDto.data);
                                 isFinished = true;
 
-                                SBDebug.Log("<color=red>[INVOKE] �ΰ��� �̼��� ���� ���� �Ϸ�</color>");
+                                SBDebug.Log("<color=red>[INVOKE] 패스 미수령 보상 수령 완료</color>");
                             }
                             else
                             {
@@ -1545,7 +1564,7 @@ public class PuzzleLobbyScene : Scene
                                 var targetItem = GameScene.unreceivedCardGachaReward.Find(x => x.value == invokeDto.value);
                                 if (targetItem != null) GameScene.unreceivedCardGachaReward.Remove(targetItem);
 
-                                SBDebug.Log("<color=red>[INVOKE] �ΰ��� �̼��� ���� ���� �Ϸ�</color>");
+                                SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
 
                                 isFinished = true;
                             }
@@ -1594,7 +1613,7 @@ public class PuzzleLobbyScene : Scene
                                 var targetItem = GameScene.unreceivedEtcReward.Find(x => x.resource == invokeDto.resource && x.value == invokeDto.value);
                                 if (targetItem != null) GameScene.unreceivedEtcReward.Remove(targetItem);
 
-                                SBDebug.Log("<color=red>[INVOKE] �ΰ��� �̼��� ���� ���� �Ϸ�</color>");
+                                SBDebug.Log("<color=red>[INVOKE] 인게임 미수령 보상 수령 완료</color>");
 
                                 isFinished = true;
                             }
@@ -1651,8 +1670,8 @@ public class PuzzleLobbyScene : Scene
             else
             {
                 LoadingIndicator.Hide();
-                // ���� ó�� �ʿ�.
-                // �˾��� ������
+                // 예외 처리 필요.
+                // 팝업을 띄우던가
             }
         });
     }
@@ -1670,7 +1689,7 @@ public class PuzzleLobbyScene : Scene
 
         if (targetStageInfo != null)
         {
-            //SB_TUTORIAL ������ 1�̰� Code 50�� Ʃ�丮�� ������ �Ⱥ� ���� -> Ʃ�丮�� ���
+            //SB_TUTORIAL 레벨이 1이고 Code 50의 튜토리얼 영상을 안본 상태 -> 튜토리얼 재생
             if (targetStageInfo.level == 1)
             {
                 if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(50))
@@ -1683,7 +1702,7 @@ public class PuzzleLobbyScene : Scene
                 }
                 else this.StateChange(STATE.Done);
             }
-            //SB_TUTORIAL ������ 2�̰� Code 51 Ʃ�丮�� ������ �Ⱥ� ���� -> Ʃ�丮�� ���
+            //SB_TUTORIAL 레벨이 2이고 Code 51 튜토리얼 영상을 안본 상태 -> 튜토리얼 재생
             else if (targetStageInfo.level == 2)
             {
                 if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(51))
@@ -1699,5 +1718,267 @@ public class PuzzleLobbyScene : Scene
             else this.StateChange(STATE.Done);
         }
         else this.StateChange(STATE.Done);
+    }
+
+    private void SetSeasonData()
+    {
+
+        //안전장치.
+        if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
+        {
+            int state = SBDataSheet.Instance.GameConfig[18].integerValue;
+            //신규 모드 활성화 / 비활성화
+            //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
+
+            if (state == 2 || state == 3)
+            {
+                return;
+            }
+        }
+
+        var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+
+        int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
+
+        this.isFirstSeason = (seasonCount == 1) ? true : false;
+
+        if (seasonCount == 1)
+        {
+            this.arrowObj.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.arrowObj.gameObject.SetActive(true);
+            this.CheckArrowButton(currentInfoDataIndex);
+        }
+
+        this.seasonInfoScrollView.SetData(seasonCount, 940, (cell, dataIndex) =>
+        {
+            return this.GetSeasonInfoParam(dataIndex);
+        }, (cell, dataIndex) =>
+        {
+            this.OnClickSeasonReward();
+        }, (cell, dataIndex) =>
+        {
+            ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+
+            ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB);
+            OnClickSeasonDetailButton(scoreModeInfoSon);
+        }, (dataIndex) =>
+        {
+            currentInfoDataIndex = dataIndex;
+            this.CheckArrowButton(currentInfoDataIndex);
+            //this.RefreshSeasonInfo(currentInfoDataIndex);
+        });
+
+        this.CheckArrowButton(currentInfoDataIndex);
+
+
+        StartCoroutine(JumpIndex());
+    }
+
+    private IEnumerator JumpIndex()
+    {
+        yield return null;
+
+        if (!isFirstSeason)
+        {
+            this.seasonInfoScrollView.Scroller.JumpToDataIndex(1, 0, 0, false);
+
+            currentInfoDataIndex = 1;
+            this.CheckArrowButton(currentInfoDataIndex);            
+        }
+    }
+
+    private void CheckArrowButton(int index)
+    {
+        if (index == 0)
+        {
+            this.leftButton.gameObject.SetActive(false);
+            this.rightButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            this.leftButton.gameObject.SetActive(true);
+            this.rightButton.gameObject.SetActive(false);
+        }
+
+        if (!isFirstSeason)
+        {
+            if (index == 0)
+            {
+                this.stageObj.gameObject.SetActive(false);
+                this.footerObj.gameObject.SetActive(false);
+                this.finishText.gameObject.SetActive(true);
+
+            }
+            else
+            {
+                this.stageObj.gameObject.SetActive(true);
+                this.footerObj.gameObject.SetActive(true);
+                this.finishText.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            this.stageObj.gameObject.SetActive(true);
+            this.footerObj.gameObject.SetActive(true);
+            this.finishText.gameObject.SetActive(false);
+        }
+    }
+
+    SeasonInfoCellView.Params GetSeasonInfoParam(int dataIndex)
+    {
+        //Params pB = this.paramBuffer as Params;
+
+        SeasonInfoCellView.Params param = new SeasonInfoCellView.Params();
+
+        int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+        var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+        if (GameStorage.ScoreModeStorage.LastExpiredSeason != null)
+        {
+            if (dataIndex == 0)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Finish;
+                code = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+                data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+            }
+            else
+            {
+                if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+                {
+                    param.viewState = SeasonInfoCellView.ViewState.Playing;
+
+                    // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+                    // 3시즌부터 시작한사람은 어떻게 처리 되지?
+
+                    var lastRankingData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(GameStorage.ScoreModeStorage.LastExpiredSeason.Code);
+
+                    if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage.LastExpiredSeason.Code) && (lastRankingData != null && lastRankingData.rank != -1))
+                    {
+                        param.viewState = SeasonInfoCellView.ViewState.Reward;
+                    }
+                }
+                else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+                {
+                    param.viewState = SeasonInfoCellView.ViewState.Adjust;
+                }
+            }
+        }
+        else
+        {
+            if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Playing;
+            }
+            else if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Adjust;
+            }
+            else
+            {
+                param.viewState = SeasonInfoCellView.ViewState.Finish;
+            }
+        }
+
+
+        param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
+
+        param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
+
+        param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
+        param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") + " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
+
+        param.adjustText = LocaleController.GetSystemLocale(407);
+        param.receiveText = LocaleController.GetSystemLocale(404);
+        param.finishText = LocaleController.GetSystemLocale(406);
+        param.infoText = LocaleController.GetSystemLocale(403);
+
+        return param;
+    }
+
+    public void OnClickSeasonReward()
+    {
+        //Params param = this.paramBuffer as Params;
+
+        var data = GameStorage.ScoreModeStorage.LastExpiredSeason;
+
+        LoadingIndicator.Show();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(data.Code);
+
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        networkManager.SeasonReward(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                //this.Hide();
+                ViewController.OpenRewardPopup(response.data, () =>
+                {
+                    //this.Show();
+                    GameStorage.ItemStorage.GetReward(response.data);
+                });
+
+                GameStorage.ScoreModeStorage.AddSeasonReward(data.Code);
+
+                this.seasonInfoScrollView.Scroller.RefreshActiveCellViews();
+            }
+            else
+            {
+
+            }
+        });
+    }
+
+    private void OnClickSeasonDetailButton(ScoreModeInfoSon scoreModeInfo)
+    {
+        int eventResourceCode = scoreModeInfo.TitleImage;
+        string resourceFilePath = AssetPathController.PATH_FOLDER_ASSETS +
+                                  LocaleController.GetEventResource(eventResourceCode);
+
+        WWWFile.DownloadPath seasonBackgroundTextureDownloadPath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            resourceFilePath
+        );
+
+        string bannerTexture = GameStorage.ScoreModeStorage.GetBannerTexturePath(scoreModeInfo.Code);
+        WWWFile.DownloadPath bannerTextureFilePath = new WWWFile.DownloadPath(
+            WWWFile.TYPE.Bytes,
+            String.Empty,
+            bannerTexture
+        );
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        CodeDto dto = new CodeDto(scoreModeInfo.Code);
+
+        LoadingIndicator.Show();
+        RequestDto<CodeDto> requestDto = new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+        //this.Hide();
+        networkManager.GetScoreRank100(requestDto, (response) =>
+        {
+            LoadingIndicator.Hide();
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
+
+                SeasonDetailPopup.Params p = new SeasonDetailPopup.Params();
+                p.scoreModeInfoCode = scoreModeInfo.Code;
+                p.data = scoreModeInfo;
+                //p.parentPopup = mainSceneView.gameObject;
+                p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
+                p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+
+                Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
+                {
+                    //this.Show();
+                });
+            }
+        });
     }
 }

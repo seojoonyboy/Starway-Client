@@ -24,7 +24,12 @@ public class PuzzleLobbyView : View
         public StageMode stageMode;
 
         public bool isADAvailable;
-    }    
+    }
+
+    public bool isScoeMode;
+
+    [SerializeField] private GameObject normalMode;
+    [SerializeField] private GameObject scoeMode;
 
     public class MissionData
     {
@@ -62,5 +67,12 @@ public class PuzzleLobbyView : View
     {
         CommonProcessController.PlayEffectSound("Lobby", 3);
         this.DoEvent(EVENT.RankingBtnClicked);
+    }
+
+    public void OnPuzzleMode(bool isMode)
+    {
+        isScoeMode = isMode;
+        scoeMode.SetActive(isScoeMode);
+        normalMode.SetActive(!isScoeMode);
     }
 }
