@@ -2301,7 +2301,7 @@ namespace Snowballs.Client.Scene
 
             //this.stageViewScroller.scoreModePopup = this;
             PuzzleLobbyView puzzleLobbyView = this.mainSceneView as  PuzzleLobbyView;
-            this.stageViewScroller.Refresh(data, puzzleLobbyView);
+            this.stageViewScroller.Refresh(data, this);
 
             void SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
             {

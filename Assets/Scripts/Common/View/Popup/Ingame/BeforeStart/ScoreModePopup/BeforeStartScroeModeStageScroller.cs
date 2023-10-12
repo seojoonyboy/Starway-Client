@@ -18,11 +18,11 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
     private bool _lastPadderActive;
     private float _lastPadderSize;
 
-    public PuzzleLobbyView puzzleLobbyView;
+    public PuzzleLobbyScene puzzleLobbyView;
     
     public class Data
     {
-        public PuzzleLobbyView puzzleLobbyView;
+        public PuzzleLobbyScene puzzleLobbyView;
         
         public DG.Tweening.Ease tweenType;
         
@@ -81,7 +81,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         }
     }
 
-    public void Refresh(List<Data> data, PuzzleLobbyView puzzleLobbyView)
+    public void Refresh(List<Data> data, PuzzleLobbyScene puzzleLobbyView)
     {
         this.puzzleLobbyView = puzzleLobbyView;
         
@@ -132,7 +132,7 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
     private void OnClickStartBtn(Data data)
     {
         if(this.puzzleLobbyView == null) return;
-        this.puzzleLobbyView.OnScoreModeStartBtn();
+        this.puzzleLobbyView.OnStartButton(data);
     }
 
     private void TweenEnd(int dataIndex, int cellViewIndex)
