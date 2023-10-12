@@ -109,13 +109,14 @@ namespace Snowballs.Client.Scene
             Application.targetFrameRate = 60;
         }
 
+
         // Start is called before the first frame update
         void Start()
         {
+            PuzzleLobbyView lobbyView = mainSceneView as PuzzleLobbyView;
+            
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
-
-            PuzzleLobbyView lobbyView = mainSceneView as PuzzleLobbyView;
         }
 
         // Update is called once per frame

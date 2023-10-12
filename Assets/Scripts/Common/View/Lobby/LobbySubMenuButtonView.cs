@@ -283,13 +283,7 @@ namespace Snowballs.Client.View
             //패키지인 경우
             else if (this.lobbyIconData.LobbyIconType == 6)
             {
-                int packageID = this.lobbyIconData.ProductID;
-                
-                if(SBDataSheet.Instance.RecommendStore[packageID] == null) return;
-                var endAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellEndAt;
-                var beginAt = SBDataSheet.Instance.RecommendStore[packageID].DT_SellStartAt;
-                
-                CoroutineTaskManager.AddTask(this.PackageRemainTimeTask(signal, beginAt, endAt));
+                CoroutineTaskManager.AddTask(this.BuyablePackageExistTask(signal));
             }
             //출석인 경우
             else if (this.lobbyIconData.LobbyIconType == 3)
@@ -312,8 +306,8 @@ namespace Snowballs.Client.View
 
         private void ToggleGauge()
         {
-            //일일출석, 패키지는 원형게이지가 아닌 남은시간으로 표기한다.
-            if (this.lobbyIconData.LobbyIconType == 3 || this.lobbyIconData.LobbyIconType == 6)
+            //일일출석은 원형게이지가 아닌 남은시간으로 표기한다.
+            if (this.lobbyIconData.LobbyIconType == 3)
             {
                 this.gauge.gameObject
                     .SetActive(false);
@@ -330,39 +324,20 @@ namespace Snowballs.Client.View
             callback?.Invoke(this.lobbyIconData.LobbyIconType);
         }
 
-        private IEnumerator PackageRemainTimeTask(CancellableSignal signal, DateTime beginAt, DateTime endAt)
+        private IEnumerator BuyablePackageExistTask(CancellableSignal signal)
         {
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
-            var wfef = new WaitForEndOfFrame();
+            var wSec = new WaitForSeconds(1.0f);
 
-            DateTime now;
-            TimeSpan remainingTime;
-
-            bool isPassEndTaskCalled = false;
-            do
+            while (true)
             {
-                now = this.timerFunc();
-
-                if (now < beginAt)
-                {
-                    this.OnEndTime();
-                    yield break;
-                }
+                yield return wSec;
                 
-                if (now <= endAt)
-                {
-                    remainingTime = endAt - now;
-                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
-                }
-                else
-                {
-                    this.OnEndTime();
-                }
-                yield return wfef;
+                var displayRecommendStoreList = GameStorage.StoreStorage.RecommendStoreDisplayList;
+                if(displayRecommendStoreList == null) yield break;
+                if(displayRecommendStoreList.Count == 0) yield break;
+                
                 if (CancellableSignal.IsCanceled(signal)) { yield break; }
             }
-            while (now <= endAt);
         }
         
         private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)

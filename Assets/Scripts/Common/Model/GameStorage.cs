@@ -5165,6 +5165,7 @@ namespace Snowballs.Client.Model
     {
         public Dictionary<int, RecommendStoreData> RecommendStoreMap { get; private set; }
         public List<RecommendStoreData> RecommendStoreDisplayList { get; private set; }
+        public List<RecommendStoreData> RecommendStoreBuyableDisplayList { get; private set; }
         public List<RecommendStoreData> RecommendStoreHideList { get; private set; }
 
 
@@ -5673,6 +5674,7 @@ namespace Snowballs.Client.Model
 
             RecommendStoreDisplayList = new List<RecommendStoreData>();
             RecommendStoreHideList = new List<RecommendStoreData>();
+            RecommendStoreBuyableDisplayList = new List<RecommendStoreData>();
 
             for (int i = 0; i < datas.Count; i++)
             {
