@@ -956,10 +956,7 @@ namespace Snowballs.Client.Scene
         
         private void OnPackageBtnClicked(int evt, object data)
         {
-            LobbyIcon lobbyIcon = data as LobbyIcon;
-            
-            int packageID = lobbyIcon.ProductID;
-            ViewController.OpenRecommendPackagePopup(packageID);
+            ViewController.OpenAvailableRecommendPackageListPopup();
         }
 
         private void OnIngameBtnClicked(int evt, object go)

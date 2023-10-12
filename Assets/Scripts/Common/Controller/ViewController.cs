@@ -781,6 +781,25 @@ public static class ViewController
         GameStorage.MyCardStorage.SetEnjoyCard(cardItem);
     }
 
+    public static void OpenAvailableRecommendPackageListPopup()
+    {
+        List<StoreStorage.RecommendStoreData> displayRecommendStoreList = GameStorage.StoreStorage.RecommendStoreDisplayList;
+        RecommendStoreListPopup.Params p = new RecommendStoreListPopup.Params();
+        p.packageList = displayRecommendStoreList;
+
+        Popup.Load("Store/RecommendStoreListPopup", p, (popup, result) =>
+        {
+            if (result.isOnOk)
+            {
+                LoadingIndicator.Show();
+                SceneController.OpenScene(SceneController.Scene.Shop, () =>
+                {
+                    LoadingIndicator.Hide();
+                });   
+            }
+        });
+    }
+
 
     public static void OpenRecommendPackagePopup(int code)
     {

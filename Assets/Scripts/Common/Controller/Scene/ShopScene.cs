@@ -492,7 +492,8 @@ namespace Snowballs.Client.Scene
 
             typeList.Add(RecommendProductType.None);
 
-            this.shopView.RecommendPanelView.SetData(typeList, data.Count + 1, (cell, dataIndex) =>
+            this.shopView.RecommendPanelView.SetData(typeList, data.Count + 1, 
+                (cell, dataIndex) =>
             {
                 return GetShopPackageParam(dataIndex);// GetPackagePanelViewParam(dataIndex);
             }, (cell, dataIndex) => // Buy.
