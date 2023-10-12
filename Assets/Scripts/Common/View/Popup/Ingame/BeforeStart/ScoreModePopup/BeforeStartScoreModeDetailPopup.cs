@@ -289,7 +289,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
             return;
         }
 
-        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
+        //CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
 
         this.blockPanel.SetActive(true);
         GoodsView.Instance.canChangeView = false;
@@ -318,17 +318,17 @@ public class BeforeStartScoreModeDetailPopup : Popup
                     if (cardItem == null) continue;
                     skillCodes.Add(cardItem.cardID);
                 }
-                
+
                 //장착할 스킬 카드 목록을 Request 정보에 포함시킨다.
                 stageScoreStartDto.skillCards = skillCodes.ToArray();
-                
+
                 RequestDto<StageScoreStartDto> startRequestDto = new RequestDto<StageScoreStartDto>(
-                    0, 
-                    stageScoreStartDto, 
-                    Guid.NewGuid().ToString(), 
+                    0,
+                    stageScoreStartDto,
+                    Guid.NewGuid().ToString(),
                     SBTime.Instance.ISOServerTime
                 );
-                
+
                 //소비 할 재화 리스트
                 List<PaymentItem> consumePayment = new List<PaymentItem>();
 
@@ -352,7 +352,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                             }
                             else
                             {
-                               var sheetItem =  SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.ItemType == (int)ItemDataItemType.ActiveItem && x.ConnectCode == (int)ActiveItemType.SlotItem1);
+                                var sheetItem = SBDataSheet.Instance.ItemProduction.Values.ToList().Find(x => x.ItemType == (int)ItemDataItemType.ActiveItem && x.ConnectCode == (int)ActiveItemType.SlotItem1);
                                 StageItemDto dtd = new StageItemDto(sheetItem.Code, true);
                                 usedItems.Add(dtd);
                             }
@@ -423,112 +423,112 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         }
                     }
                 }
-                
+
                 //사용할 부스터 아이템 목록을 Request 정보에 포함시킨다.
                 startRequestDto.data.items = usedItems.ToArray();
-                
+
                 LoadingIndicator.Show();
-                GameStage.ScoreStart(startRequestDto, responseDto => 
-                {
-                    playerStorage.SetIngameSelectedItems(paymentItems);
-                    LoadingIndicator.Hide();
-                    
-                    if (responseDto.code == (int)ResponseCode.OK)
+                GameStage.ScoreStart(startRequestDto, responseDto =>
                     {
-                        InGameController.isScoreModeSelected = true;
-                        InGameController.selectedScoreModeInfoCode = scoreModeCode;
-                        InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
-                        InGameController.selectedStageNo = responseDto.data.stageStartNo;
-                        InGameController.selectedScoreStageDto = responseDto.data.stage;
-                        
-                        //부스터 아이템 소비에 대한 Storage 단 갱신
-                        for (int i = 0; i < consumePayment.Count; i++)
-                        {
-                            GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-
-                            switch (consumePayment[i])
-                            {
-                                case PaymentItem.SlotItem1:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
-                                    break;
-
-                                case PaymentItem.SlotItem2:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
-                                    break;
-
-                                case PaymentItem.SlotItem3:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
-                                    break;
-                            }
-                        }
-                        
-                        //TODO TrackEvent 구성
-                        /*
-                        if (consumePayment.Count > 0)
-                        {
-                            switch (stageStartDto.mode)
-                            {
-                                case StageMode.NORMAL:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
-                                    break;
-
-                                case StageMode.CHALLENGE:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
-                                    break;
-
-                                case StageMode.INFINITE:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
-                                    break;
-                                case StageMode.HARD:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
-                                    break;
-                                case StageMode.STARWAY:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
-                                    break;
-                            }
-                        }
-                        */
-                        
-                        GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
-                        GameScene.Instance.CloverAutoCharger.CheckCondition();
-                        this.blockPanel.SetActive(false);
-                        this.OnTriggerOk();
-                    }
-                    //재화 부족 Response Code를 전달받은 경우
-                    else if (responseDto.code == (int)ResponseCode.GameCurrencyNotEnough)
-                    {
-                        this.blockPanel.SetActive(false);
+                        playerStorage.SetIngameSelectedItems(paymentItems);
                         LoadingIndicator.Hide();
-                        
-                        ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
-                        cfP.Code = 99;
-                        cfP.iconImage = GameScene.Instance.CloverIcon();
-                        cfP.isCloseBtnNeed = true;
 
-                        Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>
+                        if (responseDto.code == (int)ResponseCode.OK)
                         {
-                            if (subResult.isOnOk)
+                            InGameController.isScoreModeSelected = true;
+                            InGameController.selectedScoreModeInfoCode = scoreModeCode;
+                            InGameController.selectedDummyJsonData = JObject.Parse(pB.stageJsonData);
+                            InGameController.selectedStageNo = responseDto.data.stageStartNo;
+                            InGameController.selectedScoreStageDto = responseDto.data.stage;
+
+                            //부스터 아이템 소비에 대한 Storage 단 갱신
+                            for (int i = 0; i < consumePayment.Count; i++)
                             {
-                                SceneController.OpenScene(SceneController.Scene.Shop);
-                                OnTriggerX();
+                                GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
+
+                                switch (consumePayment[i])
+                                {
+                                    case PaymentItem.SlotItem1:
+                                        CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
+                                        break;
+
+                                    case PaymentItem.SlotItem2:
+                                        CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
+                                        break;
+
+                                    case PaymentItem.SlotItem3:
+                                        CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
+                                        break;
+                                }
                             }
-                            else
+
+                            //TODO TrackEvent 구성
+                            /*
+                            if (consumePayment.Count > 0)
                             {
-                                OnTriggerX();
+                                switch (stageStartDto.mode)
+                                {
+                                    case StageMode.NORMAL:
+                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
+                                        break;
+
+                                    case StageMode.CHALLENGE:
+                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
+                                        break;
+
+                                    case StageMode.INFINITE:
+                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
+                                        break;
+                                    case StageMode.HARD:
+                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
+                                        break;
+                                    case StageMode.STARWAY:
+                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
+                                        break;
+                                }
                             }
-                        });
-                    }
-                    else
-                    {
-                        this.blockPanel.SetActive(false);
-                        if (responseDto.code == (int)ResponseCode.GameNotPlayablePeriod)
-                        {
-                            //Note.
-                            //아직 플레이가 불가능한 스테이지 요청시 GameNotPlayablePeriod 1401 에러 반환
+                            */
+
+                            GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
+                            GameScene.Instance.CloverAutoCharger.CheckCondition();
+                            this.blockPanel.SetActive(false);
+                            this.OnTriggerOk();
                         }
-                        this.OnTriggerX();
-                    }
-                });
+                        //재화 부족 Response Code를 전달받은 경우
+                        else if (responseDto.code == (int)ResponseCode.GameCurrencyNotEnough)
+                        {
+                            this.blockPanel.SetActive(false);
+                            LoadingIndicator.Hide();
+
+                            ConfirmWithIconPopup.Params cfP = new ConfirmWithIconPopup.Params();
+                            cfP.Code = 99;
+                            cfP.iconImage = GameScene.Instance.CloverIcon();
+                            cfP.isCloseBtnNeed = true;
+
+                            Popup.Load("System/ConfirmWithIconPopup", cfP, (subPopup, subResult) =>
+                            {
+                                if (subResult.isOnOk)
+                                {
+                                    SceneController.OpenScene(SceneController.Scene.Shop);
+                                    OnTriggerX();
+                                }
+                                else
+                                {
+                                    OnTriggerX();
+                                }
+                            });
+                        }
+                        else
+                        {
+                            this.blockPanel.SetActive(false);
+                            if (responseDto.code == (int)ResponseCode.GameNotPlayablePeriod)
+                            {
+                                //Note.
+                                //아직 플레이가 불가능한 스테이지 요청시 GameNotPlayablePeriod 1401 에러 반환
+                            }
+                            this.OnTriggerX();
+                        }
+                    });
             }
         );
     }

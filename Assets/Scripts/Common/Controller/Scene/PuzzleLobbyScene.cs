@@ -2458,7 +2458,7 @@ namespace Snowballs.Client.Scene
             {
                 if (result.isOnOk)
                 {
-                    popup.OnTriggerOk();
+                    //popup.OnTriggerOk();
                     InGameController.prevRecordedScoreStrValue = data.myScoreText;
                     lobbyView.OnScoreModeStartBtn();
                 }

@@ -7169,7 +7169,7 @@ MonoBehaviour:
   infiniteBoxKey: {fileID: 158976087}
   gameStart: {fileID: 348557575}
   box: {fileID: 773503238}
-  lobbyView: {fileID: 0}
+  lobbyView: {fileID: 243933712}
   BeforeStart: {fileID: 1117661537}
   middle: {fileID: 1397909197}
   adConfirmButton: {fileID: 1250563574}
@@ -15275,8 +15275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scroller: {fileID: 874444650}
   cellViewPrefab: {fileID: 4030908211943277916, guid: b51f1229de00b8746977f55e6feb50ae, type: 3}
-  scoreModePopup: {fileID: 0}
-  scoreMode: {fileID: 500358144}
+  puzzleLobbyView: {fileID: 0}
 --- !u!114 &874444646
 MonoBehaviour:
   m_ObjectHideFlags: 0
