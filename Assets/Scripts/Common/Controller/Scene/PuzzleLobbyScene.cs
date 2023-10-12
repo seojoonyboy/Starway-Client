@@ -223,11 +223,9 @@ public class PuzzleLobbyScene : Scene
 
                 this.InitStartButton(lobbyView);
                 BeforeStartDate();
-                if(lobbyView.isScoeMode)
-                {
-                    Debug.Log("sssssssssss");
-                    SetSeasonData();
-                }                
+                SetSeasonData();
+                lobbyView.OnPuzzleMode(false);
+
                 break;
 
             case STATE.ResizingCanvasFinished:
