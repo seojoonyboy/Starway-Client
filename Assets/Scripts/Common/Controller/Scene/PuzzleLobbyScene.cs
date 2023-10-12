@@ -223,7 +223,11 @@ public class PuzzleLobbyScene : Scene
 
                 this.InitStartButton(lobbyView);
                 BeforeStartDate();
-                SetSeasonData();
+                if(lobbyView.isScoeMode)
+                {
+                    Debug.Log("sssssssssss");
+                    SetSeasonData();
+                }                
                 break;
 
             case STATE.ResizingCanvasFinished:
@@ -1750,7 +1754,7 @@ public class PuzzleLobbyScene : Scene
             this.CheckArrowButton(currentInfoDataIndex);
         }
 
-        this.seasonInfoScrollView.SetData(seasonCount, 1024, (cell, dataIndex) =>
+        this.seasonInfoScrollView.SetData(seasonCount, 940, (cell, dataIndex) =>
         {
             return this.GetSeasonInfoParam(dataIndex);
         }, (cell, dataIndex) =>
