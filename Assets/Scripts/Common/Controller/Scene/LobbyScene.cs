@@ -76,7 +76,7 @@ namespace Snowballs.Client.Scene
         public static bool lobbySceneGoldEffect = false;
 
         public Vector3 plus;
-
+        
         public enum STATE
         {
             None = 0,
@@ -132,6 +132,8 @@ namespace Snowballs.Client.Scene
             //timeAttack.GetComponent<Image>().sprite = GameScene.Instance
             //EventResource eventResource = GameStorage.Instance.
             //timeAttack.GetComponent<Image>().sprite = SBDataSheet.Instance.ScoreModeInfoSon[10000];
+
+            //profile.SetBool("isOnOff", false);
         }
 
         private void Start()
@@ -2639,6 +2641,6 @@ namespace Snowballs.Client.Scene
             {
                 rank_img.sprite = rankImage[1];
             }
-        }
+        }        
     }
 }
