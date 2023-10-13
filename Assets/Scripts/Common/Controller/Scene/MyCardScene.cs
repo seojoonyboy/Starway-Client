@@ -3814,14 +3814,11 @@ namespace Snowballs.Client.Scene
             param.card = new CardLargeView.Params();
 
             var frameBundleCode = data[selectedDecoPackageItem].GetCardFrameSetSonByFrameSetCode().FrameBundle;
-
-            param.card.backgroundPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.Background, MyCardStorage.SizeType.Large);
-            param.card.LTPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperLeft, MyCardStorage.SizeType.Large);
-            param.card.RTPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperRight, MyCardStorage.SizeType.Large);
-            param.card.LBPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BottomLeft, MyCardStorage.SizeType.Large);
-            param.card.RBPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BottomRight, MyCardStorage.SizeType.Large);
-            param.card.decorationPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.Decoration, MyCardStorage.SizeType.Large);
-            param.card.backgroundSubPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BackgroundSub, MyCardStorage.SizeType.Large);
+            
+            param.card.borderPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperLeft, MyCardStorage.SizeType.Large);
+            param.card.backPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperRight, MyCardStorage.SizeType.Large);
+            param.card.logoPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BottomLeft, MyCardStorage.SizeType.Large);
+            
             param.card.effectPath = GameStorage.MyCardStorage.GetPartsEffectPath(frameBundleCode);
             param.card.texturePaths = GameStorage.MyCardStorage.GetPartsEffectTexturePath(frameBundleCode);
 
