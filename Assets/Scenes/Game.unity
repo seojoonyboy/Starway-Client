@@ -4267,6 +4267,8 @@ MonoBehaviour:
   black: {fileID: 1477648530}
   systemController: {fileID: 685822663}
   isEffect: 0
+  menu: {fileID: 926901963}
+  goods: {fileID: 1401161128}
   loadingTime: 0
   sceneGet: 0
   webViewTop: {fileID: 1311566971}
@@ -5603,7 +5605,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 69746945c27dcf44cb1a2b7b4e892ce4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0d3215069d1d8dc4997e52b8d4789e7d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9238,7 +9240,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 69746945c27dcf44cb1a2b7b4e892ce4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0d3215069d1d8dc4997e52b8d4789e7d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -15759,7 +15761,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f98d37384d5bc5044a40256984c490b3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3df09d00fa2c81844864ebf106ce15f3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -16122,7 +16124,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 69746945c27dcf44cb1a2b7b4e892ce4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0d3215069d1d8dc4997e52b8d4789e7d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -16371,7 +16373,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 69746945c27dcf44cb1a2b7b4e892ce4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0d3215069d1d8dc4997e52b8d4789e7d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -79,6 +79,11 @@ namespace Snowballs.Client.Scene
 
         public bool isEffect;
 
+        [Header("숨기기 기능")]        
+        [SerializeField] private GameObject menu;
+        [SerializeField] private GameObject goods;
+        bool isEnable = false;
+
         #region tweenRd
         // tweenRd
         [SerializeField] private float loadingTime; // 로딩창이 뜨는 총 시간
@@ -1443,6 +1448,13 @@ namespace Snowballs.Client.Scene
         {
             action();
             action = null;
+        }
+
+        public void OnClickEnable()
+        {            
+            menu.SetActive(isEnable);
+            goods.SetActive(isEnable);
+            isEnable = !isEnable;
         }
 
     }
