@@ -104,7 +104,7 @@ namespace Snowballs.Client.Controller
                 this.skillIconImage.gameObject.SetActive(false);
             }
             
-            if (SceneController.SceneInstance == PuzzleLobbyScene.instance)
+            if (SceneController.currentSceneSceneId == SceneController.Scene.PuzzleLobby)
             {
                 this.ButtonComp.onClick.AddListener(() =>
                 {

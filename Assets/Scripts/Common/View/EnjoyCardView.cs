@@ -312,93 +312,47 @@ namespace Snowballs.Client.View
             this.decoPlaneObj.GetComponent<MeshRenderer>().GetMaterials(decoPlaneMats);
 
             bool isAllNull = true;
-
-            if (param.cardParam.LTPath == null)
-            {
-                decoPlaneMats[0].SetTexture("_DecoLeftTopTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.LTPath, true, (isSuccess, texture) =>
-                {
-                    decoPlaneMats[0].SetTexture("_DecoLeftTopTex", texture);
-                });
-            }
-
-
-            if (param.cardParam.RTPath == null)
-            {
-                decoPlaneMats[0].SetTexture("_DecoRightTopTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.RTPath, true, (isSuccess, texture) =>
-                {
-                    decoPlaneMats[0].SetTexture("_DecoRightTopTex", texture);
-                });
-            }
-
-
-            if (param.cardParam.LBPath == null)
-            {
-                decoPlaneMats[0].SetTexture("_DecoLeftBottomTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.LBPath, true, (isSuccess, texture) =>
-                {
-                    decoPlaneMats[0].SetTexture("_DecoLeftBottomTex", texture);
-                });
-            }
-
-            if (param.cardParam.RBPath == null)
-            {
-                decoPlaneMats[0].SetTexture("_DecoRightBottomTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.RBPath, true, (isSuccess, texture) =>
-                {
-                    decoPlaneMats[0].SetTexture("_DecoRightBottomTex", texture);
-                });
-            }
-
-            /*decoPlaneMats[0].SetTexture("_DecoLeftTopTex", this.LoadTexture(string.Format("CARDS/V{0}/FRAMES/{1}/1", card.version, card.leftTopNo)));
-            decoPlaneMats[0].SetTexture("_DecoRightTopTex", this.LoadTexture(string.Format("CARDS/V{0}/FRAMES/{1}/2", card.version, card.rightTopNo)));
-            decoPlaneMats[0].SetTexture("_DecoLeftBottomTex", this.LoadTexture(string.Format("CARDS/V{0}/FRAMES/{1}/3", card.version, card.leftBottomNo)));
-            decoPlaneMats[0].SetTexture("_DecoRightBottomTex", this.LoadTexture(string.Format("CARDS/V{0}/FRAMES/{1}/4", card.version, card.rightBottomNo)));*/
-
+            
             var frontPlaneMats = new List<Material>();
             this.frontPlaneObj.GetComponent<MeshRenderer>().GetMaterials(frontPlaneMats);
 
-            if (param.cardParam.decorationPath == null)
+            if (param.cardParam.borderPath == null)
             {
                 frontPlaneMats[0].SetTexture("_DecoTex", Texture2D.blackTexture);
             }
             else
             {
                 isAllNull = false;
-                TextureController.GetTexture(param.cardParam.decorationPath, true, (isSuccess, texture) =>
+                TextureController.GetTexture(param.cardParam.borderPath, true, (isSuccess, texture) =>
                 {
                     frontPlaneMats[0].SetTexture("_DecoTex", texture);
                 });
             }
 
 
-            if (param.cardParam.backgroundSubPath == null)
+            if (param.cardParam.backPath == null)
             {
                 frontPlaneMats[0].SetTexture("_FrameTex", Texture2D.blackTexture);
             }
             else
             {
                 isAllNull = false;
-                TextureController.GetTexture(param.cardParam.backgroundSubPath, true, (isSuccess, texture) =>
+                TextureController.GetTexture(param.cardParam.backPath, true, (isSuccess, texture) =>
                 {
                     frontPlaneMats[0].SetTexture("_FrameTex", texture);
+                });
+            }
+            
+            if (param.cardParam.logoPath == null)
+            {
+                frontPlaneMats[0].SetTexture("_DecoLeftTopTex", Texture2D.blackTexture);
+            }
+            else
+            {
+                isAllNull = false;
+                TextureController.GetTexture(param.cardParam.logoPath, true, (isSuccess, texture) =>
+                {
+                    frontPlaneMats[0].SetTexture("_DecoLeftTopTex", texture);
                 });
             }
 
@@ -415,25 +369,25 @@ namespace Snowballs.Client.View
                 });
             }
 
-            switch (CommonProcessController.GetNameString())
-            {
-                case CommonProcessController.KWONEUNBIINFO:
-                    if (param.cardParam.backgroundSubPath == null)
-                    {
-                        frontPlaneMats[3].SetTexture("_MarkTex", Texture2D.blackTexture);
-                    }
-                    else
-                    {
-                        TextureController.GetTexture(param.cardParam.backgroundSubPath, true, (isSuccess, texture) =>
-                        {
-                            frontPlaneMats[3].SetTexture("_MarkTex", texture);
-                        });
-                    }
-                    break;
-
-                default:
-                    break;
-            }
+            // switch (CommonProcessController.GetNameString())
+            // {
+            //     case CommonProcessController.KWONEUNBIINFO:
+            //         if (param.cardParam.backgroundSubPath == null)
+            //         {
+            //             frontPlaneMats[3].SetTexture("_MarkTex", Texture2D.blackTexture);
+            //         }
+            //         else
+            //         {
+            //             TextureController.GetTexture(param.cardParam.backgroundSubPath, true, (isSuccess, texture) =>
+            //             {
+            //                 frontPlaneMats[3].SetTexture("_MarkTex", texture);
+            //             });
+            //         }
+            //         break;
+            //
+            //     default:
+            //         break;
+            // }
 
             var backPlaneMats = new List<Material>();
             this.backboardPlaneObj.GetComponent<MeshRenderer>().GetMaterials(backPlaneMats);
@@ -458,33 +412,7 @@ namespace Snowballs.Client.View
                 backPlaneMats[1].SetTexture("_SignTex", texture);
             });
 
-            if (param.cardParam.backgroundPath == null)
-            {
-                this.background.texture = noneBackground;
-            }
-            else
-            {
-                if (param.cardParam.backgroundPath != null)
-                {
-                    isAllNull = false;
-                    this.background.SetTexture(param.cardParam.backgroundPath, true);
-                }
-            }
-
-            if (param.cardParam.backgroundSubPath == null)
-            {
-                this.backgroundSub.gameObject.SetActive(false);
-            }
-            else
-            {
-                if (param.cardParam.backgroundSubPath != null)
-                {
-                    isAllNull = false;
-                    this.backgroundSub.SetTexture(param.cardParam.backgroundSubPath, true);
-                }
-            }
-
-
+            
             if (isAllNull)
             {
                 markPlaneObj.transform.localPosition = new Vector3(0, 0, -0.0001f);

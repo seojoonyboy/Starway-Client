@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,35 +9,25 @@ namespace Snowballs.Client.View
     {
         public class Params
         {
-            public WWWFile.DownloadPath backgroundPath;
             public WWWFile.DownloadPath artistPath;
+            
+            public WWWFile.DownloadPath borderPath;
 
-            public WWWFile.DownloadPath decorationPath;
-
-            public WWWFile.DownloadPath backgroundSubPath;
-
-            public WWWFile.DownloadPath LTPath;
-            public WWWFile.DownloadPath RTPath;
-
-            public WWWFile.DownloadPath LBPath;
-            public WWWFile.DownloadPath RBPath;
+            public WWWFile.DownloadPath backPath;
+            public WWWFile.DownloadPath logoPath;
         }
 
         protected Params paramBuffer = null;
-
-        [SerializeField] protected RawImage background;
+        
         [SerializeField] protected RawImage artist;
 
-        [SerializeField] protected RawImage backgroundSub;
-        [SerializeField] protected RawImage decoration;
-
-        [SerializeField] protected RawImage LT;
-        [SerializeField] protected RawImage RT;
-        [SerializeField] protected RawImage LB;
-        [SerializeField] protected RawImage RB;
-
-        [SerializeField] private Texture2D noneBackground;              //배경을 지정하지 않은 상태에서 Default 배경
-
+        [SerializeField] protected RawImage border;
+        
+        [SerializeField] protected RawImage back;
+        [SerializeField] protected RawImage logo;
+        
+        [SerializeField] protected RawImage background;
+        
         public void Refresh(Params p)
         {
             this.paramBuffer = p;
@@ -52,74 +43,38 @@ namespace Snowballs.Client.View
                 {
                     this.artist.SetTexture(p.artistPath, true);
                 }
-
-                if (p.backgroundPath != null)
+                
+                if (p.borderPath != null)
                 {
-                    this.background.SetTexture(p.backgroundPath, true);
+                    this.border.gameObject.SetActive(true);
+                    this.border.SetTexture(p.borderPath, true);
                 }
                 else
                 {
-                    this.background.texture = this.noneBackground;
+                    // 임시
+                    this.border.gameObject.SetActive(true);
                 }
 
-                if (p.backgroundSubPath != null)
+                if (p.backPath != null)
                 {
-                    this.backgroundSub.gameObject.SetActive(true);
-                    this.backgroundSub.SetTexture(p.backgroundSubPath, true);
+                    this.back.gameObject.SetActive(true);
+                    this.back.SetTexture(p.backPath, true);
                 }
                 else
                 {
-                    this.backgroundSub.gameObject.SetActive(false);
+                    // 임시
+                    this.back.gameObject.SetActive(true);
                 }
 
-                if (p.decorationPath != null)
+                if (p.logoPath != null)
                 {
-                    this.decoration.gameObject.SetActive(true);
-                    this.decoration.SetTexture(p.decorationPath, true);
+                    this.logo.gameObject.SetActive(true);
+                    this.logo.SetTexture(p.logoPath, true);
                 }
                 else
                 {
-                    this.decoration.gameObject.SetActive(false);
-                }
-
-                if (p.LTPath != null)
-                {
-                    this.LT.gameObject.SetActive(true);
-                    this.LT.SetTexture(p.LTPath, true);
-                }
-                else
-                {
-                    this.LT.gameObject.SetActive(false);
-                }
-
-                if (p.RTPath != null)
-                {
-                    this.RT.gameObject.SetActive(true);
-                    this.RT.SetTexture(p.RTPath, true);
-                }
-                else
-                {
-                    this.RT.gameObject.SetActive(false);
-                }
-
-                if (p.LBPath != null)
-                {
-                    this.LB.gameObject.SetActive(true);
-                    this.LB.SetTexture(p.LBPath, true);
-                }
-                else
-                {
-                    this.LB.gameObject.SetActive(false);
-                }
-
-                if (p.RBPath != null)
-                {
-                    this.RB.gameObject.SetActive(true);
-                    this.RB.SetTexture(p.RBPath, true);
-                }
-                else
-                {
-                    this.RB.gameObject.SetActive(false);
+                    // 임시
+                    this.logo.gameObject.SetActive(true);
                 }
             }
         }
@@ -127,12 +82,9 @@ namespace Snowballs.Client.View
         public void SetEmptyCardFormat()
         {
             this.artist.enabled = false;
-            this.backgroundSub.enabled = false;
-            this.decoration.enabled = false;
-            this.LT.enabled = false;
-            this.RT.enabled = false;
-            this.LB.enabled = false;
-            this.RB.enabled = false;
+            this.border.enabled = false;
+            this.back.enabled = false;
+            this.logo.enabled = false;
         }
 
         public void SetEmptyCardFormat(Texture2D emptySprite)

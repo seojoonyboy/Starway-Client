@@ -29,26 +29,14 @@ public static class ViewController
         var param = new CardSmallView.Params();
 
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Small);
+        
+        // 추후에 GameStorage에서 바꿔야함
+        param.borderPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
 
-        /*if (cardItem.grade == CardGradeType.None)
-        {
-            return param;
-        }*/
+        param.backPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Small);
 
-        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Small);
-
-        param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
-
-        param.RTPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Small);
-
-        param.LBPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Small);
-
-        param.RBPath = cardItem.GetBottomRightPath(MyCardStorage.SizeType.Small);
-
-        param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Small);
-
-        param.backgroundSubPath = cardItem.GetBackgroundSubPath(MyCardStorage.SizeType.Small);
-
+        param.logoPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Small);
+        
         return param;
     }
 
@@ -59,26 +47,14 @@ public static class ViewController
         var param = new CardLargeView.Params();
 
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Large);
+        
+        // 추후에 GameStorage에서 바꿔야함
+        param.borderPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Large);
 
-        /*if (cardItem.grade == CardGradeType.None)
-        {
-            return param;
-        }*/
+        param.logoPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Large);
 
-        param.backgroundPath = cardItem.GetBackgroundPath(MyCardStorage.SizeType.Large);
-
-        param.LTPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Large);
-
-        param.RTPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Large);
-
-        param.LBPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Large);
-
-        param.RBPath = cardItem.GetBottomRightPath(MyCardStorage.SizeType.Large);
-
-        param.decorationPath = cardItem.GetDecorationPath(MyCardStorage.SizeType.Large);
-
-        param.backgroundSubPath = cardItem.GetBackgroundSubPath(MyCardStorage.SizeType.Large);
-
+        param.backPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Large);
+        
         param.effectPath = cardItem.GetEffectPath();
 
         param.texturePaths = cardItem.GetEffectTexturePath();
