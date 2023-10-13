@@ -32,7 +32,7 @@ namespace Snowballs.Client.View
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                        this.mainImage.texture = Resources.Load("NewUI_StarWay/06.LobbyUI/lobby_profile") as Texture2D;
+                        this.mainImage.texture = Resources.Load("NewUI_StarWay/06.LobbyUI/lobby_profile bg 1") as Texture2D;
                         break;
                     
                     default:

@@ -71,9 +71,10 @@ namespace Snowballs.Client.View
                     this.lobbyItem.RefreshState(MenuItemView.STATE.On);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
-                    this.selectLobby.color = Color.cyan;
-                    this.puzzleLobby.color = Color.white;
-                    this.rhythmLobby.color = Color.white;
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
+                    this.selectLobby.color = Color.white;
+                    this.puzzleLobby.color = Color.gray;
+                    this.rhythmLobby.color = Color.gray;
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -107,17 +108,17 @@ namespace Snowballs.Client.View
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
                     
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                    this.selectLobby.color = Color.white;
-                    this.puzzleLobby.color = Color.cyan;
-                    this.rhythmLobby.color = Color.white;
+                    this.selectLobby.color = Color.gray;
+                    this.puzzleLobby.color = Color.white;
+                    this.rhythmLobby.color = Color.gray;
                     break;
 
                 case SceneController.Scene.RhythmLobby:
                     this.gameObject.SetActive(true);
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                    this.selectLobby.color = Color.white;
-                    this.puzzleLobby.color = Color.white;
-                    this.rhythmLobby.color = Color.cyan;
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
+                    this.selectLobby.color = Color.gray;
+                    this.puzzleLobby.color = Color.gray;
+                    this.rhythmLobby.color = Color.white;
                     break;
 
                 case SceneController.Scene.InGame:

@@ -5881,7 +5881,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85c553c458b2c4941960797a3a1c7aa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyView: {fileID: 8166202248478891052}
+  lobbyView: {fileID: 0}
 --- !u!225 &289044071
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -16398,7 +16398,7 @@ PrefabInstance:
     - target: {fileID: 1930997253088775271, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Texture
       value: 
-      objectReference: {fileID: 2800000, guid: 77dcb75d64382d643bdd53e6cd23f0b3, type: 3}
+      objectReference: {fileID: 2800000, guid: 039a646a81dbd724ab1dd0575a3d78b4, type: 3}
     - target: {fileID: 2550402967298333575, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
       propertyPath: m_Name
       value: Profile
@@ -17547,7 +17547,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d77a9ae120c563f4a8275f4de9518e06, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0ff740382f30fa44ebae490ef0c56fcb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17582,7 +17582,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9.2, y: 4.8799973}
+  m_AnchoredPosition: {x: -9.199997, y: 4.8799973}
   m_SizeDelta: {x: 294.59, y: 197.24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2072036750
@@ -20997,6 +20997,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efcf8db700f1904468357485b745acb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  albumView: {fileID: 0}
+  musicView: {fileID: 0}
   profileButton: {fileID: 0}
   startButton: {fileID: 4972197596027627795}
   scoreModeButton: {fileID: 1486480277}
