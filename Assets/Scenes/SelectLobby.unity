@@ -5213,6 +5213,7 @@ GameObject:
   - component: {fileID: 48907513}
   - component: {fileID: 48907512}
   - component: {fileID: 48907511}
+  - component: {fileID: 48907514}
   m_Layer: 5
   m_Name: LeftVerticalGroup
   m_TagString: Untagged
@@ -5293,6 +5294,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   subIconPrefab: {fileID: 8725620016835217031, guid: 7042a523c673b7e428684a8ce43cba3d, type: 3}
+--- !u!95 &48907514
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48907509}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 39239320e6ba3dd45b92d3bc3d02fe18, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &68420510
 GameObject:
   m_ObjectHideFlags: 0
@@ -13165,6 +13187,8 @@ MonoBehaviour:
   profile: {fileID: 1285860203}
   banner: {fileID: 792825647}
   Dots: {fileID: 221052146}
+  RightGroup: {fileID: 1861125871}
+  LeftGroup: {fileID: 48907514}
 --- !u!1 &1087179725
 GameObject:
   m_ObjectHideFlags: 0
@@ -17245,6 +17269,7 @@ GameObject:
   - component: {fileID: 1861125870}
   - component: {fileID: 1861125869}
   - component: {fileID: 1861125868}
+  - component: {fileID: 1861125871}
   m_Layer: 5
   m_Name: RightVerticalGroup
   m_TagString: Untagged
@@ -17325,6 +17350,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   subIconPrefab: {fileID: 8725620016835217031, guid: 7042a523c673b7e428684a8ce43cba3d, type: 3}
+--- !u!95 &1861125871
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861125866}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: af9d791da3a4d5e4e88d1410f718bb68, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1940963669
 GameObject:
   m_ObjectHideFlags: 0

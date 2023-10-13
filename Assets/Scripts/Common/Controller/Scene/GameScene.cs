@@ -80,9 +80,9 @@ namespace Snowballs.Client.Scene
         public bool isEffect;
 
         [Header("숨기기 기능")]        
-        [SerializeField] private GameObject menu;
-        [SerializeField] private GameObject goods;
-        bool isEnable = false;
+        [SerializeField] private Animator menu;
+        [SerializeField] private Animator goods;
+        bool isEnable = true;
 
         #region tweenRd
         // tweenRd
@@ -1452,9 +1452,65 @@ namespace Snowballs.Client.Scene
 
         public void OnClickEnable()
         {            
-            menu.SetActive(isEnable);
-            goods.SetActive(isEnable);
+            //menu.SetActive(isEnable);
+            //goods.SetActive(isEnable);
+            if(isEnable)
+            {
+                OnMenu(() => { });
+                OnGoods(() => { });
+            }
+            else
+            {
+                OffMenu(() => { });
+                OffGoods(() => { });
+            }
             isEnable = !isEnable;
+        }
+
+        public void OnMenu(Action callback)
+        {
+            this.menu.Play("MenuOn", -1, 0);
+            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+
+            IEnumerator DoAnim(Action onAnimFinished)
+            {
+                yield return new WaitForSeconds(0.5f);
+                onAnimFinished?.Invoke();
+            }
+        }
+        public void OffMenu(Action callback)
+        {
+            this.menu.Play("MenuOff", -1, 0.5f);
+            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+
+            IEnumerator DoAnim(Action onAnimFinished)
+            {
+                yield return new WaitForSeconds(0.5f);
+                onAnimFinished?.Invoke();
+            }
+        }
+
+        public void OnGoods(Action callback)
+        {
+            this.goods.Play("GoodsOn", -1, 0);
+            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+
+            IEnumerator DoAnim(Action onAnimFinished)
+            {
+                yield return new WaitForSeconds(0.5f);
+                onAnimFinished?.Invoke();
+            }
+        }
+        public void OffGoods(Action callback)
+        {
+            this.goods.Play("GoodsOff", -1, 0.5f);
+            StartCoroutine(DoAnim(() => { callback?.Invoke(); }));
+
+            IEnumerator DoAnim(Action onAnimFinished)
+            {
+                yield return new WaitForSeconds(0.5f);
+                onAnimFinished?.Invoke();
+            }
         }
 
     }
