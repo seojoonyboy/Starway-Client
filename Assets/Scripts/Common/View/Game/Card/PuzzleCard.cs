@@ -94,19 +94,16 @@ namespace Snowballs.Client.Controller
             this.CardIndex = p.cardIndex;
             this.cardSmallView.OnRefresh(p.cardViewParams);
 
+            this.skillIconImage.gameObject.SetActive(p.showCardSkillIcon);
+            
             if (p.showCardSkillIcon)
             {
-                this.skillIconImage.gameObject.SetActive(true);
                 this.SetSkillIcon(p.cardSkillSetSon);
             }
-            else
-            {
-                this.skillIconImage.gameObject.SetActive(false);
-            }
-
+            
             if (isBeforeStart)
             {
-                this.ButtonComp.onClick.AddListener(() => { ClickBeforeGameCardEvent(); });
+                this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
             }
         }
         
@@ -170,7 +167,7 @@ namespace Snowballs.Client.Controller
             if (scoreModeSelected) this.IsUsed = true;
         }
 
-        private void ClickBeforeGameCardEvent()
+        private void ClickBeforeStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
             
