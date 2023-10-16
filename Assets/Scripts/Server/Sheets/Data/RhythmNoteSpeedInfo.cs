@@ -9,6 +9,6 @@ namespace Snowballs.Sheets.Data
 	public class RhythmNoteSpeedInfo
 	{
 		public Int32 Code;
-		public Double NoteSpeed;
+		public Double MaxNoteSpeed;
 	}
 }
