@@ -193,7 +193,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 
                 CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(battleLeaderCards[i]);
                 PuzzleCard.Params cardParam = new PuzzleCard.Params();
-                this.puzzleCards[i1].OnRefresh(cardParam);
+                this.puzzleCards[i1].OnRefresh(cardParam,true);
                 
                 int cardID = battleLeaderCards[i].CardData.Code;
                 
@@ -226,7 +226,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                     }
                     
-                    this.puzzleCards[i1].OnRefresh(cardParam);
+                    this.puzzleCards[i1].OnRefresh(cardParam,true);
                 });
             }
         }

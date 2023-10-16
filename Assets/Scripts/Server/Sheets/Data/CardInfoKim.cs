@@ -19,9 +19,10 @@ namespace Snowballs.Sheets.Data
 		public Int32 GradeRatio;
 		public Int32 DefaultCardPower;
 		public Int32 LvUpPower;
-		public Int32 GradeRewardBundle;
+		public Int32 GradeRewardItem;
 		public Int32 CardItem;
 		public Int32 StarUpItem;
+		public Int32 StarUpItemCnt;
 		public UInt64 CardOpen;
 		public DateTime DT_CardOpen
 		{
@@ -60,10 +61,10 @@ namespace Snowballs.Sheets.Data
 			if (GradeRatio == default) return null;
 			return SBDataSheet.Instance.GetCardGradeSonListByBundle(GradeRatio);
 		}
-		public List<CardGradeRewardSon> GetGradeRewardBundle()
+		public ItemProduction GetItemProductionByGradeRewardItem()
 		{
-			if (GradeRewardBundle == default) return null;
-			return SBDataSheet.Instance.GetCardGradeRewardSonListByBundle(GradeRewardBundle);
+			if (GradeRewardItem == default) return null;
+			return SBDataSheet.Instance.ItemProduction[GradeRewardItem];
 		}
 		public ItemProduction GetItemProductionByCardItem()
 		{

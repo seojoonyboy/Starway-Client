@@ -22,6 +22,7 @@ namespace Snowballs.Sheets.Data
 			get { return SBTime.Instance.ecma262ToServerTime(EndAt); }
 		}
 		public Int32 ExpPerLev;
+		public Int32 FailExpPerLev;
 		public Int32 MaxLev;
 		public Int32 LevReward;
 		public Int32 GoldBonusReward;

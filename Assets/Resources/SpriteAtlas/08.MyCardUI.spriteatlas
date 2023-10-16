@@ -39,6 +39,7 @@ SpriteAtlas:
     packedSpriteRenderDataKeys:
     - 04fca840b97f10b44bfd96fffa72d931: 21300000
     - 1c211180e7b59c1448510eb866dc02b8: 21300000
+    - a64fc880edfebd849912c05598ca662e: 21300000
     - 62b61dc09564b564c96dd487b8fdb29e: 21300000
     - c40810d00118f8e4fbd244be63e26b49: 21300000
     - eb0ff2e002a214049b399d2447356c84: 21300000
@@ -61,6 +62,7 @@ SpriteAtlas:
     - ac3c1fa30a15333469662aaca77e726d: 21300000
     - 3afccab3df405fd4db3f4c066315229f: 21300000
     - 18cec934a6722d1459b3b09c46937c65: 21300000
+    - f14a4a341c41b034abf69d396ce5f5a1: 21300000
     - 2ffd6464e37257e4899b6ae75902aa1d: 21300000
     - 566b4564b42471a4b837bb8994010168: 21300000
     - 4d31ffa44815cae49add8adf69113786: 21300000
@@ -84,6 +86,7 @@ SpriteAtlas:
     - 38bf5f884640df94cbfe4bef5728eda1: 21300000
     - 6eae81a888e6c294a8857f684c609a89: 21300000
     - 07538609d563cfb4d9a1d6d328af7c57: 21300000
+    - 0df73e29f9172d0469aa17fa2635b56b: 21300000
     - 926550798b726ae429dbae059bba9a6e: 21300000
     - 0159fa797481d2b4f8300412774747e0: 21300000
     - dc069fb915ec03b43a3b43069f62584f: 21300000
@@ -135,6 +138,7 @@ SpriteAtlas:
   m_PackedSprites:
   - {fileID: 21300000, guid: 04fca840b97f10b44bfd96fffa72d931, type: 3}
   - {fileID: 21300000, guid: 1c211180e7b59c1448510eb866dc02b8, type: 3}
+  - {fileID: 21300000, guid: a64fc880edfebd849912c05598ca662e, type: 3}
   - {fileID: 21300000, guid: 62b61dc09564b564c96dd487b8fdb29e, type: 3}
   - {fileID: 21300000, guid: c40810d00118f8e4fbd244be63e26b49, type: 3}
   - {fileID: 21300000, guid: eb0ff2e002a214049b399d2447356c84, type: 3}
@@ -157,6 +161,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: ac3c1fa30a15333469662aaca77e726d, type: 3}
   - {fileID: 21300000, guid: 3afccab3df405fd4db3f4c066315229f, type: 3}
   - {fileID: 21300000, guid: 18cec934a6722d1459b3b09c46937c65, type: 3}
+  - {fileID: 21300000, guid: f14a4a341c41b034abf69d396ce5f5a1, type: 3}
   - {fileID: 21300000, guid: 2ffd6464e37257e4899b6ae75902aa1d, type: 3}
   - {fileID: 21300000, guid: 566b4564b42471a4b837bb8994010168, type: 3}
   - {fileID: 21300000, guid: 4d31ffa44815cae49add8adf69113786, type: 3}
@@ -180,6 +185,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 38bf5f884640df94cbfe4bef5728eda1, type: 3}
   - {fileID: 21300000, guid: 6eae81a888e6c294a8857f684c609a89, type: 3}
   - {fileID: 21300000, guid: 07538609d563cfb4d9a1d6d328af7c57, type: 3}
+  - {fileID: 21300000, guid: 0df73e29f9172d0469aa17fa2635b56b, type: 3}
   - {fileID: 21300000, guid: 926550798b726ae429dbae059bba9a6e, type: 3}
   - {fileID: 21300000, guid: 0159fa797481d2b4f8300412774747e0, type: 3}
   - {fileID: 21300000, guid: dc069fb915ec03b43a3b43069f62584f, type: 3}
@@ -230,6 +236,7 @@ SpriteAtlas:
   m_PackedSpriteNamesToIndex:
   - mc_btn_icon_002
   - icon bg_2
+  - 3
   - pop_color chip_Green4
   - pop_btn_Check_Pink1
   - img_shadow
@@ -252,6 +259,7 @@ SpriteAtlas:
   - pop_color chip_White
   - bg1_Card name title
   - pop_Title_Green
+  - 1
   - Deco probability bg_B
   - card_back_bg
   - MyCard_step_inactive
@@ -275,6 +283,7 @@ SpriteAtlas:
   - btn_W
   - img_lock
   - img_mark
+  - 2
   - MyCard_img_DeckManagement_blank
   - pop_main_bg2
   - icon bg_1

@@ -3405,12 +3405,12 @@ namespace Snowballs.Client.Model
 
             //var code = cardinfo[0].Code;
 
-            var cardDto = new SonCardDto(1000001, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
-            var cardDto2 = new SonCardDto(1000002, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
-            var cardDto3= new SonCardDto(1000003, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
+            //var cardDto = new SonCardDto(1000001, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
+            //var cardDto2 = new SonCardDto(1000002, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
+            //var cardDto3= new SonCardDto(1000003, 0, 0, (int)CardGradeType.None, null, null, string.Empty, string.Empty, string.Empty);
             //LeaderCards.Clear();
-            LeaderCards[0] = new CardItem(cardDto);
-            LeaderCards[1] = new CardItem(cardDto2);
+            //LeaderCards[0] = new CardItem(cardDto);
+            //LeaderCards[1] = new CardItem(cardDto2);
 
             //LeaderCards.Add(new CardItem(cardDto));
             //LeaderCards.Add(new CardItem(cardDto2));
@@ -3426,8 +3426,8 @@ namespace Snowballs.Client.Model
                     {
                         continue;
                     }
-                    //this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].index - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].code));
-                    this.LeaderCards[i] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].code));
+                    this.LeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].index - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].code));
+                    //this.LeaderCards[i] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.normalModeCard[i].code));
                 }
             }
         }

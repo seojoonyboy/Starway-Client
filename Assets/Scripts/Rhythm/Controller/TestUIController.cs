@@ -1,0 +1,511 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+using Artistar.Rhythm.Core;
+using System.Collections;
+using TMPro;
+using Febucci.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.Video;
+using System.Text;
+
+namespace Artistar.Rhythm.Controller
+{
+    public class TestUIController : BaseController
+    {
+        // Play or Pause
+        public Image imagePlayOrPause;
+        public Sprite spritePlay;
+        public Sprite spritePause;
+
+        // StageMode : Straight, Pyramid, Popcorn
+        public Image imageStageType;
+        public Sprite spriteStraight;
+        public Sprite spritePyramid;
+        public Sprite spritePopcorn;
+
+        public Text textDashboard;
+        public Text textCompleted;
+        public Button buttonRestart;
+
+        public CanvasScaler oneScaler;
+        public CanvasScaler twoScaler;
+        public CanvasScaler threeScaler;
+
+        public GameObject check;
+        public TextMeshProUGUI textComboScore;
+        public GameObject noteCombo;
+        public Image imageAutoType;
+        public Color32 autoOnColor;
+        public Color32 autoOffColor;
+        private TextAnimator textComboAnimator;
+        private TextAnimator textNoteAnimator;        
+        private Color baseColor;
+
+        public Image Gauge;
+        public TextMeshProUGUI LifeGauge;
+        float health = 100f;
+        float damage = 10f;
+
+
+        [SerializeField]
+        private Animation noteComboAnim;
+
+        [SerializeField]
+        private List<Image> images;
+
+        [SerializeField]
+        private List<Animation> anims;
+
+
+        [SerializeField]
+        private GameObject pausePopup;
+
+
+        [SerializeField]
+        private GameObject countPoup;
+
+        [SerializeField]
+        private TMP_Text countText;
+
+        [SerializeField]
+        private Animation countAnim;
+
+
+        [SerializeField]
+        private TMP_Text score;
+
+        // 실행할 스테이지 파일을 여기에 넣어주고 실행하면 됨
+        static public string stageResourceName = "STAGEs/0003";
+        public static TestUIController instance;
+
+        private uint beforeMaxCombo = 0;
+
+        private string noteCheck;
+        public string NoteCheck
+        {
+            get => this.noteCheck;
+            set => this.noteCheck = value;
+        }
+
+        private uint comboScore;
+        public uint ComboScore
+        {
+            get => this.comboScore;
+            set => this.comboScore = value;
+        }
+
+        void Awake()
+        {
+            float aspectRatio = (float)Screen.width / (float)Screen.height;
+            float basaeRatio = 2048f / 1440f;
+
+            if(aspectRatio > basaeRatio)
+            {
+                oneScaler.matchWidthOrHeight = 0;
+                twoScaler.matchWidthOrHeight = 0;
+                threeScaler.matchWidthOrHeight = 0;
+            }
+            
+        }
+        void Start()
+        {
+            BaseController.stageController.delegateUpdateDashboard = this.UpdateDashboard;
+            BaseController.stageController.delegatePlayOrPause = this.PlayOrPause;
+            BaseController.stageController.delegateCompleted = this.Completed;
+            BaseController.stageController.delegateNoteCheck = this.NoteComboCheck;
+
+            this.textComboAnimator = this.textComboScore.GetComponent<TextAnimator>();
+            //this.baseColor = this.check.color;
+            this.check.gameObject.SetActive(true);
+            this.noteCombo.gameObject.SetActive(false);
+            LifeGauge.text = string.Format("{0} / 100", health);
+
+            //for (int i = 0; i < 4; i++)
+            //{
+            //    this.images[i].gameObject.SetActive(false);
+            //}
+
+            this.StartGame(stageResourceName);
+            // StartCoroutine(ABC());
+            instance = this;
+        }
+
+        IEnumerator ABC()
+        {
+            yield return new WaitForSeconds(0.1f);
+            this.StartGame(stageResourceName);
+        }
+
+        public void StartGame(string stageResourceName)
+        {            
+            this.textCompleted.gameObject.SetActive(false);
+            this.buttonRestart.gameObject.SetActive(false);                        
+            //this.check.text = null;            
+            this.textComboScore.text = null;
+            this.textComboScore.gameObject.SetActive(false);
+            this.noteCheck = null;
+            //this.check.gameObject.SetActive(true);
+            this.comboScore = 0;
+            for (int i = 0; i < 5; i++)
+            {
+                this.anims[i].Stop();
+            }
+
+            BaseController.stageController.LoadStage(stageResourceName, this.stage.mode);            
+        }
+
+        public void OnClickPlayOrPause()
+        {
+            if (StageState.Pause == BaseController.stageController.state) {
+                BaseController.stageController.state = StageState.Play;
+                this.imagePlayOrPause.sprite = this.spritePause;
+            } else if (StageState.Play == BaseController.stageController.state) {
+                BaseController.stageController.state = StageState.Pause;
+                this.imagePlayOrPause.sprite = this.spritePlay;
+            }
+        }
+
+        public void OnClickStageType()
+        {
+            switch (this.stage.mode) {
+                case StageMode.Straight:
+                    this.stage.ResetByType(StageMode.Pyramid);
+                    this.imageStageType.sprite = this.spritePyramid;
+                    break;
+                case StageMode.Pyramid:
+                    this.stage.ResetByType(StageMode.Popcorn);
+                    this.imageStageType.sprite = this.spritePopcorn;
+                    break;
+                default: // StageType.Popcorn:
+                    this.stage.ResetByType(StageMode.Straight);
+                    this.imageStageType.sprite = this.spriteStraight;
+                    break;
+            }
+        }
+
+        public void OnClickRestart()
+        {
+            BaseController.stageController.IntiKnot();
+            this.StartGame(stageResourceName);
+        }
+
+       public void OnClickAutoPlay()
+       {
+           bool isAuto = BaseController.stageController.SetAutoPlayToggle();
+
+           if(isAuto)
+           {
+               this.imageAutoType.color = this.autoOnColor;
+           }
+           else
+           {
+               this.imageAutoType.color = this.autoOffColor;
+           }
+        }        // 델리게이트
+
+        StringBuilder scoreSB = new StringBuilder();
+
+        public void UpdateDashboard(UInt32 reserved)
+        {
+            //this.textDashboard.text = string.Format("{0}/{1}", this.stage.score, this.stage.maxScore);           
+            //Debug.Log("sssssss");
+        }
+
+        public void RefreshScore()
+        {
+            this.score.text = string.Format("{0:#,###0}", this.stage.score);
+        }
+
+        public void PlayOrPause(UInt32 reserved)
+        {
+            //Debug.Log("Play or Pause");
+        }
+
+        public void NoteComboCheck(UInt32 reserved)
+        {
+
+            if (this.noteCheck != null)
+            {
+                this.GetNoteTextColor(noteCheck);
+                this.noteComboAnim.Play();                
+            }
+
+
+            if (this.comboScore > 0)
+            {
+                this.noteCombo.gameObject.SetActive(true);                
+                this.textComboScore.gameObject.SetActive(true);
+                this.textComboScore.text = this.comboScore.ToString();// $"{this.comboScore}";                
+                //this.SetAnimator(this.textComboAnimator, this.textComboScore.text, "{size}");
+            }
+            else
+            {
+                this.textComboScore.gameObject.SetActive(false);
+                this.noteCombo.gameObject.SetActive(false);                
+            }
+
+            if(this.beforeMaxCombo < this.comboScore)
+                Stage.singleton.maxCombo = this.comboScore;
+            
+        }
+
+        public void CheckMiss()
+        {
+            if(this.beforeMaxCombo < this.comboScore)
+            {
+                beforeMaxCombo = this.comboScore;
+            }
+            this.comboScore = 0;
+            Stage.singleton.missCount++;
+            //this.comboScore = 0;
+            //this.lifeCount--;
+            this.noteCheck = Constants.MISS;
+            health -= damage;
+            Gauge.fillAmount = health / 100;            
+
+            if (health <= 10)
+            {
+                health = 0;
+                Gauge.fillAmount = 0;
+                if (InGameLoadingScene.LoadDatas.IsSceneStatus)
+                {
+                    OnClickPlayOrPause();
+                    StartCoroutine(loadScene());
+                }                
+            }
+            LifeGauge.text = string.Format("{0} / 100", health);
+        }
+
+        public void DecreaseHealth()
+        {
+            health -= damage * 0.5f;
+            Gauge.fillAmount = health / 100;
+
+            if (health <= 10 * 0.5f)
+            {
+                health = 0;
+                Gauge.fillAmount = 0;
+                if (InGameLoadingScene.LoadDatas.IsSceneStatus)
+                {
+                    OnClickPlayOrPause();
+                    StartCoroutine(loadScene());
+                }
+            }
+            LifeGauge.text = string.Format("{0} / 100", health);
+        }
+
+        public void ComboReset()
+        {
+            if (this.beforeMaxCombo < this.comboScore)
+            {
+                beforeMaxCombo = this.comboScore;
+            }
+
+            this.comboScore = 0;
+
+            this.textComboScore.gameObject.SetActive(false);
+            this.noteCombo.gameObject.SetActive(false);
+        }
+
+        public void Completed(UInt32 reserved)
+        {
+            //this.textCompleted.gameObject.SetActive(true);
+            //this.buttonRestart.gameObject.SetActive(true);
+
+            this.check.gameObject.SetActive(false);
+            this.noteCombo.gameObject.SetActive(false);
+            this.textComboScore.gameObject.SetActive(false);
+
+            for (int i = 0; i < 5; i++)
+            {
+                this.images[i].gameObject.SetActive(false);
+            }
+            //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
+            SceneManager.LoadScene("GameResult");
+        }
+
+        IEnumerator loadScene()
+        {
+            yield return new WaitForSeconds(2.0f);
+            stage.Restart();
+            SceneManager.LoadScene("InGameLoading");
+        }
+
+        private void SetAnimator(TextAnimator targetAnimator, string changeText, string Effect)
+        {
+            targetAnimator.SetText(Effect + changeText, false);
+        }
+
+        public void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+
+                anims[0].Stop();
+                anims[0].Play();
+
+            }
+        }
+        public void GetNoteTextColor(string noteCheck)
+        {
+
+            AllStopAnim();
+
+            switch (noteCheck)
+            {
+                case Constants.PERFECT:
+                    //this.SetAnimator(this.textNoteAnimator, this.check.text, "<rainb>");                    
+                    //images[0].gameObject.SetActive(true);
+                    //images[1].gameObject.SetActive(false);
+                    //images[2].gameObject.SetActive(false);
+                    //images[3].gameObject.SetActive(false);
+                    //if (images[1].GetComponent<Animation>().isPlaying)
+                    //{
+                    //    images[1].GetComponent<Animation>().Stop();
+                    //    images[1].enabled = false;                            
+                    //}
+                    if (anims[0].wrapMode != WrapMode.Loop)
+                    {
+                    //    anims[0].wrapMode = WrapMode.Loop;
+                    }
+
+                   // Debug.Log("AAAAAAAAAA");
+
+                    anims[0].Stop();
+                    anims[0].Play();
+                    //images[0].GetComponent<Animation>().PlayQueued("Perfect"); //재싱중인 애니메이션이 끝나면 재생
+                    //images[0].GetComponent<Animation>().playAutomatically = true; //재싱중인 애니메이션이 끝나서 재생
+                    break;
+                case Constants.GOOD:
+                    //this.check.color = baseColor;
+                    //images[0].gameObject.SetActive(false);
+                    //images[1].gameObject.SetActive(false);
+                    //images[2].gameObject.SetActive(true);
+                    //images[3].gameObject.SetActive(false);
+                    //images[2].GetComponent<Animation>().CrossFadeQueued("Good");                    
+                    //images[2].GetComponent<Animation>().playAutomatically = true;                    
+                    if (anims[2].wrapMode != WrapMode.Loop)
+                    {
+                     //   anims[2].wrapMode = WrapMode.Loop;
+                    }
+                    anims[2].Stop();
+                    anims[2].Play();
+                    break;
+                case Constants.Great:
+                    //this.check.color = Color.green;
+                    //images[0].gameObject.SetActive(false);
+                    //images[1].gameObject.SetActive(true);
+                    //images[2].gameObject.SetActive(false);
+                    //images[3].gameObject.SetActive(false);
+                    //images[1].GetComponent<Animation>().CrossFadeQueued("Great");
+                    //images[1].GetComponent<Animation>().playAutomatically = true;                    
+                    if (anims[1].wrapMode != WrapMode.Loop)
+                    {
+                     //   anims[1].wrapMode = WrapMode.Loop;
+                    }
+                    anims[1].Stop();
+                    anims[1].Play();
+                    break;
+                case Constants.BAD:
+                    //this.check.color = Color.gray;
+                    //images[0].gameObject.SetActive(false);
+                    //images[1].gameObject.SetActive(false);
+                    //images[2].gameObject.SetActive(false);
+                    //images[3].gameObject.SetActive(true);
+                    //images[3].GetComponent<Animation>().CrossFadeQueued("Miss");
+                    //images[3].GetComponent<Animation>().playAutomatically = true;                    
+                    if (anims[3].wrapMode != WrapMode.Loop)
+                    {
+                        //   anims[3].wrapMode = WrapMode.Loop;
+                    }
+                    anims[3].Rewind();
+                    anims[3].Play();
+                    break;
+
+                case Constants.MISS:
+                    //this.check.color = Color.gray;
+                    //images[0].gameObject.SetActive(false);
+                    //images[1].gameObject.SetActive(false);
+                    //images[2].gameObject.SetActive(false);
+                    //images[3].gameObject.SetActive(true);
+                    //images[3].GetComponent<Animation>().CrossFadeQueued("Miss");
+                    //images[3].GetComponent<Animation>().playAutomatically = true;                    
+                    if (anims[4].wrapMode != WrapMode.Loop)
+                    {
+                     //   anims[3].wrapMode = WrapMode.Loop;
+                    }
+                    anims[4].Rewind();
+                    anims[4].Play();
+                    break;
+            }
+        }
+
+        void AllStopAnim()
+        {
+            for(int i = 0; i < anims.Count; i++)
+            {
+                //if(anims[i].isPlaying)
+              //  {
+                    anims[i].Stop();
+                    images[i].enabled = false;
+             //   }
+            }
+        }
+
+        public void StopAnimator()
+        {
+            for(int i = 0; i < anims.Count; i++)
+            {
+                anims[i].wrapMode = WrapMode.Once;
+                images[i].enabled = false;
+            }
+        }
+
+
+        public void OnClickPause()
+        {
+            OnClickPlayOrPause();
+            this.pausePopup.SetActive(true);
+        }
+
+        public void OnClickResume()
+        {
+            this.pausePopup.SetActive(false);
+            this.countPoup.SetActive(true);
+
+            StartCoroutine(ResumeCount());
+        }
+
+        IEnumerator ResumeCount()
+        {
+            countText.text = "3";
+            countAnim.Rewind();
+            countAnim.Play();
+            yield return new WaitForSeconds(1.0f);
+
+
+            countText.text = "2";
+            countAnim.Rewind();
+            countAnim.Play();
+            yield return new WaitForSeconds(1.0f);
+
+
+            countText.text = "1";
+            countAnim.Rewind();
+            countAnim.Play();
+            yield return new WaitForSeconds(1.0f);
+
+            this.countPoup.SetActive(false);
+            OnClickPlayOrPause();
+        }
+
+
+        public void OnClickQuit()
+        {
+            stage.Restart();
+            SceneManager.LoadScene("InGameLoading");
+        }
+    }
+}

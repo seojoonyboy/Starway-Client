@@ -89,27 +89,21 @@ namespace Snowballs.Client.Controller
             public GameObject blockGlowPrefab;
         }
         
-        public void OnRefresh(Params p)
+        public void OnRefresh(Params p, bool isBeforeStart=false)
         {
             this.CardIndex = p.cardIndex;
             this.cardSmallView.OnRefresh(p.cardViewParams);
 
+            this.skillIconImage.gameObject.SetActive(p.showCardSkillIcon);
+            
             if (p.showCardSkillIcon)
             {
-                this.skillIconImage.gameObject.SetActive(true);
                 this.SetSkillIcon(p.cardSkillSetSon);
             }
-            else
-            {
-                this.skillIconImage.gameObject.SetActive(false);
-            }
             
-            if (SceneController.currentSceneSceneId == SceneController.Scene.PuzzleLobby)
+            if (isBeforeStart)
             {
-                this.ButtonComp.onClick.AddListener(() =>
-                {
-                    ClickBeforeGameCardEvent();
-                });
+                this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
             }
         }
         
@@ -173,7 +167,7 @@ namespace Snowballs.Client.Controller
             if (scoreModeSelected) this.IsUsed = true;
         }
 
-        private void ClickBeforeGameCardEvent()
+        private void ClickBeforeStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
             

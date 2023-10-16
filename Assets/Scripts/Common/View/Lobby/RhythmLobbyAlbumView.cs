@@ -29,6 +29,8 @@ namespace Snowballs.Client.View.Lobby
         // 지워야함
         public Texture2D testImage;
 
+        public Texture2D[] images;
+
         List<RhythmAlbumTheme> rhythmAlbumTheme = new List<RhythmAlbumTheme>();
                
         private State state;
@@ -154,7 +156,18 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.4f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    if(itemScript.di == 1)
+                    {
+                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
+                    }
+                    else if(itemScript.di == 2)
+                    {
+                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[1];
+                    }
+                    else
+                    {
+                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    }                    
                     itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     
                     if(loopListView.CurSnapNearestItemIndex == itemScript.di)

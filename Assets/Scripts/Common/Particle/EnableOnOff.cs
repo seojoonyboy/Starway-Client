@@ -13,8 +13,10 @@ public class EnableOnOff : MonoBehaviour
     [SerializeField] private Animator Dots;
     [SerializeField] private Animator RightGroup;
     [SerializeField] private Animator LeftGroup;
+    [SerializeField] private GameObject Enable;
+    [SerializeField] private GameObject touch;
 
-      
+
 
     public void OnClickOnOff()
     {
@@ -57,7 +59,16 @@ public class EnableOnOff : MonoBehaviour
         isOnOff = !isOnOff;
         Debug.Log("isOnOff : " + isOnOff);
 
-        
+        Enable.SetActive(isOnOff);
+        touch.SetActive(!isOnOff);
+
+
+    }
+
+    public void isTouch()
+    {
+        Enable.SetActive(true);
+        touch.SetActive(false);
     }
 
     public void OnProfile(Action callback)
