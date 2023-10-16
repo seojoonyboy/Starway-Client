@@ -193,6 +193,9 @@ namespace Snowballs.Client.Scene
             
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
+
+            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+            SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
         }
 
         public void CheckScoreModeButtonState()

@@ -159,6 +159,19 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static TutorialProfileStorage TutorialProfileStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<TutorialProfileStorage>();
+            }
+        }
+
+        public static int SelectedTutorialVoiceCode
+        {
+            get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", 2200001); }
+            set { PlayerPrefs.SetInt("SelectedTutorialVoiceCode", value); }
+        }
 
         public static string TitleBGMFilePath
         {
@@ -9049,4 +9062,84 @@ namespace Snowballs.Client.Model
         }
 
     }
+    
+    public class TutorialProfileStorage : Storage
+        {
+            private Dictionary<int, TutorialProfile> displayList;
+            public Dictionary<int, TutorialProfile> DisplayList => this.displayList;
+
+            private Dictionary<int, DummyTutorialProfileResource> dummyTutorialResources;
+
+            public TutorialProfileStorage()
+            {
+                //set dummy tutorial profile
+                {
+                    this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
+                    DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
+                    resource1.Code = 1;
+                    resource1.TutorialProfileResource = 2200001;
+                    
+                    DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
+                    resource2.Code = 2;
+                    resource2.TutorialProfileResource = 2200002;
+                    
+                    DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
+                    resource3.Code = 3;
+                    resource3.TutorialProfileResource = 2200003;
+                    
+                    DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
+                    resource4.Code = 4;
+                    resource4.TutorialProfileResource = 2200004;
+                    
+                    DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
+                    resource5.Code = 5;
+                    resource5.TutorialProfileResource = 2200005;
+                    
+                    DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
+                    resource6.Code = 6;
+                    resource6.TutorialProfileResource = 2200006;
+                    
+                    this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
+                    this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
+                    this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
+                    this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
+                    this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
+                    this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
+                }
+
+                this.InitMemberProfiles();
+            }
+    
+            private void InitMemberProfiles()
+            {
+                if(this.displayList != null) this.displayList.Clear();
+                else this.displayList = new Dictionary<int, TutorialProfile>();
+
+                foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
+                {
+                    var tutorialResource = keyValuePair.Value;
+                    TutorialProfile tutorialProfile = new TutorialProfile();
+                    tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
+
+                    ItemResource targetItemResource = SBDataSheet.Instance
+                        .ItemResource[tutorialProfile.itemResourceCode];
+                    tutorialProfile.tutorialProfileDownloadPath = TextureController
+                        .GetTexturePath(targetItemResource);
+                    
+                    this.displayList.Add(tutorialResource.Code, tutorialProfile);
+                }
+            }
+    
+            public class TutorialProfile
+            {
+                public int itemResourceCode;
+                public WWWFile.DownloadPath tutorialProfileDownloadPath;
+            }
+
+            public class DummyTutorialProfileResource
+            {
+                public Int32 Code;
+                public Int32 TutorialProfileResource;           //itemResource Code와 매핑
+            }
+        }
 }

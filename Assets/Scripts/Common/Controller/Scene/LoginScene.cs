@@ -71,6 +71,12 @@ public class LoginScene : Scene
     /// </summary>
     private void LoginCheck()
     {
+        //test code
+        // LoadingIndicator.Hide();
+        // CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) => { });
+        // return;
+        //end test code
+        
         LoginView loginView = (LoginView)this.mainSceneView;
         loginView.loginButton.gameObject.SetActive(false);
 

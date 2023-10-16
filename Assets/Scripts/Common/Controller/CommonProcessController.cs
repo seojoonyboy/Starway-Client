@@ -1337,15 +1337,15 @@ public static class CommonProcessController
         PlayerPrefs.DeleteKey("CardGachaTodayDate");
         PlayerPrefs.DeleteKey("FrameGachaTodayDate");
     }
-
-
-
-
-
-
-
-
-
+    
+    public static void OpenTutorialVoiceSelectPopup(Action<bool> cb)
+    {
+        TutorialVoiceSelectPopup.Params voiceSelectPopupParams = new TutorialVoiceSelectPopup.Params();
+        Popup.Load("TutorialVoiceSelect/TutorialVoiceSelectPopup", voiceSelectPopupParams, (popup, result) =>
+        {
+            cb.Invoke(true);
+        });
+    }
 
     /// <summary>
     ///  패키지명으로 해당 프로젝트 정보 가져오는 곳.
