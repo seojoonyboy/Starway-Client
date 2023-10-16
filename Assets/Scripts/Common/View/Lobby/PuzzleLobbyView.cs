@@ -83,6 +83,12 @@ namespace Snowballs.Client.View
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
         }
+
+        public void OnProfileBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ProfileBtnClicked);
+        }
     }
 }
 

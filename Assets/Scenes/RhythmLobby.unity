@@ -7419,6 +7419,9 @@ MonoBehaviour:
   loopListView: {fileID: 475101312}
   rhythmLobbyMusic: {fileID: 2074019827}
   testImage: {fileID: 2800000, guid: f7d2ab66d7e068345a48c2fac74597a0, type: 3}
+  images:
+  - {fileID: 2800000, guid: 215e66931999f804a82a19b28df0f841, type: 3}
+  - {fileID: 2800000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}
 --- !u!1 &482871508
 GameObject:
   m_ObjectHideFlags: 0
