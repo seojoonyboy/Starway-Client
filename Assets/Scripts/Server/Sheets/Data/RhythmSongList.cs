@@ -10,12 +10,19 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 RhythmAlbumSong;
+		public Int32 RhythmSongOder;
 		public Int32 RhythmSongLevel;
-		public Boolean RhythmSongLevelVisible;
 		public Int32 RhythmStartRank;
 		public Int32 RhythmBackground;
 		public Int32 RhythmSongLocale;
-		public String PattenAddress;
+		public String APattenAddress;
+		public Int32 APattenBoosterNoteCnt;
+		public String BPattenAddress;
+		public Int32 BPattenBoosterNoteCnt;
+		public String CPattenAddress;
+		public Int32 CPattenBoosterNoteCnt;
+		public String DPattenAddress;
+		public Int32 DPattenBoosterNoteCnt;
 
 		public RhythmAlbumTheme GetRhythmAlbumThemeByRhythmAlbumSong()
 		{
