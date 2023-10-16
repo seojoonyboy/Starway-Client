@@ -96,6 +96,8 @@ namespace Snowballs.Client.Scene
         bool isFirstSeason = false;
         bool isTween = false;
 
+        public Sprite[] rankImage;
+        public Image rank_img;
 
 
         public enum STATE
@@ -148,7 +150,7 @@ namespace Snowballs.Client.Scene
             //this.mainSceneView.BindEvent(LobbyView.EVENT.MailBoxBtnClicked, this.OnMailBoxBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.PassBtnClicked, this.OnPassBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendanceBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
             //this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
@@ -190,7 +192,7 @@ namespace Snowballs.Client.Scene
 
             int equipedProfile = playerStorage.EquipedProfile;
 
-            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            PuzzleLobbyView lobbyView = this.mainSceneView as PuzzleLobbyView;
             portraitViewParams.onClickCallback = () => { lobbyView.OnProfileBtn(); };
 
             if (equipedProfile != 0)
@@ -239,7 +241,7 @@ namespace Snowballs.Client.Scene
                     SetRewardButton(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     InitLocales(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     SetStageData(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
-                    PlayTutorialVideo();
+                    //PlayTutorialVideo();
                     // 스코어 모드
                     lobbyView.OnPuzzleMode(false);
 
@@ -275,7 +277,7 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.CheckTutorialVideo:
-                    this.CheckTutorialVideo();
+                    //this.CheckTutorialVideo();
                     break;
 
                 case STATE.Done:
@@ -650,9 +652,9 @@ namespace Snowballs.Client.Scene
                 List<MyCardStorage.CardItem> leaderCards = GameStorage.MyCardStorage.LeaderCards;
                 foreach (MyCardStorage.CardItem cardItem in leaderCards)
                 {
-                    //Note. 작업을 위해 Dummy로 장착시킨 상태이기 때문에 프로토콜에 장착 정보를 강제로 전달하지 않는다.
-                    //if (cardItem == null) continue;
-                    //skillCodes.Add(cardItem.cardID);
+                    //Note.작업을 위해 Dummy로 장착시킨 상태이기 때문에 프로토콜에 장착 정보를 강제로 전달하지 않는다.
+                    if (cardItem == null) continue;
+                    skillCodes.Add(cardItem.cardID);
                 }
 
                 //������ ��ų ī�� ����� Request ������ ���Խ�Ų��.
@@ -1698,8 +1700,8 @@ namespace Snowballs.Client.Scene
 
         public void OnAutoEquipButton()
         {
-            //if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
-            //    return;
+            if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+                return;
 
             GameStorage.MyCardStorage.PreAutoEuqip();
 
@@ -2607,5 +2609,131 @@ namespace Snowballs.Client.Scene
 
         }
         //스코어 모드//
+
+        public void LanguageRank(Language language)
+        {
+            if (language == Language.ko)
+            {
+                rank_img.sprite = rankImage[0];
+            }
+            else
+            {
+                rank_img.sprite = rankImage[1];
+            }
+        }
+
+        private void OnProfileBtnClicked(int evt, object go)
+        {
+            //MyInfoPopup.Params p = new MyInfoPopup.Params();
+            RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
+            p.Code = 2;
+            p.nickNameHeaderLocaleCode = 10101;
+            p.uidHeaderLocaleCode = 10102;
+            p.subPanelHeader1LocaleCode = 10103;
+            p.subPanelHeader2LocaleCode = 10104;
+            p.leaderCardHeaderLocaleCode = 10113;
+            p.magazineHeaderLocaleCode = 10114;
+            p.cardInvenHeaderLocaleCode = 10107;
+            p.haveCardNumberTextLocaleCode = 10108;
+            p.inventoryStatusTextLocaleCode = 10109;
+            p.gameConfigButtonLocaleCode = 10110;
+            //p.totalCardCode = 10208;
+            p.profileChange = 10112;
+            p.businessCardChange = 10111;
+
+            p.cardParams = this.GetLeaderCardParam();
+
+            int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
+            MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
+
+            if (magazineDelegateCode != 0)
+            {
+                if (kind == MagazineKind.STAGE)
+                {
+                    var magazineResource = SBDataSheet.Instance
+                        .StageMagazinePicture[magazineDelegateCode]
+                        .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+                else
+                {
+                    var magazineResource = SBDataSheet.Instance
+                     .SpecialMagazinePicture[magazineDelegateCode]
+                     .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+            }
+            else
+            {
+                p.magazinePath = null;
+            }
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
+            // 팝업 접근 
+            // 테스트용 
+
+            //Popup.Load("Profile/testProfile", p, (popup, result) => { });
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+            ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            int equipedProfile = playerStorage.EquipedProfile;
+
+            var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+            if (profileImagePath != null)
+            {
+
+                // var imagePath = TextureController.GetTexturePath();
+                pathList.Add(downloadPath);
+            }
+            LoadingIndicator.Show();
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                LoadingIndicator.Hide();
+                Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+                });
+            });
+        }
+
+        List<MyCardMainLeaderView.Param> GetLeaderCardParam()
+        {
+            List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
+
+            for (int i = 0; i < 9; i++)
+            {
+                MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+                var cards = GameStorage.MyCardStorage.BestLeaderCards;
+
+                if (i < cards.Count)
+                {
+                    if (cards[i] != null)
+                    {
+                        leader.isEquip = true;
+                        leader.grade = cards[i].grade;
+                        leader.cardParam = ViewController.GetSmallCardView(cards[i]);
+                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                    }
+                    else
+                    {
+                        leader.isEquip = false;
+                    }
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+
+                param.Add(leader);
+            }
+
+            return param;
+        }
     }
 }

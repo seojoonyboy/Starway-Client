@@ -46,6 +46,9 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
     [SerializeField] private GameObject lockObj;
 
     [SerializeField] private TextMeshProUGUI lockText;
+
+    [SerializeField] private Sprite[] Bgs;
+    [SerializeField] private Image BG;
     
     private BeforeStartScroeModeStageScroller.Data data;
     
@@ -110,6 +113,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         this.ToggleSubHeader(data.stageJsonText, data.stageData.StageType);
         
         this.bodyArea.SetActive(data.isExpanded);
+        this.BG.sprite = Bgs[0];
 
         if (data.isExpanded)
         {
@@ -221,6 +225,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         if (!data.isExpanded)
         {
             this.bodyArea.SetActive(false);
+            this.BG.sprite = Bgs[0];
 
             this.foldCoroutine = StartCoroutine(
                 this.TweenToFold(0.3f, data.tweenType, () => 
@@ -233,6 +238,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         else
         {
             this.bodyArea.SetActive(true);
+            this.BG.sprite = Bgs[1];
 
             this.expandCoroutine = StartCoroutine(
                 this.TweenToExpand(0.3f, data.tweenType, () =>
