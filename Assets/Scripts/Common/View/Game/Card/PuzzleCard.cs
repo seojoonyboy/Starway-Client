@@ -89,7 +89,7 @@ namespace Snowballs.Client.Controller
             public GameObject blockGlowPrefab;
         }
         
-        public void OnRefresh(Params p)
+        public void OnRefresh(Params p, bool isBeforeStart=false)
         {
             this.CardIndex = p.cardIndex;
             this.cardSmallView.OnRefresh(p.cardViewParams);
@@ -103,13 +103,10 @@ namespace Snowballs.Client.Controller
             {
                 this.skillIconImage.gameObject.SetActive(false);
             }
-            
-            if (SceneController.currentSceneSceneId == SceneController.Scene.PuzzleLobby)
+
+            if (isBeforeStart)
             {
-                this.ButtonComp.onClick.AddListener(() =>
-                {
-                    ClickBeforeGameCardEvent();
-                });
+                this.ButtonComp.onClick.AddListener(() => { ClickBeforeGameCardEvent(); });
             }
         }
         

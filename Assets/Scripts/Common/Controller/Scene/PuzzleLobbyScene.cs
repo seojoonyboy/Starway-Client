@@ -1276,7 +1276,7 @@ namespace Snowballs.Client.Scene
                                 Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                             }
 
-                            cardView.OnRefresh(cardParam);
+                            cardView.OnRefresh(cardParam,true);
                         });
                     }
                 }
