@@ -50,6 +50,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TestNetwork.unity
     guid: 6ecbd99c598764543bd2cc595d37c9e0
+  - enabled: 1
+    path: Assets/Scenes/Rhythm/InGameLoading.unity
+    guid: ac8f7a7b777ef284ea8f0a13b50b7ebf
+  - enabled: 1
+    path: Assets/Scenes/Rhythm/TestInGame.unity
+    guid: d7b4c0d136ffb4f3fa0fb2b215a6f173
+  - enabled: 1
+    path: Assets/Scenes/Rhythm/GameResult.unity
+    guid: c1f84b4e86999474e8d6091f0e7d0fc5
   m_configObjects:
+    com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: dec1709938187db4aab672d3e5a0543e, type: 2}
+    com.unity.adaptiveperformance.samsung.android.provider_settings: {fileID: 11400000, guid: 80cd7f0fa0e7b0548b479fdc7c13da53, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 79096ca7c19a43f408311bfb1f4e95a9, type: 2}
     com.unity.addressableassets: {fileID: 11400000, guid: 263083fb39d0ea94b861af19710a561e, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: aea00e07c24ab514388edd541e55b1eb, type: 2}

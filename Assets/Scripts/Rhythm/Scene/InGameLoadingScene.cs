@@ -1,0 +1,706 @@
+using Newtonsoft.Json.Linq;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+namespace Artistar.Rhythm.Core
+{
+    public class InGameLoadingScene : MonoBehaviour
+    {
+        const string StageFilePath = "STAGEs/0003";
+        const string AudioFilePath = "";
+
+        [SerializeField]
+        private GameObject inputPopup;
+
+        [SerializeField]
+        private TMP_InputField jsonInput;
+
+        [SerializeField]
+        private TMP_InputField musicInput;
+
+
+        [SerializeField]
+        private GameObject settingPopup;
+
+        [SerializeField]
+        private Toggle videoBackground;
+
+        [SerializeField]
+        private Toggle videoBackground2;
+
+        [SerializeField]
+        private Toggle videoBoard;
+
+        [SerializeField]
+        private Toggle effectLightStick;
+
+        [SerializeField]
+        private Toggle effectLight;
+
+        [SerializeField]
+        private Toggle effectStatusUI;
+
+        [SerializeField]
+        private Slider videoAlphaSlider;
+
+        [SerializeField]
+        private Toggle SceneStatus;
+
+
+        [SerializeField]
+        private TMP_Text velocity;
+
+        [SerializeField]
+        private Button velocityPlus;
+
+        [SerializeField]
+        private Button velocityMinus;
+
+
+        [SerializeField]
+        private TMP_InputField controlInput;
+
+        [SerializeField]
+        private TMP_Text syncInput;
+
+        public static InGameLoadingData LoadDatas = new InGameLoadingData();
+
+
+        void Start()
+        {
+            Application.runInBackground = true;
+            #if !LOAD_WEB
+                        SetVelocity(0);
+                        InitControl();
+                        InitSync();
+                        settingPopup.gameObject.SetActive(true);
+            #else
+                        inputPopup.gameObject.SetActive(true);
+            #endif
+        }
+
+
+        void Initialize()
+        {
+            InGameLoadingScene.LoadDatas.Clear();
+
+#if !LOAD_WEB
+            this.LoadKnotSprite();
+
+            this.LoadStageFile();
+
+            this.LoadTempo();
+
+            this.LoadSortedKnots();
+
+            this.SetBoosterNote();
+
+            this.SetSetting();
+
+            this.LoadVideo();
+
+            this.LoadAudio();
+
+            SceneManager.LoadScene("TestInGame", LoadSceneMode.Single);
+#else
+            this.LoadKnotSprite();
+            StartCoroutine(GetJsonData());
+#endif
+        }
+
+        void LoadKnotSprite()
+        {
+            if (InGameLoadingScene.LoadDatas.NodeSprites == null)
+            {
+                InGameLoadingScene.LoadDatas.NodeSprites = new Sprite[10];
+                for (int i = 0; i < 10; i++)
+                {
+                    byte[] nt = new byte[] { (byte)(65 + (byte)i) };
+                    string nts = System.Text.Encoding.ASCII.GetString(nt, 0, 1);
+                    InGameLoadingScene.LoadDatas.NodeSprites[i] = Resources.Load("KNOTs/Note" + nts, typeof(Sprite)) as Sprite;
+                }
+            }
+
+        }
+
+        IEnumerator GetJsonData()
+        {
+            using (UnityWebRequest webRequest = UnityWebRequest.Get(jsonInput.text))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result == UnityWebRequest.Result.Success)
+                {
+                    var json = webRequest.downloadHandler.text;
+
+                    JObject obj = JObject.Parse(json);
+                    this.LoadFromJObject(obj);
+
+                    this.LoadTempo();
+
+                    this.LoadSortedKnots();
+
+                    this.SetBoosterNote();
+
+                    //this.SetBasicSetting();
+                    this.SetSetting();
+
+                    this.LoadVideo();
+
+                    StartCoroutine(this.GetAudioData());
+                }
+            }
+        }
+
+        IEnumerator GetAudioData()
+        {
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(musicInput.text, AudioType.MPEG))
+            {
+                yield return www.SendWebRequest();
+
+                if (www.result == UnityWebRequest.Result.ConnectionError)
+                {
+                    Debug.Log(www.error);
+                }
+                else
+                {
+                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+
+                    InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+
+                    SceneManager.LoadScene("TestInGame", LoadSceneMode.Single);
+                }
+            }
+        }
+
+        public void OnClickURLStart()
+        {
+            SetVelocity(0);
+            InitControl();
+            InitSync();
+            settingPopup.gameObject.SetActive(true);
+        }
+
+        public void OnCliCkStart()
+        {
+            this.Initialize();
+        }
+
+        void LoadStageFile()
+        {
+            TextAsset targetFile = Resources.Load<TextAsset>(StageFilePath);
+            string json = targetFile.text;
+
+            JObject obj = JObject.Parse(json);
+            this.LoadFromJObject(obj);
+        }
+
+        void SetBoosterNote()
+        {
+            int boosterCount = 0;
+
+            for(int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
+            {
+                int randomIndex = UnityEngine.Random.Range(0, InGameLoadingScene.LoadDatas.SortedKnots.Count);
+
+                var Knot = InGameLoadingScene.LoadDatas.SortedKnots[randomIndex];
+
+                if(Knot.knotType == KnotType.Note && Knot is Note)
+                {
+                    var note = (Note)Knot;
+
+                    if(note.type ==NoteType.A)
+                    {
+                        note.type = NoteType.D;
+                        note.isBoosterNote = true;
+                        boosterCount++;
+                    }
+                }
+
+                if(boosterCount >= 20)
+                {
+                    break;
+                }
+            }
+        }
+
+        public void LoadFromJObject(JObject obj)
+        {
+            InGameLoadingScene.LoadDatas.Knots.Clear();
+
+            JArray knots = obj["KNOTs"] as JArray;
+            if (null != knots)
+            {
+                foreach (JObject o in knots)
+                {
+                    Knot knot = Knot.Factory(o);
+                    if (null != knot)
+                    {
+                        this.AddKnot(knot);
+                    }
+                }
+            }
+
+            InGameLoadingScene.LoadDatas.Lines.Clear();
+            JArray lines = obj["LINEs"] as JArray;
+            if (null != lines)
+                foreach (JObject dicLine in lines)
+                {
+                    Line line = new Line();
+                    if (null != line)
+                    {
+                        line.LoadFromJObject(dicLine);
+                        JObject from = dicLine["from"] as JObject;
+                        JObject to = dicLine["to"] as JObject;
+                        if (from.ContainsKey("key") && from.ContainsKey("uniq") && to.ContainsKey("key") && to.ContainsKey("uniq"))
+                        {
+                            string fromKey = (string)from["key"];
+                            UInt32 fromUniq = (UInt32)from["uniq"];
+                            Note fromNote = (Note)this.GetKnot(fromKey, fromUniq);
+                            string toKey = (string)to["key"];
+                            UInt32 toUniq = (UInt32)to["uniq"];
+                            Note toNote = (Note)this.GetKnot(toKey, toUniq);
+                            if (null != fromNote && null != toNote)
+                            {
+                                line.fromNote = fromNote;
+                                line.toNote = toNote;
+                                this.AddLine(line);
+                                // Debug.Log("ADD LINE " + fromKey + " to " + toKey);
+                            }
+                        }
+                    }
+                }
+        }
+
+        public void AddKnot(Knot knot)
+        {
+            List<Knot> branch = null;
+            string key = knot.key;
+            if (!InGameLoadingScene.LoadDatas.Knots.ContainsKey(key))
+            {
+                branch = new List<Knot>();
+                InGameLoadingScene.LoadDatas.Knots.Add(key, branch);
+            }
+            else
+            {
+                branch = InGameLoadingScene.LoadDatas.Knots[key];
+            }
+            if (branch.Count < Constants.MAX_KNOTS_IN_BRANCH)
+            {
+                branch.Add(knot);
+                return;
+            }
+        }
+
+
+        public Knot GetKnot(string key, UInt32 uniq)
+        {
+            if (InGameLoadingScene.LoadDatas.Knots.ContainsKey(key))
+            {
+                List<Knot> branch = InGameLoadingScene.LoadDatas.Knots[key];
+                foreach (Knot knot in branch)
+                    if (knot.uniq == uniq)
+                        return knot;
+            }
+            return null;
+        }
+
+
+        public void AddLine(Line line)
+        {
+            if (null == line.fromNote.forwardLine && null == line.toNote.backwardLine)
+            {
+                line.fromNote.forwardLine = line;
+                line.toNote.backwardLine = line;
+                InGameLoadingScene.LoadDatas.Lines.Add(line);
+                return;
+            }
+            else
+                return;
+        }
+
+
+        void LoadTempo()
+        {
+            InGameLoadingScene.LoadDatas.Tempos.Clear();
+
+            var tmpBPMs = new List<BPM>();
+            var tmpMETERs = new List<Meter>();
+            var tmpGRIDs = new List<Grid>();
+            var tmpWIDTHs = new List<Width>();
+
+            foreach (KeyValuePair<string, List<Knot>> item in InGameLoadingScene.LoadDatas.Knots)
+            {
+                foreach (Knot knot in item.Value)
+                {
+                    switch (knot.knotType)
+                    {
+                        case KnotType.BPM:
+                            tmpBPMs.Add((BPM)knot);
+                            break;
+                        case KnotType.Meter:
+                            tmpMETERs.Add((Meter)knot);
+                            break;
+                        case KnotType.Grid:
+                            tmpGRIDs.Add((Grid)knot);
+                            break;
+                        case KnotType.Width:
+                            tmpWIDTHs.Add((Width)knot);
+                            break;
+                    }
+                }
+            }
+
+            // for METER
+            tmpMETERs.Sort((knot0, knot1) => knot0.key.CompareTo(knot1.key));
+            UInt32 bar = 1;
+            Meter m0 = null;
+            foreach (Meter m1 in tmpMETERs)
+            {
+                if (null != m0)
+                {
+                    for (; bar < m1.position.bar; bar++)
+                    {
+                        var tempo = new Tempo();
+                        tempo.meter = m0;
+                        InGameLoadingScene.LoadDatas.Tempos.Add(tempo);
+                    }
+                }
+                m0 = m1;
+            }
+            if (null != m0)
+            {
+                for (; bar <= this.totalBars; bar++)
+                {
+                    var tempo = new Tempo();
+                    tempo.meter = m0;
+                    InGameLoadingScene.LoadDatas.Tempos.Add(tempo);
+                }
+            }
+
+            // for BPM
+            tmpBPMs.Sort((knot0, knot1) => knot0.key.CompareTo(knot1.key));
+            bar = 1;
+            BPM m2 = null;
+            float beginTime = 0.0f;
+            foreach (BPM m3 in tmpBPMs)
+            {
+                if (null != m2)
+                {
+                    for (; bar < m3.position.bar; bar++)
+                    {
+                        var tempo = this.GetTempo(bar);
+                        tempo.bpm = m2;
+                        tempo.beginTime = beginTime;
+                        beginTime += tempo.duration;
+                    }
+                }
+                m2 = m3;
+            }
+            if (null != m2)
+            {
+                for (; bar <= this.totalBars; bar++)
+                {
+                    var tempo = this.GetTempo(bar);
+                    tempo.bpm = m2;
+                    tempo.beginTime = beginTime;
+                    beginTime += tempo.duration;
+                }
+            }
+
+            // for Width
+            tmpWIDTHs.Sort((knot0, knot1) => knot0.key.CompareTo(knot1.key));
+            bar = 1;
+            Width w2 = null;
+            foreach (Width w3 in tmpWIDTHs)
+            {
+                if (null != w2)
+                {
+                    for (; bar < w3.position.bar; bar++)
+                    {
+                        var tempo = this.GetTempo(bar);
+                        tempo.width = w2;
+                    }
+                }
+                w2 = w3;
+            }
+            if (null != w2)
+            {
+                for (; bar <= this.totalBars; bar++)
+                {
+                    var tempo = this.GetTempo(bar);
+                    tempo.width = w2;
+                }
+            }
+        }
+
+        public UInt32 totalBars
+        {
+            get
+            {
+                Info info = (Info)this.GetKnot(1, 1, 1, 1, KnotType.Info);
+                if (null != info)
+                    return info.totalBars;
+                return 40;
+            }
+        }
+
+        public Knot GetKnot(UInt32 bar, UInt32 bit, UInt32 startChannel, UInt32 endChannel, KnotType knotType)
+        {
+            string key = Position.MakeKey(bar, bit, startChannel, endChannel);
+            if (InGameLoadingScene.LoadDatas.Knots.ContainsKey(key))
+            {
+                List<Knot> branch = InGameLoadingScene.LoadDatas.Knots[key];
+                foreach (Knot knot in branch)
+                    if (knotType == knot.knotType)
+                        return knot;
+            }
+            return null;
+        }
+
+        public Tempo GetTempo(UInt32 bar)
+        {
+            if (0 < bar && bar <= this.totalBars)
+                return InGameLoadingScene.LoadDatas.Tempos[(int)bar - 1];
+            return null;
+        }
+
+
+        public void LoadSortedKnots()
+        {
+            InGameLoadingScene.LoadDatas.SortedKnots.Clear();
+
+            foreach (KeyValuePair<string, List<Knot>> item in InGameLoadingScene.LoadDatas.Knots)
+            {
+                foreach (Knot knot in item.Value)
+                {
+                    InGameLoadingScene.LoadDatas.SortedKnots.Add(knot);
+                }
+            }
+
+            // ???????? ???? ?????? ???????? ????????.
+            foreach (Knot knot in InGameLoadingScene.LoadDatas.SortedKnots)
+            {
+                var tempo = this.GetTempo(knot.position.bar);
+                if (null != tempo)
+                    knot.beginTime = tempo.beginTime + tempo.duration / tempo.meter.numerator * (knot.position.bit + knot.position.offset - 1);
+            }
+            // ?????? ???????? ???????????? ????????.
+            InGameLoadingScene.LoadDatas.SortedKnots.Sort((knot0, knot1) => {
+                if (knot0.beginTime != knot1.beginTime)
+                    return knot0.beginTime.CompareTo(knot1.beginTime);
+                else
+                    return knot0.position.startChannel.CompareTo(knot1.position.startChannel);
+            });
+
+            ((Note)(InGameLoadingScene.LoadDatas.SortedKnots[InGameLoadingScene.LoadDatas.SortedKnots.Count - 1])).isLastNote = true;
+        }
+
+        public void LoadAudio()
+        {
+            InGameLoadingScene.LoadDatas.AudioClips.Clear();
+
+            for (int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
+            {
+                if (KnotType.Wave == InGameLoadingScene.LoadDatas.SortedKnots[i].knotType)
+                {
+                    var audioClip = Resources.Load<AudioClip>("STAGEs/" + ((Wave)InGameLoadingScene.LoadDatas.SortedKnots[i]).fileName.Replace(".mp3", ""));
+
+                    InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+                }
+            }
+        }
+
+        public void LoadVideo()
+        {
+            if (InGameLoadingScene.LoadDatas.VideoPlayerType == InGameLoadingData.VideoType.Background)
+            {
+                InGameLoadingScene.LoadDatas.BackgroundVideoClip.Clear();
+
+                int videoNumber = UnityEngine.Random.Range(1, 8);
+
+                var videoClip = Resources.Load<VideoClip>(String.Format("Video/Background/Background_{0}", videoNumber));
+
+                InGameLoadingScene.LoadDatas.BackgroundVideoClip.Add(videoClip);
+            }
+            else if (InGameLoadingScene.LoadDatas.VideoPlayerType == InGameLoadingData.VideoType.Background2)
+            {
+                if (InGameLoadingScene.LoadDatas.BoardVideoClips.Count == 0)
+                {
+                    for (int i = 1; i <= 5; i++)
+                    {
+                        var videoClip = Resources.Load<VideoClip>(String.Format("Video/Board/Board_{0}", i));
+
+                        InGameLoadingScene.LoadDatas.BoardVideoClips.Add(videoClip);
+                    }
+                }
+            }
+            else
+            {
+                if (InGameLoadingScene.LoadDatas.BoardVideoClips.Count == 0)
+                {
+                    for (int i = 1; i <= 5; i++)
+                    {
+                        var videoClip = Resources.Load<VideoClip>(String.Format("Video/Board/Board_{0}", i));
+
+                        InGameLoadingScene.LoadDatas.BoardVideoClips.Add(videoClip);
+                    }
+                }
+            }
+        }
+
+        public void SetSetting()
+        {
+            if(this.videoBackground.isOn)
+            {
+                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Background;
+            }
+            else if (this.videoBackground2.isOn)
+            {
+                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Background2;
+            }
+            else
+            {
+                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Board;
+            }
+
+            InGameLoadingScene.LoadDatas.VideoAlpha = this.videoAlphaSlider.value;
+
+            InGameLoadingScene.LoadDatas.IsLightStick = this.effectLightStick.isOn;
+            InGameLoadingScene.LoadDatas.IsLight = this.effectLight.isOn;
+            InGameLoadingScene.LoadDatas.IsStatusUI = this.effectStatusUI.isOn;
+            InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
+        }
+
+
+        public void SetBasicSetting()
+        {
+            InGameLoadingScene.LoadDatas.VideoPlayerType = (InGameLoadingData.VideoType)(UnityEngine.Random.Range(0, 3) % 3);
+
+            InGameLoadingScene.LoadDatas.VideoAlpha = 0f;
+
+            InGameLoadingScene.LoadDatas.IsLightStick = this.effectLightStick.isOn;
+            InGameLoadingScene.LoadDatas.IsLight = this.effectLight.isOn;
+            InGameLoadingScene.LoadDatas.IsStatusUI = this.effectStatusUI.isOn;
+            InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
+        }
+
+        public void PlusVelocity()
+        {
+            this.SetVelocity(0.1f);
+        }
+
+        public void MinusVelocity()
+        {
+            this.SetVelocity(-0.1f);
+        }
+
+        public void SetVelocity(float val)
+        {
+            float value = PlayerPrefs.GetFloat("velocity", 1.0f);
+            value = value + val;
+            PlayerPrefs.SetFloat("velocity", value);
+            velocity.text = string.Format("{0:0.0}", value);
+
+            if(value >= 2.0f)
+            {
+                this.velocityPlus.interactable = false;
+            }
+            else
+            {
+                this.velocityPlus.interactable = true;
+            }
+
+            if(value <= 0.2f)
+            {
+                this.velocityMinus.interactable = false;
+            }
+            else
+            {
+                this.velocityMinus.interactable = true;
+            }
+        }
+
+
+        public void PlusControl()
+        {
+            this.SetControl(1);
+        }
+
+        public void MinusControl()
+        {
+            this.SetControl(-1);
+        }
+
+
+        public void PlusTenControl()
+        {
+            this.SetControl(10);
+        }
+
+        public void MinusTenControl()
+        {
+            this.SetControl(-10);
+        }
+
+        public void InitControl()
+        {
+                controlInput.text = string.Format("{0}", PlayerPrefs.GetInt("control", 1));
+        }
+        public void SetControl()
+        {
+            if (!string.IsNullOrEmpty(this.controlInput.text))
+            {
+                PlayerPrefs.SetInt("control", Convert.ToInt32(this.controlInput.text));
+                controlInput.text = string.Format("{0}", PlayerPrefs.GetInt("control", 1));
+            }
+        }
+
+        public void SetControl(int val)
+        {
+            int value = PlayerPrefs.GetInt("control", 1);
+            value = value + val;
+
+            if(value < 1)
+            {
+                value = 1;
+            }
+            PlayerPrefs.SetInt("control", value);
+            controlInput.text = string.Format("{0}", PlayerPrefs.GetInt("control", 1));
+        }
+
+
+        public void InitSync()
+        {
+            syncInput.text = string.Format("{0:0.00}", PlayerPrefs.GetFloat("sync", 0));
+        }
+        public void PlusSync()
+        {
+            this.SetSync(0.01f);
+        }
+
+        public void MinusSync()
+        {
+            this.SetSync(-0.01f);
+        }
+
+
+        public void SetSync(float val)
+        {
+            float value = PlayerPrefs.GetFloat("sync", 0);
+            value = value + val;
+
+            PlayerPrefs.SetFloat("sync", value);
+            syncInput.text = string.Format("{0:0.00}", PlayerPrefs.GetFloat("sync", 0));
+        }
+
+
+    }
+}
