@@ -226,8 +226,8 @@ public class ResultFailPopup : Popup
                 1,
                 TailEffectType.Heart,
                 2.0f,
-                from.position,
-                to.position,
+                from,
+                to,
                 () =>
                 {
                     LoadingIndicator.Show();

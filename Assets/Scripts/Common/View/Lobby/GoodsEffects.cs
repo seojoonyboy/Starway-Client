@@ -61,7 +61,13 @@ public class GoodsEffects : MonoBehaviour
     /// <param name="start">시작점 world position 위치</param>
     /// <param name="end">도착점 world position 위치</param>
     /// <param name="onFinished"></param>
-    public void GoodsAnimate(int amount, TailEffectType goods,float duration, Vector3 start , Vector3 end , Action onFinished = null)
+    public void GoodsAnimate(
+        int amount, 
+        TailEffectType goods,
+        float duration, 
+        Transform start, 
+        Transform end, 
+        Action onFinished = null)
     {
         canEffect = true;
         
@@ -106,8 +112,45 @@ public class GoodsEffects : MonoBehaviour
                 middleRect.name = "middle";
                 Destroy(obj);
 
-                dummyRectStart.transform.position = start;
-                dummyRectEnd.transform.position = end;
+                bool isStartTfInGameScene = start.root.GetComponent<GameScene>() != null;
+                Camera startTfCamera = isStartTfInGameScene ? 
+                    GameScene.Instance.sceneCam : 
+                    GameObject.Find("Main Camera").GetComponent<Camera>();
+                
+                Vector3 startWorldPosition = start.position;
+                Vector3 screenStartPosition = RectTransformUtility.WorldToScreenPoint(
+                    startTfCamera, 
+                    startWorldPosition
+                );
+                
+                Vector3 targetStartPos = Vector3.zero;
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    dummyRectStart.GetComponent<RectTransform>(), 
+                    screenStartPosition,
+                    GameScene.Instance.sceneCam, 
+                    out targetStartPos
+                );
+                dummyRectStart.transform.position = targetStartPos;
+                
+                bool isEndTfInGameScene = end.root.GetComponent<GameScene>() != null;
+                Camera endTfCamera = isEndTfInGameScene ? 
+                    GameScene.Instance.sceneCam : 
+                    GameObject.Find("Main Camera").GetComponent<Camera>();
+                
+                Vector3 toWorldPosition = end.position;
+                Vector3 screenToPosition = RectTransformUtility.WorldToScreenPoint(
+                    endTfCamera, 
+                    toWorldPosition
+                );
+                
+                Vector3 targetToPos = Vector3.zero;
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    dummyRectEnd.GetComponent<RectTransform>(), 
+                    screenToPosition,
+                    GameScene.Instance.sceneCam, 
+                    out targetToPos
+                );
+                dummyRectEnd.transform.position = targetToPos;
 
                 var localPosStart = dummyRectStart.transform.localPosition;
                 var localPosEnd = dummyRectEnd.transform.localPosition;

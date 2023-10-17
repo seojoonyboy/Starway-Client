@@ -354,15 +354,15 @@ namespace Snowballs.Client.Controller
 
         public void ResetSoundEffect()
         {
-            foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
-            {
-                foreach (AudioSource audioSource in pair.Value)
-                {
-                    audioSource.Stop();
-                    audioSource.volume = 1.0f;
-                    audioSource.clip = null;
-                }
-            }
+            // foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
+            // {
+            //     foreach (AudioSource audioSource in pair.Value)
+            //     {
+            //         audioSource.Stop();
+            //         audioSource.volume = 1.0f;
+            //         audioSource.clip = null;
+            //     }
+            // }
         }
 
 

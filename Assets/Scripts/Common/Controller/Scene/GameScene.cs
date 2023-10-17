@@ -498,8 +498,8 @@ namespace Snowballs.Client.Scene
                     1,
                     TailEffectType.Heart,
                     2,
-                    GoodsView.Instance.NormalButtonPos.transform.position,
-                    GoodsView.Instance.HeartIconPos.position,
+                    GoodsView.Instance.NormalButtonPos.transform,
+                    GoodsView.Instance.HeartIconPos,
                     () => { }
                 );
             }
@@ -510,8 +510,8 @@ namespace Snowballs.Client.Scene
                     5,
                     TailEffectType.FreeDiamond,
                     2,
-                    GoodsView.Instance.NormalButtonPos.transform.position,
-                    GoodsView.Instance.FreeDiamondIconPos.position,
+                    GoodsView.Instance.NormalButtonPos.transform,
+                    GoodsView.Instance.FreeDiamondIconPos,
                     () => { }
                 );
             }
@@ -526,7 +526,7 @@ namespace Snowballs.Client.Scene
                         10,
                         TailEffectType.Gold,
                         2,
-                        GoodsView.GoldStartPos.position,
+                        GoodsView.GoldStartPos,
                         GoodsView.GoldIconPos,
                         () => { }
                     );
@@ -539,8 +539,8 @@ namespace Snowballs.Client.Scene
                     10,
                     TailEffectType.PassKey,
                     3,
-                    GoodsView.GoldStartPos.position,
-                    GoodsView.FreeDiamondIconPos.position,
+                    GoodsView.GoldStartPos,
+                    GoodsView.FreeDiamondIconPos,
                     () => { }
                 );
             }
@@ -551,8 +551,8 @@ namespace Snowballs.Client.Scene
                     10,
                     TailEffectType.Clover,
                     3,
-                    GoodsView.CloverIconPos.position,
-                    GoodsView.FreeDiamondIconPos.position,
+                    GoodsView.CloverIconPos,
+                    GoodsView.FreeDiamondIconPos,
                     () => { }
                 );
             }

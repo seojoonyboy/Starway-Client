@@ -4442,7 +4442,7 @@ GameObject:
   - component: {fileID: 686846294}
   - component: {fileID: 686846295}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: GameSceneCam
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

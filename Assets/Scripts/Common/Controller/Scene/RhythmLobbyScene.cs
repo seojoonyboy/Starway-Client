@@ -260,8 +260,8 @@ public class RhythmLobbyScene : Scene
             1,
             TailEffectType.Heart,
             2.0f,
-            from.position,
-            to.position,
+            from,
+            to,
             () =>
             {
                 GameStorage.PlayerStorage.StageClearHeartCount = 0;
@@ -296,7 +296,7 @@ public class RhythmLobbyScene : Scene
             count,
             TailEffectType.Gold,
             2.0f,
-            GameScene.Instance.GoodsView.NormalButtonPos.position,
+            GameScene.Instance.GoodsView.NormalButtonPos,
             GameScene.Instance.GoodsView.GoldIconPos,
              () =>
              {

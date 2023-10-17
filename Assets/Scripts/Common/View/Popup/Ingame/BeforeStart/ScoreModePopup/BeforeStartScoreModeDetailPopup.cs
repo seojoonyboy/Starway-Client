@@ -299,8 +299,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
             1,
             TailEffectType.Clover,
             2.0f,
-            GoodsView.Instance.CloverIconPos.position,
-            this.startButton.transform.position,
+            GoodsView.Instance.CloverIconPos,
+            this.startButton.transform,
             () =>
             {
                 var pB = paramBuffer as Params;
