@@ -62,37 +62,11 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
         this.isOpened = true;
-
-        //튜토리얼 강제 비활성화
-        //test code
-        // this.isOpened = false;
-        //end test code
-        
-        // this.TestCode();
-
-        //TODO : Project 분기 처리
-        bool isIkonProject = true;
-        if (isIkonProject)
-        {
-            this.OpenIkonTutorial();
-        }
         
         cb?.Invoke();
     }
 
     private CancellationTokenSource _tutorialCancellationToken;
-    
-    public void OpenIkonTutorial()
-    {
-        MakeDummyTutorials();
-        
-        void MakeDummyTutorials()
-        {
-            this.tutorialCommonDict = CSVReader.Read("Tutorial/TutorialCommon");
-            this.tutorialTypeDict = CSVReader.Read("Tutorial/TutorialType");
-            this.tutorialLocaleDict = CSVReader.Read("Tutorial/TutorialLocale");
-        }
-    }
 
     public void OnClickSkipButton()
     {
@@ -111,7 +85,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.Run(tutorialSet).Forget();
     }
 
-    private async UniTask Run(List<Dictionary<string, object>> set)
+    private async UniTask Run(List<TutorialCommon> set)
     {
         if (PopupRoot.Instance.IsPopupExist())
         {
@@ -119,7 +93,7 @@ namespace Snowballs.Client.Controller.Tutorial
             await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
         }
         
-        foreach (Dictionary<string, object> row in set)
+        foreach (TutorialCommon row in set)
         {
             try
             {
@@ -135,26 +109,22 @@ namespace Snowballs.Client.Controller.Tutorial
         this.CloseTutorial();
     }
 
-    private async UniTask WaitClick(Dictionary<string, object> commonData)
+    private async UniTask WaitClick(TutorialCommon commonData)
     {
         if(!this.maskCanvas.activeSelf) this.maskCanvas.SetActive(true);
         
         this.HighlightTarget(commonData);
         
-        string contextCode = commonData["TutorialText"].ToString();
-        var targetLocale = this.tutorialLocaleDict
-            .Find(x => x["Code"].ToString() == contextCode);
+        string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        int portraitXPos = 0;
-        int portraitYPos = 1;
-        int.TryParse(commonData["PortraitXPos"].ToString(), out portraitXPos);
-        int.TryParse(commonData["PortraitYPos"].ToString(), out portraitYPos);
+        int portraitXPos = commonData.TextXPos;
+        int portraitYPos = commonData.TextYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
-        this.TextTyping(targetLocale["KoKR"].ToString(), cancelTextAnimToken).Forget();
+        this.TextTyping(tutorialText, cancelTextAnimToken).Forget();
 
-        SBDebug.Log("SJW TutorialManager CommonData : " + commonData["Code"].ToString());
+        SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
         await UniTask.WaitUntil(
             () => Input.anyKeyDown, 
@@ -169,7 +139,7 @@ namespace Snowballs.Client.Controller.Tutorial
             this.IsTypingText = false;
 
             await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
-            this.SetContextImmediately(targetLocale["KoKR"].ToString());
+            this.SetContextImmediately(tutorialText);
             SBDebug.Log("화면 터치 1차 발생 !");
             
             //한번 더 화면을 터치하면 다음 단계로 넘어간다
@@ -182,16 +152,18 @@ namespace Snowballs.Client.Controller.Tutorial
         //TODO : 보상이 존재하면 보상 획득에 대한 토스트 메시지 발생시킴 [그 외에 연출은 없음]
     }
 
-    private void HighlightTarget(Dictionary<string, object> commonRowData)
+    private void HighlightTarget(TutorialCommon commonRowData)
     {
-        string tutorialTypeCode = commonRowData["TutorialType"].ToString();
-        Dictionary<string, object> targetTutorialType = this.GetTargetTutorialType(tutorialTypeCode);
+        var tutorialTypeRaw = SBDataSheet.Instance.TutorialType[commonRowData.TutorialType];
         
-        if(targetTutorialType == null) return;
-        string targetSceneName = targetTutorialType["ContentLink"].ToString();
+        if(tutorialTypeRaw == null) return;
+        string targetSceneName = tutorialTypeRaw.ContentLink;
 
+        //Todo : TutorialCommon 시트의 TutorialType 필드값을 가져와야함
+        int tutorialTargetGameObjectCode = 0;
+        
         TutorialContentLink tutorialContentLink = this.GetContentLinkComponent(targetSceneName);
-        GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(commonRowData["Target"].ToString());
+        GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(tutorialTargetGameObjectCode);
         
         if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
     }
@@ -302,11 +274,13 @@ namespace Snowballs.Client.Controller.Tutorial
         return null;
     }
     
-    private List<Dictionary<string, object>> GetTutorialCommonDict(int tutorialType)
+    private List<TutorialCommon> GetTutorialCommonDict(int tutorialType)
     {
-        var result = this.tutorialCommonDict
-            .FindAll(x => x["TutorialType"].ToString() == tutorialType.ToString());
-        return result;
+        var targetTutorialGroup = SBDataSheet.Instance.TutorialCommon.Values
+            .Where(x => x.TutorialType == tutorialType)
+            .OrderBy(x => x.Code)
+            .ToList();
+        return targetTutorialGroup;
     }
 
     private Dictionary<string, object> GetTargetTutorialType(string code)

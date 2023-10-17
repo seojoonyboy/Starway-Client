@@ -2501,7 +2501,7 @@ namespace Snowballs.Client.Scene
         
         private void CheckTutorial()
         {
-            // GameScene.Instance.TutorialManager.PlayTutorial(1);
+            //GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>
