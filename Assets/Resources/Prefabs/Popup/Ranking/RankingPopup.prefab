@@ -741,7 +741,7 @@ RectTransform:
   m_Children:
   - {fileID: 8542219272984114391}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -774,6 +774,8 @@ MonoBehaviour:
   cellViewPrefab: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
   scroller: {fileID: 1819732464810251142}
   myRankView: {fileID: 2645872139935856163}
+  sceneAppearEffectImage: {fileID: 0}
+  blur: {fileID: 0}
   overallRanking: {fileID: 8612272594841861528}
 --- !u!1 &2117625575546299752
 GameObject:
