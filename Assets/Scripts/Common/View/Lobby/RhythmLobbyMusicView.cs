@@ -147,6 +147,8 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+
                     
                     switch (state)
                     {
