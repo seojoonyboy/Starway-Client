@@ -29,7 +29,7 @@ namespace Snowballs.Client.View
             public bool isADAvailable;
         }
 
-        public bool isScoreMode;
+        public bool isScoreMode = false;
 
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
@@ -47,6 +47,7 @@ namespace Snowballs.Client.View
         }
 
         public InfiniteModeButtonView infiniteModeButtonView;
+        internal bool isScoeMode;
 
         // Start is called before the first frame update
         void Start()
@@ -75,8 +76,18 @@ namespace Snowballs.Client.View
         public void OnPuzzleMode(bool isMode)
         {
             isScoreMode = isMode;
-            scoreMode.SetActive(isScoreMode);
-            normalMode.SetActive(!isScoreMode);
+            if(isScoreMode)
+            {
+                scoreMode.transform.localScale = Vector3.one;
+                normalMode.transform.localScale = Vector3.zero;
+            }
+            else
+            {
+                scoreMode.transform.localScale = Vector3.zero;
+                normalMode.transform.localScale = Vector3.one;
+            }
+            //scoreMode.SetActive(isScoreMode);
+            //normalMode.SetActive(!isScoreMode);
         }
 
         public void OnScoreModeStartBtn()
