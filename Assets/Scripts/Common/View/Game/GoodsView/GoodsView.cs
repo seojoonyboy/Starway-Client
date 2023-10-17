@@ -96,14 +96,7 @@ namespace Snowballs.Client.View
         [SerializeField] private Canvas goodsCanvas;
         [SerializeField] private CanvasGroup goodsCanvasGroup;
 
-        public Vector3 GoldIconPos
-        {
-            get
-            {
-                Vector3 iconPos = this.gold.transform.Find("Icon").position;
-                return new Vector3(iconPos.x, iconPos.y, 0);
-            }
-        }
+        public Transform GoldIconPos => this.gold.transform.Find("Icon");
         
         public Transform HeartIconPos => this.heart.transform.Find("Icon");
         public Transform FreeDiamondIconPos => this.diamond.transform.Find("Icon");

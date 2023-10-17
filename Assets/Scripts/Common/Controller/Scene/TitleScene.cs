@@ -188,6 +188,8 @@ namespace Snowballs.Client.Scene
                 GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
                 GameStorage.Instance.OpenSubStorage(new ArtistStorage());
                 GameStorage.Instance.OpenSubStorage(new ThemeStorage());
+                
+                GameStorage.Instance.OpenSubStorage(new TutorialProfileStorage());
                 //GameStorage.Instance.OpenSubStorage(new MyCardStorage(null));
 
                 StartCoroutine(GameScene.Instance.AudioController.InitLobbyBGM());

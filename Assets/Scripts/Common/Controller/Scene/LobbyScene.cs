@@ -193,6 +193,9 @@ namespace Snowballs.Client.Scene
             
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
+
+            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+            SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
         }
 
         public void CheckScoreModeButtonState()
@@ -1982,7 +1985,7 @@ namespace Snowballs.Client.Scene
                 count, 
                 TailEffectType.Gold,
                 2.0f,
-                GameScene.Instance.GoodsView.NormalButtonPos.position,
+                GameScene.Instance.GoodsView.NormalButtonPos,
                 GameScene.Instance.GoodsView.GoldIconPos,
                  () =>
                  {
@@ -2018,8 +2021,8 @@ namespace Snowballs.Client.Scene
                 1,
                 TailEffectType.Heart,
                 2.0f,
-                from.position,
-                to.position,
+                from,
+                to,
                 () =>
                 {
                     GameStorage.PlayerStorage.StageClearHeartCount = 0;

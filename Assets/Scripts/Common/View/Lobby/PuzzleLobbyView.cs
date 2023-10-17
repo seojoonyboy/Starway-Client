@@ -1,6 +1,7 @@
 using UnityEngine;
 using Snowballs.Client.View;
 using Snowballs.Network.Dto;
+using UnityEngine.Serialization;
 
 namespace Snowballs.Client.View
 {
@@ -28,10 +29,10 @@ namespace Snowballs.Client.View
             public bool isADAvailable;
         }
 
-        public bool isScoeMode;
+        public bool isScoreMode;
 
         [SerializeField] private GameObject normalMode;
-        [SerializeField] private GameObject scoeMode;
+        [SerializeField] private GameObject scoreMode;
 
         public class MissionData
         {
@@ -73,9 +74,9 @@ namespace Snowballs.Client.View
 
         public void OnPuzzleMode(bool isMode)
         {
-            isScoeMode = isMode;
-            scoeMode.SetActive(isScoeMode);
-            normalMode.SetActive(!isScoeMode);
+            isScoreMode = isMode;
+            scoreMode.SetActive(isScoreMode);
+            normalMode.SetActive(!isScoreMode);
         }
 
         public void OnScoreModeStartBtn()

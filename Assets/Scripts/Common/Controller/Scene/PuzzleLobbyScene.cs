@@ -397,8 +397,8 @@ namespace Snowballs.Client.Scene
                 1,
                 TailEffectType.Heart,
                 2.0f,
-                from.position,
-                to.position,
+                from,
+                to,
                 () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
         }
 
@@ -438,7 +438,7 @@ namespace Snowballs.Client.Scene
                 count,
                 TailEffectType.Gold,
                 2.0f,
-                GameScene.Instance.GoodsView.NormalButtonPos.position,
+                GameScene.Instance.GoodsView.NormalButtonPos,
                 GameScene.Instance.GoodsView.GoldIconPos,
                 () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
             );
@@ -766,19 +766,17 @@ namespace Snowballs.Client.Scene
                             SBDebug.LogWarning("GameStage Start �������� Response �� ��Ʈ������ ����!!!");
                         }*/
 
-                        Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
+                        Transform goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD : to;
 
                         goodsEffects.GoodsAnimate(
                             1,
                             TailEffectType.Heart,
                             2.0f,
-                            from.position,
+                            from,
                             goal,
                             () =>
                             {
                                 this.blockPanel.SetActive(false);
-                                //this.result.needSound = false;
-                                //base.OnTriggerOk();
                             }
                         );
 
@@ -817,54 +815,60 @@ namespace Snowballs.Client.Scene
                             }
                         });
                     }
-                    else
-                    {
-                    }
                 });
             }
 
-            if (blockPanel.activeSelf)
+            StartCoroutine(InvokeAfter(2.0f, () =>
             {
-                LoadingIndicator.Hide();
-                GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                GameScene.Instance.MaskController.OnFadeIn(false, () =>
+                if (blockPanel.activeSelf)
                 {
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-                    int loadingImageIndex = UnityEngine.Random.Range(1, 16);
-                    var imagePath =
-                        TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                    pathList.Add(imagePath);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
+                    LoadingIndicator.Hide();
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                    GameScene.Instance.MaskController.OnFadeIn(false, () =>
                     {
-                        //�κ�� �̵�
-                        IngameDesPopup.Params p = new IngameDesPopup.Params();
-                        p.interval = 2f;
-                        p.stageLevel = this._nextPlayInfo.stageLevel;
-                        p.imagePath = imagePath;
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
-                        SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                        int loadingImageIndex = UnityEngine.Random.Range(1, 16);
+                        var imagePath =
+                            TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                        pathList.Add(imagePath);
+
+                        TextureController.PreloadTexture(pathList, (result) =>
                         {
-                            GameScene.Instance.MaskController.OffMask();
-                            Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                            //�κ�� �̵�
+                            IngameDesPopup.Params p = new IngameDesPopup.Params();
+                            p.interval = 2f;
+                            p.stageLevel = this._nextPlayInfo.stageLevel;
+                            p.imagePath = imagePath;
+
+                            SceneController.OpenScene(SceneController.Scene.InGame, () =>
                             {
-                                this.CheckTutorial();
-                                GameScene.Instance.UnLockBackButton();
+                                GameScene.Instance.MaskController.OffMask();
+                                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                                {
+                                    this.CheckTutorial();
+                                    GameScene.Instance.UnLockBackButton();
 
-                                GameScene.Instance.sceneCam.enabled = false;
-                                InGameController.IsInGameCameraOn = true;
+                                    GameScene.Instance.sceneCam.enabled = false;
+                                    InGameController.IsInGameCameraOn = true;
 
-                                GoodsView.Instance.canChangeView = true;
+                                    GoodsView.Instance.canChangeView = true;
+                                });
                             });
                         });
                     });
-                });
-            }
-            else
+                }
+                else
+                {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                    GoodsView.Instance.ShowHeartPlusIcon();
+                }
+            }));
+            
+            IEnumerator InvokeAfter(float sec, Action cb)
             {
-                GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                GoodsView.Instance.ShowHeartPlusIcon();
+                yield return new WaitForSeconds(sec);
+                cb?.Invoke();
             }
         }
 
