@@ -27,8 +27,12 @@ public class SceneController : MonoBehaviour
         MyCard = 8,
         SelectCard = 9,
         Shop = 10,
-        InGame = 11,        
+        InGame = 11,
 
+        // 이름 정리 추후예정.
+        InGameLoading = 13,  // RhythmInGameLoading 
+        TestInGame = 14,             // RhythmInGame
+        GameResult = 15,       // RhythmGameResult
     }
 
     public Dictionary<int, Action<int, object>> Events { set; get; }
@@ -110,6 +114,8 @@ public class SceneController : MonoBehaviour
 
             yield return null;
         }
+
+        SceneController.ChangeOrientation(scene);
 
         if (GameScene.Instance != null)
         {
@@ -206,6 +212,36 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.RhythmTicketGoldDia, true);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
                 GoodsView.Instance.ShowPlusIcon();
+                break;
+        }
+    }
+
+    private static void ChangeOrientation(Scene scene)
+    {
+        switch (scene)
+        {
+            case Scene.InGameLoading:
+            case Scene.TestInGame:
+            case Scene.GameResult:
+
+                Screen.orientation = ScreenOrientation.LandscapeLeft;
+
+                Screen.autorotateToLandscapeLeft = true;
+                Screen.autorotateToLandscapeRight = true;
+                Screen.autorotateToPortrait = false;
+                Screen.autorotateToPortraitUpsideDown = false;
+
+                break;
+
+            default:
+
+                Screen.orientation = ScreenOrientation.Portrait;
+
+                Screen.autorotateToLandscapeLeft = false;
+                Screen.autorotateToLandscapeRight = false;
+                Screen.autorotateToPortrait = true;
+                Screen.autorotateToPortraitUpsideDown = false;
+
                 break;
         }
     }

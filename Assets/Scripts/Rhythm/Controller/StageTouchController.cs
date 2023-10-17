@@ -19,6 +19,9 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private List<GameObject> channelGameObj;
 
+        [SerializeField]
+        private List<Animation> channelAreaAnims;
+
         // Editor에서 사용 되는 값.
         private Vector2 editorTouchPos;
 
@@ -165,6 +168,16 @@ namespace Artistar.Rhythm.Controller
 
                 return newInfo.IsTouch;
             }
+        }
+
+        private void PlayChannelEffect(int index)
+        {
+            if(index == -1)
+            {
+                return;
+            }
+
+            this.channelAreaAnims[index].Play();
         }
 
 
