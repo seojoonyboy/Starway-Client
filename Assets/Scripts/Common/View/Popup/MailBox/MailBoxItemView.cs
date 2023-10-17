@@ -300,7 +300,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
     {
         if(this.receiveBtnObj.activeInHierarchy || this.moveBtnObj.activeInHierarchy || this.viewBtnObj.activeInHierarchy)
         {
-            this.remainTime.gameObject.transform.localPosition = new Vector3(-52, 80, 0);
+            this.remainTime.gameObject.transform.localPosition = new Vector3(-40, 40, 0);
         }
         else
         {

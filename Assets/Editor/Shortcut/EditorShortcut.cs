@@ -25,6 +25,26 @@ public class EditorShortcut : EditorWindow
         }
     }
 
+    // 게임플레이 할때 시작씬인 InGameLoading 씬 으로 빠르게 가기위해 설정.
+    [MenuItem("Shortcuts/Open InGameLoading &Q", false, 1)]
+    static void OpenRhythmScene()
+    {
+        if (EditorSceneManager.GetActiveScene().name.CompareTo("InGameLoading") != 0)
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/InGameLoading.unity");
+        }
+    }
+
+    // 게임플레이 할때 TestInGame 씬 으로 빠르게 가기위해 설정.
+    [MenuItem("Shortcuts/Open TestInGame &W", false, 1)]
+    static void OpenTestInGameScene()
+    {
+        if (EditorSceneManager.GetActiveScene().name.CompareTo("TestInGame") != 0)
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/TestInGame.unity");
+        }
+    }
+
     // 씬 수정 작업을 할때 빠르게 프로젝트뷰에 Scenes 폴더로 가기위해 설정.
     [MenuItem("Shortcuts/Foucs Scenes Folder &2", false, 2)]
     private static void SelectFolder()

@@ -140,4 +140,11 @@ namespace Artistar.Rhythm.Core
         CenterNote = 3,  // 롱노트의 중간 노트.
         EndNote = 4,  // 롱노트의 끝노트.
     }
+
+    public enum RhythmGameType
+    {
+        None = 0,
+        Normal = 1,
+        Tutorial = 2,
+    }
 }
