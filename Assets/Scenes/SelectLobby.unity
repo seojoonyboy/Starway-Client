@@ -21549,9 +21549,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentLink:
     _serializedList:
-    - Key: 1
+    - Key: 0
       Value: {fileID: 6209740764159634236}
-    - Key: 2
+    - Key: 1
       Value: {fileID: 2041216383}
   mainCam: {fileID: 301580708}
 --- !u!224 &8182247715808943188

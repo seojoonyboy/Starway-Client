@@ -6,11 +6,11 @@ namespace Snowballs.Client.Foundation.Tutorial
     public class TutorialContentLink : MonoBehaviour
     {
         [SerializedDictionary("Code", "Target GameObject")]
-        public SerializedDictionary<string, GameObject> contentLink;
+        public SerializedDictionary<int, GameObject> contentLink;
 
         public Camera mainCam;
     
-        public GameObject GetTargetGameObject(string code)
+        public GameObject GetTargetGameObject(int code)
         {
             if (contentLink.ContainsKey(code))
             {
