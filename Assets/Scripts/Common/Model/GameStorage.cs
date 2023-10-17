@@ -2396,6 +2396,16 @@ namespace Snowballs.Client.Model
 
             public List<ArtistLevelUpInfoSon> ArtistLevelUpInfoData { get; private set; }
 
+            public double LvScoreRate
+            {
+                get
+                {
+                    var dataList = SBDataSheet.Instance.CardExpKim.Values.ToList();
+
+                    return dataList.Find(x => x.Code == this.Level).LvScoreRate;
+                }
+            }
+            
             public CardGradeType grade
             {
                 get
@@ -3480,11 +3490,11 @@ namespace Snowballs.Client.Model
                 {
                     if (buffCardCodeList.Contains(this.BattleLeaderCards[i].CardData.Code))
                     {
-                        totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio * buffValue;
+                        totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio * this.BattleLeaderCards[i].LvScoreRate * buffValue;
                     }
                     else
                     {
-                        totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio;
+                         totalLevelScore += (double)this.BattleLeaderCards[i].BlockRemoveScore * this.BattleLeaderCards[i].GradeRatio * this.BattleLeaderCards[i].LvScoreRate;
                     }
                 }
             }

@@ -55,8 +55,7 @@ namespace Snowballs.Client.Scene
         private PlayerStorage.LoadNextPlayInfoResult _nextPlayInfo;
 
         [Header("인게임 진입 전 팝업 창")]
-        [SerializeField]
-        private GameObject BeforeStart;
+        [SerializeField] private GameObject BeforeStart;
 
         [SerializeField] private GameObject middle;
         [SerializeField] private GameObject adConfirmButton;
@@ -67,6 +66,8 @@ namespace Snowballs.Client.Scene
         [SerializeField] private TextMeshProUGUI plusButtonSubText;
         [SerializeField] private TextMeshProUGUI autoEquipText;
         [SerializeField] private TextMeshProUGUI levelHeaderText;
+        [SerializeField] private TextMeshProUGUI stageModeOnText;
+        [SerializeField] private TextMeshProUGUI stageModeOffText;
         [SerializeField] private TextMeshProUGUI hardHeaderText;
         [SerializeField] protected TextMeshProUGUI headerText;
         [SerializeField] private Image headerIcon;
@@ -74,6 +75,8 @@ namespace Snowballs.Client.Scene
         [SerializeField] private PuzzleCard[] cardSmallWithSkillViews;
         [SerializeField] private BoosterItemView[] boosterItemViews;
         [SerializeField] private RawImage[] missionIcons;
+        [SerializeField] private GameObject infiniteBox;
+        [SerializeField] private GameObject starBox;
 
 
         [Header("스코어모드")]
@@ -163,19 +166,34 @@ namespace Snowballs.Client.Scene
 
         private void OnRankingBtnClicked(int arg1, object arg2)
         {
-            LoadingIndicator.Show();
-            GameRank.GetRank100((rankDto) =>
-            {
-                LoadingIndicator.Hide();
 
-                if (rankDto != null && (ResponseCode)rankDto.code == ResponseCode.OK)
+            if(lobbyView.isScoeMode)
+            {
+                //SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
+                //rankingViewParam.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                //rankingViewParam.detailPopup = this;
+                //rankingView.InitScroller(rankingViewParam);
+                SeasonRankingPopup.Param p = new SeasonRankingPopup.Param();
+                p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                Popup.Load("Ranking/SeasonRankingPopup", p, (popup, result) => { });
+            }
+            else
+            {
+                LoadingIndicator.Show();
+                GameRank.GetRank100((rankDto) =>
                 {
-                    RankingPopup.Params p = new RankingPopup.Params();
-                    p.Code = 71;
-                    p.rankDto = rankDto.data;
-                    Popup.Load("Ranking/RankingPopup", p, (popup, result) => { });
-                }
-            });
+                    LoadingIndicator.Hide();
+
+                    if (rankDto != null && (ResponseCode)rankDto.code == ResponseCode.OK)
+                    {
+                        RankingPopup.Params p = new RankingPopup.Params();
+                        p.Code = 71;
+                        p.rankDto = rankDto.data;
+                        Popup.Load("Ranking/RankingPopup", p, (popup, result) => { });
+                    }
+                });
+            }            
+            //랭킹
         }
 
         // ������ ���� �ʱ�ȭ
@@ -244,7 +262,6 @@ namespace Snowballs.Client.Scene
                     //PlayTutorialVideo();
                     // 스코어 모드
                     lobbyView.OnPuzzleMode(false);
-
                     break;
 
                 case STATE.ResizingCanvasFinished:
@@ -397,8 +414,8 @@ namespace Snowballs.Client.Scene
                 1,
                 TailEffectType.Heart,
                 2.0f,
-                from.position,
-                to.position,
+                from,
+                to,
                 () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
         }
 
@@ -438,7 +455,7 @@ namespace Snowballs.Client.Scene
                 count,
                 TailEffectType.Gold,
                 2.0f,
-                GameScene.Instance.GoodsView.NormalButtonPos.position,
+                GameScene.Instance.GoodsView.NormalButtonPos,
                 GameScene.Instance.GoodsView.GoldIconPos,
                 () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
             );
@@ -766,19 +783,17 @@ namespace Snowballs.Client.Scene
                             SBDebug.LogWarning("GameStage Start �������� Response �� ��Ʈ������ ����!!!");
                         }*/
 
-                        Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
+                        Transform goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD : to;
 
                         goodsEffects.GoodsAnimate(
                             1,
                             TailEffectType.Heart,
                             2.0f,
-                            from.position,
+                            from,
                             goal,
                             () =>
                             {
                                 this.blockPanel.SetActive(false);
-                                //this.result.needSound = false;
-                                //base.OnTriggerOk();
                             }
                         );
 
@@ -817,54 +832,60 @@ namespace Snowballs.Client.Scene
                             }
                         });
                     }
-                    else
-                    {
-                    }
                 });
             }
 
-            if (blockPanel.activeSelf)
+            StartCoroutine(InvokeAfter(2.0f, () =>
             {
-                LoadingIndicator.Hide();
-                GameScene.Instance.GoodsView.gameObject.SetActive(false);
-                GameScene.Instance.MaskController.OnFadeIn(false, () =>
+                if (blockPanel.activeSelf)
                 {
-                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-
-                    int loadingImageIndex = UnityEngine.Random.Range(1, 16);
-                    var imagePath =
-                        TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
-                    pathList.Add(imagePath);
-
-                    TextureController.PreloadTexture(pathList, (result) =>
+                    LoadingIndicator.Hide();
+                    GameScene.Instance.GoodsView.gameObject.SetActive(false);
+                    GameScene.Instance.MaskController.OnFadeIn(false, () =>
                     {
-                        //�κ�� �̵�
-                        IngameDesPopup.Params p = new IngameDesPopup.Params();
-                        p.interval = 2f;
-                        p.stageLevel = this._nextPlayInfo.stageLevel;
-                        p.imagePath = imagePath;
+                        List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
 
-                        SceneController.OpenScene(SceneController.Scene.InGame, () =>
+                        int loadingImageIndex = UnityEngine.Random.Range(1, 16);
+                        var imagePath =
+                            TextureController.GetTexturePath(SBDataSheet.Instance.TutorialResource[loadingImageIndex]);
+                        pathList.Add(imagePath);
+
+                        TextureController.PreloadTexture(pathList, (result) =>
                         {
-                            GameScene.Instance.MaskController.OffMask();
-                            Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                            //�κ�� �̵�
+                            IngameDesPopup.Params p = new IngameDesPopup.Params();
+                            p.interval = 2f;
+                            p.stageLevel = this._nextPlayInfo.stageLevel;
+                            p.imagePath = imagePath;
+
+                            SceneController.OpenScene(SceneController.Scene.InGame, () =>
                             {
-                                this.CheckTutorial();
-                                GameScene.Instance.UnLockBackButton();
+                                GameScene.Instance.MaskController.OffMask();
+                                Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
+                                {
+                                    this.CheckTutorial();
+                                    GameScene.Instance.UnLockBackButton();
 
-                                GameScene.Instance.sceneCam.enabled = false;
-                                InGameController.IsInGameCameraOn = true;
+                                    GameScene.Instance.sceneCam.enabled = false;
+                                    InGameController.IsInGameCameraOn = true;
 
-                                GoodsView.Instance.canChangeView = true;
+                                    GoodsView.Instance.canChangeView = true;
+                                });
                             });
                         });
                     });
-                });
-            }
-            else
+                }
+                else
+                {
+                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                    GoodsView.Instance.ShowHeartPlusIcon();
+                }
+            }));
+            
+            IEnumerator InvokeAfter(float sec, Action cb)
             {
-                GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                GoodsView.Instance.ShowHeartPlusIcon();
+                yield return new WaitForSeconds(sec);
+                cb?.Invoke();
             }
         }
 
@@ -1100,7 +1121,7 @@ namespace Snowballs.Client.Scene
                     {
                         //this.headerIcon.gameObject.SetActive(false);
                         //this.hardHeaderIcon.gameObject.SetActive(true);                                        
-                        this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
+                        this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(hardLocaleCode);
 
                         this.hardHeaderText.text = !string.IsNullOrEmpty(localeHeaderText)
                             ? (headerArgs != null && headerArgs.Length > 0)
@@ -1108,7 +1129,7 @@ namespace Snowballs.Client.Scene
                                 : localeHeaderText
                             : dummyHeaderText;
                         //this.hardHeaderText.gameObject.SetActive(true);
-                        this.headerText.gameObject.SetActive(false);
+                        this.headerText.gameObject.SetActive(false);                        
                     }
                     else
                     {
@@ -1119,35 +1140,38 @@ namespace Snowballs.Client.Scene
                             ? (headerArgs != null && headerArgs.Length > 0)
                                 ? string.Format(localeHeaderText, headerArgs)
                                 : localeHeaderText
-                            : dummyHeaderText;
+                            : dummyHeaderText;                        
                     }
-
+                    this.infiniteBox.SetActive(false);
                     break;
                 case StageMode.INFINITE:
                     var infiniteLocaleCode = 12002;
-                    this.levelHeaderText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
+                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
                     this.headerText.text = LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
                     //this.headerIcon.gameObject.SetActive(false);
                     //this.hardHeaderIcon.gameObject.SetActive(true);
                     this.hardHeaderText.text = String.Empty;
                     this.headerText.gameObject.SetActive(false);
+                    this.infiniteBox.SetActive(true);
                     break;
                 case StageMode.HARD:
-                    this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
+                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(hardLocaleCode);
                     //this.headerIcon.gameObject.SetActive(false);
                     //this.hardHeaderIcon.gameObject.SetActive(true);
                     this.hardHeaderText.text = this.headerText.text;
                     //this.hardHeaderText.gameObject.SetActive(true);
                     this.headerText.gameObject.SetActive(false);
+                    this.infiniteBox.SetActive(false);
                     break;
                 case StageMode.CHALLENGE:
                     var starwayLocaleCode = 12044;
-                    this.levelHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
+                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
                     //this.headerIcon.gameObject.SetActive(false);
                     //this.hardHeaderIcon.gameObject.SetActive(true);
                     //this.hardHeaderText.gameObject.SetActive(true);
                     //this.hardHeaderText.text = this.headerText.text;
                     this.headerText.gameObject.SetActive(false);
+                    this.infiniteBox.SetActive(false);
                     break;
             }
 
@@ -1794,17 +1818,17 @@ namespace Snowballs.Client.Scene
         {
 
             //안전장치.
-            if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
-            {
-                int state = SBDataSheet.Instance.GameConfig[18].integerValue;
-                //신규 모드 활성화 / 비활성화
-                //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
+            //if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
+            //{
+            //    int state = SBDataSheet.Instance.GameConfig[18].integerValue;
+            //    //신규 모드 활성화 / 비활성화
+            //    //(1 - 활성화 / 2 - 잠금 / 3 - 제거)
 
-                if (state == 2 || state == 3)
-                {
-                    return;
-                }
-            }
+            //    if (state == 2 || state == 3)
+            //    {
+            //        return;
+            //    }
+            //}
 
             var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
 
@@ -1837,12 +1861,25 @@ namespace Snowballs.Client.Scene
                     //this.RefreshSeasonInfo(currentInfoDataIndex);
                 });
 
+            var networkManager = GameScene.Instance.NetworkManager;
+            CodeDto dto = new CodeDto(pB);
+            RequestDto<CodeDto> requestDto =
+               new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager.GetScoreRank100(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.ScoreModeStorage.SeasonRank100 = response.data;                    
+                }
+            });
+
             this.CheckArrowButton(currentInfoDataIndex);
 
 
             StartCoroutine(JumpIndex());
         }
-
+       
         private IEnumerator JumpIndex()
         {
             yield return null;
@@ -2112,6 +2149,24 @@ namespace Snowballs.Client.Scene
             //this.RefreshSeasonInfo(currentInfoDataIndex);
             CommonProcessController.PlayButtonSound();
         }
+
+        //public void RefreshSeasonInfo(int index)
+        //{
+        //    if (!isFirstSeason)
+        //    {
+        //        if (index == 0)
+        //        {
+        //            Params param = new Params();
+        //            param.scoreModeInfoCode = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+        //            this.RefreshUserInfoView(param);
+        //        }
+        //        else
+        //        {
+        //            Params param = this.paramBuffer as Params;
+        //            this.RefreshUserInfoView(param);
+        //        }
+        //    }
+        //}
 
         public void OnClickAllClearReward()
         {

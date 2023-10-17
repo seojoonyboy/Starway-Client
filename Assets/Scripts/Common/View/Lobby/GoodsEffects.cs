@@ -20,12 +20,14 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField] private GameObject[] diamondPrefab;
     [SerializeField] private GameObject[] passEffectPrefab;
     [SerializeField] private GameObject[] cloverEffectPrefab;
+    [SerializeField] private GameObject[] rhythmTicketEffectPrefab;
 
     private Queue<GameObject> goldsQueue = new ();
     private Queue<GameObject> heartQueue = new ();
     private Queue<GameObject> diamondQueue = new ();
     private Queue<GameObject> cloverEffectQueue = new ();
     private Queue<GameObject> passEffectQueue = new ();
+    private Queue<GameObject> rhythmTicketEffectQueue = new ();
     
     private void Awake()
     {
@@ -42,7 +44,8 @@ public class GoodsEffects : MonoBehaviour
             new (heartPrefab,heartQueue),
             new (diamondPrefab,diamondQueue),
             new (cloverEffectPrefab,cloverEffectQueue),
-            new(passEffectPrefab,passEffectQueue)
+            new(passEffectPrefab,passEffectQueue),
+            new(rhythmTicketEffectPrefab,rhythmTicketEffectQueue)
         };
 
         foreach (var goods in goodsList)
@@ -61,7 +64,13 @@ public class GoodsEffects : MonoBehaviour
     /// <param name="start">시작점 world position 위치</param>
     /// <param name="end">도착점 world position 위치</param>
     /// <param name="onFinished"></param>
-    public void GoodsAnimate(int amount, TailEffectType goods,float duration, Vector3 start , Vector3 end , Action onFinished = null)
+    public void GoodsAnimate(
+        int amount, 
+        TailEffectType goods,
+        float duration, 
+        Transform start, 
+        Transform end, 
+        Action onFinished = null)
     {
         canEffect = true;
         
@@ -76,7 +85,8 @@ public class GoodsEffects : MonoBehaviour
                 new (GameScene.Instance._heartHitEffect,heartQueue),
                 new (GameScene.Instance._diaHitEffect,diamondQueue),
                 new (null,cloverEffectQueue),
-                new(null,passEffectQueue)
+                new(null,passEffectQueue),
+                new(null,rhythmTicketEffectQueue)
             };
             
             // boxing..
@@ -106,8 +116,45 @@ public class GoodsEffects : MonoBehaviour
                 middleRect.name = "middle";
                 Destroy(obj);
 
-                dummyRectStart.transform.position = start;
-                dummyRectEnd.transform.position = end;
+                bool isStartTfInGameScene = start.root.GetComponent<GameScene>() != null;
+                Camera startTfCamera = isStartTfInGameScene ? 
+                    GameScene.Instance.sceneCam : 
+                    GameObject.Find("Main Camera").GetComponent<Camera>();
+                
+                Vector3 startWorldPosition = start.position;
+                Vector3 screenStartPosition = RectTransformUtility.WorldToScreenPoint(
+                    startTfCamera, 
+                    startWorldPosition
+                );
+                
+                Vector3 targetStartPos = Vector3.zero;
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    dummyRectStart.GetComponent<RectTransform>(), 
+                    screenStartPosition,
+                    GameScene.Instance.sceneCam, 
+                    out targetStartPos
+                );
+                dummyRectStart.transform.position = targetStartPos;
+                
+                bool isEndTfInGameScene = end.root.GetComponent<GameScene>() != null;
+                Camera endTfCamera = isEndTfInGameScene ? 
+                    GameScene.Instance.sceneCam : 
+                    GameObject.Find("Main Camera").GetComponent<Camera>();
+                
+                Vector3 toWorldPosition = end.position;
+                Vector3 screenToPosition = RectTransformUtility.WorldToScreenPoint(
+                    endTfCamera, 
+                    toWorldPosition
+                );
+                
+                Vector3 targetToPos = Vector3.zero;
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    dummyRectEnd.GetComponent<RectTransform>(), 
+                    screenToPosition,
+                    GameScene.Instance.sceneCam, 
+                    out targetToPos
+                );
+                dummyRectEnd.transform.position = targetToPos;
 
                 var localPosStart = dummyRectStart.transform.localPosition;
                 var localPosEnd = dummyRectEnd.transform.localPosition;

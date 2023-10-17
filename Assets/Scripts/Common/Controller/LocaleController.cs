@@ -753,5 +753,34 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
-    
+    public static string GetTutorialTextLocale(Int32 tutorialLocaleCode)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.TutorialLocale == null) return result;
+        if (!SBDataSheet.Instance.TutorialLocale.ContainsCode(tutorialLocaleCode)) return "텍스트가 존재하지 않습니다.";
+        
+        string locale = GameStorage.PlayerStorage.Locale;
+        if (locale == "ko")
+        {
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].KoKR;
+        }
+        else if (locale == "en")
+        {
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
+        }
+        else if (locale == "jp")
+        {
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].JaJP;
+        }
+        else if (locale == "th")
+        {
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].ThTH;
+        }
+        else
+        {
+            result = result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
+        }
+        return result;
+    }
 }

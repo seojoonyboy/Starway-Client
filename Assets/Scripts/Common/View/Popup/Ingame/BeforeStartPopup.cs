@@ -917,13 +917,13 @@ public class BeforeStartPopup : Popup
                         SBDebug.LogWarning("GameStage Start 프로토콜 Response 에 하트정보가 없음!!!");
                     }*/
 
-                    Vector3 goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD.position : to.position;
+                    Transform goal = (GameStorage.StageStorage.IsADMoveCount) ? toAD : to;
 
                     goodsEffects.GoodsAnimate(
                         1,
                         TailEffectType.Heart,
                         2.0f,
-                        from.position,
+                        from,
                         goal,
                         () =>
                         {

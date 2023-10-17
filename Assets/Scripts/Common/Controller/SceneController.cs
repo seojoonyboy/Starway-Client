@@ -202,6 +202,11 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;
+            case Scene.RhythmLobby:
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.RhythmTicketGoldDia, true);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.ShowPlusIcon();
+                break;
         }
     }
 
