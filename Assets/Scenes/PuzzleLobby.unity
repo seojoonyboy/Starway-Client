@@ -3885,9 +3885,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71bec6f141426fc4a8f376a1ca08263f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isScoeMode: 0
+  isScoreMode: 0
   normalMode: {fileID: 1471387836}
-  scoeMode: {fileID: 168772931}
+  scoreMode: {fileID: 168772931}
   infiniteModeButtonView: {fileID: 1419429053}
 --- !u!1 &252118649
 GameObject:
