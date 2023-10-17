@@ -1,5 +1,4 @@
 using System;
-using Coffee.UIEffects;
 using Snowballs.Client.Ext.Event;
 using DG.Tweening;
 using UnityEngine;
@@ -11,8 +10,6 @@ using NaughtyAttributes;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
-using Unity.VisualScripting;
-using UnityEngine.Serialization;
 
 namespace Snowballs.Client.Controller
 {
