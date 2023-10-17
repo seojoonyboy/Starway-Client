@@ -57,6 +57,8 @@ namespace Snowballs.Client.Type
 		SubscriptionGachaTicket = 13, //구독자 무료 뽑기 티켓
 
 		Clover = 14,
+		
+		RhythmTicket = 15,
 	}
     public enum CurveDirection
 	{
@@ -77,6 +79,7 @@ namespace Snowballs.Client.Type
 	    FreeDiamond = 3,
 	    Clover = 4,
 	    PassKey = 5,
+	    RhythmTicket=6,
     }
 
     public enum ActiveItemType

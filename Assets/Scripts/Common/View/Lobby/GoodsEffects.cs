@@ -20,12 +20,14 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField] private GameObject[] diamondPrefab;
     [SerializeField] private GameObject[] passEffectPrefab;
     [SerializeField] private GameObject[] cloverEffectPrefab;
+    [SerializeField] private GameObject[] rhythmTicketEffectPrefab;
 
     private Queue<GameObject> goldsQueue = new ();
     private Queue<GameObject> heartQueue = new ();
     private Queue<GameObject> diamondQueue = new ();
     private Queue<GameObject> cloverEffectQueue = new ();
     private Queue<GameObject> passEffectQueue = new ();
+    private Queue<GameObject> rhythmTicketEffectQueue = new ();
     
     private void Awake()
     {
@@ -42,7 +44,8 @@ public class GoodsEffects : MonoBehaviour
             new (heartPrefab,heartQueue),
             new (diamondPrefab,diamondQueue),
             new (cloverEffectPrefab,cloverEffectQueue),
-            new(passEffectPrefab,passEffectQueue)
+            new(passEffectPrefab,passEffectQueue),
+            new(rhythmTicketEffectPrefab,rhythmTicketEffectQueue)
         };
 
         foreach (var goods in goodsList)
@@ -82,7 +85,8 @@ public class GoodsEffects : MonoBehaviour
                 new (GameScene.Instance._heartHitEffect,heartQueue),
                 new (GameScene.Instance._diaHitEffect,diamondQueue),
                 new (null,cloverEffectQueue),
-                new(null,passEffectQueue)
+                new(null,passEffectQueue),
+                new(null,rhythmTicketEffectQueue)
             };
             
             // boxing..

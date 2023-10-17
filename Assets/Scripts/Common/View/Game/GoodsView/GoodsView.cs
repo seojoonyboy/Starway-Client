@@ -35,7 +35,8 @@ namespace Snowballs.Client.View
             CloverGoldDia = 7,
             TicketGoldDia = 8,
             HeartGoldMileage = 9,
-            GoldDial = 10
+            GoldDial = 10,
+            RhythmTicketGoldDia = 11
         }
 
         [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
@@ -53,6 +54,14 @@ namespace Snowballs.Client.View
         public TextMeshProUGUI CloverCount => this.cloverCount;
         [SerializeField] private TextMeshProUGUI cloverRemainTime;
         public TextMeshProUGUI CloverRemainTimeText => this.cloverRemainTime;
+        
+        [SerializeField] private GameObject rhythmTicket;
+        public GameObject RhythmTicket => this.rhythmTicket;
+        [SerializeField] private TextMeshProUGUI rhythmTicketCount;
+        public TextMeshProUGUI RhythmTicketCount => this.rhythmTicketCount;
+        [SerializeField] private TextMeshProUGUI rhythmTicketRemainTime;
+        public TextMeshProUGUI RhythmTicketRemainTimeText => this.rhythmTicketRemainTime;
+        
 
         public static GoodsView Instance = null;
 
@@ -375,6 +384,11 @@ namespace Snowballs.Client.View
                     sP.AddShowList(PaymentItem.Gold);
                     sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
+                case ViewMode.RhythmTicketGoldDia:
+                    sP.AddShowList(PaymentItem.RhythmTicket);
+                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
+                    break;
             }
             
             this.mailBox.SetActive(isActiveMailBox);
@@ -418,6 +432,7 @@ namespace Snowballs.Client.View
             this.eventTicket.transform.localScale = Vector3.zero;
             this.normalTicket.transform.localScale = Vector3.zero;
             this.clover.transform.localScale = Vector3.zero;
+            this.rhythmTicket.transform.localScale = Vector3.zero;
             
             //130, 380, 495
             float[] goodsPos = new float[] { -245, 5, 120 };
@@ -460,6 +475,10 @@ namespace Snowballs.Client.View
                     case PaymentItem.Clover:
                         this.clover.transform.localPosition = this.iconPosArray[arrIndex].localPosition;
                         this.clover.transform.localScale = Vector3.one;
+                        break;
+                    case PaymentItem.RhythmTicket:
+                        this.rhythmTicket.transform.localPosition = this.iconPosArray[arrIndex].localPosition;
+                        this.rhythmTicket.transform.localScale = Vector3.one;
                         break;
                 }
 
