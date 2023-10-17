@@ -48,6 +48,7 @@ namespace Snowballs.Client.View
             if (!Toast.IsActive)
                 return;
 
+            this.message.canvasRenderer.SetAlpha(1);
             this.progress = (0 < this.timeLength) ? Mathf.Clamp01((Time.unscaledTime - this.timeStart) / this.timeLength) : 1f;
 
             if (progress > fadeTime)
@@ -63,12 +64,12 @@ namespace Snowballs.Client.View
                 this.message.canvasRenderer.SetAlpha(alpha);
                 
 
-                if (this.progress == 1f)
+                if (Math.Abs(this.progress - 1f) < 0.01f)
                     this.Complete();
             }
             else
             {
-                if (this.progress == 1f)
+                if (Math.Abs(this.progress - 1f) < 0.01f)
                     this.Fade();
             }
         }
