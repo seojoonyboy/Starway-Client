@@ -11,13 +11,9 @@ namespace Snowballs.Client.View
     {
         [SerializeField] private MyCardMainCardView myCardMainCardView;
         public MyCardMainCardView MyCardMainCardView { get { return this.myCardMainCardView; } }
-
-
-
-
-
-        // [SerializeField] private MyCardMainDecorationView myCardMainDecorationView;
-        // public MyCardMainDecorationView MyCardMainDecorationView { get { return this.myCardMainDecorationView; } }
+        
+        [SerializeField] private MyCardMainDecorationView myCardMainDecorationView;
+        public MyCardMainDecorationView MyCardMainDecorationView { get { return this.myCardMainDecorationView; } }
 
 
         [SerializeField] private GameObject lineBarObj;
