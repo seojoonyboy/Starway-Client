@@ -2128,6 +2128,11 @@ namespace Snowballs.Client.Scene
                 PlayerPrefs.SetInt("ChallengePopupAppeared", 0);
                 GameStorage.PlayerStorage.OpenChallengeModeOpenPopup();
             }
+
+            if (Input.GetKeyDown(KeyCode.T))
+            {
+                Toast.Active("테스트 토스트 메시지", 1.0f);
+            }
 #endif
         }
 
