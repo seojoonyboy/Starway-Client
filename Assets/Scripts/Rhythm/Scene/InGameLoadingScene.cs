@@ -1,4 +1,5 @@
 using Newtonsoft.Json.Linq;
+using Snowballs.Client.Scene;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -75,6 +76,8 @@ namespace Artistar.Rhythm.Core
 
         void Start()
         {
+            //GameScene.Instance.RefreshMenuUI(false);
+
             Application.runInBackground = true;
             #if !LOAD_WEB
                         SetVelocity(0);

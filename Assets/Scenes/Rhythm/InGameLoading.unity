@@ -6898,7 +6898,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1548927854}
   - component: {fileID: 1548927853}
-  - component: {fileID: 1548927852}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6906,14 +6905,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1548927852
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1548927851}
-  m_Enabled: 1
 --- !u!20 &1548927853
 Camera:
   m_ObjectHideFlags: 0
@@ -9268,11 +9259,6 @@ MonoBehaviour:
   velocityMinus: {fileID: 1440832669}
   controlInput: {fileID: 1319346126}
   syncInput: {fileID: 1187424035}
-  nodeSprites:
-  - {fileID: 21300000, guid: 0193dfd52222e1646a83b9f061da4a08, type: 3}
-  - {fileID: 21300000, guid: 83bb0d4d37273134bb998800bc7245b1, type: 3}
-  - {fileID: 21300000, guid: 3c98aad79a1b3524482ac45ee22a14ca, type: 3}
-  - {fileID: 21300000, guid: 52e7c511d1a2b45478aa96eb6ed77168, type: 3}
 --- !u!4 &2109371944
 Transform:
   m_ObjectHideFlags: 0

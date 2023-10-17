@@ -668,6 +668,21 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        private int GetTouchChannel(Vector2 pos)
+        {
+            this.SetTouchChannel();
+
+            for (int k = 0; k < channelPos.Count; k++)
+            {
+                if (pos.x >= channelPos[k].x - 190f && pos.x <= channelPos[k].x + 190f)
+                {
+                    return k;
+                }
+            }
+
+            return -1;
+        }
+
         // 살아있는 노트컨트롤 중에 +- NoteCheckTime 값에 따른 근처 노트를 찾는다.
         private NoteController FindNotesByPosition(Vector2 pos, TouchPhase touchPhase, out JUDGMENT check)
         {
@@ -999,7 +1014,7 @@ namespace Artistar.Rhythm.Controller
         void TouchPointBegin(Vector2 pos, ref bool isRefreshDashboard, TouchPhase touchPhase, int touchIndex)
         {
             JUDGMENT check;
-
+            int channel;
             NoteController controller = this.FindNotesByPosition(pos, touchPhase, out check);
 
             if (null != controller)
@@ -1049,6 +1064,8 @@ namespace Artistar.Rhythm.Controller
                     controller.FlickBeginTouch(pos);
                 }
             }
+
+            this.PlayChannelEffect(GetTouchChannel(pos));
         }
 
 
