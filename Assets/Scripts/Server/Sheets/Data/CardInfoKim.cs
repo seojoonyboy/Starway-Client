@@ -20,6 +20,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 DefaultCardPower;
 		public Int32 LvUpPower;
 		public Int32 GradeRewardItem;
+		public Int32 GradeRewardItemCnt;
 		public Int32 CardItem;
 		public Int32 StarUpItem;
 		public Int32 StarUpItemCnt;
