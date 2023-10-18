@@ -117,7 +117,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        int portraitXPos = commonData.TextXPos;
+        int portraitXPos = 0;
         int portraitYPos = commonData.TextYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
         
