@@ -25,9 +25,9 @@ namespace Artistar.Rhythm.Controller
         public Sprite spritePyramid;
         public Sprite spritePopcorn;
 
-        public Text textDashboard;
-        public Text textCompleted;
-        public Button buttonRestart;
+     //   public Text textDashboard;
+     //   public Text textCompleted;
+      //  public Button buttonRestart;
 
         public CanvasScaler oneScaler;
         public CanvasScaler twoScaler;
@@ -57,6 +57,9 @@ namespace Artistar.Rhythm.Controller
 
         [SerializeField]
         private List<Animation> anims;
+
+        [SerializeField]
+        private Animation missAnim;
 
 
         [SerializeField]
@@ -140,8 +143,8 @@ namespace Artistar.Rhythm.Controller
 
         public void StartGame(string stageResourceName)
         {            
-            this.textCompleted.gameObject.SetActive(false);
-            this.buttonRestart.gameObject.SetActive(false);                        
+            //this.textCompleted.gameObject.SetActive(false);
+          //  this.buttonRestart.gameObject.SetActive(false);                        
             //this.check.text = null;            
             this.textComboScore.text = null;
             this.textComboScore.gameObject.SetActive(false);
@@ -438,6 +441,10 @@ namespace Artistar.Rhythm.Controller
                     }
                     anims[4].Rewind();
                     anims[4].Play();
+
+                    missAnim.Rewind();
+                    missAnim.Play();
+
                     break;
             }
         }

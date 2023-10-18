@@ -359,12 +359,12 @@ namespace Artistar.Rhythm.Controller
                          this.forwardLine.FromNoteController.note.position.endChannel != this.forwardLine.ToNoteController.note.position.endChannel)
                     {
                         this.p.x = this.effectPosX = linear(firstX, toNotePos, value);
-                        this.p.y = -547.2987f;
+                        this.p.y = -554f;
                     }
                     else
                     {
                         this.p.x = this.effectPosX = firstX;
-                        this.p.y = -547.2987f;
+                        this.p.y = -554f;
                     }
                 }
             }
