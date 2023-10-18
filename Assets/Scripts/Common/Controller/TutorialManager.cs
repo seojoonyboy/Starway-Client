@@ -76,8 +76,6 @@ namespace Snowballs.Client.Controller.Tutorial
     
     public void PlayTutorial(int tutorialType)
     {
-        //TODO 뒤로가기 기능 차단
-        
         _tutorialCancellationToken = new CancellationTokenSource();
         
         this.skipButtonObj.SetActive(false);
@@ -92,6 +90,8 @@ namespace Snowballs.Client.Controller.Tutorial
             SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
             await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
         }
+     
+        GameScene.Instance.LockBackButton();
         
         foreach (TutorialCommon row in set)
         {
@@ -105,7 +105,8 @@ namespace Snowballs.Client.Controller.Tutorial
                 this.CloseTutorial();
             }
         }
-
+        
+        GameScene.Instance.UnLockBackButton();
         this.CloseTutorial();
     }
 
@@ -132,7 +133,7 @@ namespace Snowballs.Client.Controller.Tutorial
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
         await UniTask.WaitUntil(
-            () => Input.anyKeyDown, 
+            () => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape), 
             PlayerLoopTiming.Update, 
             _tutorialCancellationToken.Token
         );
@@ -149,7 +150,7 @@ namespace Snowballs.Client.Controller.Tutorial
             SBDebug.Log("화면 터치 1차 발생 !");
             
             //한번 더 화면을 터치하면 다음 단계로 넘어간다
-            await UniTask.WaitUntil(() => Input.anyKeyDown);
+            await UniTask.WaitUntil(() => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape));
         }
 
         this.textUICanvas.gameObject.SetActive(false);
@@ -319,6 +320,8 @@ namespace Snowballs.Client.Controller.Tutorial
         this.skipButtonObj.SetActive(false);
         this.maskCanvas.SetActive(false);
         this.textUICanvas.gameObject.SetActive(false);
+        
+        GameScene.Instance.UnLockBackButton();
     }
 
     private void SetContextImmediately(string context)
