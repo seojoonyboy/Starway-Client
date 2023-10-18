@@ -17,6 +17,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 TutorialRewardBundleCode;
 		public Int32 TutorialPopupResource;
 		public Int32 TextYPos;
+		public Int32 TargetObject;
 		public Int32 PortraitXPos;
 		public Int32 PortraitYPos;
 		public Int32 TUTOPopup;
@@ -48,6 +49,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (TutorialPopupResource == default) return null;
 			return SBDataSheet.Instance.TutorialResource[TutorialPopupResource];
+		}
+		public Target GetTargetByTargetObject()
+		{
+			if (TargetObject == default) return null;
+			return SBDataSheet.Instance.Target[TargetObject];
 		}
 	}
 }
