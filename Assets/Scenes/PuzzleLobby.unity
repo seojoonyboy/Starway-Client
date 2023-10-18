@@ -4041,6 +4041,15 @@ MonoBehaviour:
   isScoreMode: 0
   normalMode: {fileID: 1471387836}
   scoreMode: {fileID: 168772931}
+  tabs:
+  - {fileID: 21300000, guid: 2c4bcf60c72f5374bb04973ba64436e0, type: 3}
+  - {fileID: 21300000, guid: d28b6431f12a3a34191e925348f7a311, type: 3}
+  scoreOn: {fileID: 1902939525}
+  scoreOff: {fileID: 358464049}
+  normalOn: {fileID: 858303127}
+  normalOff: {fileID: 28342614}
+  normal: {fileID: 500246533}
+  score: {fileID: 1151660896}
   infiniteModeButtonView: {fileID: 1419429053}
 --- !u!1 &252118649
 GameObject:
@@ -7764,12 +7773,12 @@ RectTransform:
   m_Children:
   - {fileID: 858303128}
   - {fileID: 28342615}
-  m_Father: {fileID: 751158073}
+  m_Father: {fileID: 1117661538}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -245, y: 26}
+  m_AnchoredPosition: {x: -253, y: 27}
   m_SizeDelta: {x: 532, y: 129}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &500246533
@@ -7855,7 +7864,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 243933712}
-        m_TargetAssemblyTypeName: PuzzleLobbyView, Assembly-CSharp
+        m_TargetAssemblyTypeName: Snowballs.Client.View.PuzzleLobbyView, Assembly-CSharp
         m_MethodName: OnPuzzleMode
         m_Mode: 6
         m_Arguments:
@@ -15581,9 +15590,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1151660894}
   - {fileID: 1471387837}
-  - {fileID: 500246532}
   - {fileID: 168772932}
   - {fileID: 1906385501}
   m_Father: {fileID: 1117661538}
@@ -24704,6 +24711,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 751158073}
+  - {fileID: 500246532}
+  - {fileID: 1151660894}
   m_Father: {fileID: 243933708}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -25151,7 +25160,7 @@ GameObject:
   - component: {fileID: 1151660894}
   - component: {fileID: 1151660897}
   - component: {fileID: 1151660896}
-  - component: {fileID: 1151660895}
+  - component: {fileID: 1151660898}
   m_Layer: 5
   m_Name: Score_Text
   m_TagString: Untagged
@@ -25173,70 +25182,14 @@ RectTransform:
   m_Children:
   - {fileID: 358464050}
   - {fileID: 1902939526}
-  m_Father: {fileID: 751158073}
+  m_Father: {fileID: 1117661538}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 245, y: 26}
+  m_AnchoredPosition: {x: 253, y: 26.999939}
   m_SizeDelta: {x: 532, y: 129}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &1151660895
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1151660893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1151660896}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 243933712}
-        m_TargetAssemblyTypeName: PuzzleLobbyView, Assembly-CSharp
-        m_MethodName: OnPuzzleMode
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &1151660896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25275,6 +25228,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151660893}
   m_CullTransparentMesh: 1
+--- !u!114 &1151660898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151660893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1151660896}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 243933712}
+        m_TargetAssemblyTypeName: Snowballs.Client.View.PuzzleLobbyView, Assembly-CSharp
+        m_MethodName: OnPuzzleMode
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &1192230569
 GameObject:
   m_ObjectHideFlags: 0

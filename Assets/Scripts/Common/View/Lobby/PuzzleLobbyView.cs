@@ -2,6 +2,7 @@ using UnityEngine;
 using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.View
 {
@@ -33,6 +34,16 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
+        [SerializeField] Sprite[] tabs;
+
+        [SerializeField] private GameObject scoreOn;
+        [SerializeField] private GameObject scoreOff;
+
+        [SerializeField] private GameObject normalOn;
+        [SerializeField] private GameObject normalOff;
+
+        [SerializeField] private Image normal;
+        [SerializeField] private Image score;
 
         public class MissionData
         {
@@ -80,14 +91,24 @@ namespace Snowballs.Client.View
             {
                 scoreMode.transform.localScale = Vector3.one;
                 normalMode.transform.localScale = Vector3.zero;
+                scoreOn.SetActive(true);
+                scoreOff.SetActive(false);
+                normalOff.SetActive(true);
+                normalOn.SetActive(false);
+                score.sprite = tabs[0];
+                normal.sprite = tabs[1];
             }
             else
             {
                 scoreMode.transform.localScale = Vector3.zero;
                 normalMode.transform.localScale = Vector3.one;
-            }
-            //scoreMode.SetActive(isScoreMode);
-            //normalMode.SetActive(!isScoreMode);
+                scoreOn.SetActive(false);
+                scoreOff.SetActive(true);
+                normalOff.SetActive(false);
+                normalOn.SetActive(true);
+                score.sprite = tabs[1];
+                normal.sprite = tabs[0];
+            }            
         }
 
         public void OnScoreModeStartBtn()
