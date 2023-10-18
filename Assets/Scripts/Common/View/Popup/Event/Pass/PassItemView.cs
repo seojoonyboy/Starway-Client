@@ -678,7 +678,7 @@ public class PassItemView : EnhancedScrollerCellView
     {
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         bool isPremium = playerStorage.PlayerSubDto.pass.isPremium;
-        this.passPopup.levelObj.gameObject.SetActive(false);
+        //this.passPopup.levelObj.gameObject.SetActive(false);
 
         //프리미엄 미구독인 경우 Lock 처리
         if (!isPremium)
