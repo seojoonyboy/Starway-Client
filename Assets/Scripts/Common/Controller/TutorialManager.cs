@@ -126,7 +126,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.SetTextBoxPosition(textBoxYPos);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
-        this.TextTyping(tutorialText, cancelTextAnimToken).Forget();
+        this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
@@ -141,6 +141,7 @@ namespace Snowballs.Client.Controller.Tutorial
         {
             cancelTextAnimToken.Cancel();
             this.IsTypingText = false;
+            this.textUICanvasText.text = String.Empty;
 
             await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
             this.SetContextImmediately(tutorialText);
@@ -151,6 +152,7 @@ namespace Snowballs.Client.Controller.Tutorial
         }
 
         this.textUICanvas.gameObject.SetActive(false);
+        this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");
         
         //TODO : 보상이 존재하면 보상 획득에 대한 토스트 메시지 발생시킴 [그 외에 연출은 없음]
@@ -280,18 +282,28 @@ namespace Snowballs.Client.Controller.Tutorial
             this.isTypingText = value;
         }
     }
+
+    //글자수가 일정 수 이하이면 LocaleTime에 구애받지 않게 하기 위한 기준 값
+    private int textTypeSpeedLimitCount = 8;
     
-    private async UniTask TextTyping(string context, CancellationTokenSource token)
+    private async UniTask TextTyping(string context, float totalSec, CancellationTokenSource token)
     {
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
+
+        int textTotalCount = context.Length;
+        float intervalSec = totalSec * 1000 / textTotalCount;
+        if (textTotalCount <= textTypeSpeedLimitCount)
+        {
+            intervalSec = 1;
+        }
         
         string subText = string.Empty;
-        for (int i = 0; i < context.Length; i++)
+        for (int i = 0; i < textTotalCount; i++)
         {
             token.Token.ThrowIfCancellationRequested();
             
-            await UniTask.Delay(TimeSpan.FromSeconds(0.05f));
+            await UniTask.Delay(TimeSpan.FromMilliseconds(intervalSec));
             
             subText += context.Substring(0, i);
             this.textUICanvasText.text = subText;
