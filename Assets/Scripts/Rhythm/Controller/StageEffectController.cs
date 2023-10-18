@@ -17,8 +17,8 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private GameEffectController gameEffectController;
 
-        [SerializeField]
-        private GameObject effectLightStick;
+      //  [SerializeField]
+       // private GameObject effectLightStick;
 
         [SerializeField]
         private GameObject effectLight;
@@ -96,7 +96,7 @@ namespace Artistar.Rhythm.Controller
         private void SetBackgroundLight()
         {
           //  this.effectLight.SetActive(InGameLoadingScene.LoadDatas.IsLight);
-            this.effectLightStick.SetActive(InGameLoadingScene.LoadDatas.IsLightStick);
+         //   this.effectLightStick.SetActive(InGameLoadingScene.LoadDatas.IsLightStick);
         }
 
 
