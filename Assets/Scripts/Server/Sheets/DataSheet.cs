@@ -1005,6 +1005,9 @@ namespace Snowballs.Sheets
 		private SheetData<SystemResource> _SystemResource;
 		public SheetData<SystemResource> SystemResource { get { return _SystemResource; } }
 
+		private SheetData<Target> _Target;
+		public SheetData<Target> Target { get { return _Target; } }
+
 		private SheetData<ThemeBonusKim> _ThemeBonusKim;
 		public SheetData<ThemeBonusKim> ThemeBonusKim { get { return _ThemeBonusKim; } }
 		public List<ThemeBonusKim> GetThemeBonusKimListByBundle(Int32 key)
@@ -1843,6 +1846,11 @@ namespace Snowballs.Sheets
 				case "SystemResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<SystemResource>>(json);
 					_SystemResource = new SheetData<SystemResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "Target": {
+					var sheet = JsonUtility.FromJson<SheetInfo<Target>>(json);
+					_Target = new SheetData<Target>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "ThemeBonusKim": {

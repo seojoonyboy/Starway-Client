@@ -33,8 +33,7 @@ namespace Artistar.Rhythm.Core
 
         public List<VideoClip> BackgroundVideoClip = new List<VideoClip>();
 
-        public VideoType VideoPlayerType = VideoType.Background;
-
+        public BackgroundType StageBackgroundType = BackgroundType.BackgroundStage;
 
         // 응원봉.
         public bool IsLightStick = true;
@@ -50,14 +49,24 @@ namespace Artistar.Rhythm.Core
         public float VideoAlpha = 255f;
 
 
-        public enum VideoType
+        /*public enum VideoType
         {
             Background = 0,
             Background2 = 1,
             Board = 2,
+        }*/
+
+        public enum BackgroundType
+        {
+            None = 0,
+            FullVideo = 1,
+            FullPicture = 2,
+            BackgroundStage = 3,
+
+            All = 99, // 사용하나..? 일단 테이블에 있어서 추가해둠.
         }
 
-            
+
 
         public void Clear()
         {
@@ -71,7 +80,8 @@ namespace Artistar.Rhythm.Core
 
             this.BackgroundVideoClip.Clear();
 
-            this.VideoPlayerType = VideoType.Background;
+            //this.VideoPlayerType = VideoType.Background;
+            this.StageBackgroundType = BackgroundType.BackgroundStage;
 
             this.VideoAlpha = 255f;
 

@@ -35,7 +35,7 @@ namespace Snowballs.Client.View.Lobby
                
         private State state;
 
-        int musicIndex;
+        int musicIndex = 0;
 
         private void Start()
         {
@@ -61,7 +61,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnSnapItemFinished += (arg, _) => 
             { 
                 state = state == State.Idle ? State.Start : State.Stop;
-                musicIndex = musicIndex + 1;
+                //musicIndex = musicIndex + 1;
                 rhythmLobbyMusic.MusicRefresh(musicIndex);
             };
                                  
@@ -121,7 +121,7 @@ namespace Snowballs.Client.View.Lobby
         {
             RhythmLobbyAlbumCellView.Params data = new();
 
-            data.code = index;
+            data.code = SBDataSheet.Instance.RhythmAlbumTheme[index].RhythmAlbumOder;
             data.data = "비버";
             index = index - 1;
             Debug.Log("앨범 이름 : " + SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR);
@@ -172,13 +172,8 @@ namespace Snowballs.Client.View.Lobby
                     
                     if(loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
-                        musicIndex = loopListView.CurSnapNearestItemIndex;
-                    }
-                    if (itemScript.albumTitle.gameObject.activeSelf)
-                    {
-                        Debug.Log("AAAAAAAAAAAAAAAAAAAAAAA");
-                        //  rhythmLobbyMusic.MusicRefresh();
-                    }
+                        musicIndex = itemScript.code;
+                    }                   
                     switch (state)
                     {
                         case State.Start:                            
@@ -186,8 +181,7 @@ namespace Snowballs.Client.View.Lobby
                             break;
                         case State.Stop:
                             var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
-                            loopMusic.RefreshAllShownItem();
-                            Debug.Log("ddddd");
+                            loopMusic.RefreshAllShownItem();                            
                             break;
                     }                                        
                 }

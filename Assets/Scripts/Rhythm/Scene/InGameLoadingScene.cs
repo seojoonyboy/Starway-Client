@@ -523,7 +523,7 @@ namespace Artistar.Rhythm.Core
 
         public void LoadVideo()
         {
-            if (InGameLoadingScene.LoadDatas.VideoPlayerType == InGameLoadingData.VideoType.Background)
+            if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
             {
                 InGameLoadingScene.LoadDatas.BackgroundVideoClip.Clear();
 
@@ -533,7 +533,7 @@ namespace Artistar.Rhythm.Core
 
                 InGameLoadingScene.LoadDatas.BackgroundVideoClip.Add(videoClip);
             }
-            else if (InGameLoadingScene.LoadDatas.VideoPlayerType == InGameLoadingData.VideoType.Background2)
+            else if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.BackgroundStage)
             {
                 if (InGameLoadingScene.LoadDatas.BoardVideoClips.Count == 0)
                 {
@@ -547,15 +547,7 @@ namespace Artistar.Rhythm.Core
             }
             else
             {
-                if (InGameLoadingScene.LoadDatas.BoardVideoClips.Count == 0)
-                {
-                    for (int i = 1; i <= 5; i++)
-                    {
-                        var videoClip = Resources.Load<VideoClip>(String.Format("Video/Board/Board_{0}", i));
-
-                        InGameLoadingScene.LoadDatas.BoardVideoClips.Add(videoClip);
-                    }
-                }
+               
             }
         }
 
@@ -563,15 +555,15 @@ namespace Artistar.Rhythm.Core
         {
             if(this.videoBackground.isOn)
             {
-                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Background;
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.FullVideo;
             }
             else if (this.videoBackground2.isOn)
             {
-                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Background2;
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.FullPicture;
             }
             else
             {
-                InGameLoadingScene.LoadDatas.VideoPlayerType = InGameLoadingData.VideoType.Board;
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.BackgroundStage;
             }
 
             InGameLoadingScene.LoadDatas.VideoAlpha = this.videoAlphaSlider.value;
@@ -585,7 +577,7 @@ namespace Artistar.Rhythm.Core
 
         public void SetBasicSetting()
         {
-            InGameLoadingScene.LoadDatas.VideoPlayerType = (InGameLoadingData.VideoType)(UnityEngine.Random.Range(0, 3) % 3);
+            InGameLoadingScene.LoadDatas.StageBackgroundType = (InGameLoadingData.BackgroundType)(UnityEngine.Random.Range(0, 3) % 3);
 
             InGameLoadingScene.LoadDatas.VideoAlpha = 0f;
 

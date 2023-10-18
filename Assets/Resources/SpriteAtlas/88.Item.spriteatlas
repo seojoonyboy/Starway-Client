@@ -39,6 +39,7 @@ SpriteAtlas:
     packedSpriteRenderDataKeys:
     - a38299a188860da4ea89faad25db14bd: 21300000
     - ec0b9ae162728ec4a967949183ffb279: 21300000
+    - 414fc953e47c70149ac19655cbe4e366: 21300000
     - 154d8024f06dc3341a7158a0cff9fbc9: 21300000
     - 9937af352cc651d42bc1007d4a227201: 21300000
     - 8efd19b5ed5d6de448c79d081dd4aaf8: 21300000
@@ -60,6 +61,7 @@ SpriteAtlas:
   m_PackedSprites:
   - {fileID: 21300000, guid: a38299a188860da4ea89faad25db14bd, type: 3}
   - {fileID: 21300000, guid: ec0b9ae162728ec4a967949183ffb279, type: 3}
+  - {fileID: 21300000, guid: 414fc953e47c70149ac19655cbe4e366, type: 3}
   - {fileID: 21300000, guid: 154d8024f06dc3341a7158a0cff9fbc9, type: 3}
   - {fileID: 21300000, guid: 9937af352cc651d42bc1007d4a227201, type: 3}
   - {fileID: 21300000, guid: 8efd19b5ed5d6de448c79d081dd4aaf8, type: 3}
@@ -80,6 +82,7 @@ SpriteAtlas:
   m_PackedSpriteNamesToIndex:
   - img_co_icon_ticket_event
   - icon_life_5
+  - Concert ticket
   - icon_life_p5
   - img_co_icon_ticket_common
   - co_card_small

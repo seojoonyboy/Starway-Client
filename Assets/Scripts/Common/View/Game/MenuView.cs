@@ -28,6 +28,10 @@ namespace Snowballs.Client.View
         [SerializeField] private MenuItemView shopItem;
         [SerializeField] private GameObject selectMode;
         [SerializeField] private GameObject touchPanel;
+        [SerializeField] private Sprite[] selectLobbyOnOff;
+        [SerializeField] private Sprite[] puzzleLobbyOnOff;
+        [SerializeField] private Sprite[] rhythmLobbyOnOff;
+
         [SerializeField] private Image puzzleLobby;
         [SerializeField] private Image selectLobby;
         [SerializeField] private Image rhythmLobby;
@@ -72,9 +76,9 @@ namespace Snowballs.Client.View
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
-                    this.selectLobby.color = Color.white;
-                    this.puzzleLobby.color = Color.gray;
-                    this.rhythmLobby.color = Color.gray;
+                    this.selectLobby.sprite = selectLobbyOnOff[0];
+                    this.puzzleLobby.sprite = puzzleLobbyOnOff[1];
+                    this.rhythmLobby.sprite = rhythmLobbyOnOff[1];
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -108,17 +112,20 @@ namespace Snowballs.Client.View
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
                     
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                    this.selectLobby.color = Color.gray;
-                    this.puzzleLobby.color = Color.white;
-                    this.rhythmLobby.color = Color.gray;
+                    this.selectLobby.sprite = selectLobbyOnOff[1];
+                    this.puzzleLobby.sprite = puzzleLobbyOnOff[0];
+                    this.rhythmLobby.sprite = rhythmLobbyOnOff[1];                   
                     break;
 
                 case SceneController.Scene.RhythmLobby:
                     this.gameObject.SetActive(true);
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
-                    this.selectLobby.color = Color.gray;
-                    this.puzzleLobby.color = Color.gray;
-                    this.rhythmLobby.color = Color.white;
+                    this.selectLobby.sprite = selectLobbyOnOff[1];
+                    this.puzzleLobby.sprite = puzzleLobbyOnOff[1];
+                    this.rhythmLobby.sprite = rhythmLobbyOnOff[0];
+                    //this.selectLobby.color = Color.gray;
+                    //this.puzzleLobby.color = Color.gray;
+                    //this.rhythmLobby.color = Color.white;
                     break;
 
                 case SceneController.Scene.InGame:
