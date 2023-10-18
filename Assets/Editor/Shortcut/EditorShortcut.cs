@@ -26,22 +26,22 @@ public class EditorShortcut : EditorWindow
     }
 
     // 게임플레이 할때 시작씬인 InGameLoading 씬 으로 빠르게 가기위해 설정.
-    [MenuItem("Shortcuts/Open InGameLoading &Q", false, 1)]
+    [MenuItem("Shortcuts/Open RhythmInGameLoading &Q", false, 1)]
     static void OpenRhythmScene()
     {
-        if (EditorSceneManager.GetActiveScene().name.CompareTo("InGameLoading") != 0)
+        if (EditorSceneManager.GetActiveScene().name.CompareTo("RhythmInGameLoading") != 0)
         {
-            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/InGameLoading.unity");
+            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/RhythmInGameLoading.unity");
         }
     }
 
-    // 게임플레이 할때 TestInGame 씬 으로 빠르게 가기위해 설정.
-    [MenuItem("Shortcuts/Open TestInGame &W", false, 1)]
-    static void OpenTestInGameScene()
+    // 게임플레이 할때 RhythmInGame 씬 으로 빠르게 가기위해 설정.
+    [MenuItem("Shortcuts/Open RhythmInGame &W", false, 1)]
+    static void OpenRhythmInGameScene()
     {
-        if (EditorSceneManager.GetActiveScene().name.CompareTo("TestInGame") != 0)
+        if (EditorSceneManager.GetActiveScene().name.CompareTo("RhythmInGame") != 0)
         {
-            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/TestInGame.unity");
+            EditorSceneManager.OpenScene("Assets/Scenes/Rhythm/RhythmInGame.unity");
         }
     }
 
