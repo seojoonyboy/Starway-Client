@@ -1,0 +1,42 @@
+﻿using NaughtyAttributes;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public class RhythmPopup : Popup
+{
+
+    [Space(10)]
+    [Header("팝업 설명")]
+    [Space(10)]
+    [InfoBox("리듬로비->곡 선택 버튼 클릭시 // 게임준비 팝업입니다.")]
+
+
+    [SerializeField] private TextMeshProUGUI titleSong;
+
+    private int songCode;
+
+    public new class Params : Popup.Params
+    {
+        public string Title;
+        public int code;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        Params pB = this.paramBuffer as RhythmPopup.Params;
+        titleSong.text = pB.Title;
+        songCode = pB.code;
+
+        Debug.Log("곡 코드 : " + songCode);
+        Debug.Log("곡 명 : " + titleSong.text);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}

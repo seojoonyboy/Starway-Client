@@ -53,7 +53,7 @@ namespace Snowballs.Client.Scene
 
             SceneController.SetSceneInstance(this);
 
-            //this.StateChange(STATE.ResizingCanvas);
+            this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
         }
 
@@ -126,7 +126,14 @@ namespace Snowballs.Client.Scene
                     //         GameScene.Instance.CloverAutoCharger.CheckCondition();
                     //     }
                     // });
-                });
+                    // 
+
+                    var itme = arg.GetComponent<RhythmLobbyMusicCellView>();
+                    RhythmPopup.Params param = new RhythmPopup.Params();
+                    param.Title = itme.musicTitle.text;
+                    param.code = itme.idCode;
+                    Popup.Load("Rhythm/RhythmPopup", param, (popup, result) => { });
+                });            
         }
 
         private void StateChange(STATE to)
