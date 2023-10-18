@@ -220,8 +220,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.SetListItemCount((rhythmSongList.Count+ 2), true);
                        
             loopListView.MovePanelToItemIndex(0, 0);
-
-
+            
             inIt();
 
             loopListView.FinishSnapImmediately();           
@@ -248,6 +247,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
                     itemScript.preview.PlayDelayed(1.0f);
                     dataMaxCount = 0;
+                    state = State.Idle;
                 }
             }
         }
