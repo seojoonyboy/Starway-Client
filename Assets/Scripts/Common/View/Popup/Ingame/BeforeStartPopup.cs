@@ -25,7 +25,7 @@ public class BeforeStartPopup : Popup
     [Space(10)]
     [Header("팝업 설명")]
     [Space(10)]
-    [InfoBox("일반모드(하드,무한,스타웨이) 시작 전 팝업입니다.")]
+    [InfoBox("일반모드(하드,무한,스타웨이) 시작 전 팝업입니다. 아이콘쪽에서는 사용하지 않습니다")]
     [HorizontalLine(color: EColor.Red)]
     [Header("특이 사항")]
     [Space(10)]
