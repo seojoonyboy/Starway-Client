@@ -80,8 +80,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         _tutorialCancellationToken = new CancellationTokenSource();
         
-        this.skipButtonObj.SetActive(true);
-        
+        this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
         this.Run(tutorialSet).Forget();
     }
@@ -128,6 +127,8 @@ namespace Snowballs.Client.Controller.Tutorial
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
+        this.skipButtonObj.SetActive(commonData.TutorialSkip);
+        
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
         await UniTask.WaitUntil(
@@ -284,7 +285,7 @@ namespace Snowballs.Client.Controller.Tutorial
     }
 
     //글자수가 일정 수 이하이면 LocaleTime에 구애받지 않게 하기 위한 기준 값
-    private int textTypeSpeedLimitCount = 8;
+    private int textTypeSpeedLimitCount = 10;
     
     private async UniTask TextTyping(string context, float totalSec, CancellationTokenSource token)
     {
@@ -334,6 +335,9 @@ namespace Snowballs.Client.Controller.Tutorial
             
             case "Game":
                 return GameObject.Find(TutorialPath.GAME_SCENE_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "PuzzleGameLobby":
+                return GameObject.Find(TutorialPath.PUZZLE_LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
         return null;

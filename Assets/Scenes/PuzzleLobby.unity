@@ -3943,6 +3943,7 @@ GameObject:
   - component: {fileID: 243933710}
   - component: {fileID: 243933709}
   - component: {fileID: 243933712}
+  - component: {fileID: 243933713}
   m_Layer: 5
   m_Name: LobbyViewCanvas
   m_TagString: Untagged
@@ -4051,6 +4052,29 @@ MonoBehaviour:
   normal: {fileID: 500246533}
   score: {fileID: 1151660896}
   infiniteModeButtonView: {fileID: 1419429053}
+--- !u!114 &243933713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243933707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 326d1f3467675f14e85f4f15ebc72517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentLink:
+    _serializedList:
+    - Key: 22001
+      Value: {fileID: 243933707}
+    - Key: 22003
+      Value: {fileID: 500246531}
+    - Key: 22004
+      Value: {fileID: 1151660893}
+    - Key: 22005
+      Value: {fileID: 348557575}
+  mainCam: {fileID: 2075177135}
 --- !u!1 &252118649
 GameObject:
   m_ObjectHideFlags: 0

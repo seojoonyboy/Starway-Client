@@ -10,5 +10,8 @@ namespace Snowballs.Client.Etc.Tutorial
         public static readonly string GAME_SCENE_CANVAS = "/Game/GameSceneCanvas";
         public static readonly string GAME_SCENE_POPUP_CANVAS = "/Game/PopupRootCanvas";
         public static readonly string GAME_SCENE_UIEFFECT = GAME_SCENE_CANVAS + "/RootCanvas/UIEffect";
+
+        public static readonly string PUZZLE_LOBBY_CANVAS = "/LobbyScene/LobbyResizedCanvas";
+        public static readonly string PUZZLE_LOBBY_VIEW_CANVAS = PUZZLE_LOBBY_CANVAS + "/RootCanvas/LobbyViewCanvas";
     }
 }

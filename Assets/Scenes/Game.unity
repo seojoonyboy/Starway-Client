@@ -2923,7 +2923,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &301178582
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2942,8 +2942,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -260, y: 584}
-  m_SizeDelta: {x: 468, y: 131.6001}
+  m_AnchoredPosition: {x: -177.5, y: 557.43945}
+  m_SizeDelta: {x: 303, y: 78.49}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &301178583
 MonoBehaviour:
@@ -18548,6 +18548,8 @@ MonoBehaviour:
       Value: {fileID: 148666794}
     - Key: 1010
       Value: {fileID: 1472129359}
+    - Key: 22002
+      Value: {fileID: 879650531}
   mainCam: {fileID: 686846290}
 --- !u!223 &9106321555812206188
 Canvas:
