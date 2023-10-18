@@ -95,7 +95,7 @@ namespace Artistar.Rhythm.Controller
         // 프로토 타입때 사용하던 함수. 수정필요.
         private void SetBackgroundLight()
         {
-            this.effectLight.SetActive(InGameLoadingScene.LoadDatas.IsLight);
+          //  this.effectLight.SetActive(InGameLoadingScene.LoadDatas.IsLight);
             this.effectLightStick.SetActive(InGameLoadingScene.LoadDatas.IsLightStick);
         }
 
