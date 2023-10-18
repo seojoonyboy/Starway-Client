@@ -40,6 +40,7 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private GameObject maskCanvas;                     //SWIK : 튜토리얼용 마스크 캔버스
     [SerializeField] private GameObject textUICanvas;                   //SWIK : 튜토리얼용 텍스트 캔버스
     [SerializeField] private TextMeshProUGUI textUICanvasText;          //SWIK : 튜토리얼용 텍스트 컴포넌트
+    [SerializeField] private RectTransform textUIRect;                  //SWIK : 튜토리얼용 텍스트 박스 Rect
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
     [SerializeField] private GameObject portraitImage;                  //SWIK : 튜토리얼용 텍스트의 초상화 이미지
@@ -117,9 +118,12 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        int portraitXPos = 0;
-        int portraitYPos = commonData.TextYPos;
+        int portraitXPos = commonData.PortraitXPos;
+        int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
+
+        int textBoxYPos = commonData.TextYPos;
+        this.SetTextBoxPosition(textBoxYPos);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, cancelTextAnimToken).Forget();
@@ -157,15 +161,64 @@ namespace Snowballs.Client.Controller.Tutorial
         var tutorialTypeRaw = SBDataSheet.Instance.TutorialType[commonRowData.TutorialType];
         
         if(tutorialTypeRaw == null) return;
-        string targetSceneName = tutorialTypeRaw.ContentLink;
 
-        //Todo : TutorialCommon 시트의 TutorialType 필드값을 가져와야함
-        int tutorialTargetGameObjectCode = 0;
+        string targetSceneName = tutorialTypeRaw.ContentLink;
+        if (IsGameSceneTarget(commonRowData.TargetObject)) { targetSceneName = "Game"; }
+
+        int tutorialTargetGameObjectCode = commonRowData.TargetObject;
         
         TutorialContentLink tutorialContentLink = this.GetContentLinkComponent(targetSceneName);
         GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(tutorialTargetGameObjectCode);
         
         if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
+    }
+
+    private int[] ingameTargetList = new int[]
+    {
+        1003, //로비(퍼즐,리듬) 이동 버튼
+        1005, //골드 재화
+        1006, //다이아 재화
+        1007, //매거진 버튼
+        1008, //내카드 버튼
+        1009, //카드뽑기 버튼
+        1010, //상점 버튼
+        22002, //하트 재화 영역
+    };
+    
+    private bool IsGameSceneTarget(int targetCode)
+    {
+        var targetInArr = ingameTargetList.Where(x => x == targetCode).ToArray();
+        return targetInArr.Length > 0;
+    }
+
+    private void SetTextBoxPosition(int yPos)
+    {
+        //yPos 0 : 하단, 1 : 중간, 2 : 상단
+        switch (yPos)
+        {
+            case 0:
+                this.textUIRect.anchorMin = new Vector2(0, 0);
+                this.textUIRect.anchorMax = new Vector2(1, 0);
+                this.textUIRect.pivot = new Vector2(0.5f, 0);
+                this.textUIRect.anchoredPosition = new Vector2(0, 15f);
+                this.textUIRect.localPosition = new Vector3(0, -945f);
+                break;
+            case 1:
+                this.textUIRect.anchorMin = new Vector2(0, 0.5f);
+                this.textUIRect.anchorMax = new Vector2(1, 0.5f);
+                this.textUIRect.pivot = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 0);
+                this.textUIRect.localPosition = new Vector3(0, 0);
+                break;
+            case 2:
+                this.textUIRect.anchorMin = new Vector2(0, 1);
+                this.textUIRect.anchorMax = new Vector2(1, 1);
+                this.textUIRect.pivot = new Vector2(0.5f, 1);
+                this.textUIRect.anchoredPosition = new Vector2(0, -120f);
+                this.textUIRect.localPosition = new Vector3(0, 840f);
+                break;
+        }
+        // RectTransform textBoxRect = this.
     }
 
     private void SetPortraitPosition(int xPos, int yPos)

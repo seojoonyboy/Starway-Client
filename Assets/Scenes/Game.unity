@@ -11090,11 +11090,11 @@ RectTransform:
   m_Father: {fileID: 2029255297}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 15}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -30, y: 480}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1451029281
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11651,6 +11651,7 @@ MonoBehaviour:
   maskCanvas: {fileID: 38033066}
   textUICanvas: {fileID: 2029255296}
   textUICanvasText: {fileID: 2123795572}
+  textUIRect: {fileID: 1451029280}
   softMask: {fileID: 1217229774}
   dimmedObj: {fileID: 2032556737}
   portraitImage: {fileID: 2109209196}
@@ -18535,12 +18536,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentLink:
     _serializedList:
-    - Key: 100
-      Value: {fileID: 879650531}
-    - Key: 101
+    - Key: 1005
       Value: {fileID: 1449839276}
-    - Key: 102
+    - Key: 1006
       Value: {fileID: 554811471}
+    - Key: 1007
+      Value: {fileID: 1230830898}
+    - Key: 1008
+      Value: {fileID: 1770558941}
+    - Key: 1009
+      Value: {fileID: 148666794}
+    - Key: 1010
+      Value: {fileID: 1472129359}
   mainCam: {fileID: 686846290}
 --- !u!223 &9106321555812206188
 Canvas:
