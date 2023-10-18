@@ -15,6 +15,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 RhythmStartRank;
 		public Int32 RhythmBackground;
 		public Int32 RhythmSongLocale;
+		public String RhythmSongLink;
 		public String APattenAddress;
 		public Int32 APattenBoosterNoteCnt;
 		public String BPattenAddress;
