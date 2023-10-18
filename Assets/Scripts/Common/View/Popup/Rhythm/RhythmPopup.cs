@@ -28,15 +28,18 @@ public class RhythmPopup : Popup
     {
         Params pB = this.paramBuffer as RhythmPopup.Params;
         titleSong.text = pB.Title;
-        songCode = pB.code;
-
-        Debug.Log("곡 코드 : " + songCode);
-        Debug.Log("곡 명 : " + titleSong.text);
+        songCode = pB.code;        
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public void OnRhythmStart()
+    {
+        Debug.Log("곡 코드 : " + songCode);
+        Debug.Log("곡 명 : " + titleSong.text);
     }
 }
