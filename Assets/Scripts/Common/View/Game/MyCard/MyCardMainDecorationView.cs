@@ -13,13 +13,15 @@ using UnityEngine.UI;
 
 namespace Snowballs.Client.View
 {
-    public class MyCardMainDecorationView : View
+    public class MyCardMainDecorationView : View,IEnhancedScrollerDelegate
     {
         public enum EVENT
         {
             Empty,
             Enjoy,
             BorderDrawer,
+            
+            Click,
         }
 
         public enum State
@@ -80,12 +82,23 @@ namespace Snowballs.Client.View
         
         [SerializeField] private CardLargeView selectedCard;
         
+        MyCardBorderCellView.OnEventListener onEventListener;
+        
+        private int selectNum = 30;
+        
+        // 스크롤
+        [SerializeField] private EnhancedScroller scroller;
+
+        // 스크롤에서 생성되어지는 프리팹
+        [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+        
         
         private Params paramBuffer = null;
         public Params param => this.paramBuffer;
         
         private void Start()
         {
+            this.scroller.Delegate = this;
             RefreshImage(state);
         }
 
@@ -149,6 +162,49 @@ namespace Snowballs.Client.View
                     break;
             }
         }
+        
+        public void SetData(MyCardBorderCellView.OnEventListener eventListener)
+        {
+            // 임시
+            this.onEventListener = eventListener;
+            this.scroller.ReloadData();
+        }
+        
+        public int GetNumberOfCells(EnhancedScroller scroller)
+        {
+            // 임시
+            return 10;
+        }
+        public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+        {
+            const float cellWidth = 120.0f;
+            
+            return cellWidth;
+        }
+        public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+        {
+            var cellView = scroller.GetCellView(cellViewPrefab) as MyCardBorderCellView;
+
+            var di = dataIndex * 3;
+            
+            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + 3 - 1).ToString();
+            cellView.dataIndex = dataIndex;
+            cellView.cellIndex = cellIndex;
+            
+            cellView.SetData(this.onEventListener, di,selectNum, (rowCellView) =>
+            {
+                rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
+                {
+                    selectNum = int.Parse(((GameObject)arg).name);
+                    this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
+                    
+                    CommonProcessController.PlayButtonSound();
+                    this.DoEvent(EVENT.Click, arg);
+                });
+            });
+            return cellView;
+        }
+        
         
         public void OnClickBorderDrawer(GameObject go)
         {

@@ -270,22 +270,22 @@ namespace Snowballs.Client.View
         [SerializeField] private TMP_Text bottomLevelUpText;
         [SerializeField] private TMP_Text bottomCardSkillText;
         [SerializeField] private TMP_Text bottomRewardText;
-        [SerializeField] private TMP_Text bottomDecoText;
+        //[SerializeField] private TMP_Text bottomDecoText;
 
         [SerializeField] private TMP_Text bottomLevelUpSubText;
         [SerializeField] private TMP_Text bottomCardSkillSubText;
         [SerializeField] private TMP_Text bottomRewardSubText;
-        [SerializeField] private TMP_Text bottomDecoSubText;
+        //[SerializeField] private TMP_Text bottomDecoSubText;
 
         [SerializeField] private GameObject bottomLevelUpOn;
         [SerializeField] private GameObject bottomCardSkillOn;
         [SerializeField] private GameObject bottomRewardOn;
-        [SerializeField] private GameObject bottomDecoOn;
+        //[SerializeField] private GameObject bottomDecoOn;
 
         [SerializeField] private GameObject bottomLevelUpOff;
         [SerializeField] private GameObject bottomCardSkillOff;
         [SerializeField] private GameObject bottomRewardOff;
-        [SerializeField] private GameObject bottomDecoOff;
+        //[SerializeField] private GameObject bottomDecoOff;
 
         [SerializeField] private TMP_Text bottomFullPartsText;
 
@@ -372,7 +372,7 @@ namespace Snowballs.Client.View
             
             this.enjoyText.text = LocaleController.GetSystemLocale(398);
             this.messageText.text = LocaleController.GetSystemLocale(358);
-            this.decoText.text = LocaleController.GetSystemLocale(359);
+            //this.decoText.text = LocaleController.GetSystemLocale(359);
 
             this.bottomLevelUpText.text = this.bottomLevelUpSubText.text = LocaleController.GetSystemLocale(360);
 
@@ -421,10 +421,10 @@ namespace Snowballs.Client.View
             }
 
             //this.bottomRewardText.text = this.bottomRewardSubText.text = this.bottom2RewardText.text = this.bottom2RewardSubText.text = LocaleController.GetSystemLocale(364);
-            this.bottomDecoText.text = this.bottomDecoSubText.text = LocaleController.GetSystemLocale(366);
+            //this.bottomDecoText.text = this.bottomDecoSubText.text = LocaleController.GetSystemLocale(366);
 
-            if(this.bottomFullPartsText != null)
-                this.bottomFullPartsText.text = LocaleController.GetSystemLocale(607);
+            // if(this.bottomFullPartsText != null)
+            //     this.bottomFullPartsText.text = LocaleController.GetSystemLocale(607);
 
             this.autoText.text = LocaleController.GetSystemLocale(361);
             this.levelUpTryText.text = LocaleController.GetSystemLocale(362);
@@ -468,10 +468,10 @@ namespace Snowballs.Client.View
                     if(this.bottomRewardSubText != null)
                         this.bottomRewardSubText.gameObject.SetActive(true);
 
-                    this.bottomDecoText.gameObject.SetActive(false);
+                    //this.bottomDecoText.gameObject.SetActive(false);
 
-                    if (this.bottomDecoSubText != null)
-                        this.bottomDecoSubText.gameObject.SetActive(true);
+                    // if (this.bottomDecoSubText != null)
+                    //     this.bottomDecoSubText.gameObject.SetActive(true);
 
                     break;
 
@@ -494,10 +494,10 @@ namespace Snowballs.Client.View
                         if (this.bottomRewardSubText != null)
                             this.bottomRewardSubText.gameObject.SetActive(true);
 
-                        this.bottomDecoText.gameObject.SetActive(false);
+                        //this.bottomDecoText.gameObject.SetActive(false);
 
-                        if (this.bottomDecoSubText != null)
-                            this.bottomDecoSubText.gameObject.SetActive(true);
+                        // if (this.bottomDecoSubText != null)
+                        //     this.bottomDecoSubText.gameObject.SetActive(true);
                     }
                     else
                     {
@@ -533,11 +533,7 @@ namespace Snowballs.Client.View
 
                         if (this.bottomRewardSubText != null)
                             this.bottomRewardSubText.gameObject.SetActive(false);
-
-                        this.bottomDecoText.gameObject.SetActive(false);
-
-                        if (this.bottomDecoSubText != null)
-                            this.bottomDecoSubText.gameObject.SetActive(true);
+                        
                     }
                     else
                     {
@@ -576,11 +572,7 @@ namespace Snowballs.Client.View
 
                     if (this.bottomRewardSubText != null)
                         this.bottomRewardSubText.gameObject.SetActive(true);
-
-                    this.bottomDecoText.gameObject.SetActive(true);
-
-                    if (this.bottomDecoSubText != null)
-                        this.bottomDecoSubText.gameObject.SetActive(false);
+                    
 
                     break;
             }
@@ -600,12 +592,10 @@ namespace Snowballs.Client.View
                             this.bottomLevelUpOn.SetActive(true);
                             this.bottomCardSkillOn.SetActive(false);
                             this.bottomRewardOn.SetActive(false);
-                            this.bottomDecoOn.SetActive(false);
 
                             this.bottomLevelUpOff.SetActive(false);
                             this.bottomCardSkillOff.SetActive(true);
                             this.bottomRewardOff.SetActive(true);
-                            this.bottomDecoOff.SetActive(true);
 
                             break;
 
@@ -615,12 +605,10 @@ namespace Snowballs.Client.View
                                 this.bottomLevelUpOn.SetActive(false);
                                 this.bottomCardSkillOn.SetActive(true);
                                 this.bottomRewardOn.SetActive(false);
-                                this.bottomDecoOn.SetActive(false);
 
                                 this.bottomLevelUpOff.SetActive(true);
                                 this.bottomCardSkillOff.SetActive(false);
                                 this.bottomRewardOff.SetActive(true);
-                                this.bottomDecoOff.SetActive(true);
                             }
                             else
                             {
@@ -639,12 +627,10 @@ namespace Snowballs.Client.View
                                 this.bottomLevelUpOn.SetActive(false);
                                 this.bottomCardSkillOn.SetActive(false);
                                 this.bottomRewardOn.SetActive(true);
-                                this.bottomDecoOn.SetActive(false);
 
                                 this.bottomLevelUpOff.SetActive(true);
                                 this.bottomCardSkillOff.SetActive(true);
                                 this.bottomRewardOff.SetActive(false);
-                                this.bottomDecoOff.SetActive(true);
                             }
                             else
                             {
@@ -662,12 +648,10 @@ namespace Snowballs.Client.View
                             this.bottomLevelUpOn.SetActive(false);
                             this.bottomCardSkillOn.SetActive(false);
                             this.bottomRewardOn.SetActive(false);
-                            this.bottomDecoOn.SetActive(true);
 
                             this.bottomLevelUpOff.SetActive(true);
                             this.bottomCardSkillOff.SetActive(true);
                             this.bottomRewardOff.SetActive(true);
-                            this.bottomDecoOff.SetActive(false);
                             break;
                     }
                     break;
@@ -691,16 +675,16 @@ namespace Snowballs.Client.View
                     if(this.levelUpButton != null)
                         this.levelUpButton.gameObject.SetActive(true);
 
-                    if (param.isFullPartsCard)
-                    {
-                        this.decoAreaButton.gameObject.SetActive(false);
-                        this.fullPartsDecoAreaButton.gameObject.SetActive(true);
-                    }
-                    else
-                    {
-                        this.decoAreaButton.gameObject.SetActive(true);
-                        this.fullPartsDecoAreaButton.gameObject.SetActive(false);
-                    }
+                    // if (param.isFullPartsCard)
+                    // {
+                    //     this.decoAreaButton.gameObject.SetActive(false);
+                    //     this.fullPartsDecoAreaButton.gameObject.SetActive(true);
+                    // }
+                    // else
+                    // {
+                    //     //this.decoAreaButton.gameObject.SetActive(true);
+                    //     this.fullPartsDecoAreaButton.gameObject.SetActive(false);
+                    // }
 
                     this.blind.gameObject.SetActive(false);
 

@@ -265,6 +265,8 @@ namespace Snowballs.Client.Scene
 
         public void OnDecoration(GameObject go)
         {
+            TestScrollerSetData();
+            
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
             
             if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
@@ -1994,8 +1996,8 @@ namespace Snowballs.Client.Scene
             }
             
             float offSet = this.clickBorder
-                ? 0
-                : -700.0f;
+                ? 700.0f
+                : 0.0f;
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BorderDrawer.transform
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
@@ -2178,6 +2180,18 @@ namespace Snowballs.Client.Scene
             param.decoTicketValue = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.DecoTicket && x.LockCount == CheckLockCount()).Value.ConvertCommaString();
 
             return param;
+        }
+        
+        public void TestScrollerSetData()
+        {
+            //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
+            {
+                // 해당 리스트, 배열의 아이템 인덱스 값.
+                int index = cell.Num + dataIndex;
+
+                return this.GetAllBorderParam(index);
+            });
         }
         
 
