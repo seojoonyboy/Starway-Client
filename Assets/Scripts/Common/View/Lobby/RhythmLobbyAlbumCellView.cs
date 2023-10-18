@@ -22,6 +22,8 @@ namespace Snowballs.Client.View.Lobby
         public GameObject MainIcon => this.mainIcon;
         public TextMeshProUGUI albumTitle;
 
+        public int code = 0;
+
         private Params albumData;
         
         // 데이터 인덱스 일단 더미
@@ -33,6 +35,7 @@ namespace Snowballs.Client.View.Lobby
             albumData = data;
             mItemDataIndex = itemIndex;
             albumTitle.text = data.albumTitle;
+            code = data.code;
         }
         
         public void OnClick(GameObject go)

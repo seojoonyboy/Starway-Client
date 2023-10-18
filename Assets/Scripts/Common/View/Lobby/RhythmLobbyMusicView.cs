@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using SuperScrollView;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,13 +35,23 @@ namespace Snowballs.Client.View.Lobby
         public AudioClip[] musicAudio;
 
         public AnimationType mAnimaionType = AnimationType.Clip;
-        
+
+        List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+
+        int albumcode = 0;
+
         private void Start()
         {
+
+            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            {
+                rhythmSongList.Add(rhythmSong);
+            }
+
             state = State.Idle;
 
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView(dataMaxCount + 1, OnGetItemByIndex);
+            loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
             //loopListView.InitListView(dataMaxCount, OnGetItemByIndex);
 
             loopListView.mOnEndDragAction += () => { state = State.Move; };
@@ -52,6 +65,9 @@ namespace Snowballs.Client.View.Lobby
 
         public LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
         {
+
+            Debug.Log("index : " + index);
+
             if (index < 0)
             {
                 return null;
@@ -63,10 +79,10 @@ namespace Snowballs.Client.View.Lobby
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
-            index = index - 2;
+            //index = index - 2;
 
             // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
-            if (index == dataMaxCount-3)
+            if (index == rhythmSongList.Count + 1)
             {
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
@@ -78,7 +94,12 @@ namespace Snowballs.Client.View.Lobby
             //}
 
             // 데이터 추가!
-            RhythmLobbyMusicCellView.Params itemData = GetData(index);
+            RhythmLobbyMusicCellView.Params itemData = null;
+            if (index != 0 && index != rhythmSongList.Count + 1)
+            {
+                // 데이터 추가!
+                itemData = GetData(index);
+            }
             if (itemData == null)
             {
                 return null;
@@ -105,17 +126,22 @@ namespace Snowballs.Client.View.Lobby
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
             RhythmLobbyMusicCellView.Params data = new();
-
-            data.code = index;
-            data.data = "비버";
-            data.image = this.initImage;
-
-            if (musicAudio.Length - 2 < index)
-            {
-                data.previewMusic = null;
-            }
-            else
-                data.previewMusic = musicAudio[index + 1];
+                       
+            if(albumcode == rhythmSongList[index-1].RhythmAlbumSong)
+            {                
+                data.code = rhythmSongList[index - 1].Code;
+                data.data = "비버";
+                data.image = this.initImage;
+                data.title = SBDataSheet.Instance.RhythmSongLocale[rhythmSongList[index - 1].RhythmSongLocale].KoKR;
+                data.previewMusic = musicAudio[index - 1];
+                //data.title = rhythmSongList[index - 1].RhythmSongLocale.ToString();
+            }            
+            //if (musicAudio.Length - 2 < index)
+            //{
+            //    data.previewMusic = null;
+            //}
+            //else
+            //    data.previewMusic = musicAudio[index + 1];
             return data;
         }
 
@@ -146,8 +172,8 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
-                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
+                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
 
                     
                     switch (state)
@@ -167,11 +193,31 @@ namespace Snowballs.Client.View.Lobby
 
         public void MusicRefresh(int index)
         {
-            dataMaxCount = index+1;            
+            albumcode = index;
+            //for (int i = 0; i < rhythmSongList.Count; ++i)
+            //{
+            //    if (index == rhythmSongList[i].RhythmAlbumSong)
+            //    {
+            //        ++dataMaxCount;
+            //    }
+
+            //}
+
+            rhythmSongList.Clear();
+
+            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            {
+                if (albumcode == rhythmSong.RhythmAlbumSong)
+                {
+                    rhythmSongList.Add(rhythmSong);
+                }
+            }
             
+            //dataMaxCount = index+1;            
+
             loopListView.UpdateAllShownItemSnapData();
 
-            loopListView.SetListItemCount(index+1, true);
+            loopListView.SetListItemCount((rhythmSongList.Count+ 2), true);
                        
             loopListView.MovePanelToItemIndex(0, 0);
 
@@ -201,6 +247,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
                     itemScript.preview.PlayDelayed(1.0f);
+                    dataMaxCount = 0;
                 }
             }
         }
