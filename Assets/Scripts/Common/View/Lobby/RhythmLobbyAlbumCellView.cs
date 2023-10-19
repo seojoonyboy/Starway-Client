@@ -38,7 +38,7 @@ namespace Snowballs.Client.View.Lobby
             albumData = data;
             mItemDataIndex = itemIndex;
             albumTitle.text = data.albumTitle;
-            code = data.code;
+            code = data.code;            
         }
         
         public void OnClick(GameObject go)
