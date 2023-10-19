@@ -194,10 +194,10 @@ namespace Snowballs.Client.View.Lobby
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
-                        difficultyLock[0].SetActive(!(0 <= itemScript.difficulty - 1));
-                        difficultyLock[1].SetActive(!(1 <= itemScript.difficulty - 1));
-                        difficultyLock[2].SetActive(!(2 <= itemScript.difficulty - 1));
-                        difficultyLock[3].SetActive(!(3 <= itemScript.difficulty - 1));
+                        difficultyLock[0].SetActive((0 <= itemScript.difficulty - 1));
+                        difficultyLock[1].SetActive((1 <= itemScript.difficulty - 1));
+                        difficultyLock[2].SetActive((2 <= itemScript.difficulty - 1));
+                        difficultyLock[3].SetActive((3 <= itemScript.difficulty - 1));
                     }
                     
 
@@ -286,10 +286,13 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.mvImage.SetActive(itemScript.bgType == 1);
 
 
-                    difficultyLock[0].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    difficultyLock[1].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    difficultyLock[2].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    difficultyLock[3].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    {
+                        difficultyLock[0].SetActive((0 <= itemScript.difficulty - 1));
+                        difficultyLock[1].SetActive((1 <= itemScript.difficulty - 1));
+                        difficultyLock[2].SetActive((2 <= itemScript.difficulty - 1));
+                        difficultyLock[3].SetActive((3 <= itemScript.difficulty - 1));
+                    }
 
                     //state = State.Idle;
                 }
