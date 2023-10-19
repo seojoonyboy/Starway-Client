@@ -96,8 +96,6 @@ namespace Snowballs.Client.View
         [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-        private int selectNum = -1;
-        
         
         [Header("Etc")]
         MyCardBorderCellView.OnEventListener onEventListener;
@@ -108,6 +106,8 @@ namespace Snowballs.Client.View
         // 미리보기로 선택된 데이터
         private MyCardBorderRowCellView SelectView = null;
         public MyCardBorderRowCellView selectView => this.SelectView;
+        
+        private int selectNum = -1;
         
         private void Start()
         {
@@ -132,7 +132,7 @@ namespace Snowballs.Client.View
             this.resetButton.enabled = false;
         }
         
-        public void OnRefresh(Params param,MyCardBorderRowCellView rowCellView=null)
+        public void OnRefresh(Params param)
         {
             // 맨 처음 저장된 테두리데이터
             paramBuffer = param;
