@@ -11,42 +11,44 @@ namespace Snowballs.Client.View.MyCard
         {
             Click,
         }
-
-        [SerializeField] private GameObject lockIcon;
+        
         [SerializeField] private GameObject equipIcon;
         [SerializeField] private TextMeshProUGUI count;
+        
         [SerializeField] private GameObject mainIcon;
-
-        public Texture myBorder;
-
+        [SerializeField] private RawImage icon;
+        
+        private Params data;
+        public Params Data => data;
+        
         public class Params
         {
-            public bool isEquip;
-            public bool isLock;
+            public int code;
+            public double frameShieldRatio;
+            public string name;
+            public string resourceAddress;
+            public WWWFile.DownloadPath iconImageAddress;
+            public int frameBounsScore;
+
             public int count;
         }
 
-        public void Refresh(MyCardBorderRowCellView.Params param, int selectNum)
+        public void Refresh(MyCardBorderRowCellView.Params param)
         {
             if (param == null) return;
 
-            myBorder = this.mainIcon.GetComponent<RawImage>().mainTexture;
-
-            this.lockIcon.SetActive(param.isLock);
-            this.equipIcon.SetActive(param.isEquip);
-
+            data = param;
+            
+            TextureController.SetTexture(this.icon,param.iconImageAddress);
+            
+            this.equipIcon.SetActive(false);
+            
             this.count.text = param.count.ToString();
-
-            SelectUI(selectNum);
         }
 
-        public void SelectUI(int selectNum)
+        public void SelectUI()
         {
-            if (this.name.ToInt32().Equals(selectNum))
-            {
-                this.lockIcon.SetActive(false);
-                this.equipIcon.SetActive(true);
-            }
+            this.equipIcon.SetActive(true);
         }
 
         public void OnClick(GameObject go)

@@ -9,7 +9,6 @@ namespace Snowballs.Client.View
 {
     public class CardLargeView : CardView
     {
-
         [SerializeField] private GameObject effectParent;
         [SerializeField] private CanvasParticleEmitter effect;
         new public class Params : CardView.Params
@@ -17,11 +16,6 @@ namespace Snowballs.Client.View
             public WWWFile.DownloadPath effectPath;
             public List<WWWFile.DownloadPath> texturePaths;
         }
-
-        // 임시
-        public RawImage image;
-        
-        //[SerializeField] private Text Index;
 
         protected override void OnRefresh()
         {

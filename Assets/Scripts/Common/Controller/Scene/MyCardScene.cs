@@ -119,6 +119,8 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Empty, (evt, arg) => { this.OnEmpty((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.BorderDrawer, (evt, arg) => { this.OnBorderDrawer((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Enjoy, (evt, arg) => { this.OnSelectCardEnjoy((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Deco, (evt, arg) => { this.OnDeco((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Reset, (evt, arg) => { this.OnDeco((GameObject)arg); });
 
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Back, (evt, arg) => { this.OnSelectCardBack((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Help, (evt, arg) => { this.OnSelectCardHelp((GameObject)arg); });
@@ -1999,7 +2001,7 @@ namespace Snowballs.Client.Scene
                 ? 700.0f
                 : 0.0f;
             
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.BorderDrawer.transform
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
                     () =>
                     {
@@ -3385,18 +3387,6 @@ namespace Snowballs.Client.Scene
 
             return param;
         }
-
-        // 임시 Param
-        MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
-        {
-            MyCardBorderRowCellView.Params param = new();
-
-            param.isLock = false;
-            param.isEquip = false;
-            param.count = dataIndex;
-
-            return param;
-        }
         
         MyCardRowCellView.Params GetAllCardParam(int dataIndex)
         {
@@ -3807,6 +3797,94 @@ namespace Snowballs.Client.Scene
         }
 
 
+        #region Frame
+
+        
+        public void OnDeco(GameObject go)
+        {
+            YesNoPopup.Params popup = new YesNoPopup.Params();
+            
+            popup.Code = 39;
+            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+            
+            popup.dummyContext = "테두리를 적용 하시겠습니까?";
+            popup.noBtnLocaleCode = data[1].DesLocale;
+            popup.yesBtnLocaleCode = data[2].DesLocale;
+            
+            Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+            {
+
+            });
+        }
+        
+        public void OnReset(GameObject go)
+        {
+            // 만일 Playstorage에서 테두리가 장착됬다면 
+            {
+                YesNoPopup.Params popup = new YesNoPopup.Params();
+
+                popup.Code = 39;
+                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+                popup.dummyContext = "초기화 하시겠습니까?";
+                popup.noBtnLocaleCode = data[1].DesLocale;
+                popup.yesBtnLocaleCode = data[2].DesLocale;
+
+                Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) => { });
+            }
+            // else 
+            {// 장착이 안되있으면 기본테두리로
+                 
+            }
+        }
+        
+        public void OnMyFrameOrder(SwitchToggle go)
+        {
+            GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+
+            //ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (FrameSortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+
+            //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
+
+            //this.MyCardMainSrollerSetData();
+        }
+        
+        private void SetTestData()
+        {
+            var list = SBDataSheet.Instance.CardFramePartsKim.Values.ToList();
+            
+            var cardFrame1 = list.Find(x => x.Code == 7);
+            var cardFrame2 = list.Find(x => x.Code == 17);
+            var cardFrame3 = list.Find(x => x.Code == 27);
+
+            GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame1);
+            GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame2);
+            GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame3);
+        }
+        
+        MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
+        {
+            SetTestData();
+            
+            MyCardBorderRowCellView.Params param = new();
+            
+            param.code = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].Code;
+            param.frameShieldRatio = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].FrameShieldRatio;
+            param.name= LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[dataIndex].GetCardFrameLocaleByNameLocale());
+            param.resourceAddress = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].GetCardFrameResourceByResource().ImageAddress;
+            param.iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[dataIndex].GetCardExtraResourceByIconImage().Address);
+            
+            param.frameBounsScore = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].FrameBonusScore;
+
+            // 소지갯수 추후에 바꿔야함
+            param.count = dataIndex;
+            
+            return param;
+        }
+
+        #endregion
+        
 
         int CheckLockCount()
         {

@@ -1,13 +1,10 @@
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
-using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
-using System;
-using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,12 +19,8 @@ namespace Snowballs.Client.View
             BorderDrawer,
             
             Click,
-        }
-
-        public enum State
-        {
-            Idle=0,
-            Select=1,
+            Deco,
+            Reset,
         }
         
         public class Params
@@ -69,29 +62,46 @@ namespace Snowballs.Client.View
 
             public CardGradeType grade;
         }
-
-        private State state = State.Idle;
         
+        [Header("Top")]
         [SerializeField] private GameObject top;
-        [SerializeField] private GameObject borderNameBg;
-        [SerializeField] private GameObject borderDrawer;
-        [SerializeField] private TextMeshProUGUI themeText;
-        [SerializeField] private TextMeshProUGUI cardText;
-        [SerializeField] private GameObject emptyText;
-        public GameObject BorderDrawer => this.borderDrawer;
         
+        [SerializeField] private TextMeshProUGUI groupText;
+        [SerializeField] private TextMeshProUGUI memberText;
+        
+        
+        [Header("Middle")]
         [SerializeField] private CardLargeView selectedCard;
         
-        MyCardBorderCellView.OnEventListener onEventListener;
+        [SerializeField] private GameObject emptyObj;
+        [SerializeField] private GameObject Inventory;
+        public GameObject inventory => this.Inventory;
         
-        private int selectNum = 30;
         
-        // 스크롤
+        [Header("Bottom")]
+        [SerializeField] private GameObject resetObj;
+        [SerializeField] private GameObject enjoyObj;
+        [SerializeField] private GameObject selectObj;
+        [SerializeField] private GameObject changeObj;
+        [SerializeField] private GameObject borderNameBg;
+        
+        
+        [SerializeField] private Button enjoyButton;
+        [SerializeField] private Button changeButton;
+        
+        [SerializeField] private SpriteMulti changeSpriteMulti;
+        
+        [SerializeField] private TextMeshProUGUI frameText;
+        
+        
+        [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
-
-        // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
+        private int selectNum = 0;
         
+        
+        [Header("Etc")]
+        MyCardBorderCellView.OnEventListener onEventListener;
         
         private Params paramBuffer = null;
         public Params param => this.paramBuffer;
@@ -99,13 +109,19 @@ namespace Snowballs.Client.View
         private void Start()
         {
             this.scroller.Delegate = this;
-            RefreshImage(state);
+            Init();
         }
 
-        public void RefreshImage(State state)
+        public void Init()
         {
-            this.top.gameObject.SetActive(state != State.Idle); 
-            this.borderNameBg.gameObject.SetActive(state != State.Idle); 
+            this.top.gameObject.SetActive(false); 
+            this.borderNameBg.gameObject.SetActive(false);
+            
+            this.enjoyButton.enabled = false;
+            this.enjoyObj.SetActive(false);
+
+            this.changeButton.enabled = false;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
         }
         
         public void OnRefresh(Params param)
@@ -114,12 +130,13 @@ namespace Snowballs.Client.View
 
             if (param.selectedDecoCard != null)
             {
-                //this.nameImage.SetTexture(param.namePath);
-
-                this.themeText.text = param.themeText;
-                this.cardText.text = param.cardText;
-                this.emptyText.SetActive(false);
-
+                this.emptyObj.SetActive(false);
+                this.enjoyButton.enabled = true;
+                this.enjoyButton.gameObject.SetActive(true);
+                
+                this.changeButton.enabled = true;
+                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+                
                 // for (int i = 0; i < this.stars.Length; i++)
                 // {
                 //     if (i < (int)param.grade)
@@ -135,31 +152,18 @@ namespace Snowballs.Client.View
                 this.borderNameBg.gameObject.SetActive(true); 
                 this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
-                //this.releaseButton.interactable = true;
-                //this.decoButton.interactable = true;
             }
             else
             {
                 this.selectedCard.gameObject.SetActive(false);
-                this.emptyText.SetActive(true);
+                this.emptyObj.SetActive(true);
+                this.enjoyButton.enabled = false;
+                this.enjoyButton.gameObject.SetActive(false);
                 this.borderNameBg.gameObject.SetActive(false); 
                 this.top.gameObject.SetActive(false); 
-                //this.releaseButton.interactable = false;
-                //this.decoButton.interactable = false;
-            }
-        }
-        
-        public void OnRefresh(Params param,State state)
-        {
-            this.top.gameObject.SetActive(state != State.Idle); 
-            this.borderNameBg.gameObject.SetActive(state != State.Idle); 
-            
-            switch (state)
-            {
-                case State.Idle:
-                    break;
-                case State.Select:
-                    break;
+                
+                this.changeButton.enabled = false;
+                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
             }
         }
         
@@ -173,7 +177,7 @@ namespace Snowballs.Client.View
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
             // 임시
-            return 10;
+            return 1;
         }
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {
@@ -191,20 +195,39 @@ namespace Snowballs.Client.View
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
             
-            cellView.SetData(this.onEventListener, di,selectNum, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
-                    selectNum = int.Parse(((GameObject)arg).name);
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
                     
-                    CommonProcessController.PlayButtonSound();
-                    this.DoEvent(EVENT.Click, arg);
+                    EquipData(rowCellView);
+                    
                 });
             });
             return cellView;
         }
+
+        private void EquipData(MyCardBorderRowCellView rowCellView)
+        {
+            selectNum = rowCellView.Data.count;
+            GameStorage.PlayerStorage.EquipFrame(rowCellView.Data.code);
+            this.frameText.text = LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFramePart.GetCardFrameLocaleByNameLocale());
+            this.selectedCard.FrameRefresh(rowCellView.Data.iconImageAddress);
+            rowCellView.SelectUI();
+        }
         
+        public void OnClickReset(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Reset, go);
+        }
+        
+        public void OnClickDeco(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Deco, go);
+        }
         
         public void OnClickBorderDrawer(GameObject go)
         {

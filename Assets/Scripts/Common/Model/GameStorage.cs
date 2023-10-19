@@ -689,16 +689,116 @@ namespace Snowballs.Client.Model
 
         private SonPlayerSubDto playerSubDto;
         public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
+        
+        // 임시 내가 들고있는 프레임
+        // 기본 이미지는 무조건 0번으로 설정
+        public List<CardFramePartsKim> dummyFrameParts = new List<CardFramePartsKim>();
+        
+        // 임시 내가 장착한 프레임
+        public CardFramePartsKim dummyFramePart = new CardFramePartsKim();
 
 
+        #region dummy
         // 플레이어가 가지고 있는 아이템 정보.
         public Dictionary<int, ItemDto> PlayerItem;
-
-
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
 
+        
+        public void EquipFrame(int code)
+        {
+            this.dummyFramePart=SBDataSheet.Instance.CardFramePartsKim[code];
+        }
+        public void AddFrame(int code)
+        {
+            dummyFrameParts.Add(SBDataSheet.Instance.CardFramePartsKim[code]);
+        }
+        
+        public class FrameItem
+        {
+            public SonCardDto raw { get; private set; }
+            
+            public CardFramePartsKim frameData { get; private set; }
+        }
+        
+        public void FrameListSorting(ref List<FrameItem> frameList, FrameSortType sortType, OrderType orderType)
+        {
+            switch(sortType)
+            {
+                case FrameSortType.Acquired:
+                    this.OnSortAcquired(ref frameList, orderType);
+                    break;
+
+                case FrameSortType.Word:
+                    this.OnSortWord(ref frameList, orderType);
+                    break;
+
+                case FrameSortType.Count:
+                    this.OnSortCount(ref frameList, orderType);
+                    break;
+            }
+        }
+        
+
+        // 획득순.
+        public void OnSortAcquired(ref List<FrameItem> cardList, OrderType orderType)
+        {
+            // if (orderType == OrderType.Asc)
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+            //     });
+            // }
+            // else
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+            //     });
+            // }
+        }
+        
+        public void OnSortWord(ref List<FrameItem> cardList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                //LocaleController.GetLocale(myFrameList[dataIndex].GetCardFrameLocaleByNameLocale());
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()));
+                });
+            }
+            else
+            {
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()));
+                });
+            }
+        }
+        
+        public void OnSortCount(ref List<FrameItem> cardList, OrderType orderType)
+        {
+            // if (orderType == OrderType.Asc)
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(l.raw., r.AcquiredAtDateTime);
+            //     });
+            // }
+            // else
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+            //     });
+            // }
+        }
+        
+        #endregion
+        
 
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
@@ -2383,7 +2483,7 @@ namespace Snowballs.Client.Model
         public const string SmallImage = "-256.png";
         public const string LargeImage = "";
         public const string Basic = ".png";
-
+        
         public class CardItem
         {
             public SonCardDto Raw { get; private set; }
@@ -3335,7 +3435,7 @@ namespace Snowballs.Client.Model
             }
         }
 
-
+        
         // 카드 획득해서 추가할때 호출.
         public void AddCard(SonCardDto cardDto)
         {
@@ -4640,7 +4740,6 @@ namespace Snowballs.Client.Model
                     break;
             }
         }
-
 
 
         // 획득순.
