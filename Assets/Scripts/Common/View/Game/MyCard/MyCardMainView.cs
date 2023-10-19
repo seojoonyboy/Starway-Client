@@ -90,8 +90,6 @@ namespace Snowballs.Client.View
                     SetMainMeneButton(state);
 
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
-
-                    CoroutineTaskManager.AddTask(InvokeAfter(0.8f));
                     break;
 
                 case ViewState.Decoration:
@@ -111,12 +109,6 @@ namespace Snowballs.Client.View
 
                     break;
             }
-        }
-
-        IEnumerator InvokeAfter(float sec)
-        {
-            yield return new WaitForSeconds(sec);
-            GameScene.Instance.TutorialManager.PlayTutorial(5);
         }
 
         public void SetMainMeneButton(ViewState state)

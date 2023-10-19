@@ -2678,43 +2678,13 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.Main:
-
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
-
-                    // GameStorage.MyCardStorage.UpdateMyCardDataList();
-                    // GameStorage.MyCardStorage.SetMySortCardDataList();
-
-                    // GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
                     GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
 
                     this.MyCardMainSrollerSetData();
 
                     var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
-
-//                     this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData(decoCount, (cell, dataIndex) =>
-//                     {
-//                         return this.GetDecorateSetParam(dataIndex);
-//                     }, (cell, dataIndex) =>
-//                     {
-//                         /*DotController.AddPackage(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code);
-//                         this.myCardView.MyCardMainView.MyCardMainDecorationView.ReSize();
-//
-//                         this.RefreshFrameGachaValue();
-//                         this.myCardView.MyCardMainView.MyCardMainDecorationView.RefreshItem();*/
-//                         OnDecoItemProbability();
-//                     }, (cell, dataIndex) =>
-//                     {
-//                         OnDecoItemDetail();
-//                     }, (dataIndex) =>
-//                     {
-//                         selectedDecoPackageIndex = dataIndex;
-//                         DotController.AddPackage(GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].Code);
-//                         //  this.ScrollViewChanged();
-//                         //  this.selectCardView.Refresh(GetSelectCardViewParam(dataIndex));
-//                     });
-
-                    
                     this.myCardView.RefreshTop((STATE)this.State);
 
                     GameScene.Instance.RefreshMenuUI(false);
@@ -2742,6 +2712,7 @@ namespace Snowballs.Client.Scene
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
                     }
 
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.8f, 5));
                     break;
 
                 case STATE.SelectCard:
@@ -2799,6 +2770,7 @@ namespace Snowballs.Client.Scene
                         }
                     }
 
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.8f, 6));
                     // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     // GameScene.Instance.InActiveGoodsView();
                     break;
@@ -2873,6 +2845,12 @@ namespace Snowballs.Client.Scene
 
 
             }
+        }
+        
+        IEnumerator PlayTutorial(float waitSec, int tutorialCode)
+        {
+            yield return new WaitForSeconds(waitSec);
+            GameScene.Instance.TutorialManager.PlayTutorial(tutorialCode);
         }
 
         MyCardDeckNormalView.Param GetNormalLeaderCardParam()
