@@ -381,8 +381,8 @@ namespace Artistar.Rhythm.Controller
             if (null != this.delegateUpdateDashboard)
                 this.delegateUpdateDashboard();
 
-            // 비디오 관련 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
-            this.SetVideoSetting();
+            // 스테이지 백그라운드 관련 셋팅.
+            this.SetBackgroundSetting();
 
             // 조명 이펙트 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
             this.SetBackgroundLight();
@@ -1030,7 +1030,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (this.IsTouch(touchIndex) && note.IsNormalTypeNote)
                 {
-                    if(controller.Note.Location == NoteLocationType.EndNote)
+                    if (controller.Note.Location == NoteLocationType.EndNote)
                     {
                         return;
                     }
@@ -1039,8 +1039,11 @@ namespace Artistar.Rhythm.Controller
 
                     if (controller.Note.jUDGMENT == JUDGMENT.None)
                     {
-                   
-                        GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);                        
+
+                        GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
+                        this.PlayChannelEffect(note.NoteChannel - 1);
+                        // this.PlayChannelEffect(note.NoteChannel);
+
                         if (!controller.Note.isCount)
                         {
                             controller.Note.jUDGMENT = check;
@@ -1051,12 +1054,12 @@ namespace Artistar.Rhythm.Controller
                             this.ScoreCalculator(controller);
 
                             this.delegateNoteCheck?.Invoke();
-                        }          
-                       
+                        }
+
                         controller.Explode(true);
 
                         if (null != this.delegateUpdateDashboard)
-                            isRefreshDashboard = true;                                                                   
+                            isRefreshDashboard = true;
                     }
                 }
                 else
@@ -1064,8 +1067,10 @@ namespace Artistar.Rhythm.Controller
                     controller.FlickBeginTouch(pos);
                 }
             }
-
-            this.PlayChannelEffect(GetTouchChannel(pos));
+            else
+            {
+                this.PlayChannelEffect(GetTouchChannel(pos));
+            }
         }
 
 
@@ -1389,6 +1394,7 @@ namespace Artistar.Rhythm.Controller
                         if (!controller.Note.isCount)
                         {
                             GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
+                            this.PlayChannelEffect(note.NoteChannel - 1);
                             controller.Note.jUDGMENT = check;
                             controller.Note.SetNoteCheckBy(check);
                             controller.Note.isCount = true;

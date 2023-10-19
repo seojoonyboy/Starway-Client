@@ -136,6 +136,9 @@ namespace Snowballs.Client.Scene
 
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
+            
+            //PuzzleLobby Tutorial 시작
+            //GameScene.Instance.TutorialManager.PlayTutorial(12);
         }
 
         // Update is called once per frame

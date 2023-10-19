@@ -711,7 +711,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uBC30\uACBD\uC601\uC0C1"
+  m_Text: "\uBBA4\uC9C1\uBE44\uB514\uC624"
 --- !u!222 &278124288
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1196,7 +1196,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uBC30\uACBD\uC601\uC0C1 2"
+  m_Text: "\uC0AC\uC9C4"
 --- !u!222 &416456696
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5870,7 +5870,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC804\uAD11\uD310"
+  m_Text: "\uC2A4\uD14C\uC774\uC9C0"
 --- !u!222 &1334368315
 CanvasRenderer:
   m_ObjectHideFlags: 0

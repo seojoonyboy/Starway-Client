@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,7 @@ namespace Snowballs.Client.View.Lobby
             public string data;
             public AudioClip previewMusic;
             public Texture2D image;
+            public string title;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -27,6 +29,7 @@ namespace Snowballs.Client.View.Lobby
         public AudioSource preview;
 
         public GameObject selectSong;
+        public TextMeshProUGUI musicTitle;
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
@@ -40,6 +43,8 @@ namespace Snowballs.Client.View.Lobby
         // 데이터 인덱스 일단 더미
         private int mItemDataIndex = -1;
         public int di => mItemDataIndex;
+
+        public int idCode;
         
         public void SetData(Params data, int itemIndex)
         {
@@ -47,6 +52,8 @@ namespace Snowballs.Client.View.Lobby
             mItemDataIndex = itemIndex;
             preview.clip = data.previewMusic;            
             MainIcon.GetComponent<RawImage>().texture = data.image;
+            musicTitle.text = data.title;
+            idCode = data.code;
         }
               
         public void OnClick(GameObject go)

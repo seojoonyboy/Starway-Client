@@ -192,6 +192,8 @@ namespace Snowballs.Client.Controller
                         }
                         break;
                     case SceneController.Scene.RhythmLobby:
+                    case SceneController.Scene.RhythmInGameLoading:
+                    case SceneController.Scene.RhythmInGame:
                         if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
                         {
                             audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
@@ -205,6 +207,7 @@ namespace Snowballs.Client.Controller
                     case SceneController.Scene.PuzzleLobby:                
                     case SceneController.Scene.SelectCard:
                     case SceneController.Scene.Shop:
+                    case SceneController.Scene.RhythmResult:
                         if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
                         {
                             audioBGM.clip = audioBGMClips[(int)BGM.Lobby];

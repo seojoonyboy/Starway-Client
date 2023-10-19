@@ -9,6 +9,7 @@ using Febucci.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 using System.Text;
+using Snowballs.Client.View;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -326,7 +327,7 @@ namespace Artistar.Rhythm.Controller
                 this.images[i].gameObject.SetActive(false);
             }
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
-            SceneManager.LoadScene("GameResult");
+            SceneManager.LoadScene("RhythmResult");
         }
 
         IEnumerator loadScene()
@@ -508,11 +509,27 @@ namespace Artistar.Rhythm.Controller
             OnClickPlayOrPause();
         }
 
+        public void OnClickRetry()
+        {
+            stage.Restart();
+
+            LoadingIndicator.Show();
+            SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
 
         public void OnClickQuit()
         {
             stage.Restart();
-            SceneManager.LoadScene("InGameLoading");
+
+            LoadingIndicator.Show();
+            SceneController.OpenScene(SceneController.Scene.RhythmLobby, () =>
+            {
+                LoadingIndicator.Hide();
+            });
         }
     }
 }
