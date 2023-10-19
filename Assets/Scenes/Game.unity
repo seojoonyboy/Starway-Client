@@ -6457,6 +6457,9 @@ MonoBehaviour:
   rhythmLobbyOnOff:
   - {fileID: 21300000, guid: 5b8dd62fc2fa3c4449927c99fd7557f3, type: 3}
   - {fileID: 21300000, guid: 36705633dab9f5f4ba949a5960d126a8, type: 3}
+  selectLobbyParticle: {fileID: 4204515004114952667}
+  puzzleLobbyParticle: {fileID: 1229571738}
+  rhythmLobbyParticle: {fileID: 1331913603}
   puzzleLobby: {fileID: 1346791876}
   selectLobby: {fileID: 1502701549}
   rhythmLobby: {fileID: 1832057748}
@@ -9384,6 +9387,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3916218648382709048, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
   m_PrefabInstance: {fileID: 1229571736}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1229571738 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8189360141179463201, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
+  m_PrefabInstance: {fileID: 1229571736}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1230830898
 GameObject:
   m_ObjectHideFlags: 0
@@ -10129,6 +10137,11 @@ PrefabInstance:
 --- !u!4 &1331913602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3916218648382709048, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
+  m_PrefabInstance: {fileID: 1331913601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1331913603 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8189360141179463201, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
   m_PrefabInstance: {fileID: 1331913601}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1338439879
@@ -18304,6 +18317,11 @@ PrefabInstance:
 --- !u!4 &4204515004114952666 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3916218648382709048, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
+  m_PrefabInstance: {fileID: 4204515004114952665}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4204515004114952667 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8189360141179463201, guid: 9330128f332c6de4694dd17020668fb0, type: 3}
   m_PrefabInstance: {fileID: 4204515004114952665}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &4232088107083930774
