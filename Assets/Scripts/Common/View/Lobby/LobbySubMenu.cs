@@ -40,7 +40,6 @@ namespace Snowballs.Client.View
             }
             
             this.lobbyView = p.lobbyView;
-            
             foreach (LobbyIcon lobbyIconData in p.iconDatas)
             {
                 LobbySubMenuButtonView.Params buttonViewParams = new LobbySubMenuButtonView.Params();

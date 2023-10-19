@@ -62,6 +62,7 @@ namespace Snowballs.Client.View
             ScoreModeStartBtnClicked = 9,
             NormalMissionBtnClicked = 10,
             EventMissionBtnClicked = 11,
+            PopupStoreBtnClicked = 12,
         }
         private void Awake()
         {
@@ -214,6 +215,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.EventMissionBtnClicked, lobbyIcon);
+        }
+
+        public void OnPopupStoreBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PopupStoreBtnClicked, lobbyIcon);
         }
 
         public void SetPassResource(int passID, GameObject passIconObj)
