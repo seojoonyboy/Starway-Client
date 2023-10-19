@@ -2841,6 +2841,8 @@ namespace Snowballs.Client.Scene
                     }
 
                     //GameScene.Instance.InActiveGoodsView();
+
+                    CoroutineTaskManager.AddTask(this.PlayTutorial(0.8f, 8));
                     break;
 
 

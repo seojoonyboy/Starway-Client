@@ -350,6 +350,7 @@ namespace Snowballs.Client.Controller.Tutorial
             
             case "MyCard":
             case "MyCardDes":
+            case "CardSetting":
                 return GameObject.Find(TutorialPath.MYCARD_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
