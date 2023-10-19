@@ -300,6 +300,10 @@ namespace Snowballs.Client.View
                 
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
             }
+            else if (this.lobbyIconData.LobbyIconType == 9)
+            {
+                
+            }
         }
 
         private Func<DateTime> timerFunc;

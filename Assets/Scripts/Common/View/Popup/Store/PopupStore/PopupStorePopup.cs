@@ -1,21 +1,30 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Snowballs.Client.View;
+using Snowballs.Client.View.PopupStorePopup;
+using Snowballs.Sheets;
 using UnityEngine;
 
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
-
+using SuperScrollView;
 using TMPro;
 
 public class PopupStorePopup : Popup
 {
     [SerializeField] 
-    private PackageItemView packageItemView;
+    private PopupStorePackageView packageItemView;
     
     [SerializeField] 
     private TextMeshProUGUI remainTimeText;
-    
+
+    [SerializeField] 
+    private LoopListView2 loopListView;
+
+    private List<PopUpStore> availablePopupStoreList;
+
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath bannerImageDownloadPath;
@@ -32,8 +41,43 @@ public class PopupStorePopup : Popup
         base.OnOpen();
 
         Params pB = this.paramBuffer as Params;
+
+        this.availablePopupStoreList = this.GetAvailablePopupStoreList();
+        this.loopListView.InitListView(availablePopupStoreList.Count, OnGetItemByIndex);
     }
-    
+
+    private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
+    {
+        if (this.availablePopupStoreList == null) return null;
+        if (this.availablePopupStoreList.Count == 0) return null;
+        
+        if (index < 0 || index >= this.availablePopupStoreList.Count)
+        {
+            return null;
+        }
+        
+        LoopListViewItem2 item = null;
+        item = listView.NewListViewItem("PopupPackage");
+        
+        PopupStorePackageView itemData = item.GetComponent<PopupStorePackageView>();
+        PopupStorePackageView.Params itemParm = new PopupStorePackageView.Params();
+        itemParm.popUpStoreData = this.availablePopupStoreList[index];
+        itemParm.onClickAction = OnClickPurchaseButton;
+        itemData.OnRefresh(itemParm);
+        
+        return item;
+    }
+
+    private int[] dummyUnlockPopupStoreCodes = new int[] { 1, 4, 6 };
+    private List<PopUpStore> GetAvailablePopupStoreList()
+    {
+        var result = SBDataSheet.Instance.PopUpStore.Values
+            .Where(popupStoreItem => dummyUnlockPopupStoreCodes.Contains(popupStoreItem.Code))
+            .ToList();
+
+        return result;
+    }
+
     IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endTime)
     {
         var wfef = new WaitForEndOfFrame();
@@ -114,5 +158,15 @@ public class PopupStorePopup : Popup
     private void SetEndTime()
     {
         base.OnTriggerX();
+    }
+
+    private void OnClickPurchaseButton(PopupStorePackageView.OnClickParams arg)
+    {
+        
+    }
+    
+    public void OnClickPackageDetailButton()
+    {
+            
     }
 }

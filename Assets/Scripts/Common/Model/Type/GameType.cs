@@ -259,6 +259,7 @@ namespace Snowballs.Client.Type
 		Package = 6,
 		NormalMission = 7,
 		EventMission = 8,
+		PopupStore = 9,
     }
 
 	public enum MissionType
