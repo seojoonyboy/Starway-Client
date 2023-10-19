@@ -353,6 +353,8 @@ namespace Snowballs.Client.Scene
                         });
                     }
 
+                    GameScene.Instance.TutorialManager.PlayTutorial(4);
+
                     isInitEnjoy = true;
                     break;
                 case STATE.All:
