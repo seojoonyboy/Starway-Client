@@ -356,7 +356,7 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.TutorialManager.PlayTutorial(4);
 
                     isInitEnjoy = true;
-                    break;
+                    break; 
                 case STATE.All:
                     
                     LoadingIndicator.Show();
