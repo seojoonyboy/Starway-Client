@@ -1,4 +1,5 @@
 ﻿using NaughtyAttributes;
+using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -39,6 +40,17 @@ public class RhythmPopup : Popup
 
     public void OnRhythmStart()
     {
+        LoadingIndicator.Show();
+
+        // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+        GoodsView.Instance.canChangeView = true;
+
+        SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
+        {
+            this.Close();
+            LoadingIndicator.Hide();
+        });
+
         Debug.Log("곡 코드 : " + songCode);
         Debug.Log("곡 명 : " + titleSong.text);
     }

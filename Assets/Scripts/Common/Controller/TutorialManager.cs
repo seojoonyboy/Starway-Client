@@ -40,6 +40,7 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private GameObject maskCanvas;                     //SWIK : 튜토리얼용 마스크 캔버스
     [SerializeField] private GameObject textUICanvas;                   //SWIK : 튜토리얼용 텍스트 캔버스
     [SerializeField] private TextMeshProUGUI textUICanvasText;          //SWIK : 튜토리얼용 텍스트 컴포넌트
+    [SerializeField] private RectTransform textUIRect;                  //SWIK : 튜토리얼용 텍스트 박스 Rect
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
     [SerializeField] private GameObject portraitImage;                  //SWIK : 튜토리얼용 텍스트의 초상화 이미지
@@ -75,12 +76,9 @@ namespace Snowballs.Client.Controller.Tutorial
     
     public void PlayTutorial(int tutorialType)
     {
-        //TODO 뒤로가기 기능 차단
-        
         _tutorialCancellationToken = new CancellationTokenSource();
         
-        this.skipButtonObj.SetActive(true);
-        
+        this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
         this.Run(tutorialSet).Forget();
     }
@@ -92,6 +90,8 @@ namespace Snowballs.Client.Controller.Tutorial
             SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
             await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
         }
+     
+        GameScene.Instance.LockBackButton();
         
         foreach (TutorialCommon row in set)
         {
@@ -105,7 +105,8 @@ namespace Snowballs.Client.Controller.Tutorial
                 this.CloseTutorial();
             }
         }
-
+        
+        GameScene.Instance.UnLockBackButton();
         this.CloseTutorial();
     }
 
@@ -117,17 +118,22 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        int portraitXPos = 0;
-        int portraitYPos = commonData.TextYPos;
+        int portraitXPos = commonData.PortraitXPos;
+        int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
+
+        int textBoxYPos = commonData.TextYPos;
+        this.SetTextBoxPosition(textBoxYPos);
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
-        this.TextTyping(tutorialText, cancelTextAnimToken).Forget();
+        this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
+        this.skipButtonObj.SetActive(commonData.TutorialSkip);
+        
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
         await UniTask.WaitUntil(
-            () => Input.anyKeyDown, 
+            () => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape), 
             PlayerLoopTiming.Update, 
             _tutorialCancellationToken.Token
         );
@@ -137,16 +143,18 @@ namespace Snowballs.Client.Controller.Tutorial
         {
             cancelTextAnimToken.Cancel();
             this.IsTypingText = false;
+            this.textUICanvasText.text = String.Empty;
 
             await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
             this.SetContextImmediately(tutorialText);
             SBDebug.Log("화면 터치 1차 발생 !");
             
             //한번 더 화면을 터치하면 다음 단계로 넘어간다
-            await UniTask.WaitUntil(() => Input.anyKeyDown);
+            await UniTask.WaitUntil(() => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape));
         }
 
         this.textUICanvas.gameObject.SetActive(false);
+        this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");
         
         //TODO : 보상이 존재하면 보상 획득에 대한 토스트 메시지 발생시킴 [그 외에 연출은 없음]
@@ -157,15 +165,64 @@ namespace Snowballs.Client.Controller.Tutorial
         var tutorialTypeRaw = SBDataSheet.Instance.TutorialType[commonRowData.TutorialType];
         
         if(tutorialTypeRaw == null) return;
-        string targetSceneName = tutorialTypeRaw.ContentLink;
 
-        //Todo : TutorialCommon 시트의 TutorialType 필드값을 가져와야함
-        int tutorialTargetGameObjectCode = 0;
+        string targetSceneName = tutorialTypeRaw.ContentLink;
+        if (IsGameSceneTarget(commonRowData.TargetObject)) { targetSceneName = "Game"; }
+
+        int tutorialTargetGameObjectCode = commonRowData.TargetObject;
         
         TutorialContentLink tutorialContentLink = this.GetContentLinkComponent(targetSceneName);
         GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(tutorialTargetGameObjectCode);
         
         if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
+    }
+
+    private int[] ingameTargetList = new int[]
+    {
+        1003, //로비(퍼즐,리듬) 이동 버튼
+        1005, //골드 재화
+        1006, //다이아 재화
+        1007, //매거진 버튼
+        1008, //내카드 버튼
+        1009, //카드뽑기 버튼
+        1010, //상점 버튼
+        22002, //하트 재화 영역
+    };
+    
+    private bool IsGameSceneTarget(int targetCode)
+    {
+        var targetInArr = ingameTargetList.Where(x => x == targetCode).ToArray();
+        return targetInArr.Length > 0;
+    }
+
+    private void SetTextBoxPosition(int yPos)
+    {
+        //yPos 0 : 하단, 1 : 중간, 2 : 상단
+        switch (yPos)
+        {
+            case 0:
+                this.textUIRect.anchorMin = new Vector2(0, 0);
+                this.textUIRect.anchorMax = new Vector2(1, 0);
+                this.textUIRect.pivot = new Vector2(0.5f, 0);
+                this.textUIRect.anchoredPosition = new Vector2(0, 15f);
+                this.textUIRect.localPosition = new Vector3(0, -945f);
+                break;
+            case 1:
+                this.textUIRect.anchorMin = new Vector2(0, 0.5f);
+                this.textUIRect.anchorMax = new Vector2(1, 0.5f);
+                this.textUIRect.pivot = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 0);
+                this.textUIRect.localPosition = new Vector3(0, 0);
+                break;
+            case 2:
+                this.textUIRect.anchorMin = new Vector2(0, 1);
+                this.textUIRect.anchorMax = new Vector2(1, 1);
+                this.textUIRect.pivot = new Vector2(0.5f, 1);
+                this.textUIRect.anchoredPosition = new Vector2(0, -120f);
+                this.textUIRect.localPosition = new Vector3(0, 840f);
+                break;
+        }
+        // RectTransform textBoxRect = this.
     }
 
     private void SetPortraitPosition(int xPos, int yPos)
@@ -227,18 +284,28 @@ namespace Snowballs.Client.Controller.Tutorial
             this.isTypingText = value;
         }
     }
+
+    //글자수가 일정 수 이하이면 LocaleTime에 구애받지 않게 하기 위한 기준 값
+    private int textTypeSpeedLimitCount = 10;
     
-    private async UniTask TextTyping(string context, CancellationTokenSource token)
+    private async UniTask TextTyping(string context, float totalSec, CancellationTokenSource token)
     {
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
+
+        int textTotalCount = context.Length;
+        float intervalSec = totalSec * 1000 / textTotalCount;
+        if (textTotalCount <= textTypeSpeedLimitCount)
+        {
+            intervalSec = 1;
+        }
         
         string subText = string.Empty;
-        for (int i = 0; i < context.Length; i++)
+        for (int i = 0; i < textTotalCount; i++)
         {
             token.Token.ThrowIfCancellationRequested();
             
-            await UniTask.Delay(TimeSpan.FromSeconds(0.05f));
+            await UniTask.Delay(TimeSpan.FromMilliseconds(intervalSec));
             
             subText += context.Substring(0, i);
             this.textUICanvasText.text = subText;
@@ -253,6 +320,8 @@ namespace Snowballs.Client.Controller.Tutorial
         this.skipButtonObj.SetActive(false);
         this.maskCanvas.SetActive(false);
         this.textUICanvas.gameObject.SetActive(false);
+        
+        GameScene.Instance.UnLockBackButton();
     }
 
     private void SetContextImmediately(string context)
@@ -269,6 +338,9 @@ namespace Snowballs.Client.Controller.Tutorial
             
             case "Game":
                 return GameObject.Find(TutorialPath.GAME_SCENE_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "PuzzleGameLobby":
+                return GameObject.Find(TutorialPath.PUZZLE_LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
         return null;
