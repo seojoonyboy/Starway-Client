@@ -4,6 +4,7 @@ using EnhancedUI;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.Foundation.Tutorial;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,6 +32,9 @@ namespace Snowballs.Client.View
         [SerializeField] private MyCardDeckView myCardDeckView;
 
         public MyCardDeckView MyCardDeckView { get { return this.myCardDeckView; } }
+
+        [SerializeField] private TutorialContentLink tutorialContentLink;
+        public TutorialContentLink TutorialContentLink => this.tutorialContentLink;
 
         /// /////////////////////
 

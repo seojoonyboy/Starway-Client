@@ -347,6 +347,9 @@ namespace Snowballs.Client.Controller.Tutorial
             case "Magazine":
             case "MagazineDes":
                 return GameObject.Find(TutorialPath.ARTBOOK_VIEW_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "MyCard":
+                return GameObject.Find(TutorialPath.MYCARD_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
         return null;
