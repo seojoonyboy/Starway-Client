@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Snowballs.Client.Model;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,6 +34,22 @@ namespace Snowballs.Client.View
             this.paramBuffer = p;
             this.OnRefresh();
         }
+
+        public void FrameRefresh(WWWFile.DownloadPath path)
+        {
+            if (path != null)
+            {
+                this.border.gameObject.SetActive(true);
+                this.border.SetTexture(path, true);
+            }
+            else
+            {
+                WWWFile.DownloadPath downloadPath =new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                    AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+                this.border.SetTexture(downloadPath, true);
+            }
+        }
+        
         protected virtual void OnRefresh()
         {
             var p = this.paramBuffer;

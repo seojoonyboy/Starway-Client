@@ -11,6 +11,7 @@ using DG.Tweening;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Unity.VisualScripting;
+using Wappen.Editor;
 
 public class SceneController : MonoBehaviour
 {
@@ -30,9 +31,9 @@ public class SceneController : MonoBehaviour
         InGame = 11,
 
         // 이름 정리 추후예정.
-        InGameLoading = 13,  // RhythmInGameLoading 
-        TestInGame = 14,             // RhythmInGame
-        GameResult = 15,       // RhythmGameResult
+        RhythmInGameLoading = 13,  // RhythmInGameLoading 
+        RhythmInGame = 14,             // RhythmInGame
+        RhythmResult = 15,       // RhythmGameResult
     }
 
     public Dictionary<int, Action<int, object>> Events { set; get; }
@@ -117,6 +118,7 @@ public class SceneController : MonoBehaviour
 
         SceneController.ChangeOrientation(scene);
 
+
         if (GameScene.Instance != null)
         {
             GameScene.Instance.RefreshGameUI(scene);
@@ -153,6 +155,9 @@ public class SceneController : MonoBehaviour
             case Scene.Login:
             case Scene.ArtBook:
             case Scene.InGame:
+            case Scene.RhythmInGameLoading:
+            case Scene.RhythmInGame:
+            case Scene.RhythmResult:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
                 GoodsView.Instance.HidePlusIcon();
@@ -220,27 +225,39 @@ public class SceneController : MonoBehaviour
     {
         switch (scene)
         {
-            case Scene.InGameLoading:
-            case Scene.TestInGame:
-            case Scene.GameResult:
+            case Scene.RhythmInGameLoading:
+            case Scene.RhythmInGame:
+            case Scene.RhythmResult:
 
-                Screen.orientation = ScreenOrientation.LandscapeLeft;
+#if UNITY_EDITOR
+                GameViewUtils.ChangeGameViewLandscape();
+#endif
+                // Screen.orientation = ScreenOrientation.LandscapeLeft;
 
                 Screen.autorotateToLandscapeLeft = true;
                 Screen.autorotateToLandscapeRight = true;
                 Screen.autorotateToPortrait = false;
                 Screen.autorotateToPortraitUpsideDown = false;
 
+                UnityEngine.Screen.orientation = ScreenOrientation.LandscapeLeft;
+                UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
+
+   
+
                 break;
 
             default:
-
-                Screen.orientation = ScreenOrientation.Portrait;
-
+#if UNITY_EDITOR
+                GameViewUtils.ChangeGameViewPortrait();
+#endif
                 Screen.autorotateToLandscapeLeft = false;
                 Screen.autorotateToLandscapeRight = false;
                 Screen.autorotateToPortrait = true;
                 Screen.autorotateToPortraitUpsideDown = false;
+
+                Screen.orientation = ScreenOrientation.Portrait;
+                UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
+
 
                 break;
         }

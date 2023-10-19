@@ -76,7 +76,10 @@ namespace Artistar.Rhythm.Core
 
         void Start()
         {
-            //GameScene.Instance.RefreshMenuUI(false);
+            if (GameScene.Instance != null)
+            {
+                GameScene.Instance.RefreshMenuUI(false);
+            }
 
             Application.runInBackground = true;
             #if !LOAD_WEB
@@ -111,7 +114,7 @@ namespace Artistar.Rhythm.Core
 
             this.LoadAudio();
 
-            SceneManager.LoadScene("TestInGame", LoadSceneMode.Single);
+            SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
 #else
             this.LoadKnotSprite();
             StartCoroutine(GetJsonData());
@@ -178,7 +181,7 @@ namespace Artistar.Rhythm.Core
 
                     InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
 
-                    SceneManager.LoadScene("TestInGame", LoadSceneMode.Single);
+                    SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
                 }
             }
         }

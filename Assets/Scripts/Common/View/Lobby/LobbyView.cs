@@ -46,8 +46,8 @@ namespace Snowballs.Client.View
 
         public List<GameObject> lobbyIconObjs;
 
-        public static LobbyView instance = null;        
-        
+        public static LobbyView instance = null;
+
         public enum EVENT
         {
             IngameBtnClicked = 0,
@@ -277,6 +277,6 @@ namespace Snowballs.Client.View
         public void OnClickTestMagazineRewardBtn()
         {
             ViewController.OpenTestMagazinePopup();
-        }
+        }                
     }
 }

@@ -1,10 +1,7 @@
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
-using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
-using System;
-using System.Collections;
-using System.Collections.Generic;
+using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using TMPro;
 using UnityEngine;
@@ -12,8 +9,19 @@ using UnityEngine.UI;
 
 namespace Snowballs.Client.View
 {
-    public class MyCardMainDecorationView : View, IEnhancedScrollerDelegate
+    public class MyCardMainDecorationView : View,IEnhancedScrollerDelegate
     {
+        public enum EVENT
+        {
+            Empty,
+            Enjoy,
+            BorderDrawer,
+            
+            Click,
+            Deco,
+            Reset,
+        }
+        
         public class Params
         {
             public WWWFile.DownloadPath namePath;
@@ -43,7 +51,7 @@ namespace Snowballs.Client.View
 
             public CardLargeView.Params selectedDecoCard;
 
-            public List<MyCardPartStatusView.Param> partParams;
+            public MyCardBorderRowCellView.Params frameParams;
      
 
             public string decoDesc;
@@ -54,492 +62,201 @@ namespace Snowballs.Client.View
             public CardGradeType grade;
         }
         
-        public enum EVENT
-        {
-            Back,
-            MyCard,
-            Lobby,
-            Help,
-            ItemDetail,
-            ItemProbability,
-            Decoration,
-            Apply,
-            Area,
-            Enjoy,
-            SelectCard,
-
-            // 임시
-            Click, // Test
-            Equip, // Test
-            Remove, // Test
-            
-            Empty,
-            Release,
-        }
-
+        [Header("Top")]
+        [SerializeField] private GameObject top;
         
+        [SerializeField] private TextMeshProUGUI groupText;
+        [SerializeField] private TextMeshProUGUI memberText;
+        
+        
+        [Header("Middle")]
         [SerializeField] private CardLargeView selectedCard;
-        // 임시
-        public CardLargeView SelectedCard => this.selectedCard;
-
-        [SerializeField] private List<Animation> partsAnim;
-
-        [SerializeField] private GameObject fullSet;
-        [SerializeField] private DOTweenAnimation fullSetAnim;
-        [SerializeField] private TMP_Text fullSetName;
-        [SerializeField] private TMP_Text fullSetTitle;
-
-        // 기본 Cell의 너비 값.
-        [SerializeField] private float cellWidth;
-
-        // 총 아이템 개수.
-        private int maxCount;
-
-        MyCardBorderCellView.OnEventListener onEventListener;
-
-        // 임시
-        [SerializeField] private Texture testTexture;
-
-        public Texture TestTexture => testTexture;
         
-        private int selectNum = 30;
-        // __임시
+        [SerializeField] private GameObject emptyObj;
+        [SerializeField] private GameObject Inventory;
+        public GameObject inventory => this.Inventory;
         
-        // 스크롤
+        
+        [Header("Bottom")]
+        [SerializeField] private GameObject resetObj;
+        [SerializeField] private GameObject enjoyObj;
+        [SerializeField] private GameObject selectObj;
+        [SerializeField] private GameObject changeObj;
+        [SerializeField] private GameObject borderNameBg;
+        
+        [SerializeField] private Button resetButton;
+        [SerializeField] private Button enjoyButton;
+        [SerializeField] private Button changeButton;
+        
+        [SerializeField] private SpriteMulti changeSpriteMulti;
+        
+        [SerializeField] private TextMeshProUGUI frameText;
+        
+        
+        [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
-
-        // 스크롤에서 생성되어지는 프리팹
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-
-        // parts 삭제
-
-        [SerializeField] private GameObject particle;
-        [SerializeField] private GameObject particleBackground;
-
-        [SerializeField] private GameObject noneObj;
-        [SerializeField] private GameObject infoObj;
-
-
-        [Header("Info")]
-        [SerializeField] private RawImage nameImage;
-
-        [SerializeField] private TMP_Text themeText;
-        [SerializeField] private TMP_Text cardText;
-
-        [SerializeField] private GameObject starObj;
-        [SerializeField] private GameObject[] stars;
-
-      //  [SerializeField] private GameObject gradeUpButton;
-      //  [SerializeField] private GameObject gradeUpNew;
-
-        [SerializeField] private TMP_Text levelTitle;
-        [SerializeField] private TMP_Text levelText;
-
-        [SerializeField] private Image levelGauge;
-
-
-        [SerializeField] private TMP_Text decoTitle;
-        [SerializeField] private TMP_Text decoCount;
-
-        [SerializeField] private TMP_Text scoreModeTitle;
-
-        [SerializeField] private TMP_Text bonusTitle;
-        [SerializeField] private TMP_Text bonusScore;
-
-        [SerializeField] private TMP_Text bonusMaxTitle;
-        [SerializeField] private TMP_Text bonusMaxScore;
-
-        /*  [SerializeField] private GameObject levelSectionObj;
-          [SerializeField] private TMP_Text levelSection;
-          [SerializeField] private GameObject[] levelIcons;
-          [SerializeField] private GameObject levelHelpButton;*/
-
-
-        [SerializeField] private Button leftDecoButton;
-        [SerializeField] private Button rightDecoButton;
         
-        [SerializeField] private GameObject goldPayButton;
-        [SerializeField] private TMP_Text decoGoldPayValue;
-
-        [SerializeField] private GameObject ticketPayButton;
-        [SerializeField] private TMP_Text decoTicketPayValue;
-
-        [SerializeField] private Button releaseButton;
-
-        [SerializeField] private Button decoButton;
+        [Header("Etc")]
+        MyCardBorderCellView.OnEventListener onEventListener;
         
-        [SerializeField] private TMP_Text decoSelectText;
-        [SerializeField] private TMP_Text releaseButtonText;
-        [SerializeField] private TMP_Text decoButtonText;
+        private Params paramBuffer = null;
+        public Params param => this.paramBuffer;
 
-
-        [SerializeField] private TMP_Text nameText1;
-        [SerializeField] private TMP_Text nameText2;
-
-        [SerializeField] private float decorationEffectWaitSec = 3.0f;
+        // 미리보기로 선택된 데이터
+        private MyCardBorderRowCellView SelectView = null;
+        public MyCardBorderRowCellView selectView => this.SelectView;
         
-        Action<int> CompleteCallback;
-
-        Params paramBuffer = null;
-
-        int pageIndex;
-        bool isTween = false;
-
-        public void Start()
+        private int selectNum = -1;
+        
+        private void Start()
         {
             this.scroller.Delegate = this;
-
-            this.decoSelectText.text = LocaleController.GetSystemLocale(190);
-            this.releaseButtonText.text = LocaleController.GetSystemLocale(191);
-            this.decoButtonText.text = LocaleController.GetSystemLocale(192);
-
-            if (this.nameText1 != null)
-            {
-                this.nameText1.text = "KWON";
-                // 나중에 로케일 넣어야함.
-            }
-
-            if (this.nameText2 != null)
-            {
-                this.nameText2.text = "EUNBI";
-                // 나중에 로케일 넣어야함.
-            }
+            Init();
         }
-        
-        public override void Refresh()
+
+        private void Init()
         {
-            this.particleBackground.gameObject.SetActive(false);
-            scroller.Delegate = this;
+            this.selectedCard.gameObject.SetActive(false);
+            this.emptyObj.SetActive(true);
+            
+            this.borderNameBg.gameObject.SetActive(false); 
+            this.top.gameObject.SetActive(false); 
+            
+            this.enjoyButton.enabled = false;
+            this.enjoyButton.gameObject.SetActive(false);
+                
+            this.changeButton.enabled = false;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+
+            this.resetButton.enabled = false;
         }
         
         public void OnRefresh(Params param)
         {
+            // 맨 처음 저장된 테두리데이터
             paramBuffer = param;
-
             if (param.selectedDecoCard != null)
             {
-                this.nameImage.SetTexture(param.namePath);
-
-                this.themeText.text = param.themeText;
-                this.cardText.text = param.cardText;
-
-                for (int i = 0; i < this.stars.Length; i++)
-                {
-                    if (i < (int)param.grade)
-                    {
-                        this.stars[i].gameObject.SetActive(true);
-                    }
-                    else
-                    {
-                        this.stars[i].gameObject.SetActive(false);
-                    }
-                }
-
-                this.levelTitle.text = param.levelTitle;
-                this.levelText.text = param.levelText;
-
-                this.levelGauge.fillAmount = param.gaugeValue;
-
-                this.decoTitle.text = param.decoTitle;
-                this.decoCount.text = param.decoText;
-
-                this.scoreModeTitle.text = param.scoreModeTitle;
-
-                this.bonusTitle.text = param.bonusTitle;
-                this.bonusScore.text = param.bonusScore;
-
-                this.bonusMaxTitle.text = param.bonusMaxTitle;
-                this.bonusMaxScore.text = param.bonusMaxScore;
-
-                this.noneObj.gameObject.SetActive(false);
-                this.infoObj.gameObject.SetActive(true);
+                this.enjoyButton.enabled = true;
+                this.enjoyButton.gameObject.SetActive(true);
+                
+                this.resetButton.enabled = false;
+                
+                this.top.gameObject.SetActive(true); 
+                this.emptyObj.SetActive(false);
+                this.borderNameBg.gameObject.SetActive(true); 
                 this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
-                this.releaseButton.interactable = true;
-                this.decoButton.interactable = true;
+
+                if (param.frameParams != null)
+                {
+                    this.frameText.text = paramBuffer.frameParams.name;
+                    this.selectNum = paramBuffer.frameParams.count;
+                    this.selectedCard.FrameRefresh(paramBuffer.frameParams.iconImageAddress);
+                    this.SelectView.IsEquip(true);
+                    
+                    this.resetButton.enabled = true;
+                    
+                    this.changeButton.enabled = true;
+                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+                }
+                else
+                {
+                    if (SelectView != null)
+                    {
+                        this.SelectView.IsEquip(false);
+                    }
+                    this.SelectView = null;
+                    this.selectNum = -1;
+                
+                    this.frameText.text = LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
+                    WWWFile.DownloadPath iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                        AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+                
+                    this.selectedCard.FrameRefresh(iconImageAddress);
+                    
+                    this.changeButton.enabled = false;
+                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+                }
             }
             else
             {
-                this.noneObj.gameObject.SetActive(true);
-                this.infoObj.gameObject.SetActive(false);
-                this.selectedCard.gameObject.SetActive(false);
-                this.releaseButton.interactable = false;
-                this.decoButton.interactable = false;
-            }
-
-            // parts 삭제
-        }
-  
-        public void ShowFullSetEffect(string setName, string setTitle)
-        {
-            this.fullSetName.text = setName;
-            this.fullSetTitle.text = setTitle;
-
-            this.fullSet.gameObject.SetActive(true);
-
-            this.fullSetAnim.DORewind();
-            this.fullSetAnim.DOPlay();
-        }
-        
-        public enum DecoPaymentType
-        {
-            DecoTicket,
-            Gold,
-        }
-
-        public void OnRefreshGachaPrice(string goldPrice, string decoPrice, DecoPaymentType type)
-        {
-            this.decoGoldPayValue.text = goldPrice;
-            this.decoTicketPayValue.text = decoPrice;
-
-            if (type == DecoPaymentType.Gold)
-            {
-                this.goldPayButton.gameObject.SetActive(true);
-                this.ticketPayButton.gameObject.SetActive(false);
-            }
-            else
-            {
-                this.goldPayButton.gameObject.SetActive(false);
-                this.ticketPayButton.gameObject.SetActive(true);
+                Init();
             }
         }
         
-        public void OnRefreshDecoCard(Params param, Action callback)
-        {
-            particleBackground.SetActive(true);
-            StartCoroutine(StartCardTween(param, callback));
-        }
-
-        IEnumerator StartCardTween(Params param, Action callback)
-        {
-            yield return new WaitForSeconds(0.1f);
-
-            this.particle.SetActive(true);
-
-            yield return new WaitForSeconds(0.4f);
-
-            this.selectedCard.Refresh(param.selectedDecoCard);
-
-            yield return new WaitForSeconds(this.decorationEffectWaitSec);
-
-            particleBackground.SetActive(false);
-            this.particle.SetActive(false);
-            callback();
-        }
-
-
-        public void SetData(int maxCount, PackageScrollCellView.OnGetParamDelegate onGetParamDelegate, PackageScrollCellView.OnClickProbablityDelegate onClickProbablityDelegate, PackageScrollCellView.OnClickInfoDelegate onClickInfoDelegate, Action<int> CompleteCallback)
-        {
-            this.maxCount = maxCount;
-
-            this.CompleteCallback = CompleteCallback;
-
-            //this.flickSnap.MaxDataElements = this.maxCount;
-
-            this.scroller.ScrollRect.horizontal = false;
-
-            this.CheckArrowButton();
-
-            this.scroller.ReloadData();
-        }
-        
-        public int GetNumberOfCells(EnhancedScroller scroller)
-        {
-            // 임시
-            return 10;
-        }
-
-        public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
-        {
-            return this.cellWidth;
-        }
-
         public void SetData(MyCardBorderCellView.OnEventListener eventListener)
         {
             // 임시
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
-
-        // 임시
+        
+        public int GetNumberOfCells(EnhancedScroller scroller)
+        {
+            // 임시
+            return 2;
+        }
+        public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+        {
+            const float cellWidth = 120.0f;
+            
+            return cellWidth;
+        }
         public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
         {
             var cellView = scroller.GetCellView(cellViewPrefab) as MyCardBorderCellView;
 
-            var di = dataIndex * 4;
+            var di = dataIndex * 3;
             
-            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + 4 - 1).ToString();
+            cellView.name = "Cell " + (di).ToString() + " to " + ((di) + 3 - 1).ToString();
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
             
-            cellView.SetData(this.onEventListener, di,selectNum, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
-                    selectNum = int.Parse(((GameObject)arg).name);
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
-                    testTexture = rowCellView.myBorder;
 
-                    CommonProcessController.PlayButtonSound();
-                    this.DoEvent(EVENT.Click, arg);
+                    this.paramBuffer.frameParams = rowCellView.Data;
+                    this.SelectView = rowCellView;
+                    
+                    this.OnRefresh(this.paramBuffer);
                 });
             });
             return cellView;
         }
         
-        public void JumpToDataIndexImmediate(int index)
-        {
-            this.pageIndex = index;
-
-            this.isTween = true;
-            this.scroller.JumpToDataIndex(this.pageIndex, 0, 0, false, loopJumpDirection: EnhancedScroller.LoopJumpDirectionEnum.Closest, jumpComplete: () =>
-            {
-                StartCoroutine(ScorllEnd());
-            });
-
-            this.CheckArrowButton();
-        }
-
-
-        IEnumerator ScorllEnd()
-        {
-            yield return new WaitForSeconds(0.1f);
-            this.isTween = false;
-        }
-
-        void CheckArrowButton()
-        {
-            if (this.maxCount == 1)
-            {
-                this.leftDecoButton.interactable = false;
-                this.rightDecoButton.interactable = false;
-            }
-            else
-            {
-                if (this.pageIndex == 0)
-                {
-                    this.leftDecoButton.interactable = false;
-                    this.rightDecoButton.interactable = true;
-                }
-                else if (this.pageIndex == this.maxCount - 1)
-                {
-                    this.leftDecoButton.interactable = true;
-                    this.rightDecoButton.interactable = false;
-                }
-                else
-                {
-                    this.leftDecoButton.interactable = true;
-                    this.rightDecoButton.interactable = true;
-                }
-            }
-        }
-
-
-        public void OnClickBack(GameObject go)
+        public void OnClickReset(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Back, go);
-        }
-
-        public void OnClickMyCard(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.MyCard, go);
-        }
-
-        public void OnClickLobby(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Lobby, go);
-        }
-
-        public void OnClickHelp(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Help, go);
-        }
-
-        public void OnClickItemDetail(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.ItemDetail, go);
-        }
-
-        public void OnClickItemProbability(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.ItemProbability, go);
-        }
-
-
-        public void OnClickCardDecoTry(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Decoration, go);
+            this.DoEvent(EVENT.Reset, go);
         }
         
-        public void OnClickEquip(GameObject go)
+        public void OnClickDeco(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Equip, go);
+            this.DoEvent(EVENT.Deco, go);
         }
         
-        public void OnClickRemove(GameObject go)
+        public void OnClickBorderDrawer(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Remove, go);
+            this.DoEvent(EVENT.BorderDrawer, go);
         }
         
-        public void OnClickCardDecoApply(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Apply, go);
-        }
-
-
-        public void OnClickCardDecoArea(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Area, go);
-        }
-
-        public void OnClickCardEnjoy(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Enjoy, go);
-        }
-
-        public void OnClickSelectCard(GameObject go)
-        {
-            CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.SelectCard, go);
-        }
-
-
-
         public void OnClickCardEmpty(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Empty, go);
         }
-
-        public void OnClickRelease(GameObject go)
+        
+        public void OnClickCard(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.Release, go);
-        }
-
-        public void RemoveAllBindEvent()
-        {
-            if (this.Events != null)
-            {
-                foreach(var e in this.Events)
-                {
-                    this.Events.Remove(e.Key.GetHashCode());
-                }
-
-                this.Events = null;
-            }
+            this.DoEvent(EVENT.Enjoy, go);
         }
     }
 }

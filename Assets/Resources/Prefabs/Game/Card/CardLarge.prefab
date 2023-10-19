@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Duration: 0
   m_AutoKill: 1
   m_worldSpace: 0
-  m_elapsedEmitterTime: 6.7070656
+  m_elapsedEmitterTime: 2.9311268
   m_editorEmitterTime: 0.0031776428
   m_MaxParticles: 15
   m_numberOfParticles: 15
@@ -368,7 +368,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: f14a4a341c41b034abf69d396ce5f5a1, type: 3}
+  m_Texture: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -730,7 +730,6 @@ MonoBehaviour:
   background: {fileID: 6374807359823204012}
   effectParent: {fileID: 8765563157155577082}
   effect: {fileID: 5237394623613285978}
-  image: {fileID: 1128316461284736067}
 --- !u!1 &8765563157155577082
 GameObject:
   m_ObjectHideFlags: 0

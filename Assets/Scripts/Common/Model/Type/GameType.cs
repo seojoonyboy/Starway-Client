@@ -208,6 +208,13 @@ namespace Snowballs.Client.Type
 
 		Complete = 6,
 	}
+	
+	public enum FrameSortType
+	{
+		Acquired = 1,
+		Word = 2,
+		Count = 3,
+	}
 
 	public enum FilterType
     {

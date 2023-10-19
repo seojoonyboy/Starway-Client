@@ -23,24 +23,24 @@ namespace Snowballs.Client.View.MyCard
 
         OnEventListener onEventListener;
 
-        public void RefreshCellView(int selectNum)
+        public void RefreshCellView()
         {
             if (this.onEventListener != null)
             {
                 for (var i = 0; i < myCardBorderRowCellViews.Count; i++)
                 {
                     myCardBorderRowCellViews[i].gameObject.name = (this.num + i).ToString();
-                    myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, myCardBorderRowCellViews[i], this.dataIndex, i), selectNum);
+                    myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, myCardBorderRowCellViews[i], this.dataIndex, i));
                 }
             }
         }
 
-        public void SetData(OnEventListener handler, int di, int selectNum, Action<MyCardBorderRowCellView> callback = null)
+        public void SetData(OnEventListener handler, int di, Action<MyCardBorderRowCellView> callback = null)
         {
             this.num = di;
             this.onEventListener = handler;
 
-            this.RefreshCellView(selectNum);
+            this.RefreshCellView();
 
             if (!this.isBindEvent)
             {

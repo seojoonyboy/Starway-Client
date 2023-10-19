@@ -35,7 +35,7 @@ namespace Snowballs.Client.View.Lobby
                
         private State state;
 
-        int musicIndex = 0;
+        int musicIndex = 1;
 
         private void Start()
         {
@@ -169,7 +169,9 @@ namespace Snowballs.Client.View.Lobby
                         itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     }                    
                     itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    
+                    itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+
                     if(loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
                         musicIndex = itemScript.code;
