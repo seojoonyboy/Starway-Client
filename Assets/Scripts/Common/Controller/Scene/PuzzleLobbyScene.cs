@@ -138,7 +138,7 @@ namespace Snowballs.Client.Scene
             this.BindMainViewEvents();
             
             //PuzzleLobby Tutorial 시작
-            //GameScene.Instance.TutorialManager.PlayTutorial(12);
+            GameScene.Instance.TutorialManager.PlayTutorial(12);
         }
 
         // Update is called once per frame
@@ -1773,7 +1773,7 @@ namespace Snowballs.Client.Scene
 
         private void CheckTutorial()
         {
-            // GameScene.Instance.TutorialManager.PlayTutorial(1);
+            GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         private void CheckTutorialVideo()

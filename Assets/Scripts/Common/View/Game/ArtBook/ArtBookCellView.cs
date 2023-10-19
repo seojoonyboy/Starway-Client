@@ -33,6 +33,9 @@ public class ArtBookCellView : EnhancedScrollerCellView
 
     [SerializeField] private GameObject redDot;
 
+    public GameObject TopBackgroundObj => this.topBackground.gameObject;
+    public GameObject BackgroundObj => this.background.gameObject;
+
     public delegate Param OnGetParamDelegate(ArtBookCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
 

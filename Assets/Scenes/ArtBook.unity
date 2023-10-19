@@ -8418,6 +8418,7 @@ GameObject:
   - component: {fileID: 4830674504558355976}
   - component: {fileID: 8912044543847058286}
   - component: {fileID: 8912044543847058287}
+  - component: {fileID: 8912044543847058288}
   m_Layer: 5
   m_Name: WideStrechedCanvas
   m_TagString: Untagged
@@ -8567,6 +8568,7 @@ MonoBehaviour:
   artBookEnjoyView: {fileID: 588324781}
   artBookAllView: {fileID: 160378621}
   top: {fileID: 1578928390}
+  tutorialContentLink: {fileID: 8912044543847058288}
   bottom: {fileID: 1522348737}
   tree: {fileID: 1038273088}
   background: {fileID: 1302203245}
@@ -8587,3 +8589,20 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
+--- !u!114 &8912044543847058288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7238202833514221855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 326d1f3467675f14e85f4f15ebc72517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentLink:
+    _serializedList:
+    - Key: 23001
+      Value: {fileID: 7238202833514221855}
+  mainCam: {fileID: 301580708}

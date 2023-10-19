@@ -215,6 +215,10 @@ namespace Snowballs.Client.Scene
                             break;
                     }
                     GameScene.Instance.RefreshMenuUI(false);
+                    
+                    //매거진이 세팅되면 Tutorial 등장시킨다.
+                    GameScene.Instance.TutorialManager.PlayTutorial(3);
+                    
                     break;
 
                 case STATE.Enjoy:
@@ -350,7 +354,6 @@ namespace Snowballs.Client.Scene
                     }
 
                     isInitEnjoy = true;
-
                     break;
                 case STATE.All:
                     
@@ -464,7 +467,7 @@ namespace Snowballs.Client.Scene
                 this.artBookView.ArtBookMainView.ClearData();
 
                 int allCount = SBDataSheet.Instance.StageMagazineInfo.Values.Count;
-                this.artBookView.ArtBookMainView.SetData(allCount, 1460, (cell, dataIndex) =>
+                this.artBookView.ArtBookMainView.SetData(this.artBookView.TutorialContentLink, allCount, 1460, (cell, dataIndex) =>
                 {
                     return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Level);
                 }, (cell, dataIndex) =>
@@ -539,7 +542,7 @@ namespace Snowballs.Client.Scene
 
                 int height = 1460;// (allCount == 1) ? (int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height  : 1460;
 
-                this.artBookView.ArtBookMainView.SetData(allCount, height, (cell, dataIndex) =>
+                this.artBookView.ArtBookMainView.SetData(null, allCount, height, (cell, dataIndex) =>
                 {
                     return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Special);
                 }, (cell, dataIndex) =>

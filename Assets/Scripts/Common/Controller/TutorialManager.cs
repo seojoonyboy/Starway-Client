@@ -172,6 +172,8 @@ namespace Snowballs.Client.Controller.Tutorial
         int tutorialTargetGameObjectCode = commonRowData.TargetObject;
         
         TutorialContentLink tutorialContentLink = this.GetContentLinkComponent(targetSceneName);
+        if(tutorialContentLink == null) return;
+        
         GameObject targetGameObject = tutorialContentLink.GetTargetGameObject(tutorialTargetGameObjectCode);
         
         if(targetGameObject != null) this.SetMaskTarget(targetGameObject, tutorialContentLink.mainCam);
@@ -341,6 +343,9 @@ namespace Snowballs.Client.Controller.Tutorial
             
             case "PuzzleGameLobby":
                 return GameObject.Find(TutorialPath.PUZZLE_LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "Magazine":
+                return GameObject.Find(TutorialPath.ARTBOOK_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
         return null;
