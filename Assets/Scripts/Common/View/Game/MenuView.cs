@@ -32,6 +32,11 @@ namespace Snowballs.Client.View
         [SerializeField] private Sprite[] puzzleLobbyOnOff;
         [SerializeField] private Sprite[] rhythmLobbyOnOff;
 
+        [SerializeField] private GameObject selectLobbyParticle;
+        [SerializeField] private GameObject puzzleLobbyParticle;
+        [SerializeField] private GameObject rhythmLobbyParticle;
+
+
         [SerializeField] private Image puzzleLobby;
         [SerializeField] private Image selectLobby;
         [SerializeField] private Image rhythmLobby;
@@ -79,6 +84,9 @@ namespace Snowballs.Client.View
                     this.selectLobby.sprite = selectLobbyOnOff[0];
                     this.puzzleLobby.sprite = puzzleLobbyOnOff[1];
                     this.rhythmLobby.sprite = rhythmLobbyOnOff[1];
+                    this.selectLobbyParticle.SetActive(true);
+                    this.puzzleLobbyParticle.SetActive(false);
+                    this.rhythmLobbyParticle.SetActive(false);
                     break;
 
                 case SceneController.Scene.SelectCard:
@@ -114,7 +122,10 @@ namespace Snowballs.Client.View
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                     this.selectLobby.sprite = selectLobbyOnOff[1];
                     this.puzzleLobby.sprite = puzzleLobbyOnOff[0];
-                    this.rhythmLobby.sprite = rhythmLobbyOnOff[1];                   
+                    this.rhythmLobby.sprite = rhythmLobbyOnOff[1];
+                    this.selectLobbyParticle.SetActive(false);
+                    this.puzzleLobbyParticle.SetActive(true);
+                    this.rhythmLobbyParticle.SetActive(false);
                     break;
 
                 case SceneController.Scene.RhythmLobby:
@@ -123,9 +134,9 @@ namespace Snowballs.Client.View
                     this.selectLobby.sprite = selectLobbyOnOff[1];
                     this.puzzleLobby.sprite = puzzleLobbyOnOff[1];
                     this.rhythmLobby.sprite = rhythmLobbyOnOff[0];
-                    //this.selectLobby.color = Color.gray;
-                    //this.puzzleLobby.color = Color.gray;
-                    //this.rhythmLobby.color = Color.white;
+                    this.selectLobbyParticle.SetActive(false);
+                    this.puzzleLobbyParticle.SetActive(false);
+                    this.rhythmLobbyParticle.SetActive(true);
                     break;
 
                 case SceneController.Scene.InGame:

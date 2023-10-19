@@ -18,5 +18,13 @@ namespace Snowballs.Client.Foundation.Tutorial
             }
             return null;
         }
+
+        public void AddRuntimeTarget(int code, GameObject targetObj)
+        {
+            if (!contentLink.ContainsKey(code))
+            {
+                this.contentLink.Add(code, targetObj);
+            }
+        }
     }
 }

@@ -2,6 +2,7 @@ using Snowballs.Client.Foundation;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;
+using Snowballs.Client.Foundation.Tutorial;
 using Snowballs.Client.View;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,9 @@ namespace Snowballs.Client.View
 
         [SerializeField] GameObject top;
 
+        [SerializeField] private TutorialContentLink tutorialContentLink;
+        public TutorialContentLink TutorialContentLink => this.tutorialContentLink;
+        
         public GameObject Top
         {
             get

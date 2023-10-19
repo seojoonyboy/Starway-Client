@@ -528,6 +528,7 @@ namespace Snowballs.Client.Scene
             this.mainSceneView.BindEvent(LobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.NormalMissionBtnClicked, this.OnNormalMissionBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.EventMissionBtnClicked, this.OnEventMissionBtnClicked);
+            this.mainSceneView.BindEvent(LobbyView.EVENT.PopupStoreBtnClicked, this.OnPopupStoreBtnClicked);
         }
 
         private void OnScoreModeStartBtnClicked(int arg, object selfObj)
@@ -784,6 +785,16 @@ namespace Snowballs.Client.Scene
                     }
                 }));
             }
+        }
+
+        //팝업 상점 버튼 클릭
+        private void OnPopupStoreBtnClicked(int arg, object selfObj)
+        {
+            PopupStorePopup.Params p = new PopupStorePopup.Params();
+            Popup.Load("Store/PopupStore/PopupStorePopup", p, (popup, result) =>
+            {
+                
+            });
         }
 
         //global event
@@ -2352,6 +2363,21 @@ namespace Snowballs.Client.Scene
             rightSubMenuParam.iconDatas = rightLobbyIcons
                 .OrderBy(x => x.OrderIndex)
                 .ToList();
+            
+            //더미 팝업 상점 아이콘 세팅
+            {
+                LobbyIcon dummyLobbyIcon = new LobbyIcon();
+                dummyLobbyIcon.LobbyIconType = 9;
+                dummyLobbyIcon.IconBgImage = 20;
+                dummyLobbyIcon.IconImage = 1000001;
+                dummyLobbyIcon.TimerUseBool = true;
+                dummyLobbyIcon.TimerImage = 30;
+                dummyLobbyIcon.SideSelect = 2;
+                dummyLobbyIcon.OrderIndex = 4;
+                
+                rightSubMenuParam.iconDatas.Add(dummyLobbyIcon);
+            }
+            
             lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
         }
 
@@ -2419,6 +2445,10 @@ namespace Snowballs.Client.Scene
                 // 이벤트 미션
                 case LobbyIconType.EventMission:
                     lobbyView.OnEventMissionBtn(lobbyIconData);
+                    break;
+                //팝업 상점
+                case LobbyIconType.PopupStore:
+                    lobbyView.OnPopupStoreBtn(lobbyIconData);
                     break;
             }
         }
@@ -2506,7 +2536,7 @@ namespace Snowballs.Client.Scene
         
         private void CheckTutorial()
         {
-            // GameScene.Instance.TutorialManager.PlayTutorial(1);
+            GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>

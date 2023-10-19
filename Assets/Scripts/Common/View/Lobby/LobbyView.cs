@@ -46,8 +46,8 @@ namespace Snowballs.Client.View
 
         public List<GameObject> lobbyIconObjs;
 
-        public static LobbyView instance = null;        
-        
+        public static LobbyView instance = null;
+
         public enum EVENT
         {
             IngameBtnClicked = 0,
@@ -62,6 +62,7 @@ namespace Snowballs.Client.View
             ScoreModeStartBtnClicked = 9,
             NormalMissionBtnClicked = 10,
             EventMissionBtnClicked = 11,
+            PopupStoreBtnClicked = 12,
         }
         private void Awake()
         {
@@ -216,6 +217,12 @@ namespace Snowballs.Client.View
             this.DoEvent(EVENT.EventMissionBtnClicked, lobbyIcon);
         }
 
+        public void OnPopupStoreBtn(LobbyIcon lobbyIcon)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PopupStoreBtnClicked, lobbyIcon);
+        }
+
         public void SetPassResource(int passID, GameObject passIconObj)
         {
             this.passIconObj = passIconObj;
@@ -270,6 +277,6 @@ namespace Snowballs.Client.View
         public void OnClickTestMagazineRewardBtn()
         {
             ViewController.OpenTestMagazinePopup();
-        }
+        }                
     }
 }

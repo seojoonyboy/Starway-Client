@@ -3,6 +3,7 @@ using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.Foundation.Tutorial;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -44,6 +45,7 @@ namespace Snowballs.Client.View
         // 기본 Cell의 높이 값.
         [SerializeField] private float cellHeight;
 
+        private TutorialContentLink _tutorialContentLink;
         public float CellHeight
         {
             get
@@ -71,8 +73,10 @@ namespace Snowballs.Client.View
             this.specialText.text = special;
         }
 
-        public void SetData(int maxCount, float width, ArtBookCellView.OnGetParamDelegate onGetParamDelegate, ArtBookCellView.OnClickDelegate onClickDelegate)
+        public void SetData(TutorialContentLink contentLink, int maxCount, float width, ArtBookCellView.OnGetParamDelegate onGetParamDelegate, ArtBookCellView.OnClickDelegate onClickDelegate)
         {
+            this._tutorialContentLink = contentLink;
+            
             this.cellHeight = width;
 
             this.maxCount = maxCount;
@@ -127,6 +131,19 @@ namespace Snowballs.Client.View
             cellView.cellIndex = cellIndex;
 
             cellView.SetData(this.onGetParamDelegate, onClickDelegate);
+
+            {
+                if (dataIndex == this.maxCount - 1 && this._tutorialContentLink != null)
+                {
+                    var backgroundObj = cellView.BackgroundObj
+                        .transform
+                        .Find("TargetForTutorialMask")
+                        .gameObject;
+                    this._tutorialContentLink.AddRuntimeTarget(23002, cellView.TopBackgroundObj);
+                    this._tutorialContentLink.AddRuntimeTarget(23003, backgroundObj);
+                }
+            }
+            
             return cellView;
         }
 
