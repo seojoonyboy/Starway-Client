@@ -1,0 +1,200 @@
+﻿using Snowballs.Client.View;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.UI;
+
+public class DownloadCheckPopup : Popup
+{
+    // 임시임.
+    string url = "https://file-examples.com/storage/fef431be58652d8e49c225d/2017/11/file_example_OOG_5MG.ogg?v=3";
+    string musicCode = "100";
+
+
+    int urlVersion = 0;
+    int txtVersion = 0;
+
+    public new class Params : Popup.Params
+    {
+        public RhythmPopup rhythmPopup;
+    }
+
+    public override void OnOpen()
+    {
+        Params param = this.paramBuffer as DownloadCheckPopup.Params;
+
+        base.OnOpen();
+
+        string[] a = url.Split("?v=");
+
+        Debug.Log(a.Length);
+        Debug.Log(a[0]);
+        Debug.Log(a[1]);
+
+        urlVersion = Convert.ToInt32(a[1]);
+
+        this.LoadVersionTextData();
+
+        if (urlVersion > txtVersion)
+        {
+            this.CheckFileSize();
+        }
+        else
+        {
+            this.context.text = "이미 다운로드 되어있음 다음스텝으로 가자.";
+            LoadingIndicator.Show();
+
+            // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+            GoodsView.Instance.canChangeView = true;
+
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            {
+                param.rhythmPopup.Close();
+                this.Close();
+                LoadingIndicator.Hide();
+            });
+        }
+    }
+
+    void SaveVersionTextData()
+    {
+        string path = Application.persistentDataPath + "/music";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        string[] musicUrl = url.Split("?v=");
+
+
+        string fileName = string.Format("{0}.txt", musicCode);
+
+        FileStream fo = new FileStream(path + "/" + fileName, FileMode.Create);
+        StreamWriter sw = new StreamWriter(fo, System.Text.Encoding.UTF8);
+
+        sw.Write(musicUrl[1]);
+        sw.Flush();
+        sw.Close();
+    }
+
+    private void LoadVersionTextData()
+    {
+        string path = Application.persistentDataPath + "/music";
+
+        txtVersion = 0;
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        string dataPath = Path.Combine(path , musicCode + ".txt");
+
+        if (File.Exists(dataPath))
+        {
+            StreamReader sr = new StreamReader(dataPath);
+            txtVersion = Convert.ToInt32(sr.ReadToEnd());
+            sr.Close();
+        }
+    }
+
+    // 이전 팝업에서 체크 하도록 수정 해야함. 일단 만들어 놓음.
+    private void CheckFileSize()
+    {
+        string[] musicUrl = url.Split("?v=");
+
+        StartCoroutine(GetFileSize(musicUrl[0],
+        (size) =>
+        {
+            var mbSize = this.ToMegaByte(size);
+
+            if (mbSize < 1.0d)
+            {
+                mbSize = 1.0d;
+            }
+
+            this.context.text = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
+
+            SBDebug.Log(string.Format(LocaleController.GetBuiltInLocale(2), mbSize));
+
+        }));
+    }
+
+    IEnumerator GetFileSize(string url, Action<uint> resut)
+    {
+        UnityWebRequest uwr = UnityWebRequest.Head(url);
+        yield return uwr.SendWebRequest();
+        string size = uwr.GetResponseHeader("Content-Length");
+
+        if (uwr.result != UnityWebRequest.Result.Success)
+        {
+            SBDebug.Log("Download title image error : " + uwr.result);
+            if (resut != null)
+                resut(0);
+        }
+        else
+        {
+            if (resut != null)
+                resut(Convert.ToUInt32(size));
+        }
+    }
+
+    private double ToMegaByte(uint byteSize)
+    {
+        const int scale = 1024;
+        float mbSize = (float)byteSize / scale / scale;
+        return Math.Round(mbSize, 2);
+    }
+
+
+    public void OnClickDownLoad()
+    {
+        string[] musicUrl = url.Split("?v=");
+
+        StartCoroutine(downloadWithProgress(musicUrl[0]
+       , (progress) =>
+       {
+           SBDebug.Log(progress);
+       })); ;
+    }
+
+    IEnumerator downloadWithProgress(string url, System.Action<float> progress)
+    {
+        using (var uwr = new UnityWebRequest(url, UnityWebRequest.kHttpVerbGET))
+        {
+            string path = Path.Combine(Application.persistentDataPath + "/music", musicCode + ".ogg");
+            uwr.downloadHandler = new DownloadHandlerFile(path);
+
+            uwr.SendWebRequest();
+
+            while (!uwr.isDone)
+            {
+
+                float downloadDataProgress = (uwr.downloadProgress * 100);
+
+                progress(downloadDataProgress);
+
+                yield return null;
+            }
+
+            if (uwr.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(uwr.error);
+            }
+            else
+            {
+                Debug.Log("File successfully downloaded and saved to " + path);
+
+                SaveVersionTextData();
+            }
+        }
+    }
+}

@@ -34,6 +34,8 @@ public class SceneController : MonoBehaviour
         RhythmInGameLoading = 13,  // RhythmInGameLoading 
         RhythmInGame = 14,             // RhythmInGame
         RhythmResult = 15,       // RhythmGameResult
+
+        Orientation = 16,
     }
 
     public Dictionary<int, Action<int, object>> Events { set; get; }
@@ -48,6 +50,9 @@ public class SceneController : MonoBehaviour
     public static Scene previousSceneId { private set; get; }
 
     public static Scene currentSceneSceneId { private set; get; }
+
+    public static Scene nextSceneSceneId;
+
     public void DoEvent<T>(T key, object go = null)
     {
         if (this.Events == null) return;
@@ -100,6 +105,8 @@ public class SceneController : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(scene.ToString());
+
+        if(scene != Scene.Orientation)
         SceneController.previousSceneId = SceneController.currentSceneSceneId;
 
         asyncLoad.allowSceneActivation = false;
@@ -116,7 +123,7 @@ public class SceneController : MonoBehaviour
             yield return null;
         }
 
-        SceneController.ChangeOrientation(scene);
+        //SceneController.ChangeOrientation(scene);
 
 
         if (GameScene.Instance != null)
@@ -134,8 +141,9 @@ public class SceneController : MonoBehaviour
         
         if(GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
             GameScene.Instance.CloverAutoCharger.CheckCondition();
-        
-        SceneController.currentSceneSceneId = scene;
+
+        if (scene != Scene.Orientation)
+            SceneController.currentSceneSceneId = scene;
 
         if (openCallback != null)
             SceneController.openCallback();

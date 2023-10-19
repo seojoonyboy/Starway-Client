@@ -40,7 +40,7 @@ public class RhythmPopup : Popup
 
     public void OnRhythmStart()
     {
-        LoadingIndicator.Show();
+        /*LoadingIndicator.Show();
 
         // 이거때문에 안됨. 공용으로 호출하게 수정필요.
         GoodsView.Instance.canChangeView = true;
@@ -49,9 +49,13 @@ public class RhythmPopup : Popup
         {
             this.Close();
             LoadingIndicator.Hide();
-        });
+        });*/
 
         Debug.Log("곡 코드 : " + songCode);
         Debug.Log("곡 명 : " + titleSong.text);
+
+        DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
+        param.rhythmPopup = this;
+        Popup.Load("DownloadCheckPopup", param, (popup, result) => { });
     }
 }

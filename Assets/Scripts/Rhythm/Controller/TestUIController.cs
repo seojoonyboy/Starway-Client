@@ -526,10 +526,11 @@ namespace Artistar.Rhythm.Controller
             stage.Restart();
 
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.RhythmLobby, () =>
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
             {
                 LoadingIndicator.Hide();
-            });
+            });  
         }
     }
 }

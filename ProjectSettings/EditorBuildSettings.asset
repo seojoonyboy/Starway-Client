@@ -60,8 +60,8 @@ EditorBuildSettings:
     path: Assets/Scenes/Rhythm/RhythmResult.unity
     guid: 157ab1aea9798b04f9c0baa28317d5af
   - enabled: 1
-    path: Assets/Scenes/Rhythm/GameResult.unity
-    guid: c1f84b4e86999474e8d6091f0e7d0fc5
+    path: Assets/Scenes/Orientation.unity
+    guid: 057cd759d8cb2a148bd6d36234c414e8
   m_configObjects:
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: dec1709938187db4aab672d3e5a0543e, type: 2}
     com.unity.adaptiveperformance.samsung.android.provider_settings: {fileID: 11400000, guid: 80cd7f0fa0e7b0548b479fdc7c13da53, type: 2}

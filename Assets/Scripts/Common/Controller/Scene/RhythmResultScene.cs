@@ -74,10 +74,10 @@ namespace Snowballs.Client.Scene
                 case STATE.Main:
 
                     LoadingIndicator.Show();
-
-                    SceneController.OpenScene(SceneController.Scene.RhythmLobby, () => 
-                    { 
-
+                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                    {
+                        LoadingIndicator.Hide();
                     });
                     break;
 
@@ -116,7 +116,8 @@ namespace Snowballs.Client.Scene
         private void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.RhythmLobby, () => 
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
             {
                 LoadingIndicator.Hide();
             });
