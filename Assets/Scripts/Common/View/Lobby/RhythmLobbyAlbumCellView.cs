@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -21,6 +22,8 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] private GameObject mainIcon;
         public GameObject MainIcon => this.mainIcon;
         public TextMeshProUGUI albumTitle;
+        public Image albumBG;
+        public Image albumTitleBG;
 
         public int code = 0;
 

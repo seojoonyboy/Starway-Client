@@ -17,8 +17,7 @@ namespace Snowballs.Client.View.Lobby
             Start,          // 처음에 음악이 정상적인 위치에 도달했을때
             Move,           // 움직일때
             Stop,           // 멈춰있을때
-        }
-        
+        }        
         [SerializeField] private LoopListView2 loopListView;
         
         private State state;
@@ -29,14 +28,19 @@ namespace Snowballs.Client.View.Lobby
         // 더미 데이터
         public int dataMaxCount = 0; // 생성될 데이터 수에서 2를 뺀다
         // 지워야함
-        public Texture2D testImage;
-        public Texture2D initImage;
+        public Sprite selectImage;
+        public Sprite initImage;
         // 더미
         public AudioClip[] musicAudio;
 
         public AnimationType mAnimaionType = AnimationType.Clip;
 
         List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+
+        public GameObject on;
+        public GameObject off;
+
+        [SerializeField] GameObject[] difficultyLock;
 
         int albumcode = 0;
 
@@ -128,20 +132,24 @@ namespace Snowballs.Client.View.Lobby
             RhythmLobbyMusicCellView.Params data = new();
                        
             if(albumcode == rhythmSongList[index-1].RhythmAlbumSong)
-            {                
+            {
                 data.code = rhythmSongList[index - 1].Code;
                 data.data = "비버";
                 data.image = this.initImage;
                 data.title = SBDataSheet.Instance.RhythmSongLocale[rhythmSongList[index - 1].RhythmSongLocale].KoKR;
+                Debug.Log("뮤비 : " + rhythmSongList[index - 1].RhythmBackground);
                 data.previewMusic = musicAudio[index - 1];
-                //data.title = rhythmSongList[index - 1].RhythmSongLocale.ToString();
-            }            
-            //if (musicAudio.Length - 2 < index)
-            //{
-            //    data.previewMusic = null;
-            //}
-            //else
-            //    data.previewMusic = musicAudio[index + 1];
+                data.level = rhythmSongList[index - 1].RhythmSongLevel;
+                var rhythmSong = rhythmSongList[index - 1];
+                foreach(var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
+                {
+                    if(rhythmSong.RhythmBackground == bundle.Bundle)
+                    {
+                        data.backgroundtype = bundle.PlayBackgroundType;
+                        break;
+                    }
+                }                
+            }                       
             return data;
         }
 
@@ -171,11 +179,29 @@ namespace Snowballs.Client.View.Lobby
 
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    {
+                        itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
+                    }
+                    else
+                    {
+                        itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
+                    }
+                    
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.mvImage.SetActive(itemScript.bgType == 1);
 
+                    if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    {
+                        difficultyLock[0].SetActive(!(0 <= itemScript.difficulty - 1));
+                        difficultyLock[1].SetActive(!(1 <= itemScript.difficulty - 1));
+                        difficultyLock[2].SetActive(!(2 <= itemScript.difficulty - 1));
+                        difficultyLock[3].SetActive(!(3 <= itemScript.difficulty - 1));
+                    }
                     
+
+
                     switch (state)
                     {
                         case State.Start :
@@ -184,11 +210,12 @@ namespace Snowballs.Client.View.Lobby
                             break;
                         case State.Move :
                             //itemScript.preview.playOnAwake = true;
-                            itemScript.preview.Play();
+                            itemScript.preview.Play();                            
                             break;
                     }                    
                 }
-            }   
+            }
+            //state = State.Stop;
         }
 
         public void MusicRefresh(int index)
@@ -230,6 +257,7 @@ namespace Snowballs.Client.View.Lobby
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
+            state = State.Idle;
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
@@ -243,14 +271,42 @@ namespace Snowballs.Client.View.Lobby
 
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
-                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di + 2) && !loopListView.IsDraging);
-                    itemScript.preview.PlayDelayed(1.0f);
-                    dataMaxCount = 0;
-                    state = State.Idle;
+                    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    {
+                        itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
+                    }
+                    else
+                    {
+                        itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
+                    }
+                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.preview.Play();
+
+                    itemScript.mvImage.SetActive(itemScript.bgType == 1);
+
+
+                    difficultyLock[0].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    difficultyLock[1].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    difficultyLock[2].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    difficultyLock[3].SetActive(0 >= itemScript.difficulty - 1 && (loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+
+                    //state = State.Idle;
                 }
-            }
+            }            
         }
-       
+
+        public void switchOff()
+        {
+            off.SetActive(true);
+            on.SetActive(false);
+        }
+
+        public void switchOn()
+        {
+            off.SetActive(false);
+            on.SetActive(true);
+        }
+
     }
 }
