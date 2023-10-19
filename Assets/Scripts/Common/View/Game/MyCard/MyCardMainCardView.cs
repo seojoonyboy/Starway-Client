@@ -79,8 +79,8 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject switchButtonUpOn;
         [SerializeField] private GameObject switchButtonDownOn;
 
-        [SerializeField] private GameObject switchButtonUpOff;
-        [SerializeField] private GameObject switchButtonDownOff;
+        //[SerializeField] private GameObject switchButtonUpOff;
+        //[SerializeField] private GameObject switchButtonDownOff;
 
 
         public void Start()
@@ -136,18 +136,12 @@ namespace Snowballs.Client.View
             {
                 this.switchButtonUpOn.SetActive(true);
                 this.switchButtonDownOn.SetActive(false);
-
-                this.switchButtonUpOff.SetActive(false);
-                this.switchButtonDownOff.SetActive(true);
             }
             else
             {
                 this.switchButtonUpOn.SetActive(false);
                 this.switchButtonDownOn.SetActive(true);
-
-                this.switchButtonUpOff.SetActive(true);
-                this.switchButtonDownOff.SetActive(false);
-
+                
             }
         }
 

@@ -1999,7 +1999,13 @@ namespace Snowballs.Client.Scene
             
             float offSet = this.clickBorder
                 ? 700.0f
-                : 0.0f;
+                : 70.0f;
+
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.arrow.gameObject.transform.localScale =
+                this.clickBorder
+                    ? new Vector3(1.0f, 1.0f, 0.0f)
+                    : new Vector3(-1.0f, 1.0f, 0.0f);
+                    
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(

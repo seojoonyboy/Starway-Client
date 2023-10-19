@@ -76,6 +76,9 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject Inventory;
         public GameObject inventory => this.Inventory;
         
+        [SerializeField] private GameObject arrowImage;
+        public GameObject arrow => this.arrowImage;
+        
         
         [Header("Bottom")]
         [SerializeField] private GameObject resetObj;
