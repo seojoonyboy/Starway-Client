@@ -94,11 +94,11 @@ public class BoosterItemView : MonoBehaviour
 
         if (!hasItem)
         {
-            if (parmBuffer.hideListPopup != null) foreach (var popup in parmBuffer.hideListPopup) { popup.Hide(); }
+            if (parmBuffer.hideListPopup != null) foreach (var popup in parmBuffer.hideListPopup) { if(popup != null) popup.Hide(); }
 
             ViewController.OpenBuyUnlimitedPopup((PaymentItem)this.parmBuffer.code, (isOk) =>
             {
-                if (parmBuffer.hideListPopup != null) foreach (var popup in parmBuffer.hideListPopup) { popup.Show(); }
+                if (parmBuffer.hideListPopup != null) foreach (var popup in parmBuffer.hideListPopup) { if(popup != null) popup.Show(); }
 
                 if (isOk)
                 {
