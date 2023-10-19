@@ -60210,7 +60210,20 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1838416341}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2086196063}
+        m_TargetAssemblyTypeName: Snowballs.Client.View.MyCardMainDecorationView,
+          Assembly-CSharp
+        m_MethodName: OnClickReset
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1838416338}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1838416341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68222,6 +68235,7 @@ MonoBehaviour:
   selectObj: {fileID: 1580753503}
   changeObj: {fileID: 607652672}
   borderNameBg: {fileID: 272591533}
+  resetButton: {fileID: 1838416340}
   enjoyButton: {fileID: 1547800955}
   changeButton: {fileID: 607652674}
   changeSpriteMulti: {fileID: 607652677}

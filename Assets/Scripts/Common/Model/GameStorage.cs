@@ -695,7 +695,7 @@ namespace Snowballs.Client.Model
         public List<CardFramePartsKim> dummyFrameParts = new List<CardFramePartsKim>();
         
         // 임시 내가 장착한 프레임
-        public CardFramePartsKim dummyFramePart = new CardFramePartsKim();
+        public CardFramePartsKim dummyFramePart = new();
 
 
         #region dummy
