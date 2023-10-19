@@ -19,8 +19,10 @@ namespace Snowballs.Client.View.Lobby
             public int code;
             public string data;
             public AudioClip previewMusic;
-            public Texture2D image;
+            public Sprite image;
             public string title;
+            public int backgroundtype;
+            public int level;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -34,26 +36,34 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
 
+        public GameObject mvImage;
+
         //public GameObject lockIcon;
 
         private Params musicData;
 
         bool action = true;
 
+        public int difficulty;
+
         // 데이터 인덱스 일단 더미
         private int mItemDataIndex = -1;
         public int di => mItemDataIndex;
 
         public int idCode;
-        
+
+        public int bgType;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
             mItemDataIndex = itemIndex;
             preview.clip = data.previewMusic;            
-            MainIcon.GetComponent<RawImage>().texture = data.image;
+            MainIcon.GetComponent<Image>().sprite = data.image;
             musicTitle.text = data.title;
             idCode = data.code;
+            bgType = data.backgroundtype;
+            difficulty = data.level;
         }
               
         public void OnClick(GameObject go)

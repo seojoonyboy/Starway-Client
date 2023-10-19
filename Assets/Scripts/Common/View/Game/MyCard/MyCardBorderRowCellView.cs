@@ -46,11 +46,11 @@ namespace Snowballs.Client.View.MyCard
             this.count.text = param.count.ToString();
         }
 
-        public void SelectUI()
+        public void IsEquip(bool isEquip)
         {
-            this.equipIcon.SetActive(true);
+            this.equipIcon.SetActive(isEquip);
         }
-
+        
         public void OnClick(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);

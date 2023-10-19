@@ -1,7 +1,6 @@
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
-using System.Collections.Generic;
 using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using TMPro;
@@ -52,7 +51,7 @@ namespace Snowballs.Client.View
 
             public CardLargeView.Params selectedDecoCard;
 
-            public List<MyCardPartStatusView.Param> partParams;
+            public MyCardBorderRowCellView.Params frameParams;
      
 
             public string decoDesc;
@@ -85,7 +84,7 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject changeObj;
         [SerializeField] private GameObject borderNameBg;
         
-        
+        [SerializeField] private Button resetButton;
         [SerializeField] private Button enjoyButton;
         [SerializeField] private Button changeButton;
         
@@ -97,14 +96,18 @@ namespace Snowballs.Client.View
         [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
-        private int selectNum = 0;
-        
         
         [Header("Etc")]
         MyCardBorderCellView.OnEventListener onEventListener;
         
         private Params paramBuffer = null;
         public Params param => this.paramBuffer;
+
+        // 미리보기로 선택된 데이터
+        private MyCardBorderRowCellView SelectView = null;
+        public MyCardBorderRowCellView selectView => this.SelectView;
+        
+        private int selectNum = -1;
         
         private void Start()
         {
@@ -112,58 +115,74 @@ namespace Snowballs.Client.View
             Init();
         }
 
-        public void Init()
+        private void Init()
         {
+            this.selectedCard.gameObject.SetActive(false);
+            this.emptyObj.SetActive(true);
+            
+            this.borderNameBg.gameObject.SetActive(false); 
             this.top.gameObject.SetActive(false); 
-            this.borderNameBg.gameObject.SetActive(false);
             
             this.enjoyButton.enabled = false;
-            this.enjoyObj.SetActive(false);
-
+            this.enjoyButton.gameObject.SetActive(false);
+                
             this.changeButton.enabled = false;
             this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+
+            this.resetButton.enabled = false;
         }
         
         public void OnRefresh(Params param)
         {
+            // 맨 처음 저장된 테두리데이터
             paramBuffer = param;
-
             if (param.selectedDecoCard != null)
             {
-                this.emptyObj.SetActive(false);
                 this.enjoyButton.enabled = true;
                 this.enjoyButton.gameObject.SetActive(true);
                 
-                this.changeButton.enabled = true;
-                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+                this.resetButton.enabled = false;
                 
-                // for (int i = 0; i < this.stars.Length; i++)
-                // {
-                //     if (i < (int)param.grade)
-                //     {
-                //         this.stars[i].gameObject.SetActive(true);
-                //     }
-                //     else
-                //     {
-                //         this.stars[i].gameObject.SetActive(false);
-                //     }
-                // }
                 this.top.gameObject.SetActive(true); 
+                this.emptyObj.SetActive(false);
                 this.borderNameBg.gameObject.SetActive(true); 
                 this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
+
+                if (param.frameParams != null)
+                {
+                    this.frameText.text = paramBuffer.frameParams.name;
+                    this.selectNum = paramBuffer.frameParams.count;
+                    this.selectedCard.FrameRefresh(paramBuffer.frameParams.iconImageAddress);
+                    this.SelectView.IsEquip(true);
+                    
+                    this.resetButton.enabled = true;
+                    
+                    this.changeButton.enabled = true;
+                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+                }
+                else
+                {
+                    if (SelectView != null)
+                    {
+                        this.SelectView.IsEquip(false);
+                    }
+                    this.SelectView = null;
+                    this.selectNum = -1;
+                
+                    this.frameText.text = LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
+                    WWWFile.DownloadPath iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                        AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+                
+                    this.selectedCard.FrameRefresh(iconImageAddress);
+                    
+                    this.changeButton.enabled = false;
+                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+                }
             }
             else
             {
-                this.selectedCard.gameObject.SetActive(false);
-                this.emptyObj.SetActive(true);
-                this.enjoyButton.enabled = false;
-                this.enjoyButton.gameObject.SetActive(false);
-                this.borderNameBg.gameObject.SetActive(false); 
-                this.top.gameObject.SetActive(false); 
-                
-                this.changeButton.enabled = false;
-                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+                Init();
             }
         }
         
@@ -177,7 +196,7 @@ namespace Snowballs.Client.View
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
             // 임시
-            return 1;
+            return 2;
         }
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {
@@ -200,21 +219,14 @@ namespace Snowballs.Client.View
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
+
+                    this.paramBuffer.frameParams = rowCellView.Data;
+                    this.SelectView = rowCellView;
                     
-                    EquipData(rowCellView);
-                    
+                    this.OnRefresh(this.paramBuffer);
                 });
             });
             return cellView;
-        }
-
-        private void EquipData(MyCardBorderRowCellView rowCellView)
-        {
-            selectNum = rowCellView.Data.count;
-            GameStorage.PlayerStorage.EquipFrame(rowCellView.Data.code);
-            this.frameText.text = LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFramePart.GetCardFrameLocaleByNameLocale());
-            this.selectedCard.FrameRefresh(rowCellView.Data.iconImageAddress);
-            rowCellView.SelectUI();
         }
         
         public void OnClickReset(GameObject go)
