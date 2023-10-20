@@ -17,6 +17,7 @@ namespace Snowballs.Client.View
             RankingBtnClicked = 4,
             ScoreModeBtnClicked = 7,
             ScoreModeStartBtnClicked = 8,
+            StarBoxBtnClicked = 9,
         }
 
         public new class Params : Popup.Params
@@ -122,6 +123,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ProfileBtnClicked);
+        }
+
+        public void OnStarBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.StarBoxBtnClicked, this);
         }
     }
 }
