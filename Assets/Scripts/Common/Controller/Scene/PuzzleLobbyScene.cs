@@ -115,31 +115,27 @@ namespace Snowballs.Client.Scene
             puzzleLobbyView.OnPuzzleMode(true);
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OnDisable()
         {
-
+            this.RemoveMainViewEvents();
+            
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
         }
-
-
-
 
         private void BindMainViewEvents()
         {
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.IngameBtnClicked, this.OnIngameBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.MailBoxBtnClicked, this.OnMailBoxBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PassBtnClicked, this.OnPassBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendanceBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
-            //this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
-
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.StarBoxBtnClicked, this.OnStarBoxBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.NormalMissionBtnClicked, this.OnNormalMissionBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.EventMissionBtnClicked, this.OnEventMissionBtnClicked);
+        }
+
+        private void RemoveMainViewEvents()
+        {
+            this.mainSceneView.RemoveEvent(LobbyView.EVENT.ProfileBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.RankingBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.ScoreModeStartBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.StarBoxBtnClicked);
         }
 
         //노멀모드, 스코어 모드별 랭킹팝업
