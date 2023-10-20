@@ -12,11 +12,7 @@ using Snowballs.Sheets.Data;
 namespace Snowballs.Client.View
 {
     public class LobbyView : View
-    {
-        [SerializeField] private RhythmLobbyAlbumView albumView;
-
-        public RhythmLobbyAlbumView AlbumView => this.albumView;
-
+    {        
         [SerializeField] private RhythmLobbyMusicView musicView;
 
         public RhythmLobbyMusicView MusicView => this.musicView;
