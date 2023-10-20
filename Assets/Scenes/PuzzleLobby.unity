@@ -2628,6 +2628,7 @@ GameObject:
   - component: {fileID: 168772935}
   - component: {fileID: 168772934}
   - component: {fileID: 168772933}
+  - component: {fileID: 168772936}
   m_Layer: 5
   m_Name: ScoreMode
   m_TagString: Untagged
@@ -2706,6 +2707,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168772931}
   m_CullTransparentMesh: 1
+--- !u!114 &168772936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168772931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b802841da759df64498ba6c8a0031db3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  seasonInfoScroller: {fileID: 1629700528}
+  stageViewScroller: {fileID: 874444645}
+  seasonInfoScrollView: {fileID: 526628364}
+  arrowObj: {fileID: 987520928}
+  leftButton: {fileID: 177050268}
+  rightButton: {fileID: 1829485904}
+  stageObj: {fileID: 874444643}
+  footerObj: {fileID: 754486143}
+  finishText: {fileID: 89573518}
+  allClearRewardButton: {fileID: 1251751299}
+  allClearReceivedButton: {fileID: 358464049}
+  rightTopHeaderText: {fileID: 1761805761}
+  footerMissionText: {fileID: 32984253}
+  footerMissionButtonText: {fileID: 32984253}
+  mainSceneView: {fileID: 243933712}
+  puzzleScene: {fileID: 500358144}
 --- !u!1 &173921860
 GameObject:
   m_ObjectHideFlags: 0
@@ -5776,8 +5805,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 1471387841}
+        m_TargetAssemblyTypeName: NormalMode, Assembly-CSharp
         m_MethodName: OnAutoEquipButton
         m_Mode: 1
         m_Arguments:
@@ -5910,8 +5939,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 1471387841}
+        m_TargetAssemblyTypeName: NormalMode, Assembly-CSharp
         m_MethodName: OnClickNormalConfirmBtn
         m_Mode: 1
         m_Arguments:
@@ -7963,53 +7992,11 @@ MonoBehaviour:
   portraitView: {fileID: 1616504696}
   lobbyBackground: {fileID: 3724228}
   infiniteBoxKey: {fileID: 158976087}
-  gameStart: {fileID: 348557575}
-  box: {fileID: 0}
+  box: {fileID: 917088886}
   lobbyView: {fileID: 243933712}
   BeforeStart: {fileID: 1117661537}
-  middle: {fileID: 1397909197}
-  adConfirmButton: {fileID: 1250563574}
-  blockPanel: {fileID: 1364850339}
-  missionHeaderText: {fileID: 2122626856}
-  subHeaderText: {fileID: 108973655}
-  normalButtonText: {fileID: 252118651}
-  plusButtonSubText: {fileID: 179203682}
-  autoEquipText: {fileID: 1900016228}
-  levelHeaderText: {fileID: 1065351189}
-  stageModeOnText: {fileID: 858303129}
-  stageModeOffText: {fileID: 28342616}
-  hardHeaderText: {fileID: 1346017762}
-  headerText: {fileID: 1192230571}
-  headerIcon: {fileID: 1091751714}
-  hardHeaderIcon: {fileID: 1078545608}
-  cardSmallWithSkillViews:
-  - {fileID: 1083135159}
-  - {fileID: 1509308260}
-  - {fileID: 555111569}
-  boosterItemViews:
-  - {fileID: 2095457755}
-  - {fileID: 14670768}
-  - {fileID: 1792995259}
-  missionIcons:
-  - {fileID: 1547219683}
-  - {fileID: 1249937569}
-  - {fileID: 954186526}
-  infiniteBox: {fileID: 917088886}
-  starBox: {fileID: 1143603055}
-  seasonInfoScroller: {fileID: 1629700528}
-  stageViewScroller: {fileID: 874444645}
-  seasonInfoScrollView: {fileID: 526628364}
-  arrowObj: {fileID: 987520928}
-  leftButton: {fileID: 177050268}
-  rightButton: {fileID: 1829485904}
-  stageObj: {fileID: 874444643}
-  footerObj: {fileID: 754486143}
-  finishText: {fileID: 89573518}
-  allClearRewardButton: {fileID: 1251751299}
-  allClearReceivedButton: {fileID: 2020658062}
-  rightTopHeaderText: {fileID: 358464051}
-  footerMissionText: {fileID: 1761805761}
-  footerMissionButtonText: {fileID: 32984253}
+  normalMode: {fileID: 1471387841}
+  scoreMode: {fileID: 168772936}
   rankImage:
   - {fileID: 21300000, guid: 6a7e2301a292c10498d6e17ea3e15712, type: 3}
   - {fileID: 21300000, guid: 397e6aea2c45f4e49a9545e78cb82910, type: 3}
@@ -26194,8 +26181,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 1471387841}
+        m_TargetAssemblyTypeName: NormalMode, Assembly-CSharp
         m_MethodName: OnClickADConfirmButton
         m_Mode: 1
         m_Arguments:
@@ -28123,6 +28110,7 @@ GameObject:
   - component: {fileID: 1471387839}
   - component: {fileID: 1471387838}
   - component: {fileID: 1471387840}
+  - component: {fileID: 1471387841}
   m_Layer: 5
   m_Name: NormalMode
   m_TagString: Untagged
@@ -28212,6 +28200,48 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1471387841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1471387836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74e7df49da459d74b8435b0e0b966a24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameStart: {fileID: 348557575}
+  middle: {fileID: 1397909197}
+  adConfirmButton: {fileID: 1250563574}
+  blockPanel: {fileID: 1364850339}
+  missionHeaderText: {fileID: 2122626856}
+  subHeaderText: {fileID: 108973655}
+  normalButtonText: {fileID: 252118651}
+  plusButtonSubText: {fileID: 179203682}
+  autoEquipText: {fileID: 1900016228}
+  levelHeaderText: {fileID: 1065351189}
+  stageModeOnText: {fileID: 858303129}
+  stageModeOffText: {fileID: 28342616}
+  hardHeaderText: {fileID: 1346017762}
+  headerText: {fileID: 1192230571}
+  headerIcon: {fileID: 1091751714}
+  hardHeaderIcon: {fileID: 1078545608}
+  cardSmallWithSkillViews:
+  - {fileID: 1083135159}
+  - {fileID: 1509308260}
+  - {fileID: 555111569}
+  boosterItemViews:
+  - {fileID: 2095457755}
+  - {fileID: 14670768}
+  - {fileID: 1792995259}
+  missionIcons:
+  - {fileID: 1547219683}
+  - {fileID: 1249937569}
+  - {fileID: 954186526}
+  infiniteBox: {fileID: 917088886}
+  starBox: {fileID: 1143603055}
 --- !u!1 &1482225607
 GameObject:
   m_ObjectHideFlags: 0
