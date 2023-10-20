@@ -1,3 +1,5 @@
+using Snowballs.Client.Model;
+using Snowballs.Sheets;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -24,18 +26,18 @@ public class RhythmSettingPopup : Popup
     float timing = 0;
     public override void OnOpen()
     {
-        if(PlayerPrefs.GetFloat("Speed") != 0)
+        if(GameStorage.RhythmNoteSpeed != 0)
         {
-            speedValue.text = PlayerPrefs.GetFloat("Speed").ToString();
+            speedValue.text = GameStorage.RhythmNoteSpeed.ToString("F1");
         }
         else
         {
             speedValue.text = "5.0";
         }
 
-        if(PlayerPrefs.GetFloat("Timing") != 0)
+        if(GameStorage.RhythmNoteTiming != 0)
         {
-            timingValue.text = PlayerPrefs.GetFloat("Timing").ToString();
+            timingValue.text = GameStorage.RhythmNoteTiming.ToString("F1");
         }
         else
         {
@@ -54,8 +56,8 @@ public class RhythmSettingPopup : Popup
 
     public void SettingSave()
     {
-        PlayerPrefs.SetFloat("Speed", float.Parse(speedValue.text));
-        PlayerPrefs.SetFloat("Timing", float.Parse(timingValue.text));
+        GameStorage.RhythmNoteSpeed = float.Parse(speedValue.text);        
+        GameStorage.RhythmNoteTiming = float.Parse(timingValue.text);       
         this.OnTriggerOk();
     }
 
@@ -63,14 +65,19 @@ public class RhythmSettingPopup : Popup
     {
         
         float plus = float.Parse(value);
-        speed += plus;
+        if(speed > SBDataSheet.Instance.RhythmNoteSpeedInfo[0].MaxNoteSpeed)
+        {
+            speed = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[0].MaxNoteSpeed;
+        }
+        else speed += plus;
         speedValue.text = speed.ToString("F1");
     }
     
     public void Timing(string value)
     {
         float minus = float.Parse(value);
-        timing += minus;
+        if(timing > 5.0f) timing = 5.0f;
+        else timing += minus;
         timingValue.text = timing.ToString("F1");
 
     }    
