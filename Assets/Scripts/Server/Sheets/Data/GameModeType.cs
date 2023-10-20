@@ -6,12 +6,8 @@ using Snowballs.Util;
 namespace Snowballs.Sheets.Data
 {
 	[Serializable]
-	public class ThemeBonusKim
+	public class GameModeType
 	{
 		public Int32 Code;
-		public Int32 Bundle;
-		public Int32 CardCount;
-		public Int32 BonusScore;
-		public Double ThemeCriticalRatio;
 	}
 }

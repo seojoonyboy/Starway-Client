@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 OrderIndex;
+		public Boolean LobbyIconVisible;
 		public Int32 GoodsAccessType;
 		public Int32 GoodsAccessMin;
 		public Int32 NameLocale;

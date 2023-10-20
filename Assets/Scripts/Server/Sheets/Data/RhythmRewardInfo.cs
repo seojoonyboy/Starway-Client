@@ -9,14 +9,20 @@ namespace Snowballs.Sheets.Data
 	public class RhythmRewardInfo
 	{
 		public Int32 Code;
+		public Int32 RhythmModeType;
 		public Int32 RhythmSongCode;
 		public Int32 RhythmLevelCode;
 		public Int32 RhythmRewardItem;
 		public Int32 RhythmRewardLimited;
-		public Int32 RhythmAllcomboRewardItem;
-		public Int32 RhythmAllcomboRewardCnt;
-		public Int32 RhythmAllcomboRewardLimited;
+		public Int32 RhythmAllPerfectRewardItem;
+		public Int32 RhythmAllPerfectRewardCnt;
+		public Int32 RhythmAllPerfectRewardLimited;
 
+		public GameModeType GetGameModeTypeByRhythmModeType()
+		{
+			if (RhythmModeType == default) return null;
+			return SBDataSheet.Instance.GameModeType[RhythmModeType];
+		}
 		public RhythmSongList GetRhythmSongListByRhythmSongCode()
 		{
 			if (RhythmSongCode == default) return null;
@@ -32,10 +38,10 @@ namespace Snowballs.Sheets.Data
 			if (RhythmRewardItem == default) return null;
 			return SBDataSheet.Instance.ItemProduction[RhythmRewardItem];
 		}
-		public ItemProduction GetItemProductionByRhythmAllcomboRewardItem()
+		public ItemProduction GetItemProductionByRhythmAllPerfectRewardItem()
 		{
-			if (RhythmAllcomboRewardItem == default) return null;
-			return SBDataSheet.Instance.ItemProduction[RhythmAllcomboRewardItem];
+			if (RhythmAllPerfectRewardItem == default) return null;
+			return SBDataSheet.Instance.ItemProduction[RhythmAllPerfectRewardItem];
 		}
 	}
 }

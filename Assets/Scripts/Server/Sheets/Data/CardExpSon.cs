@@ -10,6 +10,8 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 CardLv;
+		public Double LvScoreRate;
+		public Int32 CardNoteScore;
 		public Int32 NeedExp;
 		public Int32 CumExp;
 	}
