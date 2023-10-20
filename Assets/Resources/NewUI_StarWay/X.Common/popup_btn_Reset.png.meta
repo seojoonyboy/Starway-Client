@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e1df49777d762a04e8e333d56f1fc297
+guid: 233f0a1480169d240b51f1cc41d90e13
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -128,7 +128,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
-    buildTarget: Windows Store Apps
+    buildTarget: tvOS
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
