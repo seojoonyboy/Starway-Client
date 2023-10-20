@@ -846,25 +846,12 @@ namespace Snowballs.Client.Scene
         public void OnPassBtnClicked(int buttonIndex, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
-            LobbyView lobbyView = this.mainSceneView as LobbyView;
-            
             if(lobbyIcon == null) return;
 
-            PassPopup.Params p = new PassPopup.Params();
-
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var eventData = eventStorage.GetPassEventData(lobbyIcon.PassID);
-            
-            SBDebug.Log(eventData);
-            p.passDto = eventData.passDto;
-            p.passDto.rewards = eventData.playerRewards.ToArray();
-            p.passCode = eventData.Code;
-            p.passInfo = eventData.passInfo;
-            p.passReward = eventData.playerRewards;
-            p.passIconObj = lobbyView.passIconObj;
-            
-            Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
+            CommonProcessController.OpenPassPopup(lobbyIcon.PassID, (popup, result) =>
             {
+                if(popup == null || result == null) return;
+                
                 if (result.args != null)
                 {
                     bool isReOpen = (bool)result.args;
@@ -1208,38 +1195,7 @@ namespace Snowballs.Client.Scene
         private void OnAttendanceBtnClicked(int arg1, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
-            int eventCode = lobbyIcon.DaillyBonusID;
-            
-            AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
-            p.notReceiveRewardCommentLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
-            p.alreadyReceiveRewardCommentLocale = 9997;
-            p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
-            p.isCloseBtnNeed = true;
-            p.lobbyIconCode = lobbyIcon.Code;
-            p.isTimerExist = lobbyIcon.TimerUseBool;
-            p.eventCode = eventCode;
-
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var targetEventData = eventStorage.GetDailyEventData(eventCode);
-            if(targetEventData == null) return;
-            
-            p.dailyDto = targetEventData.dailyDto;
-            p.dailyBonusInfoData = targetEventData.dailyBonusInfo;
-            p.dailyRewardData = targetEventData.dailyRewards;
-            p.dailyCumRewardData = targetEventData.dailyCumRewards;
-
-            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
-            {
-                if (result.args != null)
-                {
-                    bool isReOpen = (bool)result.args;
-                    if (isReOpen)
-                    {
-                        // OnAttendanceBtnClicked(arg1, data);
-                        PopupRoot.Instance.CloseNoneResultAllPopup();
-                    }
-                }
-            });
+            CommonProcessController.OpenAttendancePopup(lobbyIcon.DaillyBonusID);
         }
 
         private void StateChange(STATE to)
@@ -2536,7 +2492,7 @@ namespace Snowballs.Client.Scene
         
         private void CheckTutorial()
         {
-            GameScene.Instance.TutorialManager.PlayTutorial(1);
+            //GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>

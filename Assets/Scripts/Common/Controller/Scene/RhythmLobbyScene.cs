@@ -139,10 +139,10 @@ namespace Snowballs.Client.Scene
                             //기존 리듬 준비 팝업 띄우기
                             else
                             {
-                                var itme = arg.GetComponent<RhythmLobbyMusicCellView>();
+                                var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
                                 RhythmPopup.Params param = new RhythmPopup.Params();
-                                param.Title = itme.musicTitle.text;
-                                param.code = itme.idCode;
+                                param.Title = itemView.musicTitle.text;
+                                param.code = itemView.idCode;
                                 Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
                                 {
                                     RequestGameStartProtocol();

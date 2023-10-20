@@ -333,8 +333,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3448099432839952011}
-        m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerOk
+        m_TargetAssemblyTypeName: StarBoxOpenPopup, Assembly-CSharp
+        m_MethodName: OnClickOpenOne
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1709,8 +1709,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3448099432839952011}
-        m_TargetAssemblyTypeName: Popup, Assembly-CSharp
-        m_MethodName: OnTriggerOk
+        m_TargetAssemblyTypeName: StarBoxOpenPopup, Assembly-CSharp
+        m_MethodName: OnClickOpenTen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

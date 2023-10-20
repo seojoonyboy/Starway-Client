@@ -2,6 +2,7 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
 
 public class StarBoxOpenPopup : Popup
 {  
@@ -19,7 +20,11 @@ public class StarBoxOpenPopup : Popup
 
     public new class Params : Popup.Params
     {
-      
+        public string oneOpenText;
+        public string tenOpenText;
+
+        public Action onOneOpenDelegate;
+        public Action onTenOpenDelegate;
     }
 
     public override void OnOpen()
@@ -34,11 +39,19 @@ public class StarBoxOpenPopup : Popup
     public void OnClickOpenOne()
     {
         SBDebug.Log("OnClickOpenOne : 1");
+
+        Params param = (Params)this.paramBuffer;
+
+        param.onOneOpenDelegate();
     }
 
     public void OnClickOpenTen()
     {
         SBDebug.Log("OnClickOpenTen : 10");
+
+        Params param = (Params)this.paramBuffer;
+
+        param.onTenOpenDelegate();
     }
 
 }
