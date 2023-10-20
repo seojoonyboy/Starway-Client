@@ -2674,7 +2674,7 @@ namespace Snowballs.Client.Scene
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
                     }
 
-                    CoroutineTaskManager.AddTask(PlayTutorial(0.8f, 5));
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
                     break;
 
                 case STATE.SelectCard:
@@ -2732,7 +2732,7 @@ namespace Snowballs.Client.Scene
                         }
                     }
 
-                    CoroutineTaskManager.AddTask(PlayTutorial(0.8f, 6));
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 6));
                     // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     // GameScene.Instance.InActiveGoodsView();
                     break;
@@ -2804,10 +2804,8 @@ namespace Snowballs.Client.Scene
 
                     //GameScene.Instance.InActiveGoodsView();
 
-                    CoroutineTaskManager.AddTask(this.PlayTutorial(0.8f, 8));
+                    CoroutineTaskManager.AddTask(this.PlayTutorial(0.2f, 8));
                     break;
-
-
             }
         }
         

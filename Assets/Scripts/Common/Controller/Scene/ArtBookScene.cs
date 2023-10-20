@@ -217,7 +217,7 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.RefreshMenuUI(false);
                     
                     //매거진이 세팅되면 Tutorial 등장시킨다.
-                    GameScene.Instance.TutorialManager.PlayTutorial(3);
+                    //GameScene.Instance.TutorialManager.PlayTutorial(3);
                     
                     break;
 
