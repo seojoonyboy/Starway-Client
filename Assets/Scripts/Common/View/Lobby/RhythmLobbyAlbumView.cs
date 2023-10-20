@@ -6,6 +6,7 @@ using SuperScrollView;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using Snowballs.Client.Scene;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -39,7 +40,8 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-
+            GameScene.Instance.TutorialManager.PlayTutorial(10);
+            
             state = State.Idle;
 
 
@@ -134,7 +136,7 @@ namespace Snowballs.Client.View.Lobby
         {
             while (true)
             {
-                await UniTask.WaitUntil(() => state != State.Stop);                
+                await UniTask.WaitUntil(() => state != State.Stop);
                 SetMusicGraphics();
             }
         }

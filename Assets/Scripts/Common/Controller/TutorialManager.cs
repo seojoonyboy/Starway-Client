@@ -295,7 +295,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
 
-        int textTotalCount = context.Length;
+        int textTotalCount = context.Trim().Length;
         float intervalSec = totalSec * 1000 / textTotalCount;
         if (textTotalCount <= textTypeSpeedLimitCount)
         {
@@ -352,6 +352,9 @@ namespace Snowballs.Client.Controller.Tutorial
             case "MyCardDes":
             case "CardSetting":
                 return GameObject.Find(TutorialPath.MYCARD_VIEW_CANVAS).GetComponent<TutorialContentLink>();
+            
+            case "RhythmGame":
+                return GameObject.Find(TutorialPath.RHYTHMLOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
         }
 
         return null;
