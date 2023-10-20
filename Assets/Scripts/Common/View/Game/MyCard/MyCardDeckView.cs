@@ -82,6 +82,8 @@ namespace Snowballs.Client.View
         public void Start()
         {
             this.InitLocalizeTextSettings();
+            this.viewObj.transform.localPosition = new Vector3(0, 0, 0);
+            
             
             this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
             this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);

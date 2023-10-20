@@ -53,6 +53,7 @@ namespace Snowballs.Client.Scene
 
             // 덱 관리.
             Deck = 6,
+            RhythmDeck=7,
         }
 
         // 현재 선택된 카드 정보.
@@ -105,6 +106,9 @@ namespace Snowballs.Client.Scene
 
         private void BindMainViewEvents()
         {
+            this.myCardView.BindEvent(MyCardView.EVENT.Puzzle, (evt, arg) => { this.OnDeck((GameObject)arg); });
+            this.myCardView.BindEvent(MyCardView.EVENT.Rhythm, (evt, arg) => { this.OnRhythmDeck((GameObject)arg); });
+            
             this.myCardView.MyCardMainView.BindEvent(MyCardMainView.EVENT.Back, (evt, arg) => { this.OnMainBack((GameObject)arg); });
             this.myCardView.MyCardMainView.BindEvent(MyCardMainView.EVENT.Help, (evt, arg) => { this.OnMainHelp((GameObject)arg); });
             this.myCardView.MyCardMainView.BindEvent(MyCardMainView.EVENT.MyCard, (evt, arg) => { this.OnMainMyCard((GameObject)arg); });
@@ -191,6 +195,17 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.Release, (evt, arg) => { this.OnBattleDeckRelease((GameObject)arg); });
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.BonusScore, (evt, arg) => { this.OnBattleDeckBonusScore((GameObject)arg); });
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.BlockScore, (evt, arg) => { this.OnBattleDeckBlockScore((GameObject)arg); });
+            
+            
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Back, (evt, arg) => { this.OnDeckBack((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Lobby, (evt, arg) => { this.OnDeckLobby((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg,true); });
+
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnNormalDeckEquip((GameObject)arg,true); });
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Card, (evt, arg) => { this.OnNormalDeckCard((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnNormalDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnNormalDeckRelease((GameObject)arg); });
         }
 
 
@@ -301,12 +316,28 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.gameObject.SetActive(false);
             this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
             this.myCardView.MyCardDeckView.gameObject.SetActive(true);
+            this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
 
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
 
             this.StateChange(STATE.Deck);
         }
+        
+        public void OnRhythmDeck(GameObject go)
+        {
+            this.myCardView.MyCardMainView.gameObject.SetActive(false);
+            this.myCardView.MyCardSelectView.gameObject.SetActive(false);
+            this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
+            this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+            this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(true);
+            
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
+            this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+
+            this.StateChange(STATE.RhythmDeck);
+        }
+        
 
         public void OnSelectCardBack(GameObject go)
         {
@@ -1303,6 +1334,7 @@ namespace Snowballs.Client.Scene
                 this.myCardView.MyCardSelectView.gameObject.SetActive(false);
                 this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
                 this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+                this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
             
                 this.StateChange(STATE.Main);
             }
@@ -1339,15 +1371,21 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        public void OnDeckNormal(GameObject go)
+        public void OnDeckNormal(GameObject go,bool isRhythm=false)
         {
-            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
+            if (isRhythm)
+            {
+                this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
+            }
+            else
+            {
+                this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
+            }
         }
         public void OnDeckBattle(GameObject go)
         {
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Battle);
         }
-
 
         public void OnMyCardSort(GameObject go)
         {
@@ -1763,7 +1801,7 @@ namespace Snowballs.Client.Scene
             this.CardBookThemeScrollerSetData();
         }
 
-        void OnNormalDeckEquip(GameObject go)
+        void OnNormalDeckEquip(GameObject go,bool isRhythm=false)
         {
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
@@ -1841,7 +1879,12 @@ namespace Snowballs.Client.Scene
 
                             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
 
-                            this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                            if (isRhythm)
+                            {
+                                this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                            }
+                            else
+                                this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
                         }
                         else
                         {
@@ -1854,7 +1897,7 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        void OnBattleDeckEquip(GameObject go)
+        void OnBattleDeckEquip(GameObject go,bool isRhythm=false)
         {
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
@@ -1934,8 +1977,12 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
 
                             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
-                            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                            if (isRhythm)
+                            {
+                                this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                            }
+                            else
+                                this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
                         }
                         else
                         {
@@ -1982,6 +2029,7 @@ namespace Snowballs.Client.Scene
                     this.myCardView.MyCardSelectView.gameObject.SetActive(true);
                     this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
                     this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+                    this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
 
                     DotController.RemoveCard(this.selectedCard.cardID);
                     previousState = STATE.Deck;
@@ -2077,7 +2125,7 @@ namespace Snowballs.Client.Scene
             return param;
         }
         
-        void OnNormalDeckAutoEquip(GameObject go)
+        void OnNormalDeckAutoEquip(GameObject go,bool isRhythm=false)
         {
             if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
             {
@@ -2112,7 +2160,14 @@ namespace Snowballs.Client.Scene
 
                     Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
 
-                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    if (isRhythm)
+                    {
+                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    }
+                    else
+                    {
+                        this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    }
                 }
                 else
                 {
@@ -2123,7 +2178,7 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        void OnNormalDeckRelease(GameObject go)
+        void OnNormalDeckRelease(GameObject go,bool isRhythm=false)
         {
             if (GameStorage.MyCardStorage.GetLeaderCardCount() == 0)
             {
@@ -2155,7 +2210,14 @@ namespace Snowballs.Client.Scene
 
                     Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
 
-                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    if (isRhythm)
+                    {
+                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    }
+                    else
+                    {
+                        this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    }
                 }
                 else
                 {
@@ -2185,6 +2247,7 @@ namespace Snowballs.Client.Scene
                     this.myCardView.MyCardSelectView.gameObject.SetActive(true);
                     this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
                     this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+                    this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
 
                     DotController.RemoveCard(this.selectedCard.cardID);
                     previousState = STATE.Deck;
@@ -2806,6 +2869,35 @@ namespace Snowballs.Client.Scene
 
                     CoroutineTaskManager.AddTask(this.PlayTutorial(0.8f, 8));
                     break;
+                
+                case STATE.RhythmDeck:
+
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+
+                    this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
+                    this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
+
+                    //   this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+                    
+
+                    this.myCardView.RefreshTop((STATE)this.State);
+
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(57))
+                    {
+                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(57, () =>
+                        {
+                            Debug.Log("57 Video Finished");
+                        });
+                    }
+                    else
+                    {
+
+                    }
+
+                    //GameScene.Instance.InActiveGoodsView();
+
+                    CoroutineTaskManager.AddTask(this.PlayTutorial(0.8f, 8));
+                    break;
 
 
             }
@@ -2814,7 +2906,7 @@ namespace Snowballs.Client.Scene
         IEnumerator PlayTutorial(float waitSec, int tutorialCode)
         {
             yield return new WaitForSeconds(waitSec);
-            GameScene.Instance.TutorialManager.PlayTutorial(tutorialCode);
+            //GameScene.Instance.TutorialManager.PlayTutorial(tutorialCode);
         }
 
         MyCardDeckNormalView.Param GetNormalLeaderCardParam()

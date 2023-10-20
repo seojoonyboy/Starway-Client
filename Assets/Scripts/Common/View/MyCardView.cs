@@ -13,6 +13,12 @@ namespace Snowballs.Client.View
 {
     public class MyCardView : View
     {
+        public enum EVENT
+        {
+            Puzzle,
+            Rhythm,
+        }
+        
 
         [SerializeField] private MyCardMainView myCardMainView;
 
@@ -32,6 +38,11 @@ namespace Snowballs.Client.View
         [SerializeField] private MyCardDeckView myCardDeckView;
 
         public MyCardDeckView MyCardDeckView { get { return this.myCardDeckView; } }
+        
+        [SerializeField] private MyCardDeckView myCardRhythmDeckView;
+
+        public MyCardDeckView MyCardRhythmDeckView { get { return this.myCardRhythmDeckView; } }
+        
 
         [SerializeField] private TutorialContentLink tutorialContentLink;
         public TutorialContentLink TutorialContentLink => this.tutorialContentLink;
@@ -65,6 +76,13 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject deckTop;
         public GameObject DeckTop { get { return this.deckTop; } }
+
+        [SerializeField] private GameObject puzzleOn;
+        [SerializeField] private GameObject puzzleOff;
+        [SerializeField] private GameObject rhythmOn;
+        [SerializeField] private GameObject rhythmOff;
+        
+        
         public void RefreshTop(MyCardScene.STATE state)
         {
             switch(state)
@@ -95,6 +113,25 @@ namespace Snowballs.Client.View
                     this.selectCardTop.gameObject.SetActive(false);
                     this.cardbookTop.gameObject.SetActive(false);
                     this.deckTop.gameObject.SetActive(true);
+                    
+                    this.puzzleOn.SetActive(true);
+                    this.puzzleOff.SetActive(false);
+                    
+                    this.rhythmOff.SetActive(true);
+                    this.rhythmOn.SetActive(false);
+                    break;
+                
+                case MyCardScene.STATE.RhythmDeck:
+                    this.mainTop.gameObject.SetActive(false);
+                    this.selectCardTop.gameObject.SetActive(false);
+                    this.cardbookTop.gameObject.SetActive(false);
+                    this.deckTop.gameObject.SetActive(true);
+                    
+                    this.puzzleOn.SetActive(false);
+                    this.puzzleOff.SetActive(true);
+                    
+                    this.rhythmOff.SetActive(false);
+                    this.rhythmOn.SetActive(true);
                     break;
             }
         }
@@ -103,6 +140,18 @@ namespace Snowballs.Client.View
         {
             this.mainTopText.text = mainText;
             this.selectLeaderTopText.text = leaderText;
+        }
+
+        public void OnPuzzle(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Puzzle, go);
+        }
+        
+        public void OnRhythm(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Rhythm, go);
         }
     }
 }
