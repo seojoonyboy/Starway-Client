@@ -20,6 +20,8 @@ namespace Snowballs.Client.View
             Click,
             Deco,
             Reset,
+            
+            DropDown,
         }
         
         public class Params
@@ -72,6 +74,9 @@ namespace Snowballs.Client.View
         
         [SerializeField] private GameObject arrowImage;
         public GameObject arrow => this.arrowImage;
+
+        [SerializeField] private TMP_Dropdown dropdown;
+        public TMP_Dropdown Dropdown => this.dropdown;
         
         
         [Header("Bottom")]
@@ -245,6 +250,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Enjoy, go);
+        }
+        
+        public void OnClickDropDown(TMP_Dropdown go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.DropDown, go);
         }
     }
 }

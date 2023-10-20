@@ -349,6 +349,11 @@ namespace Snowballs.Client.Model
     /// </summary>
     public class Storage { }
 
+    public class FrameStorage : Storage
+    {
+        
+    }
+
     public class CardStorage : Storage
     {
         private Dictionary<string, List<string>> frames;
@@ -722,7 +727,7 @@ namespace Snowballs.Client.Model
             public CardFramePartsKim frameData { get; private set; }
         }
         
-        public void FrameListSorting(ref List<FrameItem> frameList, FrameSortType sortType, OrderType orderType)
+        public void FrameListSorting(ref List<CardFramePartsKim> frameList, FrameSortType sortType, OrderType orderType)
         {
             switch(sortType)
             {
@@ -742,7 +747,7 @@ namespace Snowballs.Client.Model
         
 
         // 획득순.
-        public void OnSortAcquired(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortAcquired(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
@@ -760,26 +765,25 @@ namespace Snowballs.Client.Model
             // }
         }
         
-        public void OnSortWord(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortWord(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             if (orderType == OrderType.Asc)
             {
-                //LocaleController.GetLocale(myFrameList[dataIndex].GetCardFrameLocaleByNameLocale());
                 cardList.Sort((l, r) =>
                 {
-                    return String.CompareOrdinal(LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()));
+                    return String.CompareOrdinal(LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()));
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return String.CompareOrdinal(LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()));
+                    return String.CompareOrdinal(LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()));
                 });
             }
         }
         
-        public void OnSortCount(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortCount(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
