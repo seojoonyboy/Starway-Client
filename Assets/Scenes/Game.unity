@@ -18803,6 +18803,8 @@ MonoBehaviour:
       Value: {fileID: 1472129359}
     - Key: 22002
       Value: {fileID: 879650531}
+    - Key: 23702
+      Value: {fileID: 255814067}
   mainCam: {fileID: 686846290}
 --- !u!223 &9106321555812206188
 Canvas:
