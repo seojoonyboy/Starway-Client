@@ -14,6 +14,7 @@ using Snowballs.Client.View.Lobby;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 
 namespace Snowballs.Client.Scene
 {
@@ -117,23 +118,58 @@ namespace Snowballs.Client.Scene
                 arg.transform,
                 () =>
                 {
-                    // Dto 세팅 해야함
-                    // GameRhythm.ScoreStart(startRequestDto, responseDto =>
-                    // {
-                    //     if (responseDto.code == (int)ResponseCode.OK)
-                    //     {
-                    //         GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
-                    //         GameScene.Instance.CloverAutoCharger.CheckCondition();
-                    //     }
-                    // });
-                    // 
+                    //첫플레이시 튜토리얼 진행여부를 묻는 팝업을 먼저 띄운다.
+                    //수락하면 시작 직전 팝업은 따로 띄우지 않고 튜토리얼 노트로 인게임을 진입한다.
+                    //거부하면 기존에 선택한 팝업을 띄운다.
+                    //TODO : 실제 Locale 적용
+                    YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
+                    yesNoPopupParm.headerText = "안내";
+                    yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
+                    yesNoPopupParm.yesBtnText = "진행하기";
+                    yesNoPopupParm.noBtnText = "건너뛰기";
+                    YesNoPopup popup = Popup
+                        .Load("System/YesNoPopup", yesNoPopupParm, (popup, result) =>
+                        {
+                            //튜토리얼 진행
+                            if (result.isOnOk)
+                            {
+                                RequestTutorialPlay();
+                            }
+                            //기존 리듬 준비 팝업 띄우기
+                            else
+                            {
+                                var itme = arg.GetComponent<RhythmLobbyMusicCellView>();
+                                RhythmPopup.Params param = new RhythmPopup.Params();
+                                param.Title = itme.musicTitle.text;
+                                param.code = itme.idCode;
+                                Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+                                {
+                                    RequestGameStartProtocol();
+                                });
+                            }
+                        }) as YesNoPopup;
+                    popup.RefreshUIText(yesNoPopupParm);
+                });
 
-                    var itme = arg.GetComponent<RhythmLobbyMusicCellView>();
-                    RhythmPopup.Params param = new RhythmPopup.Params();
-                    param.Title = itme.musicTitle.text;
-                    param.code = itme.idCode;
-                    Popup.Load("Rhythm/RhythmPopup", param, (popup, result) => { });
-                });            
+
+            void RequestGameStartProtocol()
+            {
+                // Dto 세팅 해야함
+                // GameRhythm.ScoreStart(startRequestDto, responseDto =>
+                // {
+                //     if (responseDto.code == (int)ResponseCode.OK)
+                //     {
+                //         GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
+                //         GameScene.Instance.CloverAutoCharger.CheckCondition();
+                //     }
+                // });
+                // 
+            }
+
+            void RequestTutorialPlay()
+            {
+                
+            }
         }
 
         private void StateChange(STATE to)
