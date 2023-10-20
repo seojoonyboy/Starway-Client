@@ -811,6 +811,17 @@ public static class CommonProcessController
                 OnEventMissionUri(subUri);
                 break;
             
+            case "Attendance":
+                int daillyBonusID = -1;
+                int.TryParse(subUri, out daillyBonusID);
+        
+                if(daillyBonusID != -1) OpenAttendancePopup(daillyBonusID);
+                break;
+            
+            case "ScoreMode":
+                OpenPuzzleLobbyScene();
+                break;
+            
             case "Pass":
                 int passID = -1;
                 int.TryParse(subUri, out passID);
@@ -854,6 +865,7 @@ public static class CommonProcessController
             case "SpecialMagazine":
             case "MyCard":
             case "CardGacha":
+            case "ScoreMode":    
                 isClose = true;
                 break;
 
@@ -1122,6 +1134,62 @@ public static class CommonProcessController
             }
         }
     }
+    
+    public static void OpenAttendancePopup(int dailyBonusID)
+    {
+        var lobbyIconSheetData = SBDataSheet.Instance.LobbyIcon[dailyBonusID];
+        if(lobbyIconSheetData == null) return;
+        
+        AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
+        p.notReceiveRewardCommentLocale = SBDataSheet.Instance.DailyBonusInfo[dailyBonusID].DesLocale;
+        p.alreadyReceiveRewardCommentLocale = 9997;
+        p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[dailyBonusID].CumRewardDesLocale;
+        p.isCloseBtnNeed = true;
+        p.lobbyIconCode = lobbyIconSheetData.Code;
+        p.isTimerExist = lobbyIconSheetData.TimerUseBool;
+        p.eventCode = dailyBonusID;
+        
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var targetEventData = eventStorage.GetDailyEventData(dailyBonusID);
+        if(targetEventData == null) return;
+        
+        p.dailyDto = targetEventData.dailyDto;
+        p.dailyBonusInfoData = targetEventData.dailyBonusInfo;
+        p.dailyRewardData = targetEventData.dailyRewards;
+        p.dailyCumRewardData = targetEventData.dailyCumRewards;
+        
+        Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
+        {
+            if (result.args != null)
+            {
+                bool isReOpen = (bool)result.args;
+                if (isReOpen)
+                {
+                    PopupRoot.Instance.CloseNoneResultAllPopup();
+                }
+            }
+        });
+    }
+
+    public static void OpenPuzzleLobbyScene()
+    {
+        //퍼즐 로비가 아닌 경우, 퍼즐 로비로 이동시킨다.
+        if (SceneController.currentSceneSceneId != SceneController.Scene.PuzzleLobby)
+        {
+            SceneController.OpenScene(SceneController.Scene.PuzzleLobby);
+            CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.2f));
+        }
+        else
+        {
+            CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.0f));
+        }
+
+        IEnumerator InvokeScoreModeActiveEvent(float sec)
+        {
+            yield return new WaitForSeconds(sec);
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.OpenScoreMode", 0);
+        }
+    }
 
     public static void OnEventMissionUri(string subUri)
     {
@@ -1133,7 +1201,6 @@ public static class CommonProcessController
         int.TryParse(subUri, out index);
         
         if(index == -1) return;
-
         index = 0;
         
         var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;

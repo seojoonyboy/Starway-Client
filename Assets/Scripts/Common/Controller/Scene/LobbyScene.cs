@@ -1195,38 +1195,7 @@ namespace Snowballs.Client.Scene
         private void OnAttendanceBtnClicked(int arg1, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
-            int eventCode = lobbyIcon.DaillyBonusID;
-            
-            AttendanceCheckPopup.Params p = new AttendanceCheckPopup.Params();
-            p.notReceiveRewardCommentLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].DesLocale;
-            p.alreadyReceiveRewardCommentLocale = 9997;
-            p.bottomHeaderLocale = SBDataSheet.Instance.DailyBonusInfo[eventCode].CumRewardDesLocale;
-            p.isCloseBtnNeed = true;
-            p.lobbyIconCode = lobbyIcon.Code;
-            p.isTimerExist = lobbyIcon.TimerUseBool;
-            p.eventCode = eventCode;
-
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var targetEventData = eventStorage.GetDailyEventData(eventCode);
-            if(targetEventData == null) return;
-            
-            p.dailyDto = targetEventData.dailyDto;
-            p.dailyBonusInfoData = targetEventData.dailyBonusInfo;
-            p.dailyRewardData = targetEventData.dailyRewards;
-            p.dailyCumRewardData = targetEventData.dailyCumRewards;
-
-            Popup.Load("Event/Attendance/AttendancePopup", p, (popup, result) =>
-            {
-                if (result.args != null)
-                {
-                    bool isReOpen = (bool)result.args;
-                    if (isReOpen)
-                    {
-                        // OnAttendanceBtnClicked(arg1, data);
-                        PopupRoot.Instance.CloseNoneResultAllPopup();
-                    }
-                }
-            });
+            CommonProcessController.OpenAttendancePopup(lobbyIcon.DaillyBonusID);
         }
 
         private void StateChange(STATE to)

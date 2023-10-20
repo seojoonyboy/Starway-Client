@@ -102,8 +102,17 @@ namespace Snowballs.Client.Scene
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
 
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+            
             //PuzzleLobby Tutorial 시작
             GameScene.Instance.TutorialManager.PlayTutorial(12);
+            //GameScene.Instance.TutorialManager.PlayTutorial(12);
+        }
+
+        private void OpenScoreModeEvent(int obj)
+        {
+            PuzzleLobbyView puzzleLobbyView = this.mainSceneView as PuzzleLobbyView;
+            puzzleLobbyView.OnPuzzleMode(true);
         }
 
         // Update is called once per frame
