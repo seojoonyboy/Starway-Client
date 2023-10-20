@@ -2747,7 +2747,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 416
-  field of view: 107.271095
+  field of view: 117.08995
   orthographic: 0
   orthographic size: 4.4425
   m_Depth: -1
@@ -21238,6 +21238,7 @@ GameObject:
   - component: {fileID: 1404682890}
   - component: {fileID: 1404682892}
   - component: {fileID: 1404682893}
+  - component: {fileID: 1404682894}
   m_Layer: 0
   m_Name: Stage
   m_TagString: Untagged
@@ -21723,6 +21724,21 @@ MonoBehaviour:
   - {fileID: 1105868216}
   leftSideEffect: {fileID: 1191512270}
   rightSideEffect: {fileID: 1077024773}
+--- !u!114 &1404682894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404682884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 326d1f3467675f14e85f4f15ebc72517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentLink:
+    _serializedList: []
+  mainCam: {fileID: 0}
 --- !u!1001 &1413168037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23107,7 +23123,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 450
-  field of view: 29.141539
+  field of view: 34.747185
   orthographic: 0
   orthographic size: 10
   m_Depth: -2
