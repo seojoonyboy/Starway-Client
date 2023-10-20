@@ -14,13 +14,14 @@ using Snowballs.Client.View.Lobby;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using Snowballs.Client.View.Rhythm;
 using Snowballs.Sheets.Data;
 
 namespace Snowballs.Client.Scene
 {
     public class RhythmLobbyScene : Scene
     {
-        private LobbyView myLobbyView;
+        private RhythmLoobyView myLobbyView;
 
         [SerializeField] private RhythmLobbyResolutionController resolutionController;
 
@@ -47,7 +48,7 @@ namespace Snowballs.Client.Scene
 
         void Awake()
         {
-            this.myLobbyView = (LobbyView)this.mainSceneView;
+            this.myLobbyView = (RhythmLoobyView)this.mainSceneView;
 
             instance = this;
             this.lobbyBackground.texture = Resources.Load<Texture2D>("NewUI_StarWay/06.LobbyUI/default_bg");
@@ -175,7 +176,7 @@ namespace Snowballs.Client.Scene
         private void StateChange(STATE to)
         {
             this.SetState(to);
-            LobbyView lobbyView = (LobbyView)this.mainSceneView;
+            RhythmLoobyView lobbyView = (RhythmLoobyView)this.mainSceneView;
             switch (to)
             {
                 case STATE.ResizingCanvas:
@@ -253,13 +254,13 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
 
-                    if (SceneController.previousSceneId == SceneController.Scene.InGame)
-                    {
-                        if (InGameController.isScoreModeSelected)
-                        {
-                            lobbyView.OnScoreModeBtn();
-                        }
-                    }
+                    //if (SceneController.previousSceneId == SceneController.Scene.InGame)
+                    //{
+                    //    if (InGameController.isScoreModeSelected)
+                    //    {
+                    //        lobbyView.OnScoreModeBtn();
+                    //    }
+                    //}
 
                     lobbySceneGoldEffect = true;
                     break;

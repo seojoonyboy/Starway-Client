@@ -1,0 +1,37 @@
+using Snowballs.Client.View;
+using Snowballs.Client.View.Lobby;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Snowballs.Client.View.Rhythm
+{
+    public class RhythmLoobyView : View
+    {
+
+        [SerializeField] private RhythmLobbyAlbumView albumView;
+        public RhythmLobbyAlbumView AlbumView => this.albumView;
+
+        [SerializeField] private RhythmLobbyMusicView musicView;
+        public RhythmLobbyMusicView MusicView => this.musicView;
+
+        public static RhythmLoobyView instance = null;
+
+        private void Awake()
+        {
+            instance = this;
+        }
+        
+        // Start is called before the first frame update
+        void Start()
+        {
+
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+
+        }
+    }
+}
