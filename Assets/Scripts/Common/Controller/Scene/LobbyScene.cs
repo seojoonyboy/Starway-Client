@@ -846,25 +846,12 @@ namespace Snowballs.Client.Scene
         public void OnPassBtnClicked(int buttonIndex, object data)
         {
             LobbyIcon lobbyIcon = data as LobbyIcon;
-            LobbyView lobbyView = this.mainSceneView as LobbyView;
-            
             if(lobbyIcon == null) return;
 
-            PassPopup.Params p = new PassPopup.Params();
-
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var eventData = eventStorage.GetPassEventData(lobbyIcon.PassID);
-            
-            SBDebug.Log(eventData);
-            p.passDto = eventData.passDto;
-            p.passDto.rewards = eventData.playerRewards.ToArray();
-            p.passCode = eventData.Code;
-            p.passInfo = eventData.passInfo;
-            p.passReward = eventData.playerRewards;
-            p.passIconObj = lobbyView.passIconObj;
-            
-            Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
+            CommonProcessController.OpenPassPopup(lobbyIcon.PassID, (popup, result) =>
             {
+                if(popup == null || result == null) return;
+                
                 if (result.args != null)
                 {
                     bool isReOpen = (bool)result.args;
@@ -2536,7 +2523,7 @@ namespace Snowballs.Client.Scene
         
         private void CheckTutorial()
         {
-            GameScene.Instance.TutorialManager.PlayTutorial(1);
+            //GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>

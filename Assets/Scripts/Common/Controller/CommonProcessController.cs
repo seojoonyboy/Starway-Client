@@ -812,7 +812,10 @@ public static class CommonProcessController
                 break;
             
             case "Pass":
-                BroadcastTunnel<string, int>.Notify("Snowballs.Client.OpenPass", 0);
+                int passID = -1;
+                int.TryParse(subUri, out passID);
+                
+                if(passID != -1) OpenPassPopup(passID, OnPassResultCallback);
                 break;
         }
     }
@@ -1075,13 +1078,49 @@ public static class CommonProcessController
       
     }
 
-
-
     public static void OnNormalMissionUri(string subUri)
     {
         // 일일, 주간 미션 팝업 창 오픈.        
         MissionPopup.Params p = new MissionPopup.Params();
         Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
+    }
+
+    public static void OpenPassPopup(int passID, Popup.OnResultCallback callback)
+    {
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var eventData = eventStorage.GetPassEventData(passID);
+
+        if (eventData == null)
+        {
+            callback?.Invoke(null, null);
+            return;
+        }
+        
+        PassPopup.Params p = new PassPopup.Params();
+        p.passDto = eventData.passDto;
+        p.passDto.rewards = eventData.playerRewards.ToArray();
+        p.passCode = eventData.Code;
+        p.passInfo = eventData.passInfo;
+        p.passReward = eventData.playerRewards;
+        
+        Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
+        {
+            callback?.Invoke(popup, result);
+        });
+    }
+
+    private static void OnPassResultCallback(Popup popup, Popup.Result result)
+    {
+        if (popup == null || result == null) return;
+        
+        if (result.args != null)
+        {
+            bool isReOpen = (bool)result.args;
+            if (isReOpen)
+            {
+                OnPassResultCallback(popup, result);
+            }
+        }
     }
 
     public static void OnEventMissionUri(string subUri)
