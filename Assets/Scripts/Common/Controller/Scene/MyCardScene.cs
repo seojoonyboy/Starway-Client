@@ -18,6 +18,8 @@ using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
 using Snowballs.Client.View.MyCard;
+using TMPro;
+using UnityEngine.UI;
 
 namespace Snowballs.Client.Scene
 {
@@ -121,6 +123,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Enjoy, (evt, arg) => { this.OnSelectCardEnjoy((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Deco, (evt, arg) => { this.OnDeco((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Reset, (evt, arg) => { this.OnReset((GameObject)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.DropDown, (evt, arg) => { this.OnDropDown((TMP_Dropdown)arg); });
 
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Back, (evt, arg) => { this.OnSelectCardBack((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Help, (evt, arg) => { this.OnSelectCardHelp((GameObject)arg); });
@@ -3705,6 +3708,21 @@ namespace Snowballs.Client.Scene
                 this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
             }
         }
+        public void OnDropDown(TMP_Dropdown select)
+        {
+            switch (select.value)
+            {
+                case 0:
+                    SBDebug.Log("가나다순");
+                    break;
+                case 1:
+                    SBDebug.Log("획득순");
+                    break;
+                case 2:
+                    SBDebug.Log("수량순");
+                    break;
+            }
+        }
         
         public void OnBorderDrawer(GameObject go)
         {
@@ -3763,6 +3781,8 @@ namespace Snowballs.Client.Scene
         
         public void TestScrollerSetData()
         {
+            SetTestData();
+            
             //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {
@@ -3775,9 +3795,9 @@ namespace Snowballs.Client.Scene
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
         {
-            SetTestData();
-            
             MyCardBorderRowCellView.Params param = new();
+
+            if (dataIndex > GameStorage.PlayerStorage.dummyFrameParts.Count) return param;
             
             param.code = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].Code;
             param.frameShieldRatio = GameStorage.PlayerStorage.dummyFrameParts[dataIndex].FrameShieldRatio;
