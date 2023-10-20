@@ -295,7 +295,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
 
-        int textTotalCount = context.Length;
+        int textTotalCount = context.Trim().Length;
         float intervalSec = totalSec * 1000 / textTotalCount;
         if (textTotalCount <= textTypeSpeedLimitCount)
         {
