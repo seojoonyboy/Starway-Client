@@ -62,7 +62,6 @@ SpriteAtlas:
     - 1922c4a344b69bc4a9fc88dfe80e4ca2: 21300000
     - a534a1c367299314c8cb751d911b8269: 21300000
     - a3fc7de3b132c124e9930ccd483b4421: 21300000
-    - 38afb5f37316fbf44ad0e99c8913db3a: 21300000
     - 0bbcfe444e1e3a34ca99e56cbf44395d: 21300000
     - 74901b54780a215488a6b6347b793435: 21300000
     - b5ae1b6417ba1694f88c29f8301d4292: 21300000
@@ -115,7 +114,6 @@ SpriteAtlas:
     - bcfd151d90e7a284a8fe4d9d6b029381: 21300000
     - 77dcb75d64382d643bdd53e6cd23f0b3: 21300000
     - 32887a7d917095f40aab5304dbbd8ff6: 21300000
-    - 47aba88d691943d43920b121968afef8: 21300000
     - e7900dbdaa4edb1468e6bb7894a3b66e: 21300000
     - 8c5f634e17171894cb9f18324c128234: 21300000
     - 551eb8ce556990140931cfc15a811978: 21300000
@@ -152,7 +150,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 1922c4a344b69bc4a9fc88dfe80e4ca2, type: 3}
   - {fileID: 21300000, guid: a534a1c367299314c8cb751d911b8269, type: 3}
   - {fileID: 21300000, guid: a3fc7de3b132c124e9930ccd483b4421, type: 3}
-  - {fileID: 21300000, guid: 38afb5f37316fbf44ad0e99c8913db3a, type: 3}
   - {fileID: 21300000, guid: 0bbcfe444e1e3a34ca99e56cbf44395d, type: 3}
   - {fileID: 21300000, guid: 74901b54780a215488a6b6347b793435, type: 3}
   - {fileID: 21300000, guid: b5ae1b6417ba1694f88c29f8301d4292, type: 3}
@@ -205,7 +202,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: bcfd151d90e7a284a8fe4d9d6b029381, type: 3}
   - {fileID: 21300000, guid: 77dcb75d64382d643bdd53e6cd23f0b3, type: 3}
   - {fileID: 21300000, guid: 32887a7d917095f40aab5304dbbd8ff6, type: 3}
-  - {fileID: 21300000, guid: 47aba88d691943d43920b121968afef8, type: 3}
   - {fileID: 21300000, guid: e7900dbdaa4edb1468e6bb7894a3b66e, type: 3}
   - {fileID: 21300000, guid: 8c5f634e17171894cb9f18324c128234, type: 3}
   - {fileID: 21300000, guid: 551eb8ce556990140931cfc15a811978, type: 3}
@@ -241,7 +237,6 @@ SpriteAtlas:
   - icon_infinite - Copy
   - icon_treasure box
   - icon_infinity
-  - tab_bg_05
   - btn_Score mode_bubble
   - bt_01
   - lobby_profile Frame - Copy
@@ -294,7 +289,6 @@ SpriteAtlas:
   - icon_new_x
   - lobby_profile Frame
   - btn_start_mask
-  - tab_bg_04
   - icon_plus
   - icon_right
   - tab_bg_05

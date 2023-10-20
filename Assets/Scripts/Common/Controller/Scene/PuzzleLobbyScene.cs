@@ -102,33 +102,40 @@ namespace Snowballs.Client.Scene
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
 
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+            
             //PuzzleLobby Tutorial 시작
             GameScene.Instance.TutorialManager.PlayTutorial(12);
+            //GameScene.Instance.TutorialManager.PlayTutorial(12);
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OpenScoreModeEvent(int obj)
         {
-
+            PuzzleLobbyView puzzleLobbyView = this.mainSceneView as PuzzleLobbyView;
+            puzzleLobbyView.OnPuzzleMode(true);
         }
 
-
-
+        private void OnDisable()
+        {
+            this.RemoveMainViewEvents();
+            
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+        }
 
         private void BindMainViewEvents()
         {
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.IngameBtnClicked, this.OnIngameBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.MailBoxBtnClicked, this.OnMailBoxBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PassBtnClicked, this.OnPassBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.AttendanceBtnClicked, this.OnAttendanceBtnClicked);
             this.mainSceneView.BindEvent(LobbyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.RankingBtnClicked, this.OnRankingBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PackageBtnClicked, this.OnPackageBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.PassIconInit, this.OnPassIconInitialized);
-            //this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeBtnClicked, this.OnScoreModeBtnClicked);
             this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.ScoreModeStartBtnClicked, this.OnScoreModeStartBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.NormalMissionBtnClicked, this.OnNormalMissionBtnClicked);
-            //this.mainSceneView.BindEvent(LobbyView.EVENT.EventMissionBtnClicked, this.OnEventMissionBtnClicked);
+            this.mainSceneView.BindEvent(PuzzleLobbyView.EVENT.StarBoxBtnClicked, this.OnStarBoxBtnClicked);
+        }
+
+        private void RemoveMainViewEvents()
+        {
+            this.mainSceneView.RemoveEvent(LobbyView.EVENT.ProfileBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.RankingBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.ScoreModeStartBtnClicked);
+            this.mainSceneView.RemoveEvent(PuzzleLobbyView.EVENT.StarBoxBtnClicked);
         }
 
         //노멀모드, 스코어 모드별 랭킹팝업
@@ -992,6 +999,66 @@ namespace Snowballs.Client.Scene
                         });
                     });
                 });
+            });
+        }
+
+
+        public void OnStarBoxBtnClicked(int arg, object selfObj)
+        {
+            SBDebug.Log("OnStarBoxBtnClicked !");
+
+            // 20 은 나중에 테이블에서 가져와야함.
+            if(GameStorage.PlayerStorage.Star >= 20)
+            {
+                this.OnOpenStarBoxPopup();
+            }
+            else
+            {
+                this.OnOpenStarBoxNotEnoughPopup();
+            }
+        }
+
+        private void OnOpenStarBoxPopup()
+        {
+            StarBoxOpenPopup.Params popupParam = new StarBoxOpenPopup.Params();
+            popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
+            popupParam.dummyContext = "현재 스타열쇠가 10개 있습니다.\n스타 박스를 오픈하시겠습니까?";
+         
+            popupParam.onOneOpenDelegate = () =>
+            {
+                SBDebug.Log("onOneOpenDelegate !");
+            };
+
+            popupParam.onTenOpenDelegate = () =>
+            {
+                SBDebug.Log("onTenOpenDelegate !");
+            };
+
+            Popup.Load("StarBoxOpenPopup", popupParam, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+
+                }
+            });
+        }
+
+
+        private void OnOpenStarBoxNotEnoughPopup()
+        {
+            StarBoxNotEnoughPopup.Params popupParam = new StarBoxNotEnoughPopup.Params();
+            popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
+            popupParam.dummyContext = "스타를 20개 더 모으면 개봉이 가능합니다.";
+            popupParam.dummyYesBtnContext = "확인";
+            popupParam.countText = "0/20";
+            popupParam.gaugeValue = 0f;
+
+            Popup.Load("StarBoxNotEnoughPopup", popupParam, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+
+                }
             });
         }
 

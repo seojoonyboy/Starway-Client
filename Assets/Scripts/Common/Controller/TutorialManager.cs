@@ -73,9 +73,14 @@ namespace Snowballs.Client.Controller.Tutorial
     {
         if(_tutorialCancellationToken != null) _tutorialCancellationToken.Cancel();
     }
+
+    //현재 튜토리얼 진행중인 상태인가?
+    private bool isPlayingTutorial = false;
     
     public void PlayTutorial(int tutorialType)
     {
+        if(this.isPlayingTutorial) return;
+        
         _tutorialCancellationToken = new CancellationTokenSource();
         
         this.skipButtonObj.SetActive(false);
@@ -85,6 +90,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
     private async UniTask Run(List<TutorialCommon> set)
     {
+        this.isPlayingTutorial = true;
+        
         if (PopupRoot.Instance.IsPopupExist())
         {
             SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
@@ -324,6 +331,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.textUICanvas.gameObject.SetActive(false);
         
         GameScene.Instance.UnLockBackButton();
+        this.isPlayingTutorial = false;
     }
 
     private void SetContextImmediately(string context)

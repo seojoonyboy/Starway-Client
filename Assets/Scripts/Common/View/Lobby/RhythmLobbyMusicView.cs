@@ -303,16 +303,28 @@ namespace Snowballs.Client.View.Lobby
             }            
         }
 
+        //즐겨찾기 Off
         public void switchOff()
         {
             off.SetActive(true);
             on.SetActive(false);
         }
 
+        //즐겨찾기 On
         public void switchOn()
         {
             off.SetActive(false);
             on.SetActive(true);
+        }
+
+        public void OnSetting()
+        {
+            RhythmSettingPopup.Params setting = new RhythmSettingPopup.Params();
+            setting.headerText = "옵션 설정";
+            setting.noteSettingText = "노트 설정";
+            setting.noteSpeedText = "노트 속도";
+            setting.noteTimingText = "타이밍 판정";
+            Popup.Load("Rhythm/SettingPopup", setting, (popup, result) => { });
         }
 
     }

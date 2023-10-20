@@ -83,8 +83,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public PassDto passDto;
         public PassInfo passInfo;
         public Texture gaugeTexture;
-
-        public GameObject passIconObj;
         
         public List<PassRewardDto> passReward;
     }
@@ -122,7 +120,6 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         Params pB = this.paramBuffer as Params;
         this.timeFunc = () => { return SBTime.Instance.ServerTime; };
         this.endTime = pB.passInfo.DT_EndAt;
-        this.passIconObj = pB.passIconObj;
         
         this.InitTextures(pB.passInfo, pB.passDto);
         this.InitEventTime(pB.passInfo);
