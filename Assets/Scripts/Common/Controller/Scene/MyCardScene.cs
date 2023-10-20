@@ -1987,34 +1987,6 @@ namespace Snowballs.Client.Scene
                     break;
             }
         }
-
-        public void OnBorderDrawer(GameObject go)
-        {
-            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param?.selectedDecoCard == null)
-            {
-                string txt = "카드를 장착한 뒤 시도해주세요!";
-                Toast.Active(txt, 0.8f);
-                return;
-            }
-            
-            float offSet = this.clickBorder
-                ? 700.0f
-                : 70.0f;
-
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.arrow.gameObject.transform.localScale =
-                this.clickBorder
-                    ? new Vector3(1.0f, 1.0f, 0.0f)
-                    : new Vector3(-1.0f, 1.0f, 0.0f);
-                    
-            
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
-                .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
-                    () =>
-                    {
-                        clickBorder = !this.clickBorder;
-                    });
-            
-        }
         
         public void OnEmpty(GameObject go)
         {
@@ -2102,19 +2074,6 @@ namespace Snowballs.Client.Scene
             return param;
         }
         
-        public void TestScrollerSetData()
-        {
-            //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
-            {
-                // 해당 리스트, 배열의 아이템 인덱스 값.
-                int index = cell.Num + dataIndex;
-
-                return this.GetAllBorderParam(index);
-            });
-        }
-        
-
         void OnNormalDeckAutoEquip(GameObject go)
         {
             if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
@@ -3447,8 +3406,7 @@ namespace Snowballs.Client.Scene
 
             return param;
         }
-
-
+        
         PackageScrollCellView.Params GetDecorateSetParam(int dataIndex)
         {
             PackageScrollCellView.Params param = new PackageScrollCellView.Params();
@@ -3478,8 +3436,7 @@ namespace Snowballs.Client.Scene
 
             return param;
         }
-
-
+        
         CardLargeView.Params GetLargeCardParam(MyCardStorage.CardItem card)
         {
             CardLargeView.Params param = new CardLargeView.Params();
@@ -3496,8 +3453,7 @@ namespace Snowballs.Client.Scene
             }
 
         }
-
-
+        
         void OnDecoItemDetail()
         {
             DecoPackageInfoPopup.Params param = this.GetDecoPackageInfo();
@@ -3700,47 +3656,21 @@ namespace Snowballs.Client.Scene
         
         public void OnDeco(GameObject go)
         {
-            if (GameStorage.PlayerStorage.dummyFramePart.Code == 7)
+            YesNoPopup.Params popup = new YesNoPopup.Params();
+            popup.Code = 39;
+            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+            // 더미
+            popup.dummyContext = GameStorage.PlayerStorage.dummyFramePart.Code == 1 ? "테두리를 변경 하시겠습니까?" : "테두리를 변경 하시겠습니까? 장착한 테두리는 삭제 됩니다.";
+            popup.noBtnLocaleCode = data[1].DesLocale;
+            popup.yesBtnLocaleCode = data[2].DesLocale;
+            
+            Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
             {
-                YesNoPopup.Params popup = new YesNoPopup.Params();
-
-                popup.Code = 39;
-                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-
-                popup.dummyContext = "테두리를 변경 하시겠습니까?";
-                popup.noBtnLocaleCode = data[1].DesLocale;
-                popup.yesBtnLocaleCode = data[2].DesLocale;
-
-                Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+                if (result1.isOnOk)
                 {
-                    if (result1.isOnOk)
-                    {
-                        GameStorage.PlayerStorage.EquipFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView
-                            .selectView.Data.code);
-                    }
-                });
-            }
-            else
-            {
-                YesNoPopup.Params popup = new YesNoPopup.Params();
-
-                popup.Code = 39;
-                var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-
-                popup.dummyContext = "테두리를 변경 하시겠습니까?" +
-                                     "장착한 테두리는 삭데 됩니다.";
-                popup.noBtnLocaleCode = data[1].DesLocale;
-                popup.yesBtnLocaleCode = data[2].DesLocale;
-
-                Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
-                {
-                    if (result1.isOnOk)
-                    {
-                        GameStorage.PlayerStorage.EquipFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView
-                            .selectView.Data.code);
-                    }
-                });
-            }
+                    GameStorage.PlayerStorage.EquipFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code);
+                }
+            });
         }
 
         public void OpenResetPopup()
@@ -3750,9 +3680,7 @@ namespace Snowballs.Client.Scene
             popup.Code = 39;
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
-            popup.dummyContext = "적용되어 있는 테두리를 " +
-                                 "소모하고 초기화 시킵니다." +
-                                 "초기화 하시겠습니까?";
+            popup.dummyContext = "적용되어 있는 테두리를 소모하고 초기화 시킵니다. 초기화 하시겠습니까?";
             popup.noBtnLocaleCode = data[1].DesLocale;
             popup.yesBtnLocaleCode = data[2].DesLocale;
 
@@ -3776,6 +3704,33 @@ namespace Snowballs.Client.Scene
             {
                 this.myCardView.MyCardMainView.MyCardMainDecorationView.OnRefresh(this.GetDecorateParam());
             }
+        }
+        
+        public void OnBorderDrawer(GameObject go)
+        {
+            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param?.selectedDecoCard == null)
+            {
+                string txt = "카드를 장착한 뒤 시도해주세요!";
+                Toast.Active(txt, 0.8f);
+                return;
+            }
+            
+            float offSet = this.clickBorder
+                ? 700.0f
+                : 70.0f;
+
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.arrow.gameObject.transform.localScale = 
+                this.clickBorder
+                    ? new Vector3(1.0f, 1.0f, 0.0f)
+                    : new Vector3(-1.0f, 1.0f, 0.0f);
+                    
+            
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
+                .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
+                    () =>
+                    {
+                        clickBorder = !this.clickBorder;
+                    });
         }
         
         public void OnMyFrameOrder(SwitchToggle go)
@@ -3804,6 +3759,18 @@ namespace Snowballs.Client.Scene
             GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame3);
 
             GameStorage.PlayerStorage.dummyFramePart = GameStorage.PlayerStorage.dummyFrameParts[0];
+        }
+        
+        public void TestScrollerSetData()
+        {
+            //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
+            {
+                // 해당 리스트, 배열의 아이템 인덱스 값.
+                int index = cell.Num + dataIndex;
+
+                return this.GetAllBorderParam(index);
+            });
         }
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)

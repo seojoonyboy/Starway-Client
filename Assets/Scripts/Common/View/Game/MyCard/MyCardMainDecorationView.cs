@@ -52,13 +52,7 @@ namespace Snowballs.Client.View
             public CardLargeView.Params selectedDecoCard;
 
             public MyCardBorderRowCellView.Params frameParams;
-     
-
-            public string decoDesc;
-            public string decoPayValue;
-
-            public string decoTicketValue;
-
+            
             public CardGradeType grade;
         }
         
@@ -115,77 +109,68 @@ namespace Snowballs.Client.View
         private void Start()
         {
             this.scroller.Delegate = this;
-            Init();
-        }
-
-        private void Init()
-        {
-            this.selectedCard.gameObject.SetActive(false);
-            this.emptyObj.SetActive(true);
-            
-            this.borderNameBg.gameObject.SetActive(false); 
-            this.top.gameObject.SetActive(false); 
-            
-            this.enjoyButton.enabled = false;
-            this.enjoyButton.gameObject.SetActive(false);
-                
-            this.changeButton.enabled = false;
-            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
-
-            this.resetButton.enabled = false;
+            OnRefresh(paramBuffer, true);
         }
         
-        public void OnRefresh(Params param)
+        public void OnRefresh(Params param, bool isInit=false)
         {
-            // 맨 처음 저장된 테두리데이터
-            paramBuffer = param;
-            if (param.selectedDecoCard != null)
+            paramBuffer = isInit ? null : param;
+
+            var isSelectCard = !isInit && param.selectedDecoCard != null;
+            
+            this.enjoyButton.enabled = isSelectCard;
+            this.enjoyButton.gameObject.SetActive(isSelectCard);
+            
+            this.resetButton.enabled = !isSelectCard;
+            
+            this.top.gameObject.SetActive(isSelectCard); 
+            this.emptyObj.SetActive(!isSelectCard);
+            this.borderNameBg.gameObject.SetActive(isSelectCard); 
+            this.selectedCard.gameObject.SetActive(isSelectCard);
+            
+            if (isSelectCard)
             {
-                this.enjoyButton.enabled = true;
-                this.enjoyButton.gameObject.SetActive(true);
-                
-                this.resetButton.enabled = false;
-                
-                this.top.gameObject.SetActive(true); 
-                this.emptyObj.SetActive(false);
-                this.borderNameBg.gameObject.SetActive(true); 
-                this.selectedCard.gameObject.SetActive(true);
                 this.selectedCard.Refresh(param.selectedDecoCard);
 
-                if (param.frameParams != null)
-                {
-                    this.frameText.text = paramBuffer.frameParams.name;
-                    this.selectNum = paramBuffer.frameParams.count;
-                    this.selectedCard.FrameRefresh(paramBuffer.frameParams.iconImageAddress);
-                    this.SelectView.IsEquip(true);
-                    
-                    this.resetButton.enabled = true;
-                    
-                    this.changeButton.enabled = true;
-                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
-                }
-                else
-                {
-                    if (SelectView != null)
-                    {
-                        this.SelectView.IsEquip(false);
-                    }
-                    this.SelectView = null;
-                    this.selectNum = -1;
-                
-                    this.frameText.text = LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
-                    WWWFile.DownloadPath iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                        AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
-                
-                    this.selectedCard.FrameRefresh(iconImageAddress);
-                    
-                    this.changeButton.enabled = false;
-                    this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
-                }
+                RefreshFrame();
             }
             else
             {
-                Init();
+                this.changeButton.enabled = false;
+                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+            }
+        }
+
+        private void RefreshFrame()
+        {
+            var isFrame = paramBuffer.frameParams != null;
+            this.frameText.text = isFrame ? paramBuffer.frameParams.name : LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
+            
+            WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+            this.selectedCard.FrameRefresh(isFrame ? paramBuffer.frameParams.iconImageAddress : imageAddress);
+            
+            this.changeButton.enabled = isFrame;
+            
+            if (paramBuffer.frameParams != null)
+            {
+                this.selectNum = paramBuffer.frameParams.count;
+                this.SelectView.IsEquip(true);
+                    
+                this.resetButton.enabled = true;
+                
+                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+            }
+            else
+            {
+                if (SelectView != null)
+                {
+                    this.SelectView.IsEquip(false);
+                }
+                this.SelectView = null;
+                this.selectNum = -1;
+                
+                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
             }
         }
         
