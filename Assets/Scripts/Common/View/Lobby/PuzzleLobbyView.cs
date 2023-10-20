@@ -17,6 +17,7 @@ namespace Snowballs.Client.View
             RankingBtnClicked = 4,
             ScoreModeBtnClicked = 7,
             ScoreModeStartBtnClicked = 8,
+            StarBoxBtnClicked = 9,
         }
 
         public new class Params : Popup.Params
@@ -30,7 +31,8 @@ namespace Snowballs.Client.View
             public bool isADAvailable;
         }
 
-        public bool isScoreMode = false;
+        public static PuzzleLobbyView instance = null;
+        //public bool isScoreMode = false;
 
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
@@ -63,7 +65,7 @@ namespace Snowballs.Client.View
         // Start is called before the first frame update
         void Start()
         {
-
+            instance = this;
         }
 
         // Update is called once per frame
@@ -86,8 +88,8 @@ namespace Snowballs.Client.View
 
         public void OnPuzzleMode(bool isMode)
         {
-            isScoreMode = isMode;
-            if(isScoreMode)
+            isScoeMode = isMode;
+            if(isScoeMode)
             {
                 scoreMode.transform.localScale = Vector3.one;
                 normalMode.transform.localScale = Vector3.zero;
@@ -121,6 +123,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ProfileBtnClicked);
+        }
+
+        public void OnStarBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.StarBoxBtnClicked, this);
         }
     }
 }

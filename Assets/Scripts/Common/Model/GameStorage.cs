@@ -349,6 +349,11 @@ namespace Snowballs.Client.Model
     /// </summary>
     public class Storage { }
 
+    public class FrameStorage : Storage
+    {
+        
+    }
+
     public class CardStorage : Storage
     {
         private Dictionary<string, List<string>> frames;
@@ -722,7 +727,7 @@ namespace Snowballs.Client.Model
             public CardFramePartsKim frameData { get; private set; }
         }
         
-        public void FrameListSorting(ref List<FrameItem> frameList, FrameSortType sortType, OrderType orderType)
+        public void FrameListSorting(ref List<CardFramePartsKim> frameList, FrameSortType sortType, OrderType orderType)
         {
             switch(sortType)
             {
@@ -742,7 +747,7 @@ namespace Snowballs.Client.Model
         
 
         // 획득순.
-        public void OnSortAcquired(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortAcquired(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
@@ -760,26 +765,25 @@ namespace Snowballs.Client.Model
             // }
         }
         
-        public void OnSortWord(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortWord(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             if (orderType == OrderType.Asc)
             {
-                //LocaleController.GetLocale(myFrameList[dataIndex].GetCardFrameLocaleByNameLocale());
                 cardList.Sort((l, r) =>
                 {
-                    return String.CompareOrdinal(LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()));
+                    return String.CompareOrdinal(LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()));
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return String.CompareOrdinal(LocaleController.GetLocale(r.frameData.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.frameData.GetCardFrameLocaleByNameLocale()));
+                    return String.CompareOrdinal(LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()));
                 });
             }
         }
         
-        public void OnSortCount(ref List<FrameItem> cardList, OrderType orderType)
+        public void OnSortCount(ref List<CardFramePartsKim> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
@@ -868,6 +872,8 @@ namespace Snowballs.Client.Model
         private ItemDto infiniteModeTicket;
         
         private ItemDto subscriptionGachaTicket;             //꾸미기 티켓
+
+        private ItemDto star; // 별. (퍼즐 게임 클리어 수집 재화)
 
         private Dictionary<int, CountingDto> cardGacha;
         private Dictionary<int, CountingDto> diaStore;
@@ -1106,6 +1112,19 @@ namespace Snowballs.Client.Model
                     return (int)this.subscriptionGachaTicket.value;
                 }
 
+                return 0;
+            }
+        }
+
+
+        public int Star
+        {
+            get
+            {
+                if (this.star != null)
+                {
+                    return (int)this.star.value;
+                }
                 return 0;
             }
         }
@@ -1577,6 +1596,13 @@ namespace Snowballs.Client.Model
             callback?.Invoke(true);
         }
 
+        private void ConsumeStar(int amount, Action<bool> callback)
+        {
+            this.star.value -= amount;
+
+            callback?.Invoke(true);
+        }
+
 
         private void BroadCastConsumeEvent(PaymentItem itemType)
         {
@@ -1629,6 +1655,10 @@ namespace Snowballs.Client.Model
 
                 case PaymentItem.MoveTicket:
                     ConsumeMoveTicket(amount, callback);
+                    break;
+
+                case PaymentItem.Star:
+                    ConsumeStar(amount, callback);
                     break;
 
                 case PaymentItem.InfiniteModeTicket:
@@ -1736,6 +1766,9 @@ namespace Snowballs.Client.Model
                         break;
                     case (int)PaymentItem.SubscriptionGachaTicket:
                         this.subscriptionGachaTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.Star:
+                        this.star = itemDto;
                         break;
                 }
             }   

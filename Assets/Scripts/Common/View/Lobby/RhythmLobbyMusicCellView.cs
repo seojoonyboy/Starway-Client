@@ -31,6 +31,7 @@ namespace Snowballs.Client.View.Lobby
         public AudioSource preview;
 
         public GameObject selectSong;
+        public GameObject ranking;
         public TextMeshProUGUI musicTitle;
 
         [SerializeField] private GameObject playListOff;
@@ -53,6 +54,8 @@ namespace Snowballs.Client.View.Lobby
         public int idCode;
 
         public int bgType;
+
+        public GameObject BG;
 
         public void SetData(Params data, int itemIndex)
         {
