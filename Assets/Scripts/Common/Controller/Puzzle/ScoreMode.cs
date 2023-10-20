@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
@@ -47,12 +47,12 @@ namespace Snowballs.Client.View.Puzzle
         public void SetSeasonData()
         {
 
-            //¾ÈÀüÀåÄ¡.
+            //ì•ˆì „ì¥ì¹˜.
             if (SBDataSheet.Instance.GameConfig.ContainsCode(18))
             {
                 int state = SBDataSheet.Instance.GameConfig[18].integerValue;
-                //½Å±Ô ¸ğµå È°¼ºÈ­ / ºñÈ°¼ºÈ­
-                //(1 - È°¼ºÈ­ / 2 - Àá±İ / 3 - Á¦°Å)
+                //ì‹ ê·œ ëª¨ë“œ í™œì„±í™” / ë¹„í™œì„±í™”
+                //(1 - í™œì„±í™” / 2 - ì ê¸ˆ / 3 - ì œê±°)
 
                 if (state == 2 || state == 3)
                 {
@@ -183,7 +183,7 @@ namespace Snowballs.Client.View.Puzzle
 
             var stageDataList = SBDataSheet.Instance.ScoreModeStageSon.Values
                 .ToList()
-                .FindAll(x => x.Bundle == seasonStageBundle)        //TODO pB.ScoreMode·Î º¯°æ
+                .FindAll(x => x.Bundle == seasonStageBundle)        //TODO pB.ScoreModeë¡œ ë³€ê²½
                 .ToList();
 
             List<BeforeStartScroeModeStageScroller.Data> data = new List<BeforeStartScroeModeStageScroller.Data>();
@@ -387,8 +387,8 @@ namespace Snowballs.Client.View.Puzzle
                     {
                         param.viewState = SeasonInfoCellView.ViewState.Playing;
 
-                        // ÀÌÀü½ÃÁğ º¸»ó ¹Ş¾Ò´ÂÁö Ã¼Å©ÇØ¼­ Reward »óÅÂ·Î Ãß°¡ ±¸Çö ÇÊ¿ä.
-                        // 3½ÃÁğºÎÅÍ ½ÃÀÛÇÑ»ç¶÷Àº ¾î¶»°Ô Ã³¸® µÇÁö?
+                        // ì´ì „ì‹œì¦Œ ë³´ìƒ ë°›ì•˜ëŠ”ì§€ ì²´í¬í•´ì„œ Reward ìƒíƒœë¡œ ì¶”ê°€ êµ¬í˜„ í•„ìš”.
+                        // 3ì‹œì¦Œë¶€í„° ì‹œì‘í•œì‚¬ëŒì€ ì–´ë–»ê²Œ ì²˜ë¦¬ ë˜ì§€?
 
                         var lastRankingData =
                             GameStorage.ScoreModeStorage.GetSeasonScoreRankData(GameStorage.ScoreModeStorage
