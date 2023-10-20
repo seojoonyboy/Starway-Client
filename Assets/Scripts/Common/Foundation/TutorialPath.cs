@@ -19,5 +19,8 @@ namespace Snowballs.Client.Etc.Tutorial
 
         public static readonly string MYCARD_SCENE_CANVAS = "/MyCardScene/SampleResizedCanvas";
         public static readonly string MYCARD_VIEW_CANVAS = MYCARD_SCENE_CANVAS + "/RootCanvas/WideStrechedCanvas";
+
+        public static readonly string RHYTHMLOBBY_SCENE_CANVAS = "/LobbyScene/LobbyResizedCanvas";
+        public static readonly string RHYTHMLOBBY_VIEW_CANVAS = RHYTHMLOBBY_SCENE_CANVAS + "/RootCanvas/LobbyViewCanvas";
     }
 }

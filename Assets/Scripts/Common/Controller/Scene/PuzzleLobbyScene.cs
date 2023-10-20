@@ -866,7 +866,6 @@ namespace Snowballs.Client.Scene
                                 GameScene.Instance.MaskController.OffMask();
                                 Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                                 {
-                                    this.CheckTutorial();
                                     GameScene.Instance.UnLockBackButton();
 
                                     GameScene.Instance.sceneCam.enabled = false;
@@ -1768,12 +1767,6 @@ namespace Snowballs.Client.Scene
                     // 팝업을 띄우던가
                 }
             });
-        }
-        //일반 모드//
-
-        private void CheckTutorial()
-        {
-            GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         private void CheckTutorialVideo()
