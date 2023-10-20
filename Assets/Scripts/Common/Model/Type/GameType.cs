@@ -59,6 +59,8 @@ namespace Snowballs.Client.Type
 		Clover = 14,
 		
 		RhythmTicket = 15,
+
+		Star = 16,
 	}
     public enum CurveDirection
 	{

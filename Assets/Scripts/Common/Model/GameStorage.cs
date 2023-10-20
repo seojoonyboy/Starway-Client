@@ -873,6 +873,8 @@ namespace Snowballs.Client.Model
         
         private ItemDto subscriptionGachaTicket;             //꾸미기 티켓
 
+        private ItemDto star; // 별. (퍼즐 게임 클리어 수집 재화)
+
         private Dictionary<int, CountingDto> cardGacha;
         private Dictionary<int, CountingDto> diaStore;
         private Dictionary<int, CountingDto> goldStore;
@@ -1110,6 +1112,19 @@ namespace Snowballs.Client.Model
                     return (int)this.subscriptionGachaTicket.value;
                 }
 
+                return 0;
+            }
+        }
+
+
+        public int Star
+        {
+            get
+            {
+                if (this.star != null)
+                {
+                    return (int)this.star.value;
+                }
                 return 0;
             }
         }
@@ -1581,6 +1596,13 @@ namespace Snowballs.Client.Model
             callback?.Invoke(true);
         }
 
+        private void ConsumeStar(int amount, Action<bool> callback)
+        {
+            this.star.value -= amount;
+
+            callback?.Invoke(true);
+        }
+
 
         private void BroadCastConsumeEvent(PaymentItem itemType)
         {
@@ -1633,6 +1655,10 @@ namespace Snowballs.Client.Model
 
                 case PaymentItem.MoveTicket:
                     ConsumeMoveTicket(amount, callback);
+                    break;
+
+                case PaymentItem.Star:
+                    ConsumeStar(amount, callback);
                     break;
 
                 case PaymentItem.InfiniteModeTicket:
@@ -1740,6 +1766,9 @@ namespace Snowballs.Client.Model
                         break;
                     case (int)PaymentItem.SubscriptionGachaTicket:
                         this.subscriptionGachaTicket = itemDto;
+                        break;
+                    case (int)PaymentItem.Star:
+                        this.star = itemDto;
                         break;
                 }
             }   
