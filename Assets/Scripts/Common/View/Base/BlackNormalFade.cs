@@ -44,7 +44,7 @@ namespace Snowballs.Client.View
           () => blackImage.color,
           alpha => blackImage.color = alpha,
           1f, // :: Target Value
-          1.5f) // :: Duration
+          1f) // :: Duration
           .SetEase(Ease.InQuart) // :: Set Animation Play Type
           .onComplete = () =>  // :: On Complete
           {
@@ -61,7 +61,7 @@ namespace Snowballs.Client.View
               () => blackImage.color,
               alpha => blackImage.color = alpha,
               0f, // :: Target Value
-              0.75f) // :: Duration
+              0.5f) // :: Duration
               .SetEase(Ease.InQuart) // :: Set Animation Play Type
               .onComplete = () =>  // :: On Complete
               {

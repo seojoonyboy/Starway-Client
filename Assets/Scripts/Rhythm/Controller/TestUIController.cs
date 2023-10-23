@@ -31,9 +31,7 @@ namespace Artistar.Rhythm.Controller
      //   public Text textCompleted;
       //  public Button buttonRestart;
 
-        public CanvasScaler oneScaler;
-        public CanvasScaler twoScaler;
-        public CanvasScaler threeScaler;
+        public CanvasScaler[] scaler;
 
         public GameObject check;
         public TextMeshProUGUI textComboScore;
@@ -72,6 +70,12 @@ namespace Artistar.Rhythm.Controller
         private GameObject countPoup;
 
         [SerializeField]
+        private GameObject clearPoup;
+
+        [SerializeField]
+        private GameObject allPerfectClearPoup;
+
+        [SerializeField]
         private TMP_Text countText;
 
         [SerializeField]
@@ -108,11 +112,11 @@ namespace Artistar.Rhythm.Controller
 
             if(aspectRatio > basaeRatio)
             {
-                oneScaler.matchWidthOrHeight = 0;
-                twoScaler.matchWidthOrHeight = 0;
-                threeScaler.matchWidthOrHeight = 0;
-            }
-            
+                for(int i = 0; i < scaler.Length; i++)
+                {
+                    scaler[i].matchWidthOrHeight = 0;
+                }
+            }       
         }
         void Start()
         {
@@ -344,10 +348,29 @@ namespace Artistar.Rhythm.Controller
 
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
 
+            StartCoroutine(PlayCompleteEffect());
+        }
+
+        IEnumerator PlayCompleteEffect()
+        {
+
+            if (CheckAllPerfectClear())
+            {
+                this.allPerfectClearPoup.gameObject.SetActive(true);
+            }
+            else
+            {
+                this.clearPoup.gameObject.SetActive(true);
+            }
+
+            stage.Restart();
+
+            yield return new WaitForSeconds(5.0f); 
+
             BlackNormalFade.FadeOut(() =>
             {
                 SceneController.OpenScene(SceneController.Scene.RhythmResult);
-            //    SceneManager.LoadScene("RhythmResult");
+                //    SceneManager.LoadScene("RhythmResult");
             });
         }
 
@@ -361,6 +384,16 @@ namespace Artistar.Rhythm.Controller
                 SceneController.OpenScene(SceneController.Scene.RhythmResult);
                 //    SceneManager.LoadScene("RhythmResult");
             }); 
+        }
+
+        private bool CheckAllPerfectClear()
+        {
+            if (stage.greatCount == 0 && stage.goodCount == 0 && stage.badCount == 0 && stage.missCount == 0)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         private void SetAnimator(TextAnimator targetAnimator, string changeText, string Effect)
