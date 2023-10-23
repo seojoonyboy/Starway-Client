@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public String CollectionAddress;
+		public Int32 ClearStarcnt;
 		public Int32 StageDifficult;
 		public Int32 BGImage;
 		public Int32 BGMusic;

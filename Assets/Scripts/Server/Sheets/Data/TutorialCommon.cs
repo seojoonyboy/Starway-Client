@@ -40,10 +40,10 @@ namespace Snowballs.Sheets.Data
 			if (NextTutorial == default) return null;
 			return SBDataSheet.Instance.TutorialCommon[NextTutorial];
 		}
-		public List<TutorialRewardBundle> GetTutorialRewardBundleCode()
+		public List<ItemBox> GetTutorialRewardBundleCode()
 		{
 			if (TutorialRewardBundleCode == default) return null;
-			return SBDataSheet.Instance.GetTutorialRewardBundleListByBundle(TutorialRewardBundleCode);
+			return SBDataSheet.Instance.GetItemBoxListByBundle(TutorialRewardBundleCode);
 		}
 		public TutorialResource GetTutorialResourceByTutorialPopupResource()
 		{

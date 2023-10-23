@@ -13,6 +13,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Resource;
 		public Int32 IconImage;
 		public Int32 FrameBonusScore;
+		public Double FrameShieldRatio;
 
 		public CardFrameLocale GetCardFrameLocaleByNameLocale()
 		{

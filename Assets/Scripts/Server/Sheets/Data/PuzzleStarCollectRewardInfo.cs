@@ -9,6 +9,8 @@ namespace Snowballs.Sheets.Data
 	public class PuzzleStarCollectRewardInfo
 	{
 		public Int32 Code;
+		public Int32 PuzzleModeType;
+		public Int32 StarItemCode;
 		public Int32 StarMinCollect;
 		public Int32 StarMaxCollect;
 		public Int32 TradeStartoItem;
@@ -17,10 +19,20 @@ namespace Snowballs.Sheets.Data
 		public Int32 RewardBoxResource;
 		public Int32 StarGaugeResource;
 
-		public ItemProduction GetItemProductionByStarCollectReward()
+		public GameModeType GetGameModeTypeByPuzzleModeType()
+		{
+			if (PuzzleModeType == default) return null;
+			return SBDataSheet.Instance.GameModeType[PuzzleModeType];
+		}
+		public ItemProduction GetItemProductionByStarItemCode()
+		{
+			if (StarItemCode == default) return null;
+			return SBDataSheet.Instance.ItemProduction[StarItemCode];
+		}
+		public List<ItemBox> GetStarCollectReward()
 		{
 			if (StarCollectReward == default) return null;
-			return SBDataSheet.Instance.ItemProduction[StarCollectReward];
+			return SBDataSheet.Instance.GetItemBoxListByBundle(StarCollectReward);
 		}
 	}
 }

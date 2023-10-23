@@ -100,9 +100,6 @@ namespace Snowballs.Sheets
 		private SheetData<CardEnhanceItemInfoSon> _CardEnhanceItemInfoSon;
 		public SheetData<CardEnhanceItemInfoSon> CardEnhanceItemInfoSon { get { return _CardEnhanceItemInfoSon; } }
 
-		private SheetData<CardExpKim> _CardExpKim;
-		public SheetData<CardExpKim> CardExpKim { get { return _CardExpKim; } }
-
 		private SheetData<CardExpSon> _CardExpSon;
 		public SheetData<CardExpSon> CardExpSon { get { return _CardExpSon; } }
 
@@ -184,9 +181,6 @@ namespace Snowballs.Sheets
 
 		private SheetData<CardFrameParts> _CardFrameParts;
 		public SheetData<CardFrameParts> CardFrameParts { get { return _CardFrameParts; } }
-
-		private SheetData<CardFramePartsKim> _CardFramePartsKim;
-		public SheetData<CardFramePartsKim> CardFramePartsKim { get { return _CardFramePartsKim; } }
 
 		private SheetData<CardFramePartsSon> _CardFramePartsSon;
 		public SheetData<CardFramePartsSon> CardFramePartsSon { get { return _CardFramePartsSon; } }
@@ -356,22 +350,6 @@ namespace Snowballs.Sheets
 		private SheetData<CardInfo> _CardInfo;
 		public SheetData<CardInfo> CardInfo { get { return _CardInfo; } }
 
-		private SheetData<CardInfoKim> _CardInfoKim;
-		public SheetData<CardInfoKim> CardInfoKim { get { return _CardInfoKim; } }
-		public List<CardInfoKim> GetCardInfoKimListByThemeCode(Int32 key)
-		{
-			var list = new Dictionary<Int32, CardInfoKim>();
-			foreach (CardInfoKim data in CardInfoKim.Values)
-			{
-				if (data.ThemeCode == key)
-				{
-					if (CardInfoKim.ContainsCode(data.Code))
-						list.Add(data.Code, CardInfoKim[data.Code]);
-				}
-			}
-			return new List<CardInfoKim>(list.Values);
-		}
-
 		private SheetData<CardInfoSon> _CardInfoSon;
 		public SheetData<CardInfoSon> CardInfoSon { get { return _CardInfoSon; } }
 		public List<CardInfoSon> GetCardInfoSonListByThemeCode(Int32 key)
@@ -518,6 +496,9 @@ namespace Snowballs.Sheets
 
 		private SheetData<GameConfig> _GameConfig;
 		public SheetData<GameConfig> GameConfig { get { return _GameConfig; } }
+
+		private SheetData<GameModeType> _GameModeType;
+		public SheetData<GameModeType> GameModeType { get { return _GameModeType; } }
 
 		private SheetData<GoldStore> _GoldStore;
 		public SheetData<GoldStore> GoldStore { get { return _GoldStore; } }
@@ -788,9 +769,6 @@ namespace Snowballs.Sheets
 		private SheetData<RecommendStore> _RecommendStore;
 		public SheetData<RecommendStore> RecommendStore { get { return _RecommendStore; } }
 
-		private SheetData<RecommendStoreKim> _RecommendStoreKim;
-		public SheetData<RecommendStoreKim> RecommendStoreKim { get { return _RecommendStoreKim; } }
-
 		private SheetData<RhythmAlbumCoverResource> _RhythmAlbumCoverResource;
 		public SheetData<RhythmAlbumCoverResource> RhythmAlbumCoverResource { get { return _RhythmAlbumCoverResource; } }
 
@@ -819,6 +797,9 @@ namespace Snowballs.Sheets
 		private SheetData<RhythmBackgroundType> _RhythmBackgroundType;
 		public SheetData<RhythmBackgroundType> RhythmBackgroundType { get { return _RhythmBackgroundType; } }
 
+		private SheetData<RhythmCardDeckCnt> _RhythmCardDeckCnt;
+		public SheetData<RhythmCardDeckCnt> RhythmCardDeckCnt { get { return _RhythmCardDeckCnt; } }
+
 		private SheetData<RhythmComboScore> _RhythmComboScore;
 		public SheetData<RhythmComboScore> RhythmComboScore { get { return _RhythmComboScore; } }
 
@@ -836,6 +817,9 @@ namespace Snowballs.Sheets
 
 		private SheetData<RhythmPlayBackgoundResource> _RhythmPlayBackgoundResource;
 		public SheetData<RhythmPlayBackgoundResource> RhythmPlayBackgoundResource { get { return _RhythmPlayBackgoundResource; } }
+
+		private SheetData<RhythmRankingInfo> _RhythmRankingInfo;
+		public SheetData<RhythmRankingInfo> RhythmRankingInfo { get { return _RhythmRankingInfo; } }
 
 		private SheetData<RhythmRewardInfo> _RhythmRewardInfo;
 		public SheetData<RhythmRewardInfo> RhythmRewardInfo { get { return _RhythmRewardInfo; } }
@@ -959,9 +943,6 @@ namespace Snowballs.Sheets
 		private SheetData<StageInfo> _StageInfo;
 		public SheetData<StageInfo> StageInfo { get { return _StageInfo; } }
 
-		private SheetData<StageInfoKim> _StageInfoKim;
-		public SheetData<StageInfoKim> StageInfoKim { get { return _StageInfoKim; } }
-
 		private SheetData<StageMagazineInfo> _StageMagazineInfo;
 		public SheetData<StageMagazineInfo> StageMagazineInfo { get { return _StageMagazineInfo; } }
 
@@ -1008,22 +989,6 @@ namespace Snowballs.Sheets
 		private SheetData<Target> _Target;
 		public SheetData<Target> Target { get { return _Target; } }
 
-		private SheetData<ThemeBonusKim> _ThemeBonusKim;
-		public SheetData<ThemeBonusKim> ThemeBonusKim { get { return _ThemeBonusKim; } }
-		public List<ThemeBonusKim> GetThemeBonusKimListByBundle(Int32 key)
-		{
-			var list = new Dictionary<Int32, ThemeBonusKim>();
-			foreach (ThemeBonusKim data in ThemeBonusKim.Values)
-			{
-				if (data.Bundle == key)
-				{
-					if (ThemeBonusKim.ContainsCode(data.Code))
-						list.Add(data.Code, ThemeBonusKim[data.Code]);
-				}
-			}
-			return new List<ThemeBonusKim>(list.Values);
-		}
-
 		private SheetData<ThemeBonusSon> _ThemeBonusSon;
 		public SheetData<ThemeBonusSon> ThemeBonusSon { get { return _ThemeBonusSon; } }
 		public List<ThemeBonusSon> GetThemeBonusSonListByBundle(Int32 key)
@@ -1061,21 +1026,8 @@ namespace Snowballs.Sheets
 		private SheetData<TutorialResource> _TutorialResource;
 		public SheetData<TutorialResource> TutorialResource { get { return _TutorialResource; } }
 
-		private SheetData<TutorialRewardBundle> _TutorialRewardBundle;
-		public SheetData<TutorialRewardBundle> TutorialRewardBundle { get { return _TutorialRewardBundle; } }
-		public List<TutorialRewardBundle> GetTutorialRewardBundleListByBundle(Int32 key)
-		{
-			var list = new Dictionary<Int32, TutorialRewardBundle>();
-			foreach (TutorialRewardBundle data in TutorialRewardBundle.Values)
-			{
-				if (data.Bundle == key)
-				{
-					if (TutorialRewardBundle.ContainsCode(data.Code))
-						list.Add(data.Code, TutorialRewardBundle[data.Code]);
-				}
-			}
-			return new List<TutorialRewardBundle>(list.Values);
-		}
+		private SheetData<TutorialStageInfo> _TutorialStageInfo;
+		public SheetData<TutorialStageInfo> TutorialStageInfo { get { return _TutorialStageInfo; } }
 
 		private SheetData<TutorialType> _TutorialType;
 		public SheetData<TutorialType> TutorialType { get { return _TutorialType; } }
@@ -1163,11 +1115,6 @@ namespace Snowballs.Sheets
 					_CardEnhanceItemInfoSon = new SheetData<CardEnhanceItemInfoSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "CardExpKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<CardExpKim>>(json);
-					_CardExpKim = new SheetData<CardExpKim>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "CardExpSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardExpSon>>(json);
 					_CardExpSon = new SheetData<CardExpSon>(sheet.rows.ToDictionary(m => m.Code));
@@ -1216,11 +1163,6 @@ namespace Snowballs.Sheets
 				case "CardFrameParts": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardFrameParts>>(json);
 					_CardFrameParts = new SheetData<CardFrameParts>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
-				case "CardFramePartsKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<CardFramePartsKim>>(json);
-					_CardFramePartsKim = new SheetData<CardFramePartsKim>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardFramePartsSon": {
@@ -1306,11 +1248,6 @@ namespace Snowballs.Sheets
 				case "CardInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<CardInfo>>(json);
 					_CardInfo = new SheetData<CardInfo>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
-				case "CardInfoKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<CardInfoKim>>(json);
-					_CardInfoKim = new SheetData<CardInfoKim>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "CardInfoSon": {
@@ -1426,6 +1363,11 @@ namespace Snowballs.Sheets
 				case "GameConfig": {
 					var sheet = JsonUtility.FromJson<SheetInfo<GameConfig>>(json);
 					_GameConfig = new SheetData<GameConfig>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "GameModeType": {
+					var sheet = JsonUtility.FromJson<SheetInfo<GameModeType>>(json);
+					_GameModeType = new SheetData<GameModeType>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "GoldStore": {
@@ -1638,11 +1580,6 @@ namespace Snowballs.Sheets
 					_RecommendStore = new SheetData<RecommendStore>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "RecommendStoreKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<RecommendStoreKim>>(json);
-					_RecommendStoreKim = new SheetData<RecommendStoreKim>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "RhythmAlbumCoverResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmAlbumCoverResource>>(json);
 					_RhythmAlbumCoverResource = new SheetData<RhythmAlbumCoverResource>(sheet.rows.ToDictionary(m => m.Code));
@@ -1666,6 +1603,11 @@ namespace Snowballs.Sheets
 				case "RhythmBackgroundType": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmBackgroundType>>(json);
 					_RhythmBackgroundType = new SheetData<RhythmBackgroundType>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmCardDeckCnt": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmCardDeckCnt>>(json);
+					_RhythmCardDeckCnt = new SheetData<RhythmCardDeckCnt>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmComboScore": {
@@ -1696,6 +1638,11 @@ namespace Snowballs.Sheets
 				case "RhythmPlayBackgoundResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmPlayBackgoundResource>>(json);
 					_RhythmPlayBackgoundResource = new SheetData<RhythmPlayBackgoundResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmRankingInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmRankingInfo>>(json);
+					_RhythmRankingInfo = new SheetData<RhythmRankingInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmRewardInfo": {
@@ -1793,11 +1740,6 @@ namespace Snowballs.Sheets
 					_StageInfo = new SheetData<StageInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "StageInfoKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<StageInfoKim>>(json);
-					_StageInfoKim = new SheetData<StageInfoKim>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "StageMagazineInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<StageMagazineInfo>>(json);
 					_StageMagazineInfo = new SheetData<StageMagazineInfo>(sheet.rows.ToDictionary(m => m.Code));
@@ -1853,11 +1795,6 @@ namespace Snowballs.Sheets
 					_Target = new SheetData<Target>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "ThemeBonusKim": {
-					var sheet = JsonUtility.FromJson<SheetInfo<ThemeBonusKim>>(json);
-					_ThemeBonusKim = new SheetData<ThemeBonusKim>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "ThemeBonusSon": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ThemeBonusSon>>(json);
 					_ThemeBonusSon = new SheetData<ThemeBonusSon>(sheet.rows.ToDictionary(m => m.Code));
@@ -1898,9 +1835,9 @@ namespace Snowballs.Sheets
 					_TutorialResource = new SheetData<TutorialResource>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "TutorialRewardBundle": {
-					var sheet = JsonUtility.FromJson<SheetInfo<TutorialRewardBundle>>(json);
-					_TutorialRewardBundle = new SheetData<TutorialRewardBundle>(sheet.rows.ToDictionary(m => m.Code));
+				case "TutorialStageInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<TutorialStageInfo>>(json);
+					_TutorialStageInfo = new SheetData<TutorialStageInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "TutorialType": {

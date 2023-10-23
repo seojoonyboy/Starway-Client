@@ -13,6 +13,9 @@ namespace Snowballs.Sheets.Data
 		public Int32 Grade;
 		public Double GradeRatio;
 		public Int32 SkillRange;
+		public Int32 DefaultCardPower;
+		public Int32 LvUpPower;
+		public Int32 StarUpItemCnt;
 
 		public CardExtraResource GetCardExtraResourceBySkillRange()
 		{

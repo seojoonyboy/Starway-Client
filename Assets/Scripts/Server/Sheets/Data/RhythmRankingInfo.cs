@@ -1,0 +1,38 @@
+using System;
+using System.Collections.Generic;
+using Snowballs.Sheets;
+using Snowballs.Util;
+
+namespace Snowballs.Sheets.Data
+{
+	[Serializable]
+	public class RhythmRankingInfo
+	{
+		public Int32 Code;
+		public Int32 RhythmSongRankingList;
+		public Boolean RhythmRankingUse;
+		public Int32 RhythmRankingStart;
+		public Int32 RhythmRankingEnd;
+		public Boolean RhythmRankingMonthlyReset;
+		public Boolean RhythmRankingWeeklyReset;
+		public Boolean RhythmRankingDailyReset;
+		public Int32 RhythmRankingResetDay;
+		public UInt64 RhythmRankingResetTime;
+		public DateTime DT_RhythmRankingResetTime
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(RhythmRankingResetTime); }
+		}
+		public Int32 RhythmRankingResetLocale;
+
+		public RhythmSongList GetRhythmSongListByRhythmSongRankingList()
+		{
+			if (RhythmSongRankingList == default) return null;
+			return SBDataSheet.Instance.RhythmSongList[RhythmSongRankingList];
+		}
+		public SystemLocale GetSystemLocaleByRhythmRankingResetLocale()
+		{
+			if (RhythmRankingResetLocale == default) return null;
+			return SBDataSheet.Instance.SystemLocale[RhythmRankingResetLocale];
+		}
+	}
+}
