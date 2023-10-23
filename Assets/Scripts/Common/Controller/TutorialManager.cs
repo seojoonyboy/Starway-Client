@@ -131,6 +131,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
         int textBoxYPos = commonData.TextYPos;
         this.SetTextBoxPosition(textBoxYPos);
+
+        this.canTextTyping = true;
         
         CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
@@ -296,6 +298,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
     //글자수가 일정 수 이하이면 LocaleTime에 구애받지 않게 하기 위한 기준 값
     private int textTypeSpeedLimitCount = 10;
+    private bool canTextTyping = true;
     
     private async UniTask TextTyping(string context, float totalSec, CancellationTokenSource token)
     {
@@ -312,9 +315,13 @@ namespace Snowballs.Client.Controller.Tutorial
         string subText = string.Empty;
         for (int i = 0; i < textTotalCount; i++)
         {
+            if(!canTextTyping) return;
+            
             token.Token.ThrowIfCancellationRequested();
             
             await UniTask.Delay(TimeSpan.FromMilliseconds(intervalSec));
+            
+            if(!canTextTyping) return;
             
             subText += context.Substring(0, i);
             this.textUICanvasText.text = subText;
@@ -336,6 +343,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
     private void SetContextImmediately(string context)
     {
+        this.canTextTyping = false;
         this.textUICanvasText.text = context;
     }
 
