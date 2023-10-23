@@ -10,6 +10,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 using System.Text;
 using Snowballs.Client.View;
+using Snowballs.Client.Model;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -326,6 +327,21 @@ namespace Artistar.Rhythm.Controller
             {
                 this.images[i].gameObject.SetActive(false);
             }
+
+
+            RhythmGameResultData.Result result = new RhythmGameResultData.Result();
+            result.perfectCount = (int)stage.perfectCount;
+            result.greatCount = (int)stage.greatCount;
+            result.goodCount = (int)stage.goodCount;
+            result.badCount = (int)stage.badCount;
+            result.missCount = (int)stage.missCount;
+
+            result.maxComboCount = (int)stage.maxCombo;
+
+            result.totalScore = (int)stage.score;
+
+            GameStorage.RhythmGameStorage.SetRhythmGameResultData(result);
+
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
             SceneManager.LoadScene("RhythmResult");
         }

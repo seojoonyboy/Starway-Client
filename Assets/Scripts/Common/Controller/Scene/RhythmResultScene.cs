@@ -59,12 +59,16 @@ namespace Snowballs.Client.Scene
         private void BindMainViewEvents()
         {
             this.rhythmResultView.BindEvent(RhythmResultView.EVENT.Back, (evt, arg) => { this.OnMainBack((GameObject)arg); });
+            this.rhythmResultView.BindEvent(RhythmResultView.EVENT.Retry, (evt, arg) => { this.OnRetry((GameObject)arg); });
+            this.rhythmResultView.BindEvent(RhythmResultView.EVENT.RhythmLobby, (evt, arg) => { this.OnRhythmLobby((GameObject)arg); });
         }
 
 
         private void RemoveMainViewEvents()
         {
-
+            this.rhythmResultView.RemoveEvent(RhythmResultView.EVENT.Back);
+            this.rhythmResultView.RemoveEvent(RhythmResultView.EVENT.Retry);
+            this.rhythmResultView.RemoveEvent(RhythmResultView.EVENT.RhythmLobby);
         }
 
         protected override void OnBack()
@@ -106,13 +110,27 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.ResizingCanvasFinished:
+
+                    this.StateChange(STATE.Main);
+
                     break;
 
-                case STATE.Main:     
+                case STATE.Main:
+
+                    SetMain();
+
                     break;
 
             }
         }
+
+
+        private void SetMain()
+        {
+            this.rhythmResultView.ScoreView.Refresh(this.GetScoreViewParam());
+            this.rhythmResultView.JudgmentView.Refresh(this.GetJudgmentViewParam());
+        }
+
         private void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
@@ -124,9 +142,56 @@ namespace Snowballs.Client.Scene
         }
 
 
+        private void OnRetry(GameObject go)
+        {
+            LoadingIndicator.Show();
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
+
+        private void OnRhythmLobby(GameObject go)
+        {
+            LoadingIndicator.Show();
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            {
+                LoadingIndicator.Hide();
+            });
+        }
+
         protected override void OnClose()
         {
             this.RemoveMainViewEvents();
+        }
+
+
+        RhythmResultScoreView.Param GetScoreViewParam()
+        {
+            RhythmResultScoreView.Param param = new RhythmResultScoreView.Param();
+
+            param.grade = "S";
+            param.score = Convert.ToInt32(Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore)).ConvertCommaString();
+
+            return param;
+        }
+
+        RhythmResultJudgmentView.Param GetJudgmentViewParam()
+        {
+            RhythmResultJudgmentView.Param param = new RhythmResultJudgmentView.Param();
+
+            param.perfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount.ConvertCommaString();
+            param.great = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount.ConvertCommaString();
+            param.good = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount.ConvertCommaString();
+            param.bad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount.ConvertCommaString();
+            param.miss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount.ConvertCommaString();
+
+            param.maxCombo = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount.ConvertCommaString();
+
+            return param;
         }
     }
 }
