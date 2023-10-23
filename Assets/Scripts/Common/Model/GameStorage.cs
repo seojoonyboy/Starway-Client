@@ -709,10 +709,10 @@ namespace Snowballs.Client.Model
         
         // 임시 내가 들고있는 프레임
         // 기본 이미지는 무조건 0번으로 설정
-        public List<CardFramePartsKim> dummyFrameParts = new List<CardFramePartsKim>();
+        public List<CardFramePartsSon> dummyFrameParts = new List<CardFramePartsSon>();
         
         // 임시 내가 장착한 프레임
-        public CardFramePartsKim dummyFramePart = new();
+        public CardFramePartsSon dummyFramePart = new();
 
 
         #region dummy
@@ -725,21 +725,21 @@ namespace Snowballs.Client.Model
         
         public void EquipFrame(int code)
         {
-            this.dummyFramePart=SBDataSheet.Instance.CardFramePartsKim[code];
+            this.dummyFramePart=SBDataSheet.Instance.CardFramePartsSon[code];
         }
         public void AddFrame(int code)
         {
-            dummyFrameParts.Add(SBDataSheet.Instance.CardFramePartsKim[code]);
+            dummyFrameParts.Add(SBDataSheet.Instance.CardFramePartsSon[code]);
         }
         
         public class FrameItem
         {
             public SonCardDto raw { get; private set; }
             
-            public CardFramePartsKim frameData { get; private set; }
+            public CardFramePartsSon frameData { get; private set; }
         }
         
-        public void FrameListSorting(ref List<CardFramePartsKim> frameList, FrameSortType sortType, OrderType orderType)
+        public void FrameListSorting(ref List<CardFramePartsSon> frameList, FrameSortType sortType, OrderType orderType)
         {
             switch(sortType)
             {
@@ -759,7 +759,7 @@ namespace Snowballs.Client.Model
         
 
         // 획득순.
-        public void OnSortAcquired(ref List<CardFramePartsKim> cardList, OrderType orderType)
+        public void OnSortAcquired(ref List<CardFramePartsSon> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
@@ -777,7 +777,7 @@ namespace Snowballs.Client.Model
             // }
         }
         
-        public void OnSortWord(ref List<CardFramePartsKim> cardList, OrderType orderType)
+        public void OnSortWord(ref List<CardFramePartsSon> cardList, OrderType orderType)
         {
             if (orderType == OrderType.Asc)
             {
@@ -795,7 +795,7 @@ namespace Snowballs.Client.Model
             }
         }
         
-        public void OnSortCount(ref List<CardFramePartsKim> cardList, OrderType orderType)
+        public void OnSortCount(ref List<CardFramePartsSon> cardList, OrderType orderType)
         {
             // if (orderType == OrderType.Asc)
             // {
@@ -2545,7 +2545,7 @@ namespace Snowballs.Client.Model
             {
                 get
                 {
-                    var dataList = SBDataSheet.Instance.CardExpKim.Values.ToList();
+                    var dataList = SBDataSheet.Instance.CardExpSon.Values.ToList();
 
                     return dataList.Find(x => x.Code == this.Level).LvScoreRate;
                 }

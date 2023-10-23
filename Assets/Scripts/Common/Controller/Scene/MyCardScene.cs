@@ -728,11 +728,11 @@ namespace Snowballs.Client.Scene
 
             preExp += SBDataSheet.Instance.CardLvUpItemInfoSon[data[index].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
 
-                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isOverExp = true;
                 }
@@ -760,11 +760,11 @@ namespace Snowballs.Client.Scene
 
             preExp -= SBDataSheet.Instance.CardLvUpItemInfoSon[data[index].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 isMaxExp = true;
 
-                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isOverExp = true;
                 }
@@ -797,7 +797,7 @@ namespace Snowballs.Client.Scene
             });
 
             // max 값이면 리턴.
-            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+            if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
             {
                 return;
             }
@@ -811,7 +811,7 @@ namespace Snowballs.Client.Scene
             for (int i = 0; i < data.Count; i++)
             {
                 // max 값이면 리턴.
-                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     break;
                 }
@@ -833,11 +833,11 @@ namespace Snowballs.Client.Scene
 
                         preExp += SBDataSheet.Instance.CardLvUpItemInfoSon[data[i].GetItemProductionByLevelUpItem().ConnectCode].Exp;
 
-                        if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                        if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                         {
                             isMaxExp = true;
 
-                            if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                            if (this.selectedCard.Exp + preExp > SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                             {
                                 isOverExp = true;
                             }
@@ -2092,14 +2092,14 @@ namespace Snowballs.Client.Scene
                 param.cardText = LocaleController.GetLocale(this.selectedDecoCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
-                param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+                param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                 param.levelSection = this.selectedDecoCard.LevelSection;
 
                 // CardExpSon data = new CardExpSon();
                 int level = this.selectedDecoCard.Level;
 
                 // 현재 preExp 에 맞는 레벨 데이터 찾기.
-                var expData = SBDataSheet.Instance.CardExpKim[this.selectedDecoCard.Level];
+                var expData = SBDataSheet.Instance.CardExpSon[this.selectedDecoCard.Level];
                 param.gaugeValue = (float)((float)(this.selectedDecoCard.Exp + preExp - expData.CumExp) / (float)expData.NeedExp);
 
 
@@ -2928,7 +2928,7 @@ namespace Snowballs.Client.Scene
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
-                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
@@ -2972,7 +2972,7 @@ namespace Snowballs.Client.Scene
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
-                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
@@ -3019,8 +3019,8 @@ namespace Snowballs.Client.Scene
         {
             MyCardSelectView.Params param = new MyCardSelectView.Params();
 
-            var dataList = SBDataSheet.Instance.CardExpKim.Values.ToList();
-            CardExpKim data = new CardExpKim();
+            var dataList = SBDataSheet.Instance.CardExpSon.Values.ToList();
+            CardExpSon data = new CardExpSon();
             int level = this.selectedCard.Level;
             if (this.selectedCard != null)
             {
@@ -3040,7 +3040,7 @@ namespace Snowballs.Client.Scene
                     }
                 }
 
-                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpKim.Values.Last().CumExp)
+                if (this.selectedCard.Exp + preExp >= SBDataSheet.Instance.CardExpSon.Values.Last().CumExp)
                 {
                     isMaxExp = true;
                 }
@@ -3131,8 +3131,8 @@ namespace Snowballs.Client.Scene
                 param.artistText = LocaleController.GetLocale(this.selectedCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
-                param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C3C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv) :
-                                                                        string.Format("<color=#E89B15>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+                param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C3C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
+                                                                        string.Format("<color=#E89B15>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
                 param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format(LocaleController.GetSystemLocale(600), this.selectedCard.LevelSection) : string.Format("<color=#E89B15>"+ LocaleController.GetSystemLocale(600) + "</color>", this.selectedCard.LevelUpLevelSection(level));
 
@@ -3298,7 +3298,7 @@ namespace Snowballs.Client.Scene
 
                 param.infoType = MyCardRowCellView.InfoType.Level;
 
-                param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+                param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
                 param.isNew = Cards[dataIndex].IsRedDot;
 
@@ -3856,25 +3856,32 @@ namespace Snowballs.Client.Scene
         
         private void SetTestData()
         {
-            var list = SBDataSheet.Instance.CardFramePartsKim.Values.ToList();
+            var list = SBDataSheet.Instance.CardFramePartsSon.Values.ToList();
             
             var cardFrame0 = list.Find(x => x.Code == 1);
             var cardFrame1 = list.Find(x => x.Code == 7);
             var cardFrame2 = list.Find(x => x.Code == 17);
             var cardFrame3 = list.Find(x => x.Code == 27);
+            var cardFrame4 = list.Find(x => x.Code == 37);
+            var cardFrame5 = list.Find(x => x.Code == 47);
 
             GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame0);
             GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame1);
             GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame2);
             GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame3);
+            GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame4);
+            GameStorage.PlayerStorage.dummyFrameParts.Add(cardFrame5);
 
             GameStorage.PlayerStorage.dummyFramePart = GameStorage.PlayerStorage.dummyFrameParts[0];
         }
         
         public void TestScrollerSetData()
         {
-            SetTestData();
-            
+            if (GameStorage.PlayerStorage.dummyFrameParts.Count < 6)
+            {
+                SetTestData();
+            }
+
             //var cards = GameStorage.MyCardStorage.CardBookMainCardResource;
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {

@@ -294,7 +294,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
             param.infoType = MyCardRowCellView.InfoType.Level;
 
-            param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpKim.Values.Last().CardLv);
+            param.levelText = string.Format("{0}/{1}", Cards[dataIndex].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
             /*param.expParam = new ExpGaugeView.Params();
 
