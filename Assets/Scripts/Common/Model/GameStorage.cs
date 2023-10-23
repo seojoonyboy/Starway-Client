@@ -18,6 +18,8 @@ using Snowballs.Client.View;
 using Snowballs.Network.API;
 using Snowballs.Util;
 using Snowballs.Client.Ext.Event;
+using Artistar.Rhythm.Core;
+using StageMode = Snowballs.Network.Dto.StageMode;
 
 namespace Snowballs.Client.Model
 {
@@ -167,6 +169,14 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static RhythmGameStorage RhythmGameStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<RhythmGameStorage>();
+            }
+        }
+
         public static float RhythmNoteSpeed
         {
             get { return PlayerPrefs.GetFloat("RhythmNoteSpeed", 5.0f); }
@@ -313,6 +323,7 @@ namespace Snowballs.Client.Model
             this.Open();
             this.OpenSubStorage(new TitleStorage());
             this.OpenSubStorage(new ADStorage());
+            this.OpenSubStorage(new RhythmGameStorage());
         }
 
         public void Open()
@@ -9296,4 +9307,21 @@ namespace Snowballs.Client.Model
                 public Int32 TutorialProfileResource;           //itemResource Code와 매핑
             }
         }
+
+
+    public class RhythmGameStorage : Storage
+    {
+        // 리듬게임 결과 정보.
+        public RhythmGameResultData RhythmGameResultData = new RhythmGameResultData(new RhythmGameResultData.Result());
+
+        public RhythmGameStorage()
+        {
+
+        }
+
+        public void SetRhythmGameResultData(RhythmGameResultData.Result data)
+        {
+            RhythmGameResultData = new RhythmGameResultData(data);
+        }
+    }
 }

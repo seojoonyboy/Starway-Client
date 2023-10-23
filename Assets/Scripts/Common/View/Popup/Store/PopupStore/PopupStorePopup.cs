@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Snowballs.Client.Controller.Etc;
 using Snowballs.Client.View;
 using Snowballs.Client.View.PopupStorePopup;
 using Snowballs.Sheets;
@@ -16,6 +17,9 @@ public class PopupStorePopup : Popup
 {
     [SerializeField] 
     private PopupStorePackageView packageItemView;
+
+    [SerializeField] 
+    private TextMeshProUGUI packageNameText;
     
     [SerializeField] 
     private TextMeshProUGUI remainTimeText;
@@ -25,6 +29,15 @@ public class PopupStorePopup : Popup
 
     private List<PopUpStore> availablePopupStoreList;
 
+    [SerializeField]
+    private GameObject leftArrowObj;
+    
+    [SerializeField] 
+    private GameObject rightArrowObj;
+
+    [SerializeField] 
+    private PaginationDotController paginationDotController;
+    
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath bannerImageDownloadPath;
@@ -43,7 +56,45 @@ public class PopupStorePopup : Popup
         Params pB = this.paramBuffer as Params;
 
         this.availablePopupStoreList = this.GetAvailablePopupStoreList();
+
+        this.InitPagination();
+        
         this.loopListView.InitListView(availablePopupStoreList.Count, OnGetItemByIndex);
+
+        this.loopListView.mOnSnapNearestChanged = OnScrollChanged;
+        
+        this.InitArrowState();
+    }
+
+    private void InitPagination()
+    {
+        PaginationDotController.Param paginationParm = new PaginationDotController.Param();
+        paginationParm.itemCount = this.availablePopupStoreList.Count;
+        this.paginationDotController.OnOpen(paginationParm);
+    }
+
+    private void InitArrowState()
+    {
+        if (this.availablePopupStoreList.Count <= 1)
+        {
+            this.leftArrowObj.SetActive(false);
+            this.rightArrowObj.SetActive(false);
+        }
+        else
+        {
+            this.leftArrowObj.SetActive(true);
+            this.rightArrowObj.SetActive(true);
+        }
+    }
+
+    private void OnScrollChanged(LoopListView2 arg1, LoopListViewItem2 arg2)
+    {
+        SBDebug.Log("Scroll Changed : " + arg1.CurSnapNearestItemIndex);
+
+        int dataIndex = arg1.CurSnapNearestItemIndex;
+        this.packageNameText.text = dataIndex + "번째 패키지 제목";
+        
+        this.paginationDotController.OnIndexChanged(dataIndex);
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -168,5 +219,19 @@ public class PopupStorePopup : Popup
     public void OnClickPackageDetailButton()
     {
             
+    }
+
+    public void OnClickLeftArrowButton()
+    {
+        var itemIndex = this.loopListView.CurSnapNearestItemIndex;
+        this.loopListView.MovePanelToItemIndex(itemIndex - 1, 0);
+        this.loopListView.FinishSnapImmediately();
+    }
+
+    public void OnClickRightArrowButton()
+    {
+        var itemIndex = this.loopListView.CurSnapNearestItemIndex;
+        this.loopListView.MovePanelToItemIndex(itemIndex + 1, 0);
+        this.loopListView.FinishSnapImmediately();
     }
 }

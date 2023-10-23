@@ -2747,7 +2747,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 416
-  field of view: 117.08995
+  field of view: 119
   orthographic: 0
   orthographic size: 4.4425
   m_Depth: -1
@@ -9485,7 +9485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.49056602, g: 0.49056602, b: 0.49056602, a: 1}
+  m_Color: {r: 0.6886792, g: 0.6886792, b: 0.6886792, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9573,7 +9573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6037736, g: 0.6037736, b: 0.6037736, a: 1}
+  m_Color: {r: 0.5188679, g: 0.5188679, b: 0.5188679, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23123,7 +23123,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 450
-  field of view: 34.747185
+  field of view: 36
   orthographic: 0
   orthographic size: 10
   m_Depth: -2

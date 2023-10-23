@@ -204,7 +204,7 @@ namespace Snowballs.Client.Scene
 
             this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnNormalDeckEquip((GameObject)arg,true); });
             this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Card, (evt, arg) => { this.OnNormalDeckCard((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnNormalDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnNormalDeckAutoEquip((GameObject)arg,true); });
             this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnNormalDeckRelease((GameObject)arg); });
         }
 
@@ -1881,7 +1881,7 @@ namespace Snowballs.Client.Scene
 
                             if (isRhythm)
                             {
-                                this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                                this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
                             }
                             else
                                 this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
@@ -2162,7 +2162,7 @@ namespace Snowballs.Client.Scene
 
                     if (isRhythm)
                     {
-                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
                     }
                     else
                     {
@@ -2212,7 +2212,7 @@ namespace Snowballs.Client.Scene
 
                     if (isRhythm)
                     {
-                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
                     }
                     else
                     {
@@ -2874,8 +2874,8 @@ namespace Snowballs.Client.Scene
 
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
-                    this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(GetNormalLeaderCardParam());
-                    this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
+                    this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(GetRhythmLeaderCardParam());
+                    //this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
                     //   this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
                     
@@ -3015,6 +3015,46 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
+        MyCardDeckNormalView.Param GetRhythmLeaderCardParam()
+        {
+            MyCardDeckNormalView.Param param = new MyCardDeckNormalView.Param();
+
+            List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
+            for (int i = 0; i < 6; i++)
+            {
+                MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+                var cards = GameStorage.MyCardStorage.LeaderCards;
+
+                if (i < cards.Count)
+                {
+                    if (cards[i] != null)
+                    {
+                        leader.isEquip = true;
+                        leader.grade = cards[i].grade;
+                        leader.cardParam = this.GetSmallCardParam(cards[i]);
+                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                    }
+                    else
+                    {
+                        leader.isEquip = false;
+                    }
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+
+                cardParams.Add(leader);
+            }
+
+            param.items = cardParams;
+
+
+            return param;
+        }
+        
         MyCardSelectView.Params GetSelectCardParam()
         {
             MyCardSelectView.Params param = new MyCardSelectView.Params();
