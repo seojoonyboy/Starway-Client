@@ -188,6 +188,12 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
                     this.StateChange(STATE.UpdatePlayerInfo);
+
+                    BlackNormalFade.FadeIn(() =>
+                    {
+
+                    });
+
                     break;
 
                 case STATE.UpdatePlayerInfo:

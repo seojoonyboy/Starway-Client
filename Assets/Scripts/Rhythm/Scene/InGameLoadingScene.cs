@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Linq;
 using Snowballs.Client.Scene;
+using Snowballs.Client.View;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -76,20 +77,26 @@ namespace Artistar.Rhythm.Core
 
         void Start()
         {
+
             if (GameScene.Instance != null)
             {
                 GameScene.Instance.RefreshMenuUI(false);
             }
 
             Application.runInBackground = true;
-            #if !LOAD_WEB
-                        SetVelocity(0);
-                        InitControl();
-                        InitSync();
-                        settingPopup.gameObject.SetActive(true);
-            #else
-                        inputPopup.gameObject.SetActive(true);
-            #endif
+#if !LOAD_WEB
+            SetVelocity(0);
+            InitControl();
+            InitSync();
+            settingPopup.gameObject.SetActive(true);
+#else
+            inputPopup.gameObject.SetActive(true);
+#endif
+
+            BlackNormalFade.FadeIn(() =>
+            {
+
+            });
         }
 
 

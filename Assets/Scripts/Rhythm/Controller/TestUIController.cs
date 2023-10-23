@@ -343,14 +343,24 @@ namespace Artistar.Rhythm.Controller
             GameStorage.RhythmGameStorage.SetRhythmGameResultData(result);
 
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
-            SceneManager.LoadScene("RhythmResult");
+
+            BlackNormalFade.FadeOut(() =>
+            {
+                SceneController.OpenScene(SceneController.Scene.RhythmResult);
+            //    SceneManager.LoadScene("RhythmResult");
+            });
         }
 
         IEnumerator loadScene()
         {
             yield return new WaitForSeconds(2.0f);
             stage.Restart();
-            SceneManager.LoadScene("InGameLoading");
+            // SceneManager.LoadScene("InGameLoading");
+            BlackNormalFade.FadeOut(() =>
+            {
+                SceneController.OpenScene(SceneController.Scene.RhythmResult);
+                //    SceneManager.LoadScene("RhythmResult");
+            }); 
         }
 
         private void SetAnimator(TextAnimator targetAnimator, string changeText, string Effect)
@@ -530,9 +540,12 @@ namespace Artistar.Rhythm.Controller
             stage.Restart();
 
             LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                LoadingIndicator.Hide();
+                SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
             });
         }
 
@@ -542,11 +555,14 @@ namespace Artistar.Rhythm.Controller
             stage.Restart();
 
             LoadingIndicator.Show();
-            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
-            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                LoadingIndicator.Hide();
-            });  
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+            });
         }
     }
 }
