@@ -186,7 +186,7 @@ namespace Snowballs.Client.View
             switch (state)
             {
                 case ViewState.BonusScore:
-                    this.viewObj.transform.DOLocalMove(new Vector3(0, -545f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(0, -590f, 0), time).SetEase(Ease.OutCubic);
 
                     if(this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
@@ -206,7 +206,7 @@ namespace Snowballs.Client.View
                     break;
 
                 case ViewState.BlockScore:
-                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -545f, 0), time).SetEase(Ease.OutCubic);
+                    this.viewObj.transform.DOLocalMove(new Vector3(-3000, -590f, 0), time).SetEase(Ease.OutCubic);
 
                     if (this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
@@ -275,7 +275,7 @@ namespace Snowballs.Client.View
             if (this.blockScoreSubTitle != null)
                 this.blockScoreSubTitle.gameObject.SetActive(true);
 
-            this.viewObj.transform.localPosition = new Vector3(0, -545f, 0);
+            this.viewObj.transform.localPosition = new Vector3(0, -590, 0);
 
             if (this.lineBarObj != null)
                 this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);
