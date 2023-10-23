@@ -508,6 +508,8 @@ MonoBehaviour:
   packageNameText: {fileID: 1455313638767509938}
   remainTimeText: {fileID: 4180587640024810813}
   loopListView: {fileID: 8579131884728733873}
+  leftArrowObj: {fileID: 1093910102349435546}
+  rightArrowObj: {fileID: 7406570443981307565}
 --- !u!1 &1558671555124381877
 GameObject:
   m_ObjectHideFlags: 0

@@ -28,6 +28,12 @@ public class PopupStorePopup : Popup
 
     private List<PopUpStore> availablePopupStoreList;
 
+    [SerializeField]
+    private GameObject leftArrowObj;
+    
+    [SerializeField] 
+    private GameObject rightArrowObj;
+    
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath bannerImageDownloadPath;
@@ -49,6 +55,22 @@ public class PopupStorePopup : Popup
         this.loopListView.InitListView(availablePopupStoreList.Count, OnGetItemByIndex);
 
         this.loopListView.mOnSnapNearestChanged = OnScrollChanged;
+        
+        this.InitArrowState();
+    }
+
+    private void InitArrowState()
+    {
+        if (this.availablePopupStoreList.Count <= 1)
+        {
+            this.leftArrowObj.SetActive(false);
+            this.rightArrowObj.SetActive(false);
+        }
+        else
+        {
+            this.leftArrowObj.SetActive(true);
+            this.rightArrowObj.SetActive(true);
+        }
     }
 
     private void OnScrollChanged(LoopListView2 arg1, LoopListViewItem2 arg2)
