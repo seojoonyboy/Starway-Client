@@ -128,6 +128,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Deco, (evt, arg) => { this.OnDeco((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Reset, (evt, arg) => { this.OnReset((GameObject)arg); });
             this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.DropDown, (evt, arg) => { this.OnDropDown((TMP_Dropdown)arg); });
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.BindEvent(MyCardMainDecorationView.EVENT.Order, (evt, arg) => { this.OnMyBorderOrder((SwitchToggle)arg); });
 
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Back, (evt, arg) => { this.OnSelectCardBack((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Help, (evt, arg) => { this.OnSelectCardHelp((GameObject)arg); });
@@ -3854,6 +3855,16 @@ namespace Snowballs.Client.Scene
                     SBDebug.Log("수량순");
                     break;
             }
+        }
+        
+        public void OnMyBorderOrder(SwitchToggle go)
+        {
+            SBDebug.Log("정렬 시작!" + go.ToggleIsOn);
+            //GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+
+            //ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+            
+            //this.MyCardMainSrollerSetData();
         }
         
         public void OnBorderDrawer(GameObject go)
