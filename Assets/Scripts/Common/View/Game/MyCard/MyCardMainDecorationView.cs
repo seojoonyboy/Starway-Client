@@ -22,6 +22,7 @@ namespace Snowballs.Client.View
             Reset,
             
             DropDown,
+            Order,
         }
         
         public class Params
@@ -256,6 +257,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.DropDown, go);
+        }
+
+        public void OnClickOrder(SwitchToggle go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Order, go);
         }
     }
 }
