@@ -179,5 +179,22 @@ namespace Snowballs.Network.API
 				cb(response);
 			});
 		}
+
+		/// 카드 꾸미기 테두리 선택
+		/// <summary>
+		/// <para>플레이어가 소지한 카드 테두리 중 선택한 테두리로 카드를 꾸민다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SetPart(RequestDto<CardPartDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/part]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CardPartDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/part", data, (response) =>
+			{
+				cb(response);
+			});
+		}
 	}
 }

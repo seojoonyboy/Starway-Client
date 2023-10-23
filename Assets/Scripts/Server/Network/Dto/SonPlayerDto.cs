@@ -32,6 +32,10 @@ namespace Snowballs.Network.Dto
 		public EquipKind scoreModeCardKind;
 		/// <summary>스코어 모드 카드</summary>
 		public CodeIndexDto[] scoreModeCard;
+		/// <summary>리듬 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</summary>
+		public EquipKind rhythmModeCardKind;
+		/// <summary>리듬 모드 카드</summary>
+		public CodeIndexDto[] rhythmModeCard;
 		/// <summary>보유한 카드 종류 수</summary>
 		public UInt32 collectCount;
 		/// <summary>보유한 Son카드 종류 수</summary>
@@ -60,6 +64,8 @@ namespace Snowballs.Network.Dto
 		/// <param name="normalModeCard">일반 모드 카드</param>
 		/// <param name="scoreModeCardKind">스코어 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</param>
 		/// <param name="scoreModeCard">스코어 모드 카드</param>
+		/// <param name="rhythmModeCardKind">리듬 모드 카드 덱에 장착된 카드 종류      (일반 카드, Son 카드)</param>
+		/// <param name="rhythmModeCard">리듬 모드 카드</param>
 		/// <param name="collectCount">보유한 카드 종류 수</param>
 		/// <param name="collectSonCount">보유한 Son카드 종류 수</param>
 		/// <param name="lobbyKind">로비 이미지 종류      (스테이지, 스페셜)</param>
@@ -67,7 +73,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="stageContinuousClear">스테이지 연속 클리어 수</param>
 		/// <param name="stages">스테이지 진행 상황</param>
 		/// <param name="stageScores">스테이지 진행 상황</param>
-		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, EquipKind normalModeCardKind, CodeIndexDto[] normalModeCard, EquipKind scoreModeCardKind, CodeIndexDto[] scoreModeCard, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby, UInt32 stageContinuousClear, StageDto[] stages, StageScoreDto[] stageScores)
+		public SonPlayerDto(UInt32 uid, String name, String locale, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, EquipKind normalModeCardKind, CodeIndexDto[] normalModeCard, EquipKind scoreModeCardKind, CodeIndexDto[] scoreModeCard, EquipKind rhythmModeCardKind, CodeIndexDto[] rhythmModeCard, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby, UInt32 stageContinuousClear, StageDto[] stages, StageScoreDto[] stageScores)
 		{
 			this.uid = uid;
 			this.name = name;
@@ -80,6 +86,8 @@ namespace Snowballs.Network.Dto
 			this.normalModeCard = normalModeCard;
 			this.scoreModeCardKind = scoreModeCardKind;
 			this.scoreModeCard = scoreModeCard;
+			this.rhythmModeCardKind = rhythmModeCardKind;
+			this.rhythmModeCard = rhythmModeCard;
 			this.collectCount = collectCount;
 			this.collectSonCount = collectSonCount;
 			this.lobbyKind = lobbyKind;
