@@ -16,6 +16,9 @@ public class PopupStorePopup : Popup
 {
     [SerializeField] 
     private PopupStorePackageView packageItemView;
+
+    [SerializeField] 
+    private TextMeshProUGUI packageNameText;
     
     [SerializeField] 
     private TextMeshProUGUI remainTimeText;
@@ -44,6 +47,16 @@ public class PopupStorePopup : Popup
 
         this.availablePopupStoreList = this.GetAvailablePopupStoreList();
         this.loopListView.InitListView(availablePopupStoreList.Count, OnGetItemByIndex);
+
+        this.loopListView.mOnSnapNearestChanged = OnScrollChanged;
+    }
+
+    private void OnScrollChanged(LoopListView2 arg1, LoopListViewItem2 arg2)
+    {
+        SBDebug.Log("Scroll Changed : " + arg1.CurSnapNearestItemIndex);
+
+        int dataIndex = arg1.CurSnapNearestItemIndex;
+        this.packageNameText.text = dataIndex + "번째 패키지 제목";
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -168,5 +181,19 @@ public class PopupStorePopup : Popup
     public void OnClickPackageDetailButton()
     {
             
+    }
+
+    public void OnClickLeftArrowButton()
+    {
+        var itemIndex = this.loopListView.CurSnapNearestItemIndex;
+        this.loopListView.MovePanelToItemIndex(itemIndex - 1, 0);
+        this.loopListView.FinishSnapImmediately();
+    }
+
+    public void OnClickRightArrowButton()
+    {
+        var itemIndex = this.loopListView.CurSnapNearestItemIndex;
+        this.loopListView.MovePanelToItemIndex(itemIndex + 1, 0);
+        this.loopListView.FinishSnapImmediately();
     }
 }
