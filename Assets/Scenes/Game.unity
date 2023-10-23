@@ -16512,6 +16512,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2029255297}
   - component: {fileID: 2029255300}
+  - component: {fileID: 2029255301}
   m_Layer: 7
   m_Name: TextUICanvas
   m_TagString: Untagged
@@ -16563,6 +16564,23 @@ Canvas:
   m_SortingLayerID: -1334478661
   m_SortingOrder: 1001
   m_TargetDisplay: 0
+--- !u!114 &2029255301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029255296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &2032556737
 GameObject:
   m_ObjectHideFlags: 0
