@@ -68,10 +68,12 @@ namespace Snowballs.Client.Controller.Tutorial
     }
 
     private CancellationTokenSource _tutorialCancellationToken;
+    private CancellationTokenSource cancelTextAnimToken;
 
     public void OnClickSkipButton()
     {
-        if(_tutorialCancellationToken != null) _tutorialCancellationToken.Cancel();
+        if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
+        if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
     }
 
     //현재 튜토리얼 진행중인 상태인가?
@@ -134,7 +136,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
         this.canTextTyping = true;
         
-        CancellationTokenSource cancelTextAnimToken = new CancellationTokenSource();
+        this.cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
         this.skipButtonObj.SetActive(commonData.TutorialSkip);
