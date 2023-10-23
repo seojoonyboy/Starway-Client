@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Snowballs.Client.Controller.Etc;
 using Snowballs.Client.View;
 using Snowballs.Client.View.PopupStorePopup;
 using Snowballs.Sheets;
@@ -33,6 +34,9 @@ public class PopupStorePopup : Popup
     
     [SerializeField] 
     private GameObject rightArrowObj;
+
+    [SerializeField] 
+    private PaginationDotController paginationDotController;
     
     public new class Params : Popup.Params
     {
@@ -52,11 +56,21 @@ public class PopupStorePopup : Popup
         Params pB = this.paramBuffer as Params;
 
         this.availablePopupStoreList = this.GetAvailablePopupStoreList();
+
+        this.InitPagination();
+        
         this.loopListView.InitListView(availablePopupStoreList.Count, OnGetItemByIndex);
 
         this.loopListView.mOnSnapNearestChanged = OnScrollChanged;
         
         this.InitArrowState();
+    }
+
+    private void InitPagination()
+    {
+        PaginationDotController.Param paginationParm = new PaginationDotController.Param();
+        paginationParm.itemCount = this.availablePopupStoreList.Count;
+        this.paginationDotController.OnOpen(paginationParm);
     }
 
     private void InitArrowState()
@@ -79,6 +93,8 @@ public class PopupStorePopup : Popup
 
         int dataIndex = arg1.CurSnapNearestItemIndex;
         this.packageNameText.text = dataIndex + "번째 패키지 제목";
+        
+        this.paginationDotController.OnIndexChanged(dataIndex);
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)

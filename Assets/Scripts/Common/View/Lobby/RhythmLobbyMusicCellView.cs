@@ -11,6 +11,7 @@ namespace Snowballs.Client.View.Lobby
         public enum EVENT
         {
             Click,
+            Ranking,
         }
         
         // 더미..
@@ -23,6 +24,7 @@ namespace Snowballs.Client.View.Lobby
             public string title;
             public int backgroundtype;
             public int level;
+            public int alumCode;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -55,6 +57,8 @@ namespace Snowballs.Client.View.Lobby
 
         public int bgType;
 
+        public int albumSong;
+
         public GameObject BG;
 
         public void SetData(Params data, int itemIndex)
@@ -67,6 +71,7 @@ namespace Snowballs.Client.View.Lobby
             idCode = data.code;
             bgType = data.backgroundtype;
             difficulty = data.level;
+            albumSong = data.alumCode;
         }
               
         public void OnClick(GameObject go)
@@ -77,6 +82,16 @@ namespace Snowballs.Client.View.Lobby
         public void OnSelectSong(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);
+        }
+
+        public void OnSongRanking(GameObject go)
+        {            
+            RhythmRankingPopup.Params param = new RhythmRankingPopup.Params();
+            param.headerText = "랭킹";
+            param.songTitleText = musicTitle.text;
+            param.RhythmAlbumSong = albumSong;
+            param.difficultyLock = difficulty;
+            Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
         }
 
         public void OnPlayList()

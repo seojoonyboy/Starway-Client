@@ -140,6 +140,7 @@ namespace Snowballs.Client.View.Lobby
                 Debug.Log("뮤비 : " + rhythmSongList[index - 1].RhythmBackground);
                 data.previewMusic = musicAudio[index - 1];
                 data.level = rhythmSongList[index - 1].RhythmSongLevel;
+                data.alumCode = albumcode;
                 var rhythmSong = rhythmSongList[index - 1];
                 foreach(var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
                 {
@@ -316,7 +317,7 @@ namespace Snowballs.Client.View.Lobby
             off.SetActive(false);
             on.SetActive(true);
         }
-
+       
         public void OnSetting()
         {
             RhythmSettingPopup.Params setting = new RhythmSettingPopup.Params();

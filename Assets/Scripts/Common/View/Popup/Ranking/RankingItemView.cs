@@ -20,7 +20,7 @@ public class RankingItemView : EnhancedScrollerCellView
     
     [SerializeField] private RoundPortraitView portraitView;
     [SerializeField] private RawImage top1Icon, top2Icon, top3Icon;
-    [SerializeField] private Image normalRankIcon;
+    //[SerializeField] private Image normalRankIcon;
 
 
     [SerializeField] private TextMeshProUGUI normalRankNumText;
@@ -71,14 +71,14 @@ public class RankingItemView : EnhancedScrollerCellView
         this.top1Icon.gameObject.SetActive(rankNum == 1);
         this.top2Icon.gameObject.SetActive(rankNum == 2);
         this.top3Icon.gameObject.SetActive(rankNum == 3);
-        if(this.Data.myRankNum && this.Data.rankNum >= 4)
-        {
-            this.normalRankIcon.gameObject.SetActive(true);
-        }        
-        else
-        {
-            this.normalRankIcon.gameObject.SetActive(false);
-        }
+        //if(this.Data.myRankNum && this.Data.rankNum >= 4)
+        //{
+        //    this.normalRankIcon.gameObject.SetActive(true);
+        //}        
+        //else
+        //{
+        //    this.normalRankIcon.gameObject.SetActive(false);
+        //}
         this.normalRankNumText.gameObject.SetActive(rankNum >= 4);
 
         MyRank();
