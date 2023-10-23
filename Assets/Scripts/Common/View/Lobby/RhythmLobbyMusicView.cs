@@ -40,7 +40,8 @@ namespace Snowballs.Client.View.Lobby
         public GameObject on;
         public GameObject off;
 
-        [SerializeField] GameObject[] difficultyLock;
+        [SerializeField] Image[] difficultyLock;
+        [SerializeField] private Sprite[] difficultyBG;
 
         int albumcode = 0;
 
@@ -50,6 +51,18 @@ namespace Snowballs.Client.View.Lobby
             foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
             {
                 rhythmSongList.Add(rhythmSong);
+            }
+
+            for(int i = 0; i < difficultyLock.Length; i++)
+            {
+                if(i == 0)
+                {
+                    difficultyLock[i].sprite = difficultyBG[0];
+                }
+                else
+                {
+                    difficultyLock[i].sprite = difficultyBG[1];
+                }
             }
 
             state = State.Idle;
@@ -197,10 +210,10 @@ namespace Snowballs.Client.View.Lobby
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
-                        difficultyLock[0].SetActive((0 <= itemScript.difficulty - 1));
-                        difficultyLock[1].SetActive((1 <= itemScript.difficulty - 1));
-                        difficultyLock[2].SetActive((2 <= itemScript.difficulty - 1));
-                        difficultyLock[3].SetActive((3 <= itemScript.difficulty - 1));
+                        difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
+                        difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
+                        difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
+                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
                     }
                     
 
@@ -293,10 +306,10 @@ namespace Snowballs.Client.View.Lobby
 
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
-                        difficultyLock[0].SetActive((0 <= itemScript.difficulty - 1));
-                        difficultyLock[1].SetActive((1 <= itemScript.difficulty - 1));
-                        difficultyLock[2].SetActive((2 <= itemScript.difficulty - 1));
-                        difficultyLock[3].SetActive((3 <= itemScript.difficulty - 1));
+                        difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
+                        difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
+                        difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
+                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
                     }
 
                     //state = State.Idle;
@@ -326,6 +339,37 @@ namespace Snowballs.Client.View.Lobby
             setting.noteSpeedText = "노트 속도";
             setting.noteTimingText = "타이밍 판정";
             Popup.Load("Rhythm/SettingPopup", setting, (popup, result) => { });
+        }
+
+        public void OnDifficulty(int number)
+        {
+            switch (number)
+            {
+                case 0:
+                    difficultyLock[0].sprite = difficultyBG[0];
+                    difficultyLock[1].sprite = difficultyBG[1];
+                    difficultyLock[2].sprite = difficultyBG[1];
+                    difficultyLock[3].sprite = difficultyBG[1];
+                    break;
+                case 1:
+                    difficultyLock[0].sprite = difficultyBG[1];
+                    difficultyLock[1].sprite = difficultyBG[0];
+                    difficultyLock[2].sprite = difficultyBG[1];
+                    difficultyLock[3].sprite = difficultyBG[1];
+                    break;
+                case 2:
+                    difficultyLock[0].sprite = difficultyBG[1];
+                    difficultyLock[1].sprite = difficultyBG[1];
+                    difficultyLock[2].sprite = difficultyBG[0];
+                    difficultyLock[3].sprite = difficultyBG[1];
+                    break;
+                case 3:
+                    difficultyLock[0].sprite = difficultyBG[1];
+                    difficultyLock[1].sprite = difficultyBG[1];
+                    difficultyLock[2].sprite = difficultyBG[1];
+                    difficultyLock[3].sprite = difficultyBG[0];
+                    break;
+            }
         }
 
     }
