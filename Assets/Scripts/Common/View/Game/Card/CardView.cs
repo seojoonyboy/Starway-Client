@@ -58,6 +58,7 @@ namespace Snowballs.Client.View
             {
                 if (p.artistPath != null)
                 {
+                    this.artist.gameObject.SetActive(true);
                     this.artist.SetTexture(p.artistPath, true);
                 }
                 
@@ -98,10 +99,10 @@ namespace Snowballs.Client.View
 
         public void SetEmptyCardFormat()
         {
-            this.artist.enabled = false;
-            this.border.enabled = false;
-            this.back.enabled = false;
-            this.logo.enabled = false;
+            this.artist.gameObject.SetActive(false);;
+            this.border.gameObject.SetActive(false);
+            this.back.gameObject.SetActive(false);
+            this.logo.gameObject.SetActive(false);
         }
 
         public void SetEmptyCardFormat(Texture2D emptySprite)
