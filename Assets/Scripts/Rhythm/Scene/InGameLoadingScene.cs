@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Linq;
 using Snowballs.Client.Scene;
+using Snowballs.Client.View;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -76,20 +77,26 @@ namespace Artistar.Rhythm.Core
 
         void Start()
         {
+
             if (GameScene.Instance != null)
             {
                 GameScene.Instance.RefreshMenuUI(false);
             }
 
             Application.runInBackground = true;
-            #if !LOAD_WEB
-                        SetVelocity(0);
-                        InitControl();
-                        InitSync();
-                        settingPopup.gameObject.SetActive(true);
-            #else
-                        inputPopup.gameObject.SetActive(true);
-            #endif
+#if !LOAD_WEB
+            SetVelocity(0);
+            InitControl();
+            InitSync();
+            settingPopup.gameObject.SetActive(true);
+#else
+            inputPopup.gameObject.SetActive(true);
+#endif
+
+            BlackNormalFade.FadeIn(() =>
+            {
+
+            });
         }
 
 
@@ -530,7 +537,7 @@ namespace Artistar.Rhythm.Core
             {
                 InGameLoadingScene.LoadDatas.BackgroundVideoClip.Clear();
 
-                int videoNumber = UnityEngine.Random.Range(1, 8);
+                int videoNumber = UnityEngine.Random.Range(1, 5);
 
                 var videoClip = Resources.Load<VideoClip>(String.Format("Video/Background/Background_{0}", videoNumber));
 
@@ -540,7 +547,7 @@ namespace Artistar.Rhythm.Core
             {
                 if (InGameLoadingScene.LoadDatas.BoardVideoClips.Count == 0)
                 {
-                    for (int i = 1; i <= 5; i++)
+                    for (int i = 1; i <= 9; i++)
                     {
                         var videoClip = Resources.Load<VideoClip>(String.Format("Video/Board/Board_{0}", i));
 

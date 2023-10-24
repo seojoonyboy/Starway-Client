@@ -2500,12 +2500,17 @@ namespace Snowballs.Client.Model
         public List<CardItem> PreBattleLeaderCards { get; private set; }
 
         public List<CardItem> PreBestLeaderCards { get; private set; }
+        
+        
+        public List<CardItem> PreRhythmLeaderCards { get; private set; }
                 
         public List<CardItem> LeaderCards { get; private set; }
 
         public List<CardItem> BattleLeaderCards  { get; private set; }
 
         public List<CardItem> BestLeaderCards { get; private set; }
+        
+        public List<CardItem> RhythmLeaderCards { get; private set; }
 
         public CardItem selectedCard { get; private set; }
 
@@ -3597,6 +3602,26 @@ namespace Snowballs.Client.Model
                 }
             }
         }
+        
+        public void SetRhythmLeaderCard()
+        {
+            if (this.RhythmLeaderCards == null)
+            {
+                this.RhythmLeaderCards = new List<CardItem>(new CardItem[6]);
+            }
+            
+            if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.rhythmModeCard != null)
+            {
+                for (int i = 0; i < GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.rhythmModeCard.Length; i++)
+                {
+                    if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.rhythmModeCard[i].index == -1)
+                    {
+                        continue;
+                    }
+                    this.RhythmLeaderCards[GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.rhythmModeCard[i].index - 1] = (cardResource.Find(x => x.cardID == GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.rhythmModeCard[i].code));
+                }
+            }
+        }
 
         public double BattleLeaderCardTotalLevelScore
         {
@@ -4001,6 +4026,7 @@ namespace Snowballs.Client.Model
             this.SetLeaderCard();
             this.SetBattleLeaderCard();
             this.SetBestLeaderCard();
+            this.SetRhythmLeaderCard();
         }
 
         public void UpdateMyCardDataList()
@@ -4223,6 +4249,10 @@ namespace Snowballs.Client.Model
                 }
             }*/
         }
+        public void SetRhythmLeaderCard(List<CardItem> cardList)
+        {
+            this.RhythmLeaderCards = cardList;
+        }
 
         public void SetBattleLeaderCard(List<CardItem> cardList)
         {
@@ -4252,6 +4282,19 @@ namespace Snowballs.Client.Model
             for (int i = 0; i < this.BattleLeaderCards.Count; i++)
             {
                 if (this.BattleLeaderCards[i] == null)
+                {
+                    return i + 1;
+                }
+            }
+
+            return -1;
+        }
+        
+        public int GetRhythmLeaderCardEmptyIndex()
+        {
+            for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+            {
+                if (this.RhythmLeaderCards[i] == null)
                 {
                     return i + 1;
                 }
@@ -4306,6 +4349,19 @@ namespace Snowballs.Client.Model
             for (int i = 0; i < this.BestLeaderCards.Count; i++)
             {
                 if (this.BestLeaderCards[i] != null)
+                {
+                    count += 1;
+                }
+            }
+
+            return count;
+        }
+        public int GetRhythmLeaderCardCount()
+        {
+            int count = 0;
+            for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+            {
+                if (this.RhythmLeaderCards[i] != null)
                 {
                     count += 1;
                 }
@@ -4376,6 +4432,11 @@ namespace Snowballs.Client.Model
         public void ReleaseAllBestLeader()
         {
             this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+        }
+        
+        public void ReleaseAllRhythmLeader()
+        {
+            this.RhythmLeaderCards = new List<CardItem>(new CardItem[6]);
         }
 
 
@@ -4455,6 +4516,45 @@ namespace Snowballs.Client.Model
                 }
             }
         }
+        
+        public void PreAutoRhythmEquip()
+        {
+            this.PreRhythmLeaderCards = this.RhythmLeaderCards.ToList();
+
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+            });
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipCard(list[i]))
+                    {
+                        if (this.PreRhythmLeaderCards != null)
+                        {
+                            for (int j = 0; j < this.PreRhythmLeaderCards.Count; j++)
+                            {
+                                if (this.PreRhythmLeaderCards[j] == null)
+                                {
+                                    this.PreRhythmLeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
         public CardDelegateListDto GetCurrnetBattleDelegateListDto()
         {
             List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
@@ -4620,6 +4720,42 @@ namespace Snowballs.Client.Model
                 }
             }
         }
+        
+        public void AutoRhythmEquip()
+        {
+            List<CardItem> list = new List<CardItem>();
+
+            foreach (CardItem card in MyCardDictionary.Values)
+            {
+                list.Add(card);
+            }
+
+            list.Sort((l, r) =>
+            {
+                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+            });
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].grade > CardGradeType.None)
+                {
+                    if (!IsEquipCard(list[i]))
+                    {
+                        if (this.RhythmLeaderCards != null)
+                        {
+                            for (int j = 0; j < this.RhythmLeaderCards.Count; j++)
+                            {
+                                if (this.RhythmLeaderCards[j] == null)
+                                {
+                                    this.RhythmLeaderCards[j] = list[i];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         public CardDelegateListDto GetAutoEuqipBestCardList()
         {
@@ -4707,6 +4843,25 @@ namespace Snowballs.Client.Model
 
             return listDto;
         }
+        
+        public CardDelegateListDto GetRhythmCurrentDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < PreRhythmLeaderCards.Count; i++)
+            {
+                if (PreRhythmLeaderCards[i] != null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(PreRhythmLeaderCards[i].cardID, i + 1);
+
+                    delegateDto.Add(dtd);
+                }
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
 
         public CardDelegateListDto AllReleaseDelegateListDto()
         {
@@ -4746,6 +4901,25 @@ namespace Snowballs.Client.Model
             return listDto;
         }
 
+        public CardDelegateListDto AllReleaseRhythmDelegateListDto()
+        {
+            List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+            for (int i = 0; i < RhythmLeaderCards.Count; i++)
+            {
+                if(RhythmLeaderCards[i] !=null)
+                {
+                    CardDelegateDto dtd = new CardDelegateDto(RhythmLeaderCards[i].cardID, -1);
+
+                    delegateDto.Add(dtd);
+                }       
+            }
+
+            CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+            return listDto;
+        }
+        
 
         public int MaxRankCount
         {

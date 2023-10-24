@@ -1,4 +1,5 @@
-﻿using Snowballs.Client.View;
+﻿using Snowballs.Client.Scene;
+using Snowballs.Client.View;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ using UnityEngine.UI;
 public class DownloadCheckPopup : Popup
 {
     // 임시임.
-    string url = "https://file-examples.com/storage/fef431be58652d8e49c225d/2017/11/file_example_OOG_5MG.ogg?v=3";
+    string url = "https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_5MB_OGG.ogg?v=3";
     string musicCode = "100";
 
 
@@ -47,16 +48,19 @@ public class DownloadCheckPopup : Popup
         {
             this.context.text = "이미 다운로드 되어있음 다음스텝으로 가자.";
             LoadingIndicator.Show();
-
-            // 이거때문에 안됨. 공용으로 호출하게 수정필요.
-            GoodsView.Instance.canChangeView = true;
-
-            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                param.rhythmPopup.Close();
-                this.Close();
-                LoadingIndicator.Hide();
+                // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+                GoodsView.Instance.canChangeView = true;
+
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    param.rhythmPopup.Close();
+                    this.Close();
+                    LoadingIndicator.Hide();
+
+                });
             });
         }
     }

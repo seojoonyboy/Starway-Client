@@ -106,7 +106,7 @@ namespace Snowballs.Client.Scene
         {
             LoadingIndicator.Show();
 
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.65f);
 
             ChangeOrientation(SceneController.nextSceneSceneId);
         }
@@ -114,7 +114,7 @@ namespace Snowballs.Client.Scene
 
         private IEnumerator LoadNextScene()
         {
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.65f);
 
             SceneController.OpenScene(SceneController.nextSceneSceneId, () => { });      
         }

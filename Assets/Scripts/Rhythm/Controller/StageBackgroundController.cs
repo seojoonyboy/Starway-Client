@@ -52,6 +52,8 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private GameObject stageEffect;
 
+        [SerializeField]
+        private GameObject videoBorder;
 
         #endregion
 
@@ -90,6 +92,7 @@ namespace Artistar.Rhythm.Controller
 
                     this.stageEffect.SetActive(false);
                     this.stageBackgroundImage.gameObject.SetActive(false);
+                    this.videoBorder.SetActive(false);
 
                     break;
 
@@ -102,6 +105,7 @@ namespace Artistar.Rhythm.Controller
 
                     this.stageEffect.SetActive(false);
                     this.stageBackgroundImage.gameObject.SetActive(false);
+                    this.videoBorder.SetActive(false);
 
                     break;
 
@@ -117,6 +121,7 @@ namespace Artistar.Rhythm.Controller
 
                     this.stageEffect.SetActive(true);
                     this.stageBackgroundImage.gameObject.SetActive(true);
+                    this.videoBorder.SetActive(true);
 
                     break;
             }

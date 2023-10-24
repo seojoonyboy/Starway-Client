@@ -107,6 +107,11 @@ namespace Snowballs.Client.Scene
                         GameScene.Instance.RefreshMenuUI(false);
                     }
 
+                    BlackNormalFade.FadeIn(() =>
+                    {
+
+                    });
+
                     break;
 
                 case STATE.ResizingCanvasFinished:
@@ -134,10 +139,13 @@ namespace Snowballs.Client.Scene
         private void OnMainBack(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
-            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                LoadingIndicator.Hide();
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
             });
         }
 
@@ -145,10 +153,13 @@ namespace Snowballs.Client.Scene
         private void OnRetry(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                LoadingIndicator.Hide();
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
             });
         }
 
@@ -156,10 +167,13 @@ namespace Snowballs.Client.Scene
         private void OnRhythmLobby(GameObject go)
         {
             LoadingIndicator.Show();
-            SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
-            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+            BlackNormalFade.FadeOut(() =>
             {
-                LoadingIndicator.Hide();
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
             });
         }
 

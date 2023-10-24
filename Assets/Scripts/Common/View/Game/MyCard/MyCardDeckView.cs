@@ -16,6 +16,10 @@ namespace Snowballs.Client.View
 
         [SerializeField] private MyCardDeckBattleView myCardDeckBattleView;
         public MyCardDeckBattleView MyCardDeckBattleView { get { return this.myCardDeckBattleView; } }
+        
+        
+        [SerializeField] private MyCardRhythmDeckNormalView myCardRhythmDeckNormalView;
+        public MyCardRhythmDeckNormalView MyCardRhythmDeckNormalView { get { return this.myCardRhythmDeckNormalView; } }
 
 
         [SerializeField] private GameObject viewObj;

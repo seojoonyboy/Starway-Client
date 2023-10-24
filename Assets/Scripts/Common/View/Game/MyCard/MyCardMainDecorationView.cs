@@ -22,6 +22,7 @@ namespace Snowballs.Client.View
             Reset,
             
             DropDown,
+            Order,
         }
         
         public class Params
@@ -54,6 +55,8 @@ namespace Snowballs.Client.View
             public CardLargeView.Params selectedDecoCard;
 
             public MyCardBorderRowCellView.Params frameParams;
+
+            public bool touchSameCard;
             
             public CardGradeType grade;
         }
@@ -149,22 +152,23 @@ namespace Snowballs.Client.View
         private void RefreshFrame()
         {
             var isFrame = paramBuffer.frameParams != null;
-            this.frameText.text = isFrame ? paramBuffer.frameParams.name : LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
             
             WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
                 AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+            
+            this.frameText.text = isFrame ? paramBuffer.frameParams.name : LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
             this.selectedCard.FrameRefresh(isFrame ? paramBuffer.frameParams.iconImageAddress : imageAddress);
             
             this.changeButton.enabled = isFrame;
+
+            this.selectNum = isFrame ? paramBuffer.frameParams.count : -1;
+            this.changeButton.GetComponent<Image>().sprite =
+                isFrame ? this.changeSpriteMulti.GetSprite(1) : this.changeSpriteMulti.GetSprite(0);
             
-            if (paramBuffer.frameParams != null)
+            if (isFrame)
             {
-                this.selectNum = paramBuffer.frameParams.count;
                 this.SelectView.IsEquip(true);
-                    
                 this.resetButton.enabled = true;
-                
-                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
             }
             else
             {
@@ -173,9 +177,6 @@ namespace Snowballs.Client.View
                     this.SelectView.IsEquip(false);
                 }
                 this.SelectView = null;
-                this.selectNum = -1;
-                
-                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
             }
         }
         
@@ -213,13 +214,28 @@ namespace Snowballs.Client.View
                 {
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
 
-                    this.paramBuffer.frameParams = rowCellView.Data;
-                    this.SelectView = rowCellView;
+                    this.IsDuplicate(rowCellView);
                     
                     this.OnRefresh(this.paramBuffer);
                 });
             });
             return cellView;
+        }
+
+        private void IsDuplicate(MyCardBorderRowCellView rowCellView)
+        {
+            // 이전 셀과 선택된 셀 비교
+            if (rowCellView == this.SelectView)
+            {
+                rowCellView.Data.isSame = !rowCellView.Data.isSame;
+            }
+            // 이전셀과 같으면 Frame 기본으로
+            this.paramBuffer.frameParams = rowCellView.Data.isSame ? null : rowCellView.Data;
+
+            // 초기화
+            rowCellView.Data.isSame = false;
+            
+            this.SelectView = rowCellView;
         }
         
         public void OnClickReset(GameObject go)
@@ -256,6 +272,12 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.DropDown, go);
+        }
+
+        public void OnClickOrder(SwitchToggle go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.Order, go);
         }
     }
 }

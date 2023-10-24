@@ -69,6 +69,7 @@ namespace Snowballs.Client.Scene
             this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
+            //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
         }
 
         public void OnClick(GameObject arg)
@@ -173,6 +174,18 @@ namespace Snowballs.Client.Scene
             }
         }
 
+        public void OnSongRanking(GameObject arg)
+        {
+            var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
+            RhythmRankingPopup.Params param = new RhythmRankingPopup.Params();
+            param.headerText = "랭킹";
+            param.songTitleText = itemView.musicTitle.text;
+            param.RhythmAlbumSong = itemView.albumSong;
+            param.difficultyLock = itemView.difficulty;
+            Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+        }
+
+
         private void StateChange(STATE to)
         {
             this.SetState(to);
@@ -188,6 +201,12 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
                     this.StateChange(STATE.UpdatePlayerInfo);
+
+                    BlackNormalFade.FadeIn(() =>
+                    {
+
+                    });
+
                     break;
 
                 case STATE.UpdatePlayerInfo:
