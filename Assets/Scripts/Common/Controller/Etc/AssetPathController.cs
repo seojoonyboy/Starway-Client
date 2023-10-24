@@ -119,6 +119,9 @@ public static class AssetPathController
     public static readonly StringBuilder PATH_INGAME_BLOCK_ADD_LOG_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/BlockAddLog.json");
 
+    public static readonly StringBuilder PATH_REDOT_RECORD_FILE_PATH =
+        new StringBuilder(Application.persistentDataPath + "/redDotRecord.json");
+
     public static readonly StringBuilder PATH_FOLDER_ASSET_GRADES =
         new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/GRADES/");
 

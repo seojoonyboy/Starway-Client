@@ -201,6 +201,8 @@ namespace Snowballs.Client.Scene
                 yield return this.TutorialManagerOpen();
                 yield return new WaitForSeconds(0.5f);
 
+                yield return this.RedDotRecorderOpen();
+
                 // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
                 PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
 
@@ -314,7 +316,17 @@ namespace Snowballs.Client.Scene
 
             yield return new WaitUntil(() => isFinished);
         }
-        
+
+        private IEnumerator RedDotRecorderOpen()
+        {
+            bool isFinished = false;
+            GameScene.Instance.RedDotRecorder.LoadRedDotRecordFile((isSuccess) =>
+            {
+                isFinished = true;
+            });
+
+            yield return new WaitUntil(() => isFinished);
+        }
 
         private void OpenExceptionLogger()
         {

@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 using DG.Tweening;
-
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Unity.VisualScripting;
@@ -147,6 +147,9 @@ public class SceneController : MonoBehaviour
 
         if (openCallback != null)
             SceneController.openCallback();
+        
+        BroadcastTunnel<string, Scene>
+            .Notify("Snowballs.Client.SceneChanged", SceneController.currentSceneSceneId);
         
         ChangeTopView(scene);
 

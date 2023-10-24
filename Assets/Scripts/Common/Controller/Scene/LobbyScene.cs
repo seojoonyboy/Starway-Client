@@ -19,6 +19,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Type;
 using Snowballs.Client.Controller;
+using Snowballs.Client.Controller.Etc;
 using Snowballs.Client.Foundation;
 using Snowballs.Network.Dto;
 using Snowballs.Network.API;
@@ -196,6 +197,11 @@ namespace Snowballs.Client.Scene
 
             var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
             SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
+            
+            //test code
+            // string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" , "NewPopupPackage" };
+            // RedDotRecorder.Instance.AddRedDot(redDotArgs);
+            //RedDot 강제 활성화
         }
 
         public void CheckScoreModeButtonState()

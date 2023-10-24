@@ -22,7 +22,7 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 
 using Kino;
-
+using Snowballs.Client.Controller.Etc;
 using Snowballs.Network.API;
 using UnityEngine.SceneManagement;
 
@@ -37,7 +37,9 @@ namespace Snowballs.Client.Scene
         [SerializeField] private MaskController maskController;
         [SerializeField] private FirebaseManager firebaseManager;
         [SerializeField] private TutorialManager _tutorialManager;
+        [SerializeField] private RedDotRecorder _redDotRecorder;
         public TutorialManager TutorialManager => this._tutorialManager;
+        public RedDotRecorder RedDotRecorder => this._redDotRecorder;
 
         [SerializeField] private VideoPlayer _videoPlayer;
         public VideoPlayer VideoPlayer => this._videoPlayer;

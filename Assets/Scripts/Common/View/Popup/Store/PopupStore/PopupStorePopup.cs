@@ -64,6 +64,9 @@ public class PopupStorePopup : Popup
         this.loopListView.mOnSnapNearestChanged = OnScrollChanged;
         
         this.InitArrowState();
+
+        string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" };
+        RedDotRecorder.Instance.RemoveRedDot(redDotArgs);
     }
 
     private void InitPagination()
