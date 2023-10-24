@@ -39,9 +39,9 @@ namespace Snowballs.Client.View
 
         public MyCardDeckView MyCardDeckView { get { return this.myCardDeckView; } }
         
-        [SerializeField] private MyCardDeckView myCardRhythmDeckView;
+        [SerializeField] private MyCardRhythmDeckView myCardRhythmDeckView;
 
-        public MyCardDeckView MyCardRhythmDeckView { get { return this.myCardRhythmDeckView; } }
+        public MyCardRhythmDeckView MyCardRhythmDeckView { get { return this.myCardRhythmDeckView; } }
         
 
         [SerializeField] private TutorialContentLink tutorialContentLink;

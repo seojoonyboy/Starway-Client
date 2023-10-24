@@ -25,6 +25,14 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     // 배틀 리더카드 리스트.
     [HideInInspector]
     public List<MyCardStorage.CardItem> battleLeaderList = new List<MyCardStorage.CardItem>();
+    
+    // 리듬 리더카드 리스트
+    [HideInInspector]
+    public List<MyCardStorage.CardItem> rhythmLeaderList = new List<MyCardStorage.CardItem>()
+    {
+        null, null, null,
+        null, null, null
+    };
 
 
     // 꾸미기 선택 카드.
@@ -42,6 +50,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         BattleMode,  // 배틀모드 리더 선택.
         Decoration,   // 꾸미기 선택.
         BestCard,   // 내정보 베스트 카드 선택.
+        RhythmMode, // 리듬모드 리더 선택.
     }
 
     #region Info
@@ -269,7 +278,20 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                         bestLeaderList[i] = null;
                     }
                 }
-
+                
+                break;
+            case PopupType.RhythmMode:
+                for (int i = 0; i < GameStorage.MyCardStorage.RhythmLeaderCards.Count; i++)
+                {
+                    if (GameStorage.MyCardStorage.RhythmLeaderCards[i] != null)
+                    {
+                        rhythmLeaderList[i] = GameStorage.MyCardStorage.RhythmLeaderCards[i];
+                    }
+                    else
+                    {
+                        rhythmLeaderList[i] = null;
+                    }
+                }
                 break;
         }
     }
@@ -392,6 +414,26 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                             if (bestLeaderList[i] != null)
                             {
                                 if (bestLeaderList[i] == Cards[dataIndex])
+                                {
+                                    param.equipIndex = i;
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+                
+                case PopupType.RhythmMode:
+
+                    param.isEquip = rhythmLeaderList.Contains(Cards[dataIndex]);
+
+                    if (param.isEquip)
+                    {
+                        for (int i = 0; i < rhythmLeaderList.Count; i++)
+                        {
+                            if (rhythmLeaderList[i] != null)
+                            {
+                                if (rhythmLeaderList[i] == Cards[dataIndex])
                                 {
                                     param.equipIndex = i;
                                 }
@@ -564,6 +606,33 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                         if (this.bestLeaderList[i] == null)
                         {
                             this.bestLeaderList[i] = Cards[dataIndex];
+                            break;
+                        }
+                    }
+                }
+
+                break;
+            
+            case PopupType.RhythmMode:
+
+                if (this.rhythmLeaderList.Contains(Cards[dataIndex]))
+                {
+                    for (int i = 0; i < this.rhythmLeaderList.Count; i++)
+                    {
+                        if (this.rhythmLeaderList[i] == Cards[dataIndex])
+                        {
+                            this.rhythmLeaderList[i] = null;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < this.rhythmLeaderList.Count; i++)
+                    {
+                        if (this.rhythmLeaderList[i] == null)
+                        {
+                            this.rhythmLeaderList[i] = Cards[dataIndex];
                             break;
                         }
                     }
