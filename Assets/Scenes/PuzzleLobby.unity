@@ -10174,7 +10174,7 @@ MonoBehaviour:
   middle: {fileID: 1397909197}
   adConfirmButton: {fileID: 1250563574}
   blockPanel: {fileID: 1364850339}
-  missionHeaderText: {fileID: 0}
+  missionHeaderText: {fileID: 1192230571}
   subHeaderText: {fileID: 108973655}
   normalButtonText: {fileID: 252118651}
   plusButtonSubText: {fileID: 179203682}
