@@ -467,7 +467,7 @@ RectTransform:
   - {fileID: 4458151092168619126}
   - {fileID: 4540025806143192095}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -498,7 +498,7 @@ MonoBehaviour:
   background: {fileID: 5920124055302240757}
   meObj: {fileID: 3192626930717495090}
   normalBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
-  meBackgroundColor: {r: 0, g: 0.6039216, b: 0.39607847, a: 1}
+  meBackgroundColor: {r: 0.2509804, g: 0.6627451, b: 0.85098046, a: 1}
   normalRankColor: {r: 0, g: 0, b: 0, a: 1}
   meRankColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!222 &6750513686725709883
@@ -529,7 +529,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e67299e7fa6c80943aab8ce8fa5bd843, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 47aba88d691943d43920b121968afef8, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
