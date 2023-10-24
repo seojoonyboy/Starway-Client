@@ -14,6 +14,7 @@ namespace Snowballs.Client.View.MyCard
         
         [SerializeField] private GameObject equipIcon;
         [SerializeField] private TextMeshProUGUI count;
+        [SerializeField] private TextMeshProUGUI name;
         
         [SerializeField] private GameObject mainIcon;
         [SerializeField] private RawImage icon;
@@ -31,6 +32,7 @@ namespace Snowballs.Client.View.MyCard
             public int frameBounsScore;
 
             public int count;
+            public bool isSame;
         }
 
         public void Refresh(MyCardBorderRowCellView.Params param)
@@ -38,6 +40,8 @@ namespace Snowballs.Client.View.MyCard
             if (param == null) return;
 
             data = param;
+
+            name.text = data.name;
             
             TextureController.SetTexture(this.icon,param.iconImageAddress);
             

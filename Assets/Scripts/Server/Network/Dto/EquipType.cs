@@ -22,5 +22,7 @@ namespace Snowballs.Network.Dto
 		NORMAL_CARD_DECK = 4,
 		/// <summary>SCORE_CARD_DECK: 5</summary>
 		SCORE_CARD_DECK = 5,
+		/// <summary>RHYTHM_CARD_DECK: 6</summary>
+		RHYTHM_CARD_DECK = 6,
 	}
 }

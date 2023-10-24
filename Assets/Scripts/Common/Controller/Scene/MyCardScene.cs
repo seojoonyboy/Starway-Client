@@ -203,10 +203,9 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg,true); });
 
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnNormalDeckEquip((GameObject)arg,true); });
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Card, (evt, arg) => { this.OnNormalDeckCard((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnNormalDeckAutoEquip((GameObject)arg,true); });
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnNormalDeckRelease((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnRhythmDeckEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnRhythmDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnRhythmDeckRelease((GameObject)arg); });
         }
 
 
@@ -333,8 +332,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardDeckView.gameObject.SetActive(false);
             this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(true);
             
-            this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
-            this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+            this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardRhythmDeckView.ViewState.Normal, true);
 
             this.StateChange(STATE.RhythmDeck);
         }
@@ -1374,14 +1372,7 @@ namespace Snowballs.Client.Scene
 
         public void OnDeckNormal(GameObject go,bool isRhythm=false)
         {
-            if (isRhythm)
-            {
-                this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
-            }
-            else
-            {
-                this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
-            }
+            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
         }
         public void OnDeckBattle(GameObject go)
         {
@@ -1802,7 +1793,7 @@ namespace Snowballs.Client.Scene
             this.CardBookThemeScrollerSetData();
         }
 
-        void OnNormalDeckEquip(GameObject go,bool isRhythm=false)
+        void OnNormalDeckEquip(GameObject go)
         {
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
@@ -1879,13 +1870,8 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.SetLeaderCard(leader);
 
                             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
-                            if (isRhythm)
-                            {
-                                this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
-                            }
-                            else
-                                this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                            
+                            this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
                         }
                         else
                         {
@@ -1978,12 +1964,8 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.SetBattleLeaderCard(leader);
 
                             Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-                            if (isRhythm)
-                            {
-                                this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
-                            }
-                            else
-                                this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
+                            
+                            this.myCardView.MyCardDeckView.MyCardDeckBattleView.Refresh(this.GetBattleLeaderCardParam());
                         }
                         else
                         {
@@ -2009,7 +1991,98 @@ namespace Snowballs.Client.Scene
             });
         }
 
+        void OnRhythmDeckEquip(GameObject go)
+        {
+            MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
+            param.Code = 110;
+            param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
+
+            param.type = MyCardSelectPopup.PopupType.RhythmMode;
+
+            param.noneText = LocaleController.GetSystemLocale(511);
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            param.yesBtnLocaleCode = data[1].DesLocale;
+            var popup = Popup.Load("MyCardSelectPopup", param, (popup, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    var selectPopup = (MyCardSelectPopup)popup;
+
+                    List<CardDelegateDto> delegateDto = new List<CardDelegateDto>();
+
+                    List<MyCardStorage.CardItem> leader = new List<MyCardStorage.CardItem>(6)
+                    {
+                         null, null, null,
+                         null, null, null
+                    };
+
+                    bool isAllNull = true;
+                    for (int i = 0; i < selectPopup.rhythmLeaderList.Count; i++)
+                    {
+                        if (selectPopup.rhythmLeaderList[i] != null)
+                        {
+                            MyCardStorage.CardItem card = selectPopup.rhythmLeaderList[i];
+
+                            CardDelegateDto dtd = new CardDelegateDto(card.cardID, i + 1);
+
+                            delegateDto.Add(dtd);
+
+                            leader[i] = card;
+
+                            isAllNull = false;
+                        }
+                        else
+                        {
+                            leader[i] = null;
+                        }
+                    }
+
+                    if (GameStorage.MyCardStorage.GetRhythmLeaderCardCount() == 0 && isAllNull)
+                    {
+                        return;
+                    }
+
+                    CardDelegateListDto listDto = new CardDelegateListDto(delegateDto.ToArray());
+
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    CardDelegateListDto dtoList = listDto;
+
+                    List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+                    for (int i = 0; i < dtoList.list.Length; i++)
+                    {
+                        CodeIndexDto valueDto = new CodeIndexDto(dtoList.list[i].code, dtoList.list[i].index);
+                        valueDtoList.Add(valueDto);
+                    }
+                    SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.RHYTHM_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+                    RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.Equip(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            LoadingIndicator.Hide();
+
+                            GameStorage.MyCardStorage.SetRhythmLeaderCard(leader);
+
+                            Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+                            
+                            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // 예외 처리 필요. 
+                            // 팝업을 띄우던가
+                        }
+                    });
+                }
+            });
+        }
+        
 
         void OnNormalDeckCard(GameObject go)
         {
@@ -2126,7 +2199,7 @@ namespace Snowballs.Client.Scene
             return param;
         }
         
-        void OnNormalDeckAutoEquip(GameObject go,bool isRhythm=false)
+        void OnNormalDeckAutoEquip(GameObject go)
         {
             if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
             {
@@ -2160,15 +2233,9 @@ namespace Snowballs.Client.Scene
                     GameStorage.MyCardStorage.AutoEquip();
 
                     Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
-                    if (isRhythm)
-                    {
-                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
-                    }
-                    else
-                    {
-                        this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
-                    }
+                    
+                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                    
                 }
                 else
                 {
@@ -2210,15 +2277,98 @@ namespace Snowballs.Client.Scene
                     LoadingIndicator.Hide();
 
                     Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+                    
+                    this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+        }
+        
+        void OnRhythmDeckAutoEquip(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetRhythmLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            {
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
+                return;
+            }
 
-                    if (isRhythm)
-                    {
-                        this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
-                    }
-                    else
-                    {
-                        this.myCardView.MyCardDeckView.MyCardDeckNormalView.Refresh(this.GetNormalLeaderCardParam());
-                    }
+            GameStorage.MyCardStorage.PreAutoRhythmEquip();
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            var delegateList = GameStorage.MyCardStorage.GetRhythmCurrentDelegateListDto();
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < delegateList.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(delegateList.list[i].code, delegateList.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.RHYTHM_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+
+            networkManager.Equip(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    LoadingIndicator.Hide();
+
+                    GameStorage.MyCardStorage.AutoRhythmEquip();
+
+                    Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
+                    
+                    this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
+                    
+                }
+                else
+                {
+                    LoadingIndicator.Hide();
+                    // 예외 처리 필요. 
+                    // 팝업을 띄우던가
+                }
+            });
+        }
+
+        void OnRhythmDeckRelease(GameObject go)
+        {
+            if (GameStorage.MyCardStorage.GetRhythmLeaderCardCount() == 0)
+            {
+                return;
+            }
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            CardDelegateListDto listDto = GameStorage.MyCardStorage.AllReleaseRhythmDelegateListDto();
+
+            List<CodeIndexDto> valueDtoList = new List<CodeIndexDto>();
+            for (int i = 0; i < listDto.list.Length; i++)
+            {
+                CodeIndexDto valueDto = new CodeIndexDto(listDto.list[i].code, listDto.list[i].index);
+                valueDtoList.Add(valueDto);
+            }
+            SonPlayerEquipDto dto = new SonPlayerEquipDto(true, EquipType.RHYTHM_CARD_DECK, EquipKind.SON_CARD, valueDtoList.ToArray());
+
+            RequestDto<SonPlayerEquipDto> requestDto = new RequestDto<SonPlayerEquipDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+
+            networkManager.Equip(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    GameStorage.MyCardStorage.ReleaseAllRhythmLeader();
+                    LoadingIndicator.Hide();
+
+                    Toast.Active(LocaleController.GetSystemLocale(17), 0.8f);
+                    
+                    this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());
                 }
                 else
                 {
@@ -2875,7 +3025,7 @@ namespace Snowballs.Client.Scene
 
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
-                    this.myCardView.MyCardRhythmDeckView.MyCardDeckNormalView.Refresh(GetRhythmLeaderCardParam());
+                    this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(GetRhythmLeaderCardParam());
                     //this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
 
                     //   this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
@@ -3016,16 +3166,18 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
-        MyCardDeckNormalView.Param GetRhythmLeaderCardParam()
+        MyCardRhythmDeckNormalView.Param GetRhythmLeaderCardParam()
         {
-            MyCardDeckNormalView.Param param = new MyCardDeckNormalView.Param();
+            MyCardRhythmDeckNormalView.Param param = new MyCardRhythmDeckNormalView.Param();
 
             List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
             for (int i = 0; i < 6; i++)
             {
                 MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
 
-                var cards = GameStorage.MyCardStorage.LeaderCards;
+                var cards = GameStorage.MyCardStorage.RhythmLeaderCards;
+                
+                leader.index = (i + 1).ToString();
 
                 if (i < cards.Count)
                 {
@@ -3034,7 +3186,7 @@ namespace Snowballs.Client.Scene
                         leader.isEquip = true;
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
-                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                        //leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
                         leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
@@ -3788,8 +3940,8 @@ namespace Snowballs.Client.Scene
 
 
         #region Frame
-
-        
+        // 프레임 프레임
+        // 프레임 프레임
         public void OnDeco(GameObject go)
         {
             YesNoPopup.Params popup = new YesNoPopup.Params();
@@ -3964,6 +4116,8 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
+        // 프레임 프레임
+        // 프레임 프레임
         #endregion
         
 

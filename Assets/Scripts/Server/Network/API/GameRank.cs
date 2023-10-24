@@ -62,5 +62,22 @@ namespace Snowballs.Network.API
 				cb(response);
 			});
 		}
+
+		/// 리듬 모드 랭킹 조회
+		/// <summary>
+		/// <para>리듬 모드 랭킹을 조회한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void GetRhythm(RequestDto<CodeDto> data, Action<ResponseDto<RhythmRankDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rank/rhythm]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeDto, RhythmRankDto>(BestHTTP.HTTPMethods.Post, "/api/rank/rhythm", data, (response) =>
+			{
+				cb(response);
+			});
+		}
 	}
 }
