@@ -24,7 +24,5 @@ namespace Snowballs.Network.Dto
 		NORMAL_CARD = 5,
 		/// <summary>SON_CARD: 6</summary>
 		SON_CARD = 6,
-		/// <summary>RHYTHM_CARD: 7</summary>
-		RHYTHM_CARD = 7,
 	}
 }
