@@ -8,9 +8,10 @@ public class LobbyResolutionController : ResolutionControllerBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        
-      //  this.ResizeBackgroundImage();
+        //this.ResizeBackgroundImage();
     }
+
+    protected override void ResizePaddingCanvas() { }
 
     private void ResizeBackgroundImage()
     {

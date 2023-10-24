@@ -24,8 +24,8 @@ public class GameSceneResolutionController : ResolutionControllerBase
     {
         base.OnOpen();
         
-        this.ResizeUICanvas();
-        this.ResizePaddingCanvas();
+        // this.ResizeUICanvas();
+        // this.ResizePaddingCanvas();
     }
 
     public void SetBackground(Texture2D texture)

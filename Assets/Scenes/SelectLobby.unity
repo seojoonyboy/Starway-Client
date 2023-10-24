@@ -18578,10 +18578,10 @@ RectTransform:
   m_Father: {fileID: 2246733121816289162}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &850265367732629042
 MonoBehaviour:
@@ -19193,6 +19193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8833406956537242370}
   - component: {fileID: 8432496685974288367}
+  - component: {fileID: 8833406956537242371}
   m_Layer: 5
   m_Name: FullStretchedCanvas
   m_TagString: Untagged
@@ -20435,6 +20436,7 @@ GameObject:
   - component: {fileID: 7401577910283409784}
   - component: {fileID: 4676465739806764296}
   - component: {fileID: 2923756780511496449}
+  - component: {fileID: 7401577910283409785}
   m_Layer: 5
   m_Name: FixedRatioCanvas
   m_TagString: Untagged
@@ -20536,6 +20538,7 @@ GameObject:
   - component: {fileID: 8166202248478891052}
   - component: {fileID: 8166202248478891055}
   - component: {fileID: 8166202248478891056}
+  - component: {fileID: 8166202248478891057}
   m_Layer: 5
   m_Name: LobbyViewCanvas
   m_TagString: Untagged
@@ -21162,11 +21165,36 @@ RectTransform:
   m_Father: {fileID: 2246733121816289162}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7401577910283409785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6005496456192769334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!224 &7456581095846643287
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21504,7 +21532,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efcf8db700f1904468357485b745acb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  albumView: {fileID: 0}
   musicView: {fileID: 0}
   profileButton: {fileID: 0}
   startButton: {fileID: 4972197596027627795}
@@ -21556,6 +21583,31 @@ MonoBehaviour:
     - Key: 1004
       Value: {fileID: 2041216383}
   mainCam: {fileID: 301580708}
+--- !u!114 &8166202248478891057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209740764159634236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!224 &8182247715808943188
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21799,10 +21851,35 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8833406956537242371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2659485954998298392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!114 &8870504429384351758
 MonoBehaviour:
   m_ObjectHideFlags: 0

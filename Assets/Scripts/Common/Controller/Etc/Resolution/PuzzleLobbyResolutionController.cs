@@ -12,6 +12,8 @@ public class PuzzleLobbyResolutionController : ResolutionControllerBase
         base.OnOpen();        
     }
 
+    protected override void ResizePaddingCanvas() { }
+
     private void ResizeBackgroundImage()
     {
         //세로로 긴 경우
