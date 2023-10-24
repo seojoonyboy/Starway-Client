@@ -186,12 +186,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void SetPart(RequestDto<CardPartDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void SetPart(RequestDto<CardPartDto> data, Action<ResponseDto<CardResultDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/part]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CardPartDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/part", data, (response) =>
+			SBHttp.RequestAPI<CardPartDto, CardResultDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/part", data, (response) =>
 			{
 				cb(response);
 			});
