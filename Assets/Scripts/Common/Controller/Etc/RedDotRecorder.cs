@@ -1,13 +1,8 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Foundation;
-using Snowballs.Client.Model;
 using UnityEngine;
 
 namespace Snowballs.Client.Controller.Etc
@@ -204,12 +199,9 @@ namespace Snowballs.Client.Controller.Etc
                     }
                 }
             }
+            
+            BroadcastTunnel<string, string[]>.Notify("Snowballs.Client.RefreshRedDot", args);
             this.WriteRedDotRecordFile();
-        }
-
-        public void RemoveRedDot(string sceneName, string subCategory)
-        {
-            // this.WriteRedDotRecordFile();
         }
 
         public void RemoveRedDot(string[] _args)
