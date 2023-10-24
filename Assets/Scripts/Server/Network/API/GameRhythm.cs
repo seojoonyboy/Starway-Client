@@ -11,6 +11,23 @@ namespace Snowballs.Network.API
 	public static class GameRhythm
 	{
 
+		/// 곡 즐겨찾기 지정/해제
+		/// <summary>
+		/// <para>리듬 모드의 지정한 곡을 즐겨찾기로 지정하거나 해제한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void SetFavorite(RequestDto<CodeValueDto> data, Action<ResponseDto<String>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/favorite]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<CodeValueDto, String>(BestHTTP.HTTPMethods.Post, "/api/rhythm/favorite", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
 		/// 리듬 모드 시작
 		/// <summary>
 		/// <para>리듬 모드 시작을 서버에 알린다.</para>
