@@ -3788,8 +3788,8 @@ namespace Snowballs.Client.Scene
 
 
         #region Frame
-
-        
+        // 프레임 프레임
+        // 프레임 프레임
         public void OnDeco(GameObject go)
         {
             YesNoPopup.Params popup = new YesNoPopup.Params();
@@ -3964,6 +3964,8 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
+        // 프레임 프레임
+        // 프레임 프레임
         #endregion
         
 
