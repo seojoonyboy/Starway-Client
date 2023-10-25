@@ -25,6 +25,7 @@ namespace Snowballs.Client.View.Lobby
             public int backgroundtype;
             public int level;
             public int alumCode;
+            public string levelName;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -59,6 +60,8 @@ namespace Snowballs.Client.View.Lobby
 
         public int albumSong;
 
+        public string difficultyName;
+
         public GameObject BG;
 
         public void SetData(Params data, int itemIndex)
@@ -71,6 +74,7 @@ namespace Snowballs.Client.View.Lobby
             idCode = data.code;
             bgType = data.backgroundtype;
             difficulty = data.level;
+            difficultyName = data.levelName;
             albumSong = data.alumCode;
         }
               

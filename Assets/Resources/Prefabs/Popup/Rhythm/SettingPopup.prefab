@@ -1114,6 +1114,7 @@ MonoBehaviour:
   noteSpeed: {fileID: 4416464072452947449}
   noteTiming: {fileID: 5460765561112274060}
   note: {fileID: 8539506603736389705}
+  velocty: 0.7
 --- !u!1 &1966552564601397638
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,7 +1277,7 @@ RectTransform:
   m_GameObject: {fileID: 2119290732476684828}
   m_LocalRotation: {x: 0.46174863, y: 0, z: 0, w: 0.8870109}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5970934180824799836}
@@ -1284,7 +1285,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 55, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 290}
+  m_AnchoredPosition: {x: 0, y: 280}
   m_SizeDelta: {x: 250, y: 136}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6678660482708055009
