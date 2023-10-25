@@ -906,6 +906,7 @@ namespace Snowballs.Client.Model
         private Dictionary<int, CountingDto> stagePurchase;     //스테이지 관련 구매
         private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
         private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
+        private Dictionary<int, CountingDto> popupStore;        //팝업 상점 정보
 
 
         private DateTime mileageInfoSetTime;
@@ -1241,6 +1242,18 @@ namespace Snowballs.Client.Model
             }
 
             return this.recommendStore[code];
+        }
+
+        public CountingDto GetPopupStoreCounting(int code)
+        {
+            if (!this.popupStore.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("PopupStore", code, 0, 0, 0);
+                
+                this.popupStore.Add(code, dto);
+            }
+
+            return this.popupStore[code];
         }
 
         public CountingDto GetPassInfoStoreCounting(int code)
@@ -1876,6 +1889,7 @@ namespace Snowballs.Client.Model
             this.stagePurchase = new Dictionary<int, CountingDto>();
             this.passInfo = new Dictionary<int, CountingDto>();
             this.adInfo = new Dictionary<int, CountingDto>();
+            this.popupStore = new Dictionary<int, CountingDto>();
 
             foreach (var itemDto in countingDto)
             {
@@ -1918,6 +1932,10 @@ namespace Snowballs.Client.Model
 
                     case "Advertisement":
                         this.adInfo.Add(itemDto.code, itemDto);
+                        break;
+                    
+                    case "PopupStore":
+                        this.popupStore.Add(itemDto.code, itemDto);
                         break;
                 }
             }
@@ -5543,6 +5561,8 @@ namespace Snowballs.Client.Model
         public Dictionary<int, CardGachaData> CardGachaMap { get; private set; }
         public List<CardGachaData> CardGachaDisplayList { get; private set; }
 
+        public Dictionary<int, PopupStoreData> PopupStoreMap { get; private set; }
+        public List<PopupStoreData> PopupStoreDisplayList { get; private set; }
 
         public StoreStorage()
         {
@@ -5678,6 +5698,19 @@ namespace Snowballs.Client.Model
             }
 
             UpdateCardGachaDataList();
+            
+            ////////////////////팝업 상점.
+            var popupStoreSheetData = SBDataSheet.Instance.PopUpStore;
+
+            this.PopupStoreMap = new Dictionary<int, PopupStoreData>();
+
+            foreach (PopUpStore data in popupStoreSheetData.Values)
+            {
+                PopupStoreData storeData = new PopupStoreData(data);
+                this.PopupStoreMap.Add(data.Code, storeData);
+            }
+            
+            this.UpdatePopupStoreDisplayList();
         }
 
 
@@ -5999,6 +6032,19 @@ namespace Snowballs.Client.Model
 
         }
 
+        public class PopupStoreData
+        {
+            public int Code { get { return this.StoreData.Code; } }
+            public bool IsInApp { get { return this.StoreData.BuyItemCnt == 0; } }
+            
+            public PopUpStore StoreData;
+
+            public PopupStoreData(PopUpStore storeData)
+            {
+                this.StoreData = storeData;
+            }
+        }
+
         public void UpdateRecommendStoreDataList()
         {
             List<RecommendStoreData> datas = new List<RecommendStoreData>();
@@ -6265,6 +6311,17 @@ namespace Snowballs.Client.Model
         }
 
 
+        public void UpdatePopupStoreDisplayList()
+        {
+            if (this.PopupStoreDisplayList == null) this.PopupStoreDisplayList = new List<PopupStoreData>();
+            
+            foreach (KeyValuePair<int, PopupStoreData> mapData in this.PopupStoreMap)
+            {
+                //TODO Player에게 활성화된 팝업 스토어만 추가한다.
+                this.PopupStoreDisplayList.Add(mapData.Value);
+            }
+        }
+
         public void UpdateCardFrameGachaDataList()
         {
             List<CardFrameGachaData> datas = new List<CardFrameGachaData>();
@@ -6471,7 +6528,15 @@ namespace Snowballs.Client.Model
             }
         }
 
-
+        public PopupStoreData GetPopupStoreProductBySku(string sku)
+        {
+            PopupStoreData data = null;
+            foreach (PopupStoreData storeData in this.PopupStoreMap.Values)
+            {
+                
+            }
+            return data;
+        }
     }
 
 

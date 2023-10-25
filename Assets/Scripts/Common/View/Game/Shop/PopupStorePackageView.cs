@@ -11,19 +11,6 @@ namespace Snowballs.Client.View.PopupStorePopup
     public class PopupStorePackageView : MonoBehaviour
     {
         [SerializeField] private RawImage background;
-        
-        [SerializeField] private Image payment;
-
-        [SerializeField] private SpriteMulti paymentSprites;
-
-        [SerializeField] private TMP_Text count;
-
-        [SerializeField] private TMP_Text price;
-
-        [SerializeField] private TMP_Text remainingTime;
-
-        [SerializeField] private Button detailButton;
-        
         public PopUpStore popUpStoreData;
         public PopUpStoreType popUpStoreTypeData;
 
