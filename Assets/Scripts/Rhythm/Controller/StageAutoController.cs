@@ -243,6 +243,7 @@ namespace Artistar.Rhythm.Controller
                                     auto.isEffectRelease = true;
 
                                     auto.effect.SetAutoRelease();
+                                    auto.effect.DestroyEffect();
                                 }
 
                                 controller.Note.SetNoteCheckBy(check);
@@ -286,6 +287,7 @@ namespace Artistar.Rhythm.Controller
                 auto.isEffectRelease = true;
 
                 auto.effect.SetAutoRelease();
+                //auto.effect.DestroyEffect();
             }
         }
 

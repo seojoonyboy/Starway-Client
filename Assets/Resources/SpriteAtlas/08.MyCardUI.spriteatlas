@@ -121,7 +121,6 @@ SpriteAtlas:
     - 4c96ba6d8d56a014bb49958fb2cc49d6: 21300000
     - 398459ad9b4f76b46b51d5dd0b7b9081: 21300000
     - a4e2bf2ed8d6e7d489141d16b72fd423: 21300000
-    - a6557a6eb0addf34bba90e2359857d28: 21300000
     - a5844fae5c1b2bd428cc49a52ef8d8fa: 21300000
     - d338d1ce8e1bcf44a807a5331d30b64a: 21300000
     - 87e5b3de228fc3746827fadca5274df4: 21300000
@@ -220,7 +219,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 4c96ba6d8d56a014bb49958fb2cc49d6, type: 3}
   - {fileID: 21300000, guid: 398459ad9b4f76b46b51d5dd0b7b9081, type: 3}
   - {fileID: 21300000, guid: a4e2bf2ed8d6e7d489141d16b72fd423, type: 3}
-  - {fileID: 21300000, guid: a6557a6eb0addf34bba90e2359857d28, type: 3}
   - {fileID: 21300000, guid: a5844fae5c1b2bd428cc49a52ef8d8fa, type: 3}
   - {fileID: 21300000, guid: d338d1ce8e1bcf44a807a5331d30b64a, type: 3}
   - {fileID: 21300000, guid: 87e5b3de228fc3746827fadca5274df4, type: 3}
@@ -318,7 +316,6 @@ SpriteAtlas:
   - icon_3D
   - mc_btn_icon_008
   - icon_back
-  - MyCard_star_inactive
   - icon_present 2
   - pop_rank_bg2
   - MyCard_img_CardSelec_bg

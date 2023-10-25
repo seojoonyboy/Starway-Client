@@ -144,6 +144,10 @@ namespace Snowballs.Client.Scene
                                 RhythmPopup.Params param = new RhythmPopup.Params();
                                 param.Title = itemView.musicTitle.text;
                                 param.code = itemView.idCode;
+                                param.albumName = SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong].KoKR;
+                                param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
+                                param.rank = null;
+                                param.score = null;
                                 Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
                                 {
                                     RequestGameStartProtocol();

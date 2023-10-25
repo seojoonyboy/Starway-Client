@@ -121,7 +121,15 @@ namespace Artistar.Rhythm.Core
 
             this.LoadAudio();
 
-            SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
+            // SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
+
+            BlackNormalFade.FadeOut(() =>
+            {
+                SceneController.OpenScene(SceneController.Scene.RhythmInGame, () =>
+                {
+
+                });
+            });
 #else
             this.LoadKnotSprite();
             StartCoroutine(GetJsonData());
@@ -188,7 +196,15 @@ namespace Artistar.Rhythm.Core
 
                     InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
 
-                    SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
+                    //.LoadScene("RhythmInGame", LoadSceneMode.Single);
+
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        SceneController.OpenScene(SceneController.Scene.RhythmInGame, () =>
+                        {
+
+                        });
+                    });
                 }
             }
         }
@@ -614,7 +630,7 @@ namespace Artistar.Rhythm.Core
             PlayerPrefs.SetFloat("velocity", value);
             velocity.text = string.Format("{0:0.0}", value);
 
-            if(value >= 2.0f)
+            if(value >= 3.0f)
             {
                 this.velocityPlus.interactable = false;
             }
