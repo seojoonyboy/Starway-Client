@@ -8,10 +8,10 @@ namespace Snowballs.Network.Dto
 	/// <para>카드 꾸미기 후 변경된 플레이어 아이템 정보</para>
 	/// </summary>
 	[Serializable]
-	public class CardResultDto
+	public class SonCardResultDto
 	{
 		/// <summary>변경된 카드 정보</summary>
-		public CardDto card;
+		public SonCardDto card;
 		/// <summary>스테이지 시작으로 변동된 아이템 정보</summary>
 		public AcquiredItemDto item;
 		/// <summary>
@@ -19,7 +19,7 @@ namespace Snowballs.Network.Dto
 		/// </summary>
 		/// <param name="card">변경된 카드 정보</param>
 		/// <param name="item">스테이지 시작으로 변동된 아이템 정보</param>
-		public CardResultDto(CardDto card, AcquiredItemDto item)
+		public SonCardResultDto(SonCardDto card, AcquiredItemDto item)
 		{
 			this.card = card;
 			this.item = item;
