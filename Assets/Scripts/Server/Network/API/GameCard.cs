@@ -11,7 +11,7 @@ namespace Snowballs.Network.API
 	public static class GameCard
 	{
 
-		/// 카드 리스트 (짝수 마이너 버전)
+		/// 카드 리스트 (마이너 0 버전)
 		/// <summary>
 		/// <para>플레이어가 소지한 카드 리스트를 요청한다.</para>
 		/// </summary>
@@ -186,12 +186,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void SetPart(RequestDto<CardPartDto> data, Action<ResponseDto<CardResultDto>> cb)
+		public static void SetPart(RequestDto<CardPartDto> data, Action<ResponseDto<SonCardResultDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/card/son/part]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<CardPartDto, CardResultDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/part", data, (response) =>
+			SBHttp.RequestAPI<CardPartDto, SonCardResultDto>(BestHTTP.HTTPMethods.Post, "/api/card/son/part", data, (response) =>
 			{
 				cb(response);
 			});
