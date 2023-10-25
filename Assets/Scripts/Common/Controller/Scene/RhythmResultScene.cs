@@ -116,6 +116,7 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
 
+                    this.rhythmResultView.SetTitleTransform();
                     this.StateChange(STATE.Main);
 
                     break;
