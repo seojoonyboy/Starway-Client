@@ -11,7 +11,7 @@ namespace Snowballs.Network.API
 	public static class GameMagazine
 	{
 
-		/// 매거진 사진 및 뒷면 메시지 리스트 (짝수 마이너 버전)
+		/// 매거진 사진 및 뒷면 메시지 리스트 (마이너 0 버전)
 		/// <summary>
 		/// <para>스페셜 매거진과 스테이지 매거진 사진 뒷면에 기록된 메시지 리스트를 요청한다.</para>
 		/// </summary>
