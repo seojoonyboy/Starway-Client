@@ -3652,7 +3652,7 @@ GameObject:
   - component: {fileID: 317153510}
   - component: {fileID: 317153511}
   m_Layer: 5
-  m_Name: FullStretchedCanvas
+  m_Name: RearCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6056,7 +6056,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1080, y: 1920}
+  m_ReferenceResolution: {x: 1152, y: 2048}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -7879,8 +7879,8 @@ MonoBehaviour:
   longSizeResizeLimitRatio: 2.22
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 623654191}
-  _fullStretchCanvas: {fileID: 317153510}
-  _wideStretchCanvas: {fileID: 243933711}
+  _rearCanvas: {fileID: 317153510}
+  _frontCanvas: {fileID: 243933711}
   _standardRatioFixedCanvas: {fileID: 680024819}
   _paddingCanvas: {fileID: 945939389}
   _rootCanvasScaler: {fileID: 623654190}

@@ -540,7 +540,7 @@ namespace Snowballs.Client.Scene
 
                 int allCount = SBDataSheet.Instance.SpecialMagazineInfo.Values.Count;
 
-                Debug.Log((int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height);
+                Debug.Log((int)this.resolutionController.FrontCanvas.GetComponent<RectTransform>().rect.height);
 
                 int height = 1460;// (allCount == 1) ? (int)this.resolutionController.FullStretchCanvas.GetComponent<RectTransform>().rect.height  : 1460;
 

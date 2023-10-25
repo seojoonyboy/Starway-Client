@@ -20,13 +20,7 @@ public class GameSceneResolutionController : ResolutionControllerBase
         instance = this;
     }
 
-    protected override void OnOpen()
-    {
-        base.OnOpen();
-        
-        // this.ResizeUICanvas();
-        // this.ResizePaddingCanvas();
-    }
+    protected override void ResizePaddingCanvas() { }
 
     public void SetBackground(Texture2D texture)
     {
@@ -44,14 +38,14 @@ public class GameSceneResolutionController : ResolutionControllerBase
 
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
-            float wideStretchedCanvasHeight = this._wideStretchCanvas.GetComponent<RectTransform>().sizeDelta.y;
+            float wideStretchedCanvasHeight = this._rearCanvas.GetComponent<RectTransform>().sizeDelta.y;
             //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
             float targetWidth = (float)(image.mainTexture.width * wideStretchedCanvasHeight) / image.mainTexture.height;
             float targetHeight = wideStretchedCanvasHeight;
             image.GetComponent<RectTransform>().sizeDelta = 
                 new Vector2(targetWidth, targetHeight);
         }
-        this.fixedRatioTitleRect.sizeDelta = new Vector2(0, FullStretchCanvas.GetComponent<RectTransform>().rect.height);
+        this.fixedRatioTitleRect.sizeDelta = new Vector2(0, _rearCanvas.GetComponent<RectTransform>().rect.height);
     }
 
     public void SetBackground(Texture2D texture, Vector2 sizeDelta)

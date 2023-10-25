@@ -200,7 +200,6 @@ namespace Snowballs.Client.Scene
             resolutionController.Open(() => { });
             
             popupResolutionController.Open((success) => { });
-            popupResolutionController.SetNotch(resolutionController.GetPaddingHeight);
 
             BroadcastTunnel<string, int>.Add(
                 "com.snowballs.SWHJ.SelectCard.pageChanged",

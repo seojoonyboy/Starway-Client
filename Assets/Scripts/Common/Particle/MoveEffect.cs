@@ -126,28 +126,6 @@ namespace Assets.Scripts.Particle
             sequence.SetId("icon");
         }
 
-        public static void SceneChangeEffect(float duration,SceneEffectComplete callback=null)
-        {
-            sceneEffectComplete = callback;
-            
-            const float sTime = 0.5f;
-            
-            GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = Constant.one;
-
-            Sequence sceneChange = DOTween.Sequence();
-            
-            sceneChange
-                .Append(DOTween.To(() => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor,
-                    x => GameSceneResolutionController.instance.WideStretchCanvas.GetComponent<UITransitionEffect>().effectFactor = x,
-                    Constant.zero, duration + sTime).OnComplete(() =>
-                    {
-                        sceneChange.Kill();
-                    }
-                ));
-            
-            sceneChange.SetId("sceneChange");
-        }
-
         public static void PopupFadeEffect(GameObject image,float duration,PopupFadeComplete callback =null)
         {
             popupFadeComplete = callback;
