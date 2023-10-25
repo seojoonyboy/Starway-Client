@@ -1,4 +1,5 @@
 ﻿using NaughtyAttributes;
+using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,6 +16,11 @@ public class RhythmPopup : Popup
 
 
     [SerializeField] private TextMeshProUGUI titleSong;
+    [SerializeField] private TextMeshProUGUI songAlbum;
+    [SerializeField] private TextMeshProUGUI difficultyName;
+    [SerializeField] private TextMeshProUGUI songSpeed;
+    [SerializeField] private TextMeshProUGUI claerRank;
+    [SerializeField] private TextMeshProUGUI heighScore;
 
     private int songCode;
 
@@ -22,6 +28,10 @@ public class RhythmPopup : Popup
     {
         public string Title;
         public int code;
+        public string albumName;
+        public string difficultyLock;
+        public string rank;
+        public string score;
     }
 
     // Start is called before the first frame update
@@ -29,7 +39,15 @@ public class RhythmPopup : Popup
     {
         Params pB = this.paramBuffer as RhythmPopup.Params;
         titleSong.text = pB.Title;
-        songCode = pB.code;        
+        songCode = pB.code;
+        songAlbum.text = pB.albumName;
+        difficultyName.text = pB.difficultyLock;
+        songSpeed.text = GameStorage.RhythmNoteSpeed.ToString("F1");
+        if(pB.rank != null) claerRank.text = pB.rank;
+        else claerRank.text = "-";
+        if (pB.score != null) heighScore.text = pB.score;
+        else heighScore.text = "-";
+
     }
 
     // Update is called once per frame

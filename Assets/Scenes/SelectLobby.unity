@@ -21092,6 +21092,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8833406956537242370}
     m_Modifications:
+    - target: {fileID: 5695246038648094765, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
+      propertyPath: m_Player.play
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296140, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_Name
       value: Fx_Default_BG_Effect

@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public class DownloadCheckPopup : Popup
 {
     // 임시임.
-    string url = "https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_5MB_OGG.ogg?v=3";
+    string url = "https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_5MB_OGG.ogg?v=5";
     string musicCode = "100";
 
 
@@ -24,11 +24,22 @@ public class DownloadCheckPopup : Popup
         public RhythmPopup rhythmPopup;
     }
 
+    [SerializeField]
+    private GameObject gauge;
+
+    [SerializeField]
+    private Image gaugeValue;
+
+    [SerializeField] 
+    private TMP_Text gaugePercent;
+
     public override void OnOpen()
     {
         Params param = this.paramBuffer as DownloadCheckPopup.Params;
 
         base.OnOpen();
+
+        this.gauge.SetActive(false);
 
         string[] a = url.Split("?v=");
 
@@ -46,12 +57,16 @@ public class DownloadCheckPopup : Popup
         }
         else
         {
-            this.context.text = "이미 다운로드 되어있음 다음스텝으로 가자.";
+            this.context.text = "진입중...";
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>
             {
                 // 이거때문에 안됨. 공용으로 호출하게 수정필요.
                 GoodsView.Instance.canChangeView = true;
+
+                TextureController.ClearTextures();
+                Resources.UnloadUnusedAssets();
+                GC.Collect();
 
                 SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                 SceneController.OpenScene(SceneController.Scene.Orientation, () =>
@@ -163,9 +178,29 @@ public class DownloadCheckPopup : Popup
     {
         string[] musicUrl = url.Split("?v=");
 
-        StartCoroutine(downloadWithProgress(musicUrl[0]
+        this.gauge.SetActive(true);
+        this.context.text = string.Empty;
+
+        this.confirmBtn.gameObject.SetActive(false);
+        this.cancelBtn.gameObject.SetActive(false);
+
+       StartCoroutine(downloadWithProgress(musicUrl[0]
        , (progress) =>
        {
+           int val = (int)progress;
+
+           if(val >= 100)
+           {
+               val = 100;
+           }
+           else if(val < 0)
+           {
+               val = 0;
+           }
+           this.gaugePercent.text = String.Format("{0}%", val);
+
+           this.gaugeValue.fillAmount = progress * 0.01f;
+
            SBDebug.Log(progress);
        })); ;
     }
@@ -196,8 +231,34 @@ public class DownloadCheckPopup : Popup
             else
             {
                 Debug.Log("File successfully downloaded and saved to " + path);
-
+                this.gaugeValue.fillAmount = 1f;
+                this.gaugePercent.text = String.Format("{0}%", 100);
                 SaveVersionTextData();
+
+                LoadingIndicator.Show();
+
+                yield return new WaitForSeconds(1f);
+
+                BlackNormalFade.FadeOut(() =>
+                {
+                    Params param = this.paramBuffer as DownloadCheckPopup.Params;
+
+                    // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+                    GoodsView.Instance.canChangeView = true;
+
+
+                    TextureController.ClearTextures();
+                    Resources.UnloadUnusedAssets();
+                    GC.Collect();
+
+                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                    {
+                        param.rhythmPopup.Close();
+                        this.Close();
+                        LoadingIndicator.Hide();
+                    });
+                });
             }
         }
     }

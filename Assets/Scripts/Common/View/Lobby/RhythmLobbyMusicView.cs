@@ -45,6 +45,8 @@ namespace Snowballs.Client.View.Lobby
 
         int albumcode = 0;
 
+        public string songLevelName;
+
         private void Start()
         {
 
@@ -58,6 +60,7 @@ namespace Snowballs.Client.View.Lobby
                 if(i == 0)
                 {
                     difficultyLock[i].sprite = difficultyBG[0];
+                    songLevelName = difficultyLock[i].gameObject.name;
                 }
                 else
                 {
@@ -154,6 +157,7 @@ namespace Snowballs.Client.View.Lobby
                 data.previewMusic = musicAudio[index - 1];
                 data.level = rhythmSongList[index - 1].RhythmSongLevel;
                 data.alumCode = albumcode;
+                data.levelName = songLevelName;
                 var rhythmSong = rhythmSongList[index - 1];
                 foreach(var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
                 {
@@ -207,6 +211,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.ranking.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.mvImage.SetActive(itemScript.bgType == 1);
+                    itemScript.difficultyName = songLevelName;
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
@@ -300,7 +305,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.ranking.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.preview.Play();
-
+                    itemScript.difficultyName = songLevelName;
                     itemScript.mvImage.SetActive(itemScript.bgType == 1);
 
 
@@ -314,7 +319,20 @@ namespace Snowballs.Client.View.Lobby
 
                     //state = State.Idle;
                 }
-            }            
+            }
+
+            for (int i = 0; i < difficultyLock.Length; i++)
+            {
+                if (i == 0)
+                {
+                    difficultyLock[i].sprite = difficultyBG[0];
+                    songLevelName = difficultyLock[i].gameObject.name;
+                }
+                else
+                {
+                    difficultyLock[i].sprite = difficultyBG[1];
+                }
+            }
         }
 
         //즐겨찾기 Off
@@ -350,24 +368,28 @@ namespace Snowballs.Client.View.Lobby
                     difficultyLock[1].sprite = difficultyBG[1];
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[1];
+                    songLevelName = difficultyLock[0].gameObject.name;
                     break;
                 case 1:
                     difficultyLock[0].sprite = difficultyBG[1];
                     difficultyLock[1].sprite = difficultyBG[0];
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[1];
+                    songLevelName = difficultyLock[1].gameObject.name;
                     break;
                 case 2:
                     difficultyLock[0].sprite = difficultyBG[1];
                     difficultyLock[1].sprite = difficultyBG[1];
                     difficultyLock[2].sprite = difficultyBG[0];
                     difficultyLock[3].sprite = difficultyBG[1];
+                    songLevelName = difficultyLock[2].gameObject.name;
                     break;
                 case 3:
                     difficultyLock[0].sprite = difficultyBG[1];
                     difficultyLock[1].sprite = difficultyBG[1];
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[0];
+                    songLevelName = difficultyLock[3].gameObject.name;
                     break;
             }
         }
