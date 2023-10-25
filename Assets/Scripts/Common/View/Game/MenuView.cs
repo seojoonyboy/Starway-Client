@@ -59,7 +59,7 @@ namespace Snowballs.Client.View
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
-
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                     break;
 
                 case SceneController.Scene.MyCard:
@@ -70,7 +70,7 @@ namespace Snowballs.Client.View
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
-
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                     break;
 
                 case SceneController.Scene.SelectLobby:
@@ -130,6 +130,11 @@ namespace Snowballs.Client.View
 
                 case SceneController.Scene.RhythmLobby:
                     this.gameObject.SetActive(true);
+                    this.artBookItem.RefreshState(MenuItemView.STATE.Off);
+                    this.myCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
+                    this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
+                    this.shopItem.RefreshState(MenuItemView.STATE.Off);
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
                     this.selectLobby.sprite = selectLobbyOnOff[1];
                     this.puzzleLobby.sprite = puzzleLobbyOnOff[1];

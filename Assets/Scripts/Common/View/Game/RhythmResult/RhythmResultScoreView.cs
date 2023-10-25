@@ -5,13 +5,17 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Snowballs.Client.Foundation;
 
 namespace Snowballs.Client.View
 {
     public class RhythmResultScoreView : View
     {
         [SerializeField]
-        private TMP_Text grade;
+        private Image grade;
+
+        [SerializeField]
+        private SpriteMulti gradeSprites;
 
         [SerializeField]
         private TMP_Text score;
@@ -25,7 +29,7 @@ namespace Snowballs.Client.View
 
         public void Refresh(Param param)
         {
-            this.grade.text = param.grade;
+          //  this.grade.text = param.grade;
             this.score.text = param.score;
         }
     }

@@ -62,7 +62,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 카드 뽑기 (짝수 마이너 버전)
+		/// 카드 뽑기 (마이너 0 버전)
 		/// <summary>
 		/// <para>무작위로 카드를 뽑는다.</para>
 		/// </summary>
@@ -79,7 +79,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 카드 꾸미기 (짝수 마이너 버전)
+		/// 카드 꾸미기 (마이너 0 버전)
 		/// <summary>
 		/// <para>무작위로 파츠를 뽑거나 교환한다.</para>
 		/// </summary>

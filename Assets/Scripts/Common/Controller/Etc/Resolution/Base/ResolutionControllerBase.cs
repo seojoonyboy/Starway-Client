@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using E7.NotchSolution;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,8 +13,8 @@ public class ResolutionControllerBase : MonoBehaviour
 
     [Header("Canvas 관련")]
     [SerializeField] protected Canvas _rootCanvas;               //최상단 Canvas
-    [SerializeField] protected Canvas _fullStretchCanvas;        //Width Height 모두 Stretch
-    [SerializeField] protected Canvas _wideStretchCanvas;        //Width Stretch (다시 상단, 하단 기준 나눌 예정)
+    [SerializeField] protected Canvas _rearCanvas;        //Width Height 모두 Stretch
+    [SerializeField] protected Canvas _frontCanvas;        //Width Stretch (다시 상단, 하단 기준 나눌 예정)
     [SerializeField] protected Canvas _standardRatioFixedCanvas; //기준 해상도로 크기 고정
     [SerializeField] protected Canvas _paddingCanvas;            //대응 해상도 이상 넘어갔을때 패딩용 캔버스
     [SerializeField] protected CanvasScaler _rootCanvasScaler;
@@ -28,8 +26,8 @@ public class ResolutionControllerBase : MonoBehaviour
     private float _fullStretchCanvasHeight;
 
     public Canvas RootCanvas => this._rootCanvas;
-    public Canvas FullStretchCanvas => this._fullStretchCanvas;
-    public Canvas WideStretchCanvas => this._wideStretchCanvas;
+    public Canvas RearCanvas => this._rearCanvas;
+    public Canvas FrontCanvas => this._frontCanvas;
     public Canvas StandardRatioFixedCanvas => this._standardRatioFixedCanvas;
     public Canvas PaddingCanvas => this._paddingCanvas;
 
@@ -91,41 +89,59 @@ public class ResolutionControllerBase : MonoBehaviour
 
     protected virtual void OnOpen()
     {
-        this.GetFullStretchCanvasHeight();
-        this.ResizeUICanvas();
-        this.ResizePaddingCanvas();
+        this.ResizeRearCanvas();
+        this.ResizeFrontCanvas();
+        // this.ResizePaddingCanvas();
     }
 
-    private void GetFullStretchCanvasHeight()
+    private void ResizeRearCanvas()
     {
-        float refWidth = this._rootCanvasScaler.referenceResolution.x;
-        float targetHeight = (float)(Screen.height * refWidth) / Screen.width; 
-        this._fullStretchCanvasHeight = targetHeight;
+        //1. Safe Padding이 있으면 Off 해주고
+        var safePadding = this._rearCanvas.GetComponent<SafePadding>();
+        if (safePadding != null) { safePadding.enabled = false; }
+        
+        //세로로 긴 경우
+        if ((this._screenType == ScreenType.LongType) || (this._screenType == ScreenType.ExtremeLong))
+        {
+            RectTransform canvasRect = this._rearCanvas.GetComponent<RectTransform>();
+            float canvasWidth = Screen.width;
+            float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
+            
+            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+            canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
+            canvasRect.sizeDelta = new Vector2(0, targetHeight);
+            
+            this._fullStretchCanvasHeight = targetHeight;
+        }
+        //가로로 긴 경우
+        else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide) { }
+        else { }
+        
+        // float refWidth = this._rootCanvasScaler.referenceResolution.x;
+        // float targetHeight = (float)(Screen.height * refWidth) / Screen.width;
     }
 
-    protected virtual void ResizeUICanvas()
+    protected virtual void ResizeFrontCanvas()
     {
+        //1. Safe Padding이 있으면 Off 해주고
+        var safePadding = this._frontCanvas.GetComponent<SafePadding>();
+        if (safePadding != null) { safePadding.enabled = false; }
+        
         //세로로 긴 경우
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
-            if (this._screenType == ScreenType.LongType)
-            {
-                //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
-                float targetWidth = 0;
-                float targetHeight = 1080 * this.littleLongSizeLimitRatio;
-                this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
+            RectTransform canvasRect = this._frontCanvas.GetComponent<RectTransform>();
             
-                this._uiRectHeight = targetHeight;
-            }
-            else if(this._screenType == ScreenType.ExtremeLong)
-            {
-                //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
-                float targetWidth = 0;
-                float targetHeight = 1080 * this.longSizeResizeLimitRatio;
-                this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
+            //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
+            float canvasWidth = Screen.width;
+            float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
             
-                this._uiRectHeight = targetHeight;
-            }
+            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+            canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
+            canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
+            canvasRect.sizeDelta = new Vector2(0, targetHeight);
+            
+            this._uiRectHeight = targetHeight;
         }
         //가로로 긴 경우
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide)

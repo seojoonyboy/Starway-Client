@@ -1400,7 +1400,7 @@ namespace Snowballs.Client.Model
         {
             var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
 
-            ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.ProfileSon, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1);
+            ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.ProfileSon, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1, String.Empty);
 
             profileList.Add(newItem);
 
@@ -1412,7 +1412,7 @@ namespace Snowballs.Client.Model
         {
             var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
 
-            ItemDto newItem = new ItemDto(idCardCode, (int)ItemDataItemType.IdCard, SBDataSheet.Instance.ItemProduction[idCardCode].ConnectCode, 1);
+            ItemDto newItem = new ItemDto(idCardCode, (int)ItemDataItemType.IdCard, SBDataSheet.Instance.ItemProduction[idCardCode].ConnectCode, 1, String.Empty);
 
             profileList.Add(newItem);
 

@@ -1280,10 +1280,10 @@ RectTransform:
   m_Father: {fileID: 2253115899992357385}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 4000, y: 4000}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1571975203
 MonoBehaviour:
@@ -2313,7 +2313,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2373,11 +2373,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   standardRatio: 1.78
   littleLongSizeLimitRatio: 2
-  longSizeResizeLimitRatio: 2.4
+  longSizeResizeLimitRatio: 2.22
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 3347841834883115712}
-  _fullStretchCanvas: {fileID: 1212597658748595940}
-  _wideStretchCanvas: {fileID: 3180069182487636037}
+  _rearCanvas: {fileID: 1212597658748595940}
+  _frontCanvas: {fileID: 3180069182487636037}
   _standardRatioFixedCanvas: {fileID: 2680795141714654211}
   _paddingCanvas: {fileID: 1364591175037002559}
   _rootCanvasScaler: {fileID: 8892709021562885553}
@@ -2626,8 +2626,9 @@ GameObject:
   - component: {fileID: 3180069182487636037}
   - component: {fileID: 1478888802790229280}
   - component: {fileID: 7000156107096309309}
+  - component: {fileID: 8069322641069032267}
   m_Layer: 5
-  m_Name: WideStrechedCanvas
+  m_Name: FrontCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2644,6 +2645,7 @@ GameObject:
   - component: {fileID: 244764270013431923}
   - component: {fileID: 2680795141714654211}
   - component: {fileID: 5566864099709472778}
+  - component: {fileID: 5566864099709472779}
   m_Layer: 5
   m_Name: FixedRatioCanvas
   m_TagString: Untagged
@@ -2701,6 +2703,7 @@ GameObject:
   - component: {fileID: 1364591175037002559}
   - component: {fileID: 9067005593073197756}
   - component: {fileID: 4106023584786642841}
+  - component: {fileID: 9067005593073197757}
   m_Layer: 5
   m_Name: PaddingCanvas
   m_TagString: Untagged
@@ -2738,13 +2741,39 @@ GameObject:
   m_Component:
   - component: {fileID: 2253115899992357385}
   - component: {fileID: 1212597658748595940}
+  - component: {fileID: 4700166230879354388}
   m_Layer: 5
-  m_Name: FullStretchedCanvas
+  m_Name: RearCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &4700166230879354388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4700166230879354387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!114 &5566864099709472778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2762,6 +2791,31 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &5566864099709472779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3928813565413516349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!224 &6181039359220500674
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3206,11 +3260,36 @@ RectTransform:
   m_Father: {fileID: 8863018047632246401}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8069322641069032267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3746804096434614839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!224 &8342308943355299832
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3335,7 +3414,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1152, y: 1920}
+  m_ReferenceResolution: {x: 1152, y: 2048}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -3494,3 +3573,28 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &9067005593073197757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4644567152270867474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0

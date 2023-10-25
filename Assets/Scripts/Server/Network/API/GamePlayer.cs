@@ -11,7 +11,7 @@ namespace Snowballs.Network.API
 	public static class GamePlayer
 	{
 
-		/// 플레이어 정보 요청 (짝수 마이너 버전)
+		/// 플레이어 정보 요청 (마이너 0 버전)
 		/// <summary>
 		/// <para>게임 진입 시 필요한 플레이어 정보를 요청한다.</para>
 		/// </summary>
@@ -27,7 +27,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 계정 조회 (짝수 마이너 버전)
+		/// 플레이어 계정 조회 (마이너 0 버전)
 		/// <summary>
 		/// <para>지정한 플레이어의 정보를 조회한다</para>
 		/// </summary>
@@ -144,7 +144,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 대표 화보 사진 변경 (짝수 마이너 버전)
+		/// 플레이어 대표 화보 사진 변경 (마이너 0 버전)
 		/// <summary>
 		/// <para>지정한 대표 화보 사진으로 변경</para>
 		/// </summary>
@@ -161,7 +161,7 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 플레이어 프로필 변경 (짝수 마이너 버전)
+		/// 플레이어 프로필 변경 (마이너 0 버전)
 		/// <summary>
 		/// <para>지정한 프로필로 변경</para>
 		/// </summary>

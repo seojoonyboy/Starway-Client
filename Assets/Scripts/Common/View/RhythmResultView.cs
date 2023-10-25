@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Snowballs.Client.Foundation;
 
 namespace Snowballs.Client.View
 {
@@ -33,12 +34,32 @@ namespace Snowballs.Client.View
             }
         }
 
+        [SerializeField]
+        private Transform title;
+
+        [SerializeField]
+        private RectTransform tempTitle;
+
         public enum EVENT
         {
             Back,
             Retry,
             RhythmLobby,
         }
+
+
+        public void SetTitleTransform()
+        {
+            StartCoroutine(SetTitlePosition());
+        }
+
+        // 해상도에 따른 타이틀 이미지 위치를 빈 공간 중앙으로 조절하기 위해.
+        IEnumerator SetTitlePosition()
+        {
+            yield return new WaitForSeconds(0.1f);
+            this.title.SetAnchors(UIExtention.AnchorPresets.TopCenter, 0f, (tempTitle.rect.height *-1f -50) * 0.5f);
+        }
+
 
         public void OnBack(GameObject go)
         {

@@ -45,6 +45,23 @@ namespace Snowballs.Network.API
 			});
 		}
 
+		/// 인앱 팝업상점 상품 구매 프로세스 전 체크
+		/// <summary>
+		/// <para>인앱 팝업상점 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void InAppPopUpCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/check/popup]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<StoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/popup", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
 		/// 추천 상점 구매
 		/// <summary>
 		/// <para>추천 상점 구매 정보를 서버에 전달 한다.</para>
@@ -108,6 +125,23 @@ namespace Snowballs.Network.API
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/mileage]</color> " + JsonUtility.ToJson(data));
 #endif
 			SBHttp.RequestAPI<MileageStoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/mileage", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 팝업 상점 구매
+		/// <summary>
+		/// <para>팝업 상점 구매 정보를 서버에 전달 한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void BuyFromPopUp(RequestDto<StoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/popup]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<StoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/popup", data, (response) =>
 			{
 				cb(response);
 			});
