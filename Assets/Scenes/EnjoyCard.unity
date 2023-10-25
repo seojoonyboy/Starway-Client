@@ -20794,10 +20794,10 @@ RectTransform:
   m_Father: {fileID: 2246733120537754161}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1920}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &887381837268459227
 CanvasRenderer:
@@ -21179,6 +21179,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8833406955397236409}
   - component: {fileID: 8432496687247839828}
+  - component: {fileID: 8833406955397236410}
   m_Layer: 5
   m_Name: FullStretchedCanvas
   m_TagString: Untagged
@@ -21600,6 +21601,7 @@ GameObject:
   - component: {fileID: 5328844920195732725}
   - component: {fileID: 8166202249486514576}
   - component: {fileID: 8166202249486514577}
+  - component: {fileID: 8166202249486514578}
   m_Layer: 5
   m_Name: WideStrechedCanvas
   m_TagString: Untagged
@@ -21743,7 +21745,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5092445910673717496}
   - component: {fileID: 7804424078597429723}
-  - component: {fileID: 7804424078597429724}
   m_Layer: 0
   m_Name: SampleResizedCanvas
   m_TagString: Untagged
@@ -21768,33 +21769,8 @@ MonoBehaviour:
   longSizeResizeLimitRatio: 2.22
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 5451554861887297136}
-  _rearCanvas: {fileID: 0}
-  _frontCanvas: {fileID: 0}
-  _standardRatioFixedCanvas: {fileID: 4676465740809783475}
-  _paddingCanvas: {fileID: 8584490204340445071}
-  _rootCanvasScaler: {fileID: 2214367590956148993}
-  uiRect: {fileID: 732329833275670522}
-  paddingBottom: {fileID: 3464757566653150322}
-  paddingTop: {fileID: 2698264197615557745}
---- !u!114 &7804424078597429724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7804424078597429722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 257aced5404181749970e7091d8a9b16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  standardRatio: 1.78
-  littleLongSizeLimitRatio: 2
-  longSizeResizeLimitRatio: 2.22
-  wideSizeResizeLimitRatio: 1.33
-  _rootCanvas: {fileID: 5451554861887297136}
-  _rearCanvas: {fileID: 0}
-  _frontCanvas: {fileID: 0}
+  _rearCanvas: {fileID: 8432496687247839828}
+  _frontCanvas: {fileID: 5328844920195732725}
   _standardRatioFixedCanvas: {fileID: 4676465740809783475}
   _paddingCanvas: {fileID: 8584490204340445071}
   _rootCanvasScaler: {fileID: 2214367590956148993}
@@ -21903,6 +21879,31 @@ MonoBehaviour:
   sceneBackground2: {fileID: 625633189}
   sceneBackgroundSprites: {fileID: 314835545}
   noneBackground: {fileID: 2800000, guid: 87f48046bdc4dc74aa3112fe1eae016d, type: 3}
+--- !u!114 &8166202249486514578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209740765162655367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!223 &8210501655642565840
 Canvas:
   m_ObjectHideFlags: 0
@@ -22046,7 +22047,6 @@ GameObject:
   - component: {fileID: 5451554861887297136}
   - component: {fileID: 2214367590956148993}
   - component: {fileID: 1046118337519626401}
-  - component: {fileID: 8598802783788993602}
   m_Layer: 5
   m_Name: RootCanvas
   m_TagString: Untagged
@@ -22054,31 +22054,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8598802783788993602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8598802783788993601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  orientationType: 0
-  portraitOrDefaultPaddings:
-    left: 0
-    bottom: 0
-    top: 0
-    right: 0
-  landscapePaddings:
-    left: 0
-    bottom: 0
-    top: 0
-    right: 0
-  influence: 0.7
-  flipPadding: 0
 --- !u!224 &8833406955397236409
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22098,10 +22073,35 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8833406955397236410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2659485956274864803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269a02320ed4ab1a11752f681b4743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationType: 0
+  portraitOrDefaultPaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  landscapePaddings:
+    left: 0
+    bottom: 0
+    top: 0
+    right: 0
+  influence: 0.7
+  flipPadding: 0
 --- !u!224 &9106595232286177341
 RectTransform:
   m_ObjectHideFlags: 0
