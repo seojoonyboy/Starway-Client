@@ -189,7 +189,7 @@ namespace Snowballs.Client.Scene
             RhythmResultScoreView.Param param = new RhythmResultScoreView.Param();
 
             param.grade = "S";
-            param.score = Convert.ToInt32(Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore)).ConvertCommaString();
+            param.score = Convert.ToInt32(Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore));
 
             return param;
         }
