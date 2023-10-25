@@ -62,12 +62,12 @@ namespace Artistar.Rhythm.Controller
             {
                 ParticleSystem particle = this.touchNoteEffects[channel - 1];
 
-                particle.Play();
 
 
                 switch(type)
                 {
                     case NoteType.A:
+                        particle.Play();
 
                         normalNoteEffectsObjs[channel - 1].SetActive(true);
                         longNoteEffectsObjs[channel - 1].SetActive(false);
@@ -90,6 +90,7 @@ namespace Artistar.Rhythm.Controller
                         break;
 
                     case NoteType.C:
+                        particle.Play();
 
                         normalNoteEffectsObjs[channel - 1].SetActive(false);
                         longNoteEffectsObjs[channel - 1].SetActive(false);
@@ -102,6 +103,7 @@ namespace Artistar.Rhythm.Controller
 
 
                     case NoteType.D:
+                        particle.Play();
 
                         normalNoteEffectsObjs[channel - 1].SetActive(false);
                         longNoteEffectsObjs[channel - 1].SetActive(false);

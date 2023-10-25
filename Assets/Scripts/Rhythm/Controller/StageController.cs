@@ -103,7 +103,7 @@ namespace Artistar.Rhythm.Controller
         int lineCreateCount = 20;
 
         // 초기 터치 효과 프리팹 생성 개수.
-        int touchEffectCreateCount = 4;
+        int touchEffectCreateCount = 6;
 
         #endregion
 
@@ -181,13 +181,13 @@ namespace Artistar.Rhythm.Controller
         }
 
         // 현재 생성되어있는 Knot들.
-        private List<Knot> knots = new List<Knot>(60);
+        private List<Knot> knots = new List<Knot>(50);
 
         // 현재 생성되어있는 NoteController들.
-        private List<NoteController> activeNotes = new List<NoteController>(60);
+        private List<NoteController> activeNotes = new List<NoteController>(50);
 
         // 살아있는 라인들. (기존 Find로 찾고있는것을 리스트나 딕셔너리로 관리하기 위해...)
-        private List<LineController> activeLines = new List<LineController>(30);
+        private List<LineController> activeLines = new List<LineController>(20);
 
         #endregion
 
@@ -668,19 +668,42 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        float distance = 0;
+        int index = -1;
+        Vector3 offset;
+        float sqrLen;
         private int GetTouchChannel(Vector2 pos)
         {
             this.SetTouchChannel();
 
+            distance = 0;
+            index = -1;
             for (int k = 0; k < channelPos.Count; k++)
             {
-                if (pos.x >= channelPos[k].x - 190f && pos.x <= channelPos[k].x + 190f)
+                /*if (pos.x >= channelPos[k].x - 160f && pos.x <= channelPos[k].x + 160f)
                 {
                     return k;
+                }*/
+
+                offset = pos - channelPos[k];
+                sqrLen = offset.sqrMagnitude;
+
+                if (k == 0)
+                {
+                    distance = sqrLen;
+                    index = k;
+                }
+                else
+                {
+                    if (sqrLen < distance)
+                    {
+                        distance = sqrLen;
+                        index = k;
+                    }
                 }
             }
 
-            return -1;
+            return index;
         }
 
         // 살아있는 노트컨트롤 중에 +- NoteCheckTime 값에 따른 근처 노트를 찾는다.
@@ -1107,12 +1130,12 @@ namespace Artistar.Rhythm.Controller
 
                         controller.Explode(false);
 
-                        this.delegateNoteCheck?.Invoke();
+                       // this.delegateNoteCheck?.Invoke();
                     }
                     else if (note.Location == NoteLocationType.EndNote)
                     {
                         this.PlayTouchEffect(touchIndex);
-                        if (newTick > aaa + 0.1f)
+                        /*if (newTick > aaa + 0.1f)
                         {
                             if (touchInfos[touchIndex] != null && GetTouchInfos(touchIndex).FromNote!=null)
                             {
@@ -1120,7 +1143,7 @@ namespace Artistar.Rhythm.Controller
                                 this.delegateNoteCheck?.Invoke();
                                 aaa = newTick;
                             }
-                        }
+                        }*/
                         if (controller.Note.jUDGMENT != JUDGMENT.None && controller.Note.jUDGMENT < JUDGMENT.Miss)
                         {
                             //controller.Explode(distance);                                                        
@@ -1288,8 +1311,8 @@ namespace Artistar.Rhythm.Controller
 
                     //this.stage.score += controller.note.score;
 
-                    if (null != this.delegateUpdateDashboard)
-                        isRefreshDashboard = true;
+                 //   if (null != this.delegateUpdateDashboard)
+                //        isRefreshDashboard = true;
                     //this.delegateNoteCheck?.Invoke();                    
                 }
             }
@@ -1312,7 +1335,9 @@ namespace Artistar.Rhythm.Controller
                                 {
                                     if (GetTouchInfos(touchIndex).Line != null && GetTouchInfos(touchIndex).IsTouchEffect)
                                     {
-                                        GetTouchInfos(touchIndex).IsTouchEffect = false;
+                                        // GetTouchInfos(touchIndex).IsTouchEffect = false;
+                                        StopTouchEffect(touchIndex);
+
                                     }
 
                                     TouchInfo newInfo = new TouchInfo();
@@ -1325,12 +1350,12 @@ namespace Artistar.Rhythm.Controller
                                 //GetTouchInfos(touchIndex).FromNote.Explode(false);
                    
                                 this.PlayTouchEffect(touchIndex);
-                                if (newTick > aaa + 0.1f)
+                              /*  if (newTick > aaa + 0.1f)
                                 {
                                     GetTouchInfos(touchIndex).FromNote.Note.SetNoteCheckByWithoutConut(GetTouchInfos(touchIndex).FromNote.Note.jUDGMENT);
                                     this.delegateNoteCheck?.Invoke();
                                     aaa = newTick;
-                                }
+                                }*/
                             }
                         }
 
@@ -1468,10 +1493,12 @@ namespace Artistar.Rhythm.Controller
                 }
             }
 
-            if(GetTouchInfos(fingerId).Line != null && GetTouchInfos(fingerId).IsTouchEffect)
-            //if (GetTouchInfos(fingerId).IsTouchEffect)
+           // if(GetTouchInfos(fingerId).Line != null && GetTouchInfos(fingerId).IsTouchEffect)
+            if (GetTouchInfos(fingerId).IsTouchEffect)
             {
-                GetTouchInfos(fingerId).IsTouchEffect = false;
+                //   GetTouchInfos(fingerId).LongTouchEffect.StopTouchEffect(fingerId);
+                StopTouchEffect(fingerId);
+             // GetTouchInfos(fingerId).IsTouchEffect = false;
             }
 
             TouchInfo newInfo = new TouchInfo();

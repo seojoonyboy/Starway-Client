@@ -298,7 +298,8 @@ namespace Snowballs.Client.View
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Mail, go);
         }
-        
+
+#if UNITY_EDITOR
         private void Update()
         {            
             if(Input.GetKeyDown(KeyCode.J))
@@ -311,7 +312,8 @@ namespace Snowballs.Client.View
                 
             }
         }
-        
+#endif
+
         public class ShowParam
         {
             public List<PaymentItem> showList;

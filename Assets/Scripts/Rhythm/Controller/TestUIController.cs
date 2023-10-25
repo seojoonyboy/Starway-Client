@@ -11,6 +11,7 @@ using UnityEngine.Video;
 using System.Text;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -139,6 +140,12 @@ namespace Artistar.Rhythm.Controller
             this.StartGame(stageResourceName);
             // StartCoroutine(ABC());
             instance = this;
+
+            BlackNormalFade.FadeIn(() =>
+            {
+            });
+
+            GameScene.Instance.sceneCam.enabled = false;
         }
 
         IEnumerator ABC()
@@ -365,7 +372,9 @@ namespace Artistar.Rhythm.Controller
 
             stage.Restart();
 
-            yield return new WaitForSeconds(5.0f); 
+            yield return new WaitForSeconds(5.0f);
+
+            GameScene.Instance.sceneCam.enabled = true;
 
             BlackNormalFade.FadeOut(() =>
             {
@@ -379,6 +388,9 @@ namespace Artistar.Rhythm.Controller
             yield return new WaitForSeconds(2.0f);
             stage.Restart();
             // SceneManager.LoadScene("InGameLoading");
+
+            GameScene.Instance.sceneCam.enabled = true;
+
             BlackNormalFade.FadeOut(() =>
             {
                 SceneController.OpenScene(SceneController.Scene.RhythmResult);
@@ -572,6 +584,8 @@ namespace Artistar.Rhythm.Controller
         {
             stage.Restart();
 
+            GameScene.Instance.sceneCam.enabled = true;
+
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>
             {
@@ -586,6 +600,8 @@ namespace Artistar.Rhythm.Controller
         public void OnClickQuit()
         {
             stage.Restart();
+
+            GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>

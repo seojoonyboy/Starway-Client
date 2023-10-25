@@ -35,7 +35,7 @@ namespace Artistar.Rhythm.Controller
         private Dictionary<int, TouchInfo> touchInfos = new Dictionary<int, TouchInfo>();
 
 
-        private List<Vector3> channelPos;
+        private List<Vector2> channelPos;
 
         #endregion
 
@@ -108,7 +108,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (channelPos == null || channelPos.Count == 0)
             {
-                channelPos = new List<Vector3>();
+                channelPos = new List<Vector2>();
                 for (int i = 0; i < channelGameObj.Count; i++)
                 {
                     Vector3 objPos = cam.WorldToScreenPoint(channelGameObj[i].transform.position);
@@ -153,6 +153,17 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+        public void StopTouchEffect(int key)
+        {
+            var info = GetTouchInfos(key);
+
+            if (info.LongTouchEffect != null)
+            {
+                info.IsTouchEffect = false;
+                info.LongTouchEffect.DestroyEffect();
+            }
+        }
+
 
         private bool IsTouch(int key)
         {
@@ -175,6 +186,11 @@ namespace Artistar.Rhythm.Controller
             if(index == -1)
             {
                 return;
+            }
+
+            if(this.channelAreaAnims[index].isPlaying)
+            {
+                this.channelAreaAnims[index].Rewind();
             }
 
             this.channelAreaAnims[index].Play();

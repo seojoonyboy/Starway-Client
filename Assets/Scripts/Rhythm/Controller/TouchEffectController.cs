@@ -42,17 +42,18 @@ namespace Artistar.Rhythm.Controller
 
         public void PlayEffectPlarticle(float x)
         {
-            if (effectParticle.isPlaying)
+            /*if (effectParticle.isPlaying)
             {
                 if (effectParticle.time >= RePlayTime)
                 {
-                    effectParticle.Play();
+                    //  effectParticle.Play();
+                    effectParticle.time = 0;
                 }
             }
             else
             {
                 effectParticle.Play();
-            }
+            }*/
 
             this.effectPos.x = x;
             this.transform.localPosition = effectPos;

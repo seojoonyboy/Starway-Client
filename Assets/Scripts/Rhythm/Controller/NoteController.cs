@@ -188,6 +188,9 @@ namespace Artistar.Rhythm.Controller
 
         public void BeginTouch()
         {
+            if (isBeginTouch)
+                return;
+
             this.isBeginTouch = true;
         }
 
