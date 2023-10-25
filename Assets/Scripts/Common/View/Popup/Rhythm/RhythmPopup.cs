@@ -40,9 +40,7 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI heighScore;
     [SerializeField] private Texture2D emptySlotBackGround;
 
-    [SerializeField] private RhythmLeaderCard[] cardSmallWithSkillViews;    
-
-    MyCardView myCardView;
+    [SerializeField] private RhythmLeaderCard[] cardSmallWithSkillViews;        
 
     private int songCode;
 
@@ -136,9 +134,7 @@ public class RhythmPopup : Popup
                 GameStorage.MyCardStorage.AutoRhythmEquip();
 
                 Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
-
-                //this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(this.GetRhythmLeaderCardParam());                
-
+                
                 InitLeaderCards();
             }
             else
