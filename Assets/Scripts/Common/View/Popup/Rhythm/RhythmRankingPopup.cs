@@ -31,6 +31,7 @@ public class RhythmRankingPopup : Popup
     [SerializeField] private Image albumImage;
     [SerializeField] private Image[] difficulty;
     [SerializeField] private Sprite[] difficultyBG;
+    [SerializeField] private Sprite[] albumBG;
 
     public new class Params : Popup.Params
     {
@@ -48,14 +49,14 @@ public class RhythmRankingPopup : Popup
 
         switch(pB.RhythmAlbumSong)
         {
-            case 0:
-                albumImage.sprite = Resources.Load<Sprite>("NewUI_StarWay/XRhytmLobby/iKON_TAKE_OFF_album");
-                break;
             case 1:
-                albumImage.sprite = Resources.Load<Sprite>("NewUI_StarWay/XRhytmLobby/iKON_PANORAMA_album");
+                albumImage.sprite = albumBG[0];
+                break;
+            case 2:
+                albumImage.sprite = albumBG[1];
                 break;
             default:
-                albumImage.sprite = Resources.Load<Sprite>("NewUI_StarWay/XRhytmLobby/Rhythm_bg_11");
+                albumImage.sprite = albumBG[2];
                 break;
         }
 

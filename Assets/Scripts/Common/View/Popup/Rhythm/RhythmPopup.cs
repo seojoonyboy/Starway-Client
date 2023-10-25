@@ -38,7 +38,9 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI songSpeed;
     [SerializeField] private TextMeshProUGUI claerRank;
     [SerializeField] private TextMeshProUGUI heighScore;
-    [SerializeField] private Texture2D emptySlotBackGround;
+
+    [SerializeField] private Sprite[] album;
+    [SerializeField] private Image albumBG;
 
     [SerializeField] private RhythmLeaderCard[] cardSmallWithSkillViews;        
 
@@ -52,6 +54,7 @@ public class RhythmPopup : Popup
         public string difficultyLock;
         public string rank;
         public string score;
+        public int albumCode;
 
     }
 
@@ -69,7 +72,9 @@ public class RhythmPopup : Popup
         if (pB.score != null) heighScore.text = pB.score;
         else heighScore.text = "-";
         
-
+        if(pB.albumCode == 1) albumBG.sprite = album[0];        
+        else if(pB.albumCode == 2) albumBG.sprite = album[1];
+        else albumBG.sprite = album[2];
         InitLeaderCards();
     }
 

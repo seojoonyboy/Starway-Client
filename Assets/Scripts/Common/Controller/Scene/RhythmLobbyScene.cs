@@ -148,6 +148,7 @@ namespace Snowballs.Client.Scene
                                 param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
                                 param.rank = null;
                                 param.score = null;
+                                param.albumCode = itemView.albumSong;
                                 Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
                                 {
                                     RequestGameStartProtocol();
