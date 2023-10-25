@@ -154,7 +154,7 @@ namespace Snowballs.Client.Foundation
         }
 
 
-        public static void SetAnchors<T>(this T original, AnchorPresets allign, int offsetX = 0, int offsetY = 0) where T : Component
+        public static void SetAnchors<T>(this T original, AnchorPresets allign, float offsetX = 0, float offsetY = 0) where T : Component
         {
             if (original)
             {
@@ -162,7 +162,7 @@ namespace Snowballs.Client.Foundation
 
                 if (rectTransform)
                 {
-                    rectTransform.anchoredPosition = new Vector3(offsetX, offsetY, 0);
+                   
 
                     switch (allign)
                     {
@@ -268,6 +268,9 @@ namespace Snowballs.Client.Foundation
                                 break;
                             }
                     }
+
+                    rectTransform.anchoredPosition = new Vector3(offsetX, offsetY, 0);
+
                 }
             }
         }

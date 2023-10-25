@@ -32,10 +32,12 @@ namespace Snowballs.Client.Scene
         {
             ClickCard,
             ClickMenu,
+            ClickRhythm,
         }
 
         public static MyCardScene.ViewState myCardForcedState = ViewState.ClickMenu;
-        
+        public static MyCardScene Instance = null;
+
         STATE previousState;
         public enum STATE
         {
@@ -90,6 +92,12 @@ namespace Snowballs.Client.Scene
             {
                 OnDeck(null);
             }
+            else if(myCardForcedState == ViewState.ClickRhythm)
+            {
+                OnRhythmDeck(null);
+            }
+
+            Instance = this;
 
             Application.targetFrameRate = 60;
         }
@@ -1327,6 +1335,10 @@ namespace Snowballs.Client.Scene
             {
                 OpenPuzzleLobby();
             }
+            else if(myCardForcedState == ViewState.ClickRhythm)
+            {
+                OpenRhythmLobby();
+            }
             else
             {
                 this.myCardView.MyCardMainView.gameObject.SetActive(true);
@@ -1347,6 +1359,16 @@ namespace Snowballs.Client.Scene
                 MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;
             }));
         }
+
+        public void OpenRhythmLobby()
+        {
+            SceneController.OpenScene(SceneController.Scene.RhythmLobby, (() =>
+            {
+                // 초기 상태로 원복
+                MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;                
+            }));
+        }
+
         public void OnDeckLobby(GameObject go)
         {
             LoadingIndicator.Show();

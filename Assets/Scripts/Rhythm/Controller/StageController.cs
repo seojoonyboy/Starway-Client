@@ -96,6 +96,11 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private Transform objectPoolParent;
 
+        // 오브젝트 풀링으로 생성을 위한 부모 Transform.
+        [SerializeField]
+        private Transform touchObjectPoolParent;
+         
+
         // 초기 노트 프리팹 생성 개수.
         int noteCreateCount = 50;
 
@@ -1650,7 +1655,7 @@ namespace Artistar.Rhythm.Controller
         /// <returns></returns>
         private TouchEffectController CreateTouchEffect()
         {
-            TouchEffectController touchEffect = Instantiate(touchObjectPrefab, parent: objectPoolParent).GetComponent<TouchEffectController>();
+            TouchEffectController touchEffect = Instantiate(touchObjectPrefab, parent: touchObjectPoolParent).GetComponent<TouchEffectController>();
             touchEffect.SetManagedPool(touchObjectPool);
             return touchEffect;
         }
