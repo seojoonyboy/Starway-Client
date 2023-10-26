@@ -68,7 +68,7 @@ namespace Snowballs.Client.Scene
         {
             this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
-            this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
+            this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };            
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
         }
 
@@ -177,8 +177,7 @@ namespace Snowballs.Client.Scene
             {
                 
             }
-        }
-
+        }        
         public void OnSongRanking(GameObject arg)
         {
             var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();

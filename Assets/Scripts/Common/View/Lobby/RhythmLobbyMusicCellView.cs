@@ -1,3 +1,8 @@
+using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -11,7 +16,7 @@ namespace Snowballs.Client.View.Lobby
         public enum EVENT
         {
             Click,
-            Ranking,
+            Favorite,
         }
         
         // 더미..
@@ -26,6 +31,8 @@ namespace Snowballs.Client.View.Lobby
             public int level;
             public int alumCode;
             public string levelName;
+            public int isfavorite;
+            public RhythmLobbyMusicView view;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -40,13 +47,15 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
 
+        public RhythmLobbyMusicView musicView;
+
         public GameObject mvImage;
 
         //public GameObject lockIcon;
 
         private Params musicData;
 
-        bool action = true;
+        public bool action;
 
         public int difficulty;
 
@@ -76,6 +85,13 @@ namespace Snowballs.Client.View.Lobby
             difficulty = data.level;
             difficultyName = data.levelName;
             albumSong = data.alumCode;
+            if(data.isfavorite == 1) action = true;
+            else action = false;
+            musicView = data.view;
+            if(musicView != null)
+            {
+                initFavorite();
+            }            
         }
               
         public void OnClick(GameObject go)
@@ -98,12 +114,62 @@ namespace Snowballs.Client.View.Lobby
             Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
         }
 
-        public void OnPlayList()
-        {            
+        void initFavorite()
+        {
+            if (musicView.musicFavorite[idCode] == 0)
+            {
+                playListOff.SetActive(true);
+                playListOn.SetActive(false);
+            }
+            else
+            {
+                playListOff.SetActive(false);
+                playListOn.SetActive(true);
+            }
+        }
 
-            playListOff.SetActive(!action);
-            playListOn.SetActive(action);
+        public void OnPlayList()
+        {
             action = !action;
+            playListOff.SetActive(!action);
+            playListOn.SetActive(action);            
+            //SonPlayerSubDto sonPlayerSubDto;
+            //sonPlayerSubDto.rhythmFavorite
+            //GameStorage.PlayerStorage.PlayerSubDto.rhythmFavorite;
+
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            //if (action) GameStorage.PlayerStorage.rhythmFavorite.Add(idCode);
+            //else GameStorage.PlayerStorage.rhythmFavorite.Remove(idCode);
+
+            //지정은 1 해제는 0
+            CodeValueDto codeValue = null;
+            if(playListOn.activeSelf) codeValue = new CodeValueDto(idCode, 1);
+            else codeValue = new CodeValueDto(idCode, 0);
+
+
+            RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            networkManager.SetRhythmFavorite(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    Debug.Log("코드 : " + response.code);
+                }
+            });
+            if(musicView.musicFavorite[idCode] == 0)
+            {
+                musicView.musicFavorite.Remove(idCode);
+                musicView.musicFavorite.Add(idCode, 1);
+                PlayerPrefs.SetInt(idCode.ToString() + "value", 1);
+            }
+            else
+            {
+                musicView.musicFavorite.Remove(idCode);
+                musicView.musicFavorite.Add(idCode, 0);
+                PlayerPrefs.SetInt(idCode.ToString() + "value", 0);
+            }            
+
         }
 
         public void Refresh(Params data, int itemIndex)

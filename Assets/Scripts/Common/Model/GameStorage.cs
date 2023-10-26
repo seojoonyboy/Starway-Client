@@ -822,6 +822,17 @@ namespace Snowballs.Client.Model
         private SonPlayerSubDto playerSubDto;
         public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
         
+        // 임시 내가 들고있는 프레임
+        // 기본 이미지는 무조건 0번으로 설정
+        public List<CardFramePartsSon> dummyFrameParts = new List<CardFramePartsSon>();
+        
+        // 임시 내가 장착한 프레임
+        public CardFramePartsSon dummyFramePart = new();
+
+        //리듬 즐겨찾기
+        public List<long> rhythmFavorite => this.playerSubDto.rhythmFavorite.ToList();        
+
+        #region dummy
         // 플레이어가 가지고 있는 아이템 정보.
         public Dictionary<int, ItemDto> PlayerItem;
         // 내가 들고있는 프로필 정보.
