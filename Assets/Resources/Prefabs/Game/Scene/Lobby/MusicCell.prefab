@@ -1295,11 +1295,14 @@ MonoBehaviour:
   musicTitle: {fileID: 4023980300060105132}
   playListOff: {fileID: 4808206687239635288}
   playListOn: {fileID: 7887199919872689749}
+  musicView: {fileID: 0}
   mvImage: {fileID: 1275700490757791726}
+  action: 0
   difficulty: 0
   idCode: 0
   bgType: 0
   albumSong: 0
+  difficultyName: 
   BG: {fileID: 3160381429493014060}
 --- !u!114 &6098666392496377503
 MonoBehaviour:

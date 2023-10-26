@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Snowballs.Client.Model;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using SuperScrollView;
@@ -23,6 +24,7 @@ namespace Snowballs.Client.View.Lobby
         private State state;
         
         public Action<GameObject> clickAction;        
+        public Action<GameObject> favoriteAction;        
 
 
         // 더미 데이터
@@ -36,6 +38,8 @@ namespace Snowballs.Client.View.Lobby
         public AnimationType mAnimaionType = AnimationType.Clip;
 
         List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+
+        public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
         public GameObject on;
         public GameObject off;
@@ -52,7 +56,24 @@ namespace Snowballs.Client.View.Lobby
 
             foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
             {
-                rhythmSongList.Add(rhythmSong);
+                rhythmSongList.Add(rhythmSong);                
+            }
+
+            if(musicFavorite.Count == 0)
+            {
+                for(int i = 0; i < rhythmSongList.Count; i++)
+                {
+                    if(PlayerPrefs.HasKey(rhythmSongList[i].Code.ToString()) && PlayerPrefs.HasKey(rhythmSongList[i].Code.ToString() + "value"))
+                    {
+                        musicFavorite.Add(PlayerPrefs.GetInt(rhythmSongList[i].Code.ToString()), PlayerPrefs.GetInt(rhythmSongList[i].Code.ToString() + "value"));
+                    }
+                    else
+                    {
+                        PlayerPrefs.SetInt(rhythmSongList[i].Code.ToString(), rhythmSongList[i].Code);
+                        PlayerPrefs.SetInt(rhythmSongList[i].Code.ToString() + "value", 0);
+                        musicFavorite.Add(PlayerPrefs.GetInt(rhythmSongList[i].Code.ToString()), PlayerPrefs.GetInt(rhythmSongList[i].Code.ToString() + "value"));
+                    }                    
+                }
             }
 
             for(int i = 0; i < difficultyLock.Length; i++)
@@ -79,7 +100,16 @@ namespace Snowballs.Client.View.Lobby
             
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
             loopListView.mOnSnapItemFinished += (arg,_) => { state = state == State.Idle ? State.Start : State.Stop; };
-            
+
+            //if (GameStorage.PlayerStorage.rhythmFavorite != null)
+            //{
+            //    for (int i = 0; i < GameStorage.PlayerStorage.rhythmFavorite.Count; i++)
+            //    {
+            //        Debug.Log("리스트 : " + GameStorage.PlayerStorage.rhythmFavorite[i]);
+            //    }
+            //}
+            //else Debug.Log("내용이 없음");
+
             StartSettingMusic().Forget();
         }
 
@@ -133,7 +163,7 @@ namespace Snowballs.Client.View.Lobby
             {
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
-                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });                
+                itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });                                
             }            
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
@@ -146,19 +176,23 @@ namespace Snowballs.Client.View.Lobby
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
             RhythmLobbyMusicCellView.Params data = new();
-                       
-            if(albumcode == rhythmSongList[index-1].RhythmAlbumSong)
+
+            if (albumcode == rhythmSongList[index - 1].RhythmAlbumSong)
             {
                 data.code = rhythmSongList[index - 1].Code;
                 data.data = "비버";
-                data.image = this.initImage;
-                data.title = SBDataSheet.Instance.RhythmSongLocale[rhythmSongList[index - 1].RhythmSongLocale].KoKR;
+                data.image = this.initImage;                
+
+                data.title = LocaleController.GetLocale(SBDataSheet.Instance.RhythmSongList[data.code].GetRhythmSongLocaleByRhythmSongLocale());
+
                 Debug.Log("뮤비 : " + rhythmSongList[index - 1].RhythmBackground);
                 data.previewMusic = musicAudio[index - 1];
                 data.level = rhythmSongList[index - 1].RhythmSongLevel;
                 data.alumCode = albumcode;
                 data.levelName = songLevelName;
+                data.isfavorite = musicFavorite[data.code];
                 var rhythmSong = rhythmSongList[index - 1];
+                data.view = this;
                 foreach(var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
                 {
                     if(rhythmSong.RhythmBackground == bundle.Bundle)
@@ -306,8 +340,11 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.preview.Play();
                     itemScript.difficultyName = songLevelName;
-                    itemScript.mvImage.SetActive(itemScript.bgType == 1);
+                    itemScript.mvImage.SetActive(itemScript.bgType == 1);                    
+                    if (musicFavorite[itemScript.idCode] == 0) itemScript.action = false;
+                    else itemScript.action = true;
 
+                    itemScript.musicView = this;
 
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {

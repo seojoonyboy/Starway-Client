@@ -1236,6 +1236,15 @@ namespace Snowballs.Network
 			});
 		}
 
+		//리듬 즐겨찾기
+		public void SetRhythmFavorite(RequestDto<CodeValueDto> requestDto, Action<ResponseDto<String>> callback)
+        {
+			GameRhythm.SetFavorite(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)
