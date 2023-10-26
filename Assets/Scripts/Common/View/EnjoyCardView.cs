@@ -328,35 +328,6 @@ namespace Snowballs.Client.View
                     frontPlaneMats[0].SetTexture("_DecoTex", texture);
                 });
             }
-
-
-            if (param.cardParam.backPath == null)
-            {
-                frontPlaneMats[0].SetTexture("_FrameTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.backPath, true, (isSuccess, texture) =>
-                {
-                    frontPlaneMats[0].SetTexture("_FrameTex", texture);
-                });
-            }
-            
-            if (param.cardParam.logoPath == null)
-            {
-                frontPlaneMats[0].SetTexture("_DecoLeftTopTex", Texture2D.blackTexture);
-            }
-            else
-            {
-                isAllNull = false;
-                TextureController.GetTexture(param.cardParam.logoPath, true, (isSuccess, texture) =>
-                {
-                    frontPlaneMats[0].SetTexture("_DecoLeftTopTex", texture);
-                });
-            }
-
-
             if (param.cardParam.artistPath == null)
             {
                 frontPlaneMats[1].SetTexture("_PortraitTex", Texture2D.blackTexture);

@@ -14,14 +14,7 @@ namespace Snowballs.Client.Type
 	public enum CardPartsType
     {
 		None = 0,
-		UpperLeft = 1,       // 좌상단
-		UpperRight = 2,     //우상단
-		BottomLeft = 3,     //좌하단
-		BottomRight = 4,   //우하단
-		Decoration = 5,     //장식
-		Background = 6,     //배경
-		BackgroundSub = 7,	//서브배경
-		Effect = 8,             //이펙트
+		Frame = 1,       // 테두리
 	}
 
 

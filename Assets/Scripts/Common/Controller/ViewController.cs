@@ -31,11 +31,7 @@ public static class ViewController
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Small);
         
         // 추후에 GameStorage에서 바꿔야함
-        param.borderPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Small);
-
-        param.backPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Small);
-
-        param.logoPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Small);
+        param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Small);
         
         return param;
     }
@@ -49,16 +45,8 @@ public static class ViewController
         param.artistPath = cardItem.GetArtistPath(MyCardStorage.SizeType.Large);
         
         // 추후에 GameStorage에서 바꿔야함
-        param.borderPath = cardItem.GetUpperLeftPath(MyCardStorage.SizeType.Large);
-
-        param.logoPath = cardItem.GetUpperRightPath(MyCardStorage.SizeType.Large);
-
-        param.backPath = cardItem.GetBottomLeftPath(MyCardStorage.SizeType.Large);
+        param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Large);
         
-        param.effectPath = cardItem.GetEffectPath();
-
-        param.texturePaths = cardItem.GetEffectTexturePath();
-
         return param;
     }
 
