@@ -419,6 +419,22 @@ namespace Snowballs.Sheets
 			return new List<CardSkillSetSon>(list.Values);
 		}
 
+		private SheetData<CardVoiceBundle> _CardVoiceBundle;
+		public SheetData<CardVoiceBundle> CardVoiceBundle { get { return _CardVoiceBundle; } }
+		public List<CardVoiceBundle> GetCardVoiceBundleListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, CardVoiceBundle>();
+			foreach (CardVoiceBundle data in CardVoiceBundle.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (CardVoiceBundle.ContainsCode(data.Code))
+						list.Add(data.Code, CardVoiceBundle[data.Code]);
+				}
+			}
+			return new List<CardVoiceBundle>(list.Values);
+		}
+
 		private SheetData<ChallengeStage> _ChallengeStage;
 		public SheetData<ChallengeStage> ChallengeStage { get { return _ChallengeStage; } }
 
@@ -803,11 +819,17 @@ namespace Snowballs.Sheets
 		private SheetData<RhythmComboScore> _RhythmComboScore;
 		public SheetData<RhythmComboScore> RhythmComboScore { get { return _RhythmComboScore; } }
 
+		private SheetData<RhythmHPInfo> _RhythmHPInfo;
+		public SheetData<RhythmHPInfo> RhythmHPInfo { get { return _RhythmHPInfo; } }
+
 		private SheetData<RhythmHit> _RhythmHit;
 		public SheetData<RhythmHit> RhythmHit { get { return _RhythmHit; } }
 
 		private SheetData<RhythmLevelType> _RhythmLevelType;
 		public SheetData<RhythmLevelType> RhythmLevelType { get { return _RhythmLevelType; } }
+
+		private SheetData<RhythmNoteHitInfo> _RhythmNoteHitInfo;
+		public SheetData<RhythmNoteHitInfo> RhythmNoteHitInfo { get { return _RhythmNoteHitInfo; } }
 
 		private SheetData<RhythmNoteInfo> _RhythmNoteInfo;
 		public SheetData<RhythmNoteInfo> RhythmNoteInfo { get { return _RhythmNoteInfo; } }
@@ -817,6 +839,9 @@ namespace Snowballs.Sheets
 
 		private SheetData<RhythmPlayBackgoundResource> _RhythmPlayBackgoundResource;
 		public SheetData<RhythmPlayBackgoundResource> RhythmPlayBackgoundResource { get { return _RhythmPlayBackgoundResource; } }
+
+		private SheetData<RhythmPlayPreviewMusic> _RhythmPlayPreviewMusic;
+		public SheetData<RhythmPlayPreviewMusic> RhythmPlayPreviewMusic { get { return _RhythmPlayPreviewMusic; } }
 
 		private SheetData<RhythmRankingInfo> _RhythmRankingInfo;
 		public SheetData<RhythmRankingInfo> RhythmRankingInfo { get { return _RhythmRankingInfo; } }
@@ -1300,6 +1325,11 @@ namespace Snowballs.Sheets
 					_CardSkillSetSon = new SheetData<CardSkillSetSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "CardVoiceBundle": {
+					var sheet = JsonUtility.FromJson<SheetInfo<CardVoiceBundle>>(json);
+					_CardVoiceBundle = new SheetData<CardVoiceBundle>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "ChallengeStage": {
 					var sheet = JsonUtility.FromJson<SheetInfo<ChallengeStage>>(json);
 					_ChallengeStage = new SheetData<ChallengeStage>(sheet.rows.ToDictionary(m => m.Code));
@@ -1615,6 +1645,11 @@ namespace Snowballs.Sheets
 					_RhythmComboScore = new SheetData<RhythmComboScore>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
+				case "RhythmHPInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmHPInfo>>(json);
+					_RhythmHPInfo = new SheetData<RhythmHPInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
 				case "RhythmHit": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmHit>>(json);
 					_RhythmHit = new SheetData<RhythmHit>(sheet.rows.ToDictionary(m => m.Code));
@@ -1623,6 +1658,11 @@ namespace Snowballs.Sheets
 				case "RhythmLevelType": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmLevelType>>(json);
 					_RhythmLevelType = new SheetData<RhythmLevelType>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmNoteHitInfo": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmNoteHitInfo>>(json);
+					_RhythmNoteHitInfo = new SheetData<RhythmNoteHitInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmNoteInfo": {
@@ -1638,6 +1678,11 @@ namespace Snowballs.Sheets
 				case "RhythmPlayBackgoundResource": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmPlayBackgoundResource>>(json);
 					_RhythmPlayBackgoundResource = new SheetData<RhythmPlayBackgoundResource>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmPlayPreviewMusic": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmPlayPreviewMusic>>(json);
+					_RhythmPlayPreviewMusic = new SheetData<RhythmPlayPreviewMusic>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmRankingInfo": {

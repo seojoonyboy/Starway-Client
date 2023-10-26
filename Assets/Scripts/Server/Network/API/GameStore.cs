@@ -11,9 +11,9 @@ namespace Snowballs.Network.API
 	public static class GameStore
 	{
 
-		/// 인앱 상품 구매 프로세스 전 체크
+		/// 추천 상점 인앱 상품 구매 프로세스 전 체크
 		/// <summary>
-		/// <para>인앱 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
+		/// <para>추천 상점 인앱 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
@@ -28,9 +28,9 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 인앱 상품 구매 프로세스 전 체크
+		/// 다이아몬드 인앱 상품 구매 프로세스 전 체크
 		/// <summary>
-		/// <para>인앱 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
+		/// <para>다이아몬드 인앱 상품 구매 프로세스 전 구매 가능 여부를 체크 한다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>

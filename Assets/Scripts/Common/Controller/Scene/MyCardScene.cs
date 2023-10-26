@@ -153,7 +153,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Enjoy, (evt, arg) => { this.OnSelectCardEnjoy((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Message, (evt, arg) => { this.OnSelectCardMessage((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelHelp, (evt, arg) => { this.OnSelectCardLevelHelp((GameObject)arg); });
-            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.DecoArea, (evt, arg) => { this.OnSelectCardDecoArea((GameObject)arg); });
+            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Voice, (evt, arg) => { this.OnSelectCardVoice((GameObject)arg); });
 
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelUp, (evt, arg) => { this.OnSelectCardLevelUp((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Skill, (evt, arg) => { this.OnSelectCardSkill((GameObject)arg); });
@@ -267,8 +267,37 @@ namespace Snowballs.Client.Scene
 
         public void OnMainBack(GameObject go)
         {
-            LoadingIndicator.Show();
-            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
+            switch (this.myCardView.MyCardMainView.MyCardMainDecorationView.state)
+            {
+                case MyCardMainDecorationView.State.SelectCard_Base_Preview:
+                case MyCardMainDecorationView.State.SelectCard_Other_Preview:
+                {
+                    YesNoPopup.Params popup = new YesNoPopup.Params();
+                    popup.Code = 39;
+                    var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+                    popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
+                    popup.noBtnLocaleCode = data[1].DesLocale;
+                    popup.yesBtnLocaleCode = data[2].DesLocale;
+
+                    Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+                    {
+                        if (result1.isOnOk)
+                        {
+                            LoadingIndicator.Show();
+                            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    });
+                }
+                    break;
+                default:
+                    LoadingIndicator.Show();
+                    SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
+                    break;
+            }
         }
 
         public void OnMainHelp(GameObject go)
@@ -292,13 +321,45 @@ namespace Snowballs.Client.Scene
 
         public void OnMainMyCard(GameObject go)
         {
-            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
-            GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
-            ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+            switch (this.myCardView.MyCardMainView.MyCardMainDecorationView.state)
+            {
+                case MyCardMainDecorationView.State.SelectCard_Base_Preview:
+                case MyCardMainDecorationView.State.SelectCard_Other_Preview:
+                    YesNoPopup.Params popup = new YesNoPopup.Params();
+                    popup.Code = 39;
+                    var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+                    popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
+                    popup.noBtnLocaleCode = data[1].DesLocale;
+                    popup.yesBtnLocaleCode = data[2].DesLocale;
 
-            this.MyCardMainSrollerSetData();
+                    Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+                    {
+                        if (result1.isOnOk)
+                        {
+                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+                            GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
+                            ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+
+                            this.MyCardMainSrollerSetData();
             
-            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    });
+                    break;
+                default:
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+                    GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
+                    ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+
+                    this.MyCardMainSrollerSetData();
+            
+                    this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                    break;
+            }
         }
 
         DG.Tweening.Sequence goodsView;
@@ -306,6 +367,10 @@ namespace Snowballs.Client.Scene
         public void OnDecoration(GameObject go)
         {
             TestScrollerSetData();
+            
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.Init);
+            this.SetMyCardSceneSelectedCard(null);
+            selectedDecoCard = null;
             
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
             
@@ -491,9 +556,7 @@ namespace Snowballs.Client.Scene
             param.rewardDesc = LocaleController.GetSystemLocale(377);
 
             param.countTitle = LocaleController.GetSystemLocale(612);
-            param.countMaxValue = "/1";
-            // <임시> 1.카드 돌파 시스템 변경
-            // param.countMaxValue = RankUpCount;
+            param.countMaxValue = "/" + this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade).ToString();
             param.countValue = itemCount.ToString();
 
             return param;
@@ -637,19 +700,9 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        public void OnSelectCardDecoArea(GameObject go)
+        public void OnSelectCardVoice(GameObject go)
         {
-            DecoAreaPopup.Params param = this.GetDecoAreaParam(true);
-
-            param.Code = 66;
-
-            var popup = Popup.Load("DecoAreaPopup", param, (popup, result) =>
-            {
-                if (result.isOnOk)
-                {
-
-                }
-            });
+            
         }
 
         public void OnSelectCardLevelUp(GameObject go)
@@ -2110,8 +2163,6 @@ namespace Snowballs.Client.Scene
         
         public void OnEmpty(GameObject go)
         {
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.Init);
-            
             MyCardSelectPopup.Params param = new MyCardSelectPopup.Params();
 
             param.Code = 113;
@@ -3800,12 +3851,7 @@ namespace Snowballs.Client.Scene
 
             var frameBundleCode = data[selectedDecoPackageItem].GetCardFrameSetSonByFrameSetCode().FrameBundle;
             
-            param.card.borderPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperLeft, MyCardStorage.SizeType.Large);
-            param.card.backPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperRight, MyCardStorage.SizeType.Large);
-            param.card.logoPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BottomLeft, MyCardStorage.SizeType.Large);
-            
-            param.card.effectPath = GameStorage.MyCardStorage.GetPartsEffectPath(frameBundleCode);
-            param.card.texturePaths = GameStorage.MyCardStorage.GetPartsEffectTexturePath(frameBundleCode);
+            param.card.borderPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.Frame, MyCardStorage.SizeType.Large);
 
             param.packageName = LocaleController.GetLocale(SBDataSheet.Instance.CardFrameLocale[frameBundleCode]);
 
@@ -4067,7 +4113,7 @@ namespace Snowballs.Client.Scene
         
         public void OnBorderDrawer(GameObject go)
         {
-            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param?.selectedDecoCard == null)
+            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param.selectedDecoCard == null)
             {
                 string txt = "카드를 장착한 뒤 시도해주세요!";
                 Toast.Active(txt, 0.8f);
@@ -4150,7 +4196,7 @@ namespace Snowballs.Client.Scene
             param.name= LocaleController.GetLocale(GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameLocaleByNameLocale());
             param.resourceAddress = GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameResourceByResource().ImageAddress;
             param.iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.FrameStorage.havingFrames[dataIndex].GetCardExtraResourceByIconImage().Address);
+                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameResourceByResource().ImageAddress);
             
             param.frameBounsScore = GameStorage.FrameStorage.havingFrames[dataIndex].FrameBonusScore;
 

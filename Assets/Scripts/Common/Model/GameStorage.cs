@@ -822,13 +822,22 @@ namespace Snowballs.Client.Model
         private SonPlayerSubDto playerSubDto;
         public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
         
+        // 임시 내가 들고있는 프레임
+        // 기본 이미지는 무조건 0번으로 설정
+        public List<CardFramePartsSon> dummyFrameParts = new List<CardFramePartsSon>();
+        
+        // 임시 내가 장착한 프레임
+        public CardFramePartsSon dummyFramePart = new();
+
+        //리듬 즐겨찾기
+        public List<long> rhythmFavorite => this.playerSubDto.rhythmFavorite.ToList();        
+        
         // 플레이어가 가지고 있는 아이템 정보.
         public Dictionary<int, ItemDto> PlayerItem;
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
 
-        
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
         {
@@ -2586,7 +2595,17 @@ namespace Snowballs.Client.Model
                     return dataList.Find(x => x.Code == this.Level).LvScoreRate;
                 }
             }
-            
+
+            public int CardNoteScore
+            {
+                get
+                {
+                    var data= SBDataSheet.Instance.CardExpSon.Values.FirstOrDefault(x => x.CardLv == this.Level);
+
+                    return data.CardNoteScore;
+                }
+            }
+
             public CardGradeType grade
             {
                 get
@@ -2743,6 +2762,19 @@ namespace Snowballs.Client.Model
                 return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).GradeRatio;
 
             }
+            public double GetGradeStarUpItemCnt(CardGradeType grade)
+            {
+                // 추후 공식 적용 예정. (돌파, 레벨에 따른)
+
+                if (this.grade == CardGradeType.None)
+                {
+                    return 0d;
+                }
+
+                return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).StarUpItemCnt;
+
+            }
+            
 
             public double GradeRatio
             {
@@ -3083,92 +3115,18 @@ namespace Snowballs.Client.Model
                 else
                     return true;
             }
-
-            public WWWFile.DownloadPath GetBackgroundPath(SizeType type)
+            
+            public WWWFile.DownloadPath GetFramePath(SizeType type)
             {
                 if (Raw.parts == null)
                     return null;
 
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Background);
+                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Frame);
 
                 if (parts != null)
                 {
                     // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Background).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                   // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-
-            public WWWFile.DownloadPath GetBackgroundSubPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BackgroundSub);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BackgroundSub).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                    //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                    // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Background);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-
-            public WWWFile.DownloadPath GetUpperLeftPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperLeft);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperLeft).code;
+                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Frame).code;
                     // 해당 셋트의 카드 프레임 코드들.
                   //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
                     //배경 카드 프레임.
@@ -3193,267 +3151,6 @@ namespace Snowballs.Client.Model
                     return null;
                 }
 
-            }
-
-            public WWWFile.DownloadPath GetUpperRightPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperRight);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.UpperRight).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                   // var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.UpperRight);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-            public WWWFile.DownloadPath GetBottomLeftPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomLeft);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomLeft).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                //    var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomLeft);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-
-            public WWWFile.DownloadPath GetBottomRightPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomRight);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.BottomRight).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                  //  var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                 //   var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.BottomRight);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-
-            public WWWFile.DownloadPath GetDecorationPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Decoration);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Decoration).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                   // var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                  //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Decoration);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-
-            }
-
-
-            /*public WWWFile.DownloadPath GetBorderPath(SizeType type)
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Border);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Border).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                //    var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                 //   var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Border);
-                    var stringPath = SBDataSheet.Instance.CardFrameParts[value].GetCardFrameResourceByResource().ImageAddress;// cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().ImageAddress;
-                    string path = string.Empty;
-                    switch (type)
-                    {
-                        case SizeType.Small:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath.Replace(".png", SmallImage); //stringPath + SmallImage;
-
-                            break;
-
-                        case SizeType.Large:
-                            path = AssetPathController.PATH_FOLDER_ASSETS + stringPath + LargeImage;
-                            break;
-                    }
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-            }*/
-
-
-            public WWWFile.DownloadPath GetEffectPath()
-            {
-                if (Raw.parts == null)
-                    return null;
-
-                var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect);
-
-                if (parts != null)
-                {
-                    // 카드 프레임 셋트 코드.
-                    int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect).code;
-                    // 해당 셋트의 카드 프레임 코드들.
-                //    var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                    //배경 카드 프레임.
-                  //  var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-                    var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectScriptAddress;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
-                    
-                    if(stringPath == null)
-                    {
-                        return null;
-                    }
-
-                    string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
-
-                    return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            
-            public List<WWWFile.DownloadPath> GetEffectTexturePath()
-            {
-                List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
-                if (Raw.parts != null)
-                {
-                    var parts = Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect);
-
-                    if (parts != null)
-                    {
-                        // 카드 프레임 셋트 코드.
-                        int value = (int)Array.Find(Raw.parts, p => p.part == (int)CardPartsType.Effect).code;
-                                       // 해당 셋트의 카드 프레임 코드들.
-                                       //      var cardFrames = SBDataSheet.Instance.GetCardFrameBundleListByBundle(value);
-                                       //배경 카드 프레임.
-                                       //     var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-
-                        var stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture1Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
-                        if (!String.IsNullOrEmpty(stringPath))
-                        {
-                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-                        }
-
-                        stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture2Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
-                        if (!String.IsNullOrEmpty(stringPath))
-                        {
-                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-                        }
-
-                        stringPath = SBDataSheet.Instance.CardFramePartsSon[value].GetCardFrameResourceByResource().EffectTexture3Address;//cardFrame.GetCardFramePartsByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
-                        if (!String.IsNullOrEmpty(stringPath))
-                        {
-                            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                            list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-                        }
-                    }
-                }
-                return list;
             }
 
             /*public int GetPartsCode(CardPartsType type)
@@ -3870,6 +3567,176 @@ namespace Snowballs.Client.Model
                         this.BestLeaderCards[bestCards[i].index - 1] = (cardResource.Find(x => x.cardID == bestCards[i].code));
                     }
                 }               
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 등급 값.
+        public float RhythmLeaderCardsGradeValue
+        {
+            get
+            {
+                float leaderCount = 0;
+                float allPlusRank = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        float rank = (float)this.RhythmLeaderCards[i].grade;
+
+                        leaderCount++;
+                        allPlusRank += rank;
+                    }
+                }
+
+                if (leaderCount == 0)
+                {
+                    return 0;
+                }
+
+                float leaderCardsGrade = allPlusRank / leaderCount;
+
+                return leaderCardsGrade;
+            }
+        }
+
+
+        // 장착한 RhythmLeaderCards 에 대한 등급.
+        public RhythmLeaderCardsGrade RhythmLeaderCardsGrade
+        {
+            get
+            {
+                float leaderCount = 0;
+                float allPlusRank = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        float rank = (float)this.RhythmLeaderCards[i].grade;
+
+                        leaderCount++;
+                        allPlusRank += rank;
+                    }
+                }
+
+                if(leaderCount == 0)
+                {
+                    return RhythmLeaderCardsGrade.D;
+                }
+
+                float leaderCardsGrade = allPlusRank / leaderCount;
+
+                return (RhythmLeaderCardsGrade)(((int)Math.Truncate(leaderCardsGrade)) + 1);
+            }
+        }
+
+
+        // 장착한 RhythmLeaderCards 에 대한 등급 추가 배율값.
+        public double RhythmLeaderCardsGradeBonusValue
+        {
+            get
+            {
+                return SBDataSheet.Instance.RhythmScoreRank[(int)RhythmLeaderCardsGrade].ScoreRank;
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 카드 테두리의 총 Life 감소 % 값.
+        public double RhythmLeaderCardsLifeDecreasePercent
+        {
+            get
+            {
+                double allLifeDecreasePercent = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)1);
+
+                        double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
+
+                        allLifeDecreasePercent += value;
+                    }
+                }
+
+                return allLifeDecreasePercent;
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 카드 크리티컬 총 % 값.
+        public double RhythmLeaderCardsAllCriticalPercent
+        {
+            get
+            {
+                double allCriticalPercent = 0;
+
+                Dictionary<int, List<CardItem>> cardThemeDic = new Dictionary<int, List<CardItem>>();
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+
+                        var themeCode = this.RhythmLeaderCards[i].ThemeData.Code;
+
+                        if (cardThemeDic.ContainsKey(themeCode))
+                        {
+                            var cardList = cardThemeDic[themeCode];
+                            cardList.Add(this.RhythmLeaderCards[i]);
+                        }
+                        else
+                        {
+                            List<CardItem> cardList = new List<CardItem>();
+                            cardList.Add(this.RhythmLeaderCards[i]);
+                            cardThemeDic.Add(themeCode, cardList);
+                        }
+                        // 맞는지 확인 필요.
+                        // 1차로 만들어둠.
+                        // 2장 이상 장착했을때 부터 크르티컬이 적용 되는거 같음. 수정 필요. - 2차로 수정함.
+                        //double value = this.RhythmLeaderCards[i].ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                        // allCriticalPercent += value;
+                    }
+                }
+
+                foreach (KeyValuePair<int, List<CardItem>> item in cardThemeDic)
+                {
+                    if (item.Value.Count >= 2)
+                    {
+                        foreach (CardItem card in item.Value)
+                        {
+                            double value = card.ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                            allCriticalPercent += value;
+                        }
+                    }
+                }
+
+                return allCriticalPercent;
+            }
+        }
+
+
+
+        public int RhythmLeaderCardsAllBonusScore
+        {
+            get
+            {
+                int allBonusScore = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        // 맞는지 확인 필요.
+                        int value = this.RhythmLeaderCards[i].CardNoteScore;
+
+                        allBonusScore += value;
+                    }
+                }
+
+                return allBonusScore;
             }
         }
 
@@ -5151,65 +5018,6 @@ namespace Snowballs.Client.Model
             }
             return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
         }
-
-
-        public WWWFile.DownloadPath GetPartsEffectPath(int bundleId)
-        {
-            if (bundleId == -1)
-            {
-                return null;
-            }
-
-            // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
-            //배경 카드 프레임.
-            var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectScriptAddress;
-            string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;
-
-            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path);
-        }
-        public List<WWWFile.DownloadPath> GetPartsEffectTexturePath(int bundleId)
-        {
-            if (bundleId == -1)
-            {
-                return null;
-            }
-
-            List<WWWFile.DownloadPath> list = new List<WWWFile.DownloadPath>();
-
-            // 해당 셋트의 카드 프레임 코드들.
-            var cardFrames = SBDataSheet.Instance.GetCardFrameBundleSonListByBundle(bundleId);
-            //배경 카드 프레임.
-            var cardFrame = cardFrames.Find(x => x.PartsType == (int)CardPartsType.Effect);
-
-            var stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture1Address;
-            if (!String.IsNullOrEmpty(stringPath))
-            {
-                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-            }
-
-            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture2Address;
-            if (!String.IsNullOrEmpty(stringPath))
-            {
-                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-            }
-
-            stringPath = cardFrame.GetCardFramePartsSonByPartsCode().GetCardFrameResourceByResource().EffectTexture3Address;
-            if (!String.IsNullOrEmpty(stringPath))
-            {
-                string path = AssetPathController.PATH_FOLDER_ASSETS + stringPath;// + ".png";
-
-                list.Add(new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, path));
-            }
-        
-            return list;
-        }
-
 
         public WWWFile.DownloadPath GetPartsIconPathByBundleId(int bundleId, CardPartsType parts)
         {
@@ -9480,37 +9288,37 @@ namespace Snowballs.Client.Model
             {
                 //set dummy tutorial profile
                 {
-                    this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
-                    DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
-                    resource1.Code = 1;
-                    resource1.TutorialProfileResource = 2200001;
-                    
-                    DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
-                    resource2.Code = 2;
-                    resource2.TutorialProfileResource = 2200002;
-                    
-                    DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
-                    resource3.Code = 3;
-                    resource3.TutorialProfileResource = 2200003;
-                    
-                    DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
-                    resource4.Code = 4;
-                    resource4.TutorialProfileResource = 2200004;
-                    
-                    DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
-                    resource5.Code = 5;
-                    resource5.TutorialProfileResource = 2200005;
-                    
-                    DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
-                    resource6.Code = 6;
-                    resource6.TutorialProfileResource = 2200006;
-                    
-                    this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
-                    this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
-                    this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
-                    this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
-                    this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
-                    this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
+                    // this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
+                    // DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
+                    // resource1.Code = 1;
+                    // resource1.TutorialProfileResource = 2200001;
+                    //
+                    // DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
+                    // resource2.Code = 2;
+                    // resource2.TutorialProfileResource = 2200002;
+                    //
+                    // DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
+                    // resource3.Code = 3;
+                    // resource3.TutorialProfileResource = 2200003;
+                    //
+                    // DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
+                    // resource4.Code = 4;
+                    // resource4.TutorialProfileResource = 2200004;
+                    //
+                    // DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
+                    // resource5.Code = 5;
+                    // resource5.TutorialProfileResource = 2200005;
+                    //
+                    // DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
+                    // resource6.Code = 6;
+                    // resource6.TutorialProfileResource = 2200006;
+                    //
+                    // this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
+                    // this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
+                    // this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
+                    // this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
+                    // this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
+                    // this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
                 }
 
                 this.InitMemberProfiles();
@@ -9521,19 +9329,19 @@ namespace Snowballs.Client.Model
                 if(this.displayList != null) this.displayList.Clear();
                 else this.displayList = new Dictionary<int, TutorialProfile>();
 
-                foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
-                {
-                    var tutorialResource = keyValuePair.Value;
-                    TutorialProfile tutorialProfile = new TutorialProfile();
-                    tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
-
-                    ItemResource targetItemResource = SBDataSheet.Instance
-                        .ItemResource[tutorialProfile.itemResourceCode];
-                    tutorialProfile.tutorialProfileDownloadPath = TextureController
-                        .GetTexturePath(targetItemResource);
-                    
-                    this.displayList.Add(tutorialResource.Code, tutorialProfile);
-                }
+                // foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
+                // {
+                //     var tutorialResource = keyValuePair.Value;
+                //     TutorialProfile tutorialProfile = new TutorialProfile();
+                //     tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
+                //
+                //     ItemResource targetItemResource = SBDataSheet.Instance
+                //         .ItemResource[tutorialProfile.itemResourceCode];
+                //     tutorialProfile.tutorialProfileDownloadPath = TextureController
+                //         .GetTexturePath(targetItemResource);
+                //     
+                //     this.displayList.Add(tutorialResource.Code, tutorialProfile);
+                // }
             }
     
             public class TutorialProfile

@@ -14,14 +14,7 @@ namespace Snowballs.Client.Type
 	public enum CardPartsType
     {
 		None = 0,
-		UpperLeft = 1,       // 좌상단
-		UpperRight = 2,     //우상단
-		BottomLeft = 3,     //좌하단
-		BottomRight = 4,   //우하단
-		Decoration = 5,     //장식
-		Background = 6,     //배경
-		BackgroundSub = 7,	//서브배경
-		Effect = 8,             //이펙트
+		Frame = 1,       // 테두리
 	}
 
 
@@ -276,5 +269,15 @@ namespace Snowballs.Client.Type
 		NotAchieve = 1,  // 달성하지 못 한 상태.
 		Receivable = 2,   // 달성해서 보상을 받을 수 있는 상태.
 		Complete = 3,    // 달성해서 보상까지 받은 상태.
+	}
+
+	public enum RhythmLeaderCardsGrade
+	{
+		None = 0,
+		D = 1,
+		C = 2,
+		B = 3,
+		A = 4,
+		S = 5,
 	}
 }

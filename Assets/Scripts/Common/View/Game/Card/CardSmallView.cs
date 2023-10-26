@@ -19,8 +19,6 @@ namespace Snowballs.Client.View
             
             this.artist.material = materialGray;
             this.border.material = materialGray;
-            this.back.material = materialGray;
-            this.logo.material = materialGray;
         }
     }
 }

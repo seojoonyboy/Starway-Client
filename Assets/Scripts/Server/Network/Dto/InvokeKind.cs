@@ -8,7 +8,7 @@ namespace Snowballs.Network.Dto
 	/// <para>갱신 종류</para>
 	/// <para>(유저 정보, 스테이지 정보, 구독, 카운팅, 미확인,</para>
 	/// <para>카드, 사용 아이템, 활성화 아이템, 프로필,</para>
-	/// <para>일일 이벤트, 수집 이벤트, 패스)</para>
+	/// <para>일일 이벤트, 수집 이벤트, 패스, 팝업 스토어)</para>
 	/// </summary>
 	[Serializable]
 	public enum InvokeKind	{
@@ -38,6 +38,8 @@ namespace Snowballs.Network.Dto
 		MISSION = 21,
 		/// <summary>PASS: 22</summary>
 		PASS = 22,
+		/// <summary>POPUP_STORE: 23</summary>
+		POPUP_STORE = 23,
 		/// <summary>CP: 999</summary>
 		CP = 999,
 	}

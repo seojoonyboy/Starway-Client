@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using Snowballs.Client.Model;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,9 +10,6 @@ namespace Snowballs.Client.View
             public WWWFile.DownloadPath artistPath;
             
             public WWWFile.DownloadPath borderPath;
-
-            public WWWFile.DownloadPath backPath;
-            public WWWFile.DownloadPath logoPath;
         }
 
         protected Params paramBuffer = null;
@@ -23,11 +17,6 @@ namespace Snowballs.Client.View
         [SerializeField] protected RawImage artist;
 
         [SerializeField] protected RawImage border;
-        
-        [SerializeField] protected RawImage back;
-        [SerializeField] protected RawImage logo;
-        
-        [SerializeField] protected RawImage background;
         
         public void Refresh(Params p)
         {
@@ -57,48 +46,18 @@ namespace Snowballs.Client.View
                     // 임시
                     this.border.gameObject.SetActive(true);
                 }
-
-                if (p.backPath != null)
-                {
-                    this.back.gameObject.SetActive(true);
-                    this.back.SetTexture(p.backPath, true);
-                }
-                else
-                {
-                    // 임시
-                    this.back.gameObject.SetActive(true);
-                }
-
-                if (p.logoPath != null)
-                {
-                    this.logo.gameObject.SetActive(true);
-                    this.logo.SetTexture(p.logoPath, true);
-                }
-                else
-                {
-                    // 임시
-                    this.logo.gameObject.SetActive(true);
-                }
             }
         }
 
         public void SetEmptyCardFormat()
         {
-            this.artist.gameObject.SetActive(false);;
+            this.artist.gameObject.SetActive(false);
             this.border.gameObject.SetActive(false);
-            this.back.gameObject.SetActive(false);
-            this.logo.gameObject.SetActive(false);
         }
 
         public void SetEmptyCardFormat(Texture2D emptySprite)
         {
             this.SetEmptyCardFormat();
-            this.ChangeBackground(emptySprite);
-        }
-
-        public void ChangeBackground(Texture2D texture)
-        {
-            this.background.texture = texture;
         }
     }
 }
