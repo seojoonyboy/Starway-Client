@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using Snowballs.Client.Model;
 using UnityEngine;
 using UnityEngine.UI;
 
