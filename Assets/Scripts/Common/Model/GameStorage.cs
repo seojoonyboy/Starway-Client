@@ -837,7 +837,6 @@ namespace Snowballs.Client.Model
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
-        #endregion
 
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
