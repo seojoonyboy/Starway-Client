@@ -898,6 +898,10 @@ MonoBehaviour:
   difficultyBG:
   - {fileID: 21300000, guid: a4e32251d5700094596a6724b53b9047, type: 3}
   - {fileID: 21300000, guid: d815fbb10b97c8c49be4cece5aa18f9c, type: 3}
+  albumBG:
+  - {fileID: 21300000, guid: 215e66931999f804a82a19b28df0f841, type: 3}
+  - {fileID: 21300000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}
+  - {fileID: 21300000, guid: 49dc801764b1b064eb422ed73a9243d7, type: 3}
 --- !u!1 &2117625575546299752
 GameObject:
   m_ObjectHideFlags: 0

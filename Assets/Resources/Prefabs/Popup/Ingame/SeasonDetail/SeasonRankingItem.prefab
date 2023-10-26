@@ -62,7 +62,7 @@ MonoBehaviour:
   cellIdentifier: 
   background: {fileID: 2630529004025067246}
   profile: {fileID: 210499185699685266}
-  baseProfile: {fileID: 2800000, guid: d77a9ae120c563f4a8275f4de9518e06, type: 3}
+  baseProfile: {fileID: 0}
   rankTopImage: {fileID: 4394548662316960730}
   rankTopSprites: {fileID: 5384678098462475863}
   rank: {fileID: 4770248057863197283}
@@ -465,7 +465,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3afccab3df405fd4db3f4c066315229f, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -542,7 +542,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c60be9905ac6508489051e204f60d154, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 69ea2fda9f352774a965fd572652c0e8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -565,9 +565,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-  - {fileID: 21300000, guid: c60be9905ac6508489051e204f60d154, type: 3}
-  - {fileID: 21300000, guid: fe26e7599f6d17945b3c4f01faad0623, type: 3}
-  - {fileID: 21300000, guid: a02531fcc8d4123429393e5b9809ce6d, type: 3}
+  - {fileID: 21300000, guid: 69ea2fda9f352774a965fd572652c0e8, type: 3}
+  - {fileID: 21300000, guid: b24d67379312e9344b469047ce6b6408, type: 3}
+  - {fileID: 21300000, guid: 4385399e0eb4fc14eb516a72119fc294, type: 3}
 --- !u!1 &5553820580908185393
 GameObject:
   m_ObjectHideFlags: 0

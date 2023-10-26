@@ -6,6 +6,7 @@ using Snowballs.Sheets.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Client.Foundation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -706,6 +707,25 @@ public class LocaleController : MonoBehaviour
             {
                 result = itemResource.EnUSAddress;
             }    
+        }
+
+        return result;
+    }
+
+    public static string GetLocalePrice(PopUpStore popupStore)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            if (GameStorage.PlayerStorage.Locale == "ko")
+            {
+                result = popupStore.PopUpInAppPriceKo.ConvertCommaString() + "₩";
+            }
+            else
+            {
+                result = popupStore.PopUpInAppPriceEn.ConvertCommaString() + "$";
+            }
         }
 
         return result;

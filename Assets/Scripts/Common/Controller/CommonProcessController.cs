@@ -237,7 +237,13 @@ public static class CommonProcessController
 
 
 
-    public static void BuyFromRecommend(StoreStorage.RecommendStoreData data, PaymentItem currencyItem, string sku, string purchaseData, string appAccountToken, PurchaseController.OnResponseFromGameServerCallback cb)
+    public static void BuyFromRecommend(
+        StoreStorage.RecommendStoreData data, 
+        PaymentItem currencyItem, 
+        string sku, 
+        string purchaseData, 
+        string appAccountToken, 
+        PurchaseController.OnResponseFromGameServerCallback cb)
     {
         var networkManager = GameScene.Instance.NetworkManager;
         
@@ -268,6 +274,17 @@ public static class CommonProcessController
                 cb(response, buyNo, data.Code);
             }
         });
+    }
+
+    public static void BuyFromPopUp(
+        StoreStorage.PopupStoreData data, 
+        PaymentItem currencyItem, 
+        string sku,
+        string purchaseData, 
+        string appAccountToken, 
+        PurchaseController.OnResponseFromGameServerCallback cb)
+    {
+        
     }
 
     private static void SetInAppCode(string sku,PaymentItem currencyItem,out bool isInApp, out int currencyItemValue, out int beforeCurrencyValue)
@@ -323,7 +340,12 @@ public static class CommonProcessController
         return membershipCode;
     }
     
-    public static (RequestDto<StoreBuyDto>,int) GetRecommendRequestDto(StoreStorage.RecommendStoreData data, PaymentItem currencyItem, string sku, string purchaseData, string appAccountToken)
+    public static (RequestDto<StoreBuyDto>,int) GetRecommendRequestDto(
+        StoreStorage.RecommendStoreData data, 
+        PaymentItem currencyItem, 
+        string sku, 
+        string purchaseData, 
+        string appAccountToken)
     {
         var membershipCode = GetMemberShipCode(data, sku);
         int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetRecommendStoreCounting(data.Code).total + 1;
@@ -334,7 +356,41 @@ public static class CommonProcessController
             
         StoreBuyDto dto = new StoreBuyDto(data.Code, membershipCode, buyNo, isInApp, currencyItemValue, beforeCurrencyValue, purchaseData, appAccountToken);
         RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-        return (requestDto,buyNo);
+        return (requestDto, buyNo);
+    }
+
+    public static (RequestDto<StoreBuyDto>, int) GetPopupStoreRequestDto(
+        StoreStorage.PopupStoreData data,
+        PaymentItem currencyItem, 
+        string sku, 
+        string purchaseData, 
+        string appAccountToken)
+    {
+        int buyNo = (int)GameStorage.PlayerStorage.GetPopupStoreCounting(data.Code).total + 1;
+        
+        SBDebug.Log(string.Format("PopupStore code {0}, buyNo : {1}", data.Code, buyNo));
+        
+        SetInAppCode(sku, currencyItem, out var isInApp, out var currencyItemValue, out var beforeCurrencyValue);
+        
+        StoreBuyDto dto = new StoreBuyDto(
+            data.Code, 
+            0, 
+            buyNo, 
+            isInApp, 
+            currencyItemValue, 
+            beforeCurrencyValue,
+            purchaseData, 
+            appAccountToken
+        );
+        
+        RequestDto<StoreBuyDto> requestDto = new RequestDto<StoreBuyDto>(
+            0,
+            dto, 
+            Guid.NewGuid().ToString(), 
+            SBTime.Instance.ISOServerTime
+        );
+        
+        return (requestDto, buyNo);
     }
     
     public static (RequestDto<StoreBuyDto>,int) GetDiaRequestDto(StoreStorage.DiamondStoreData data, string purchaseData, string appAccountToken)

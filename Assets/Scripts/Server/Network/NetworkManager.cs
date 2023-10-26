@@ -1118,6 +1118,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void BuyFromPopUp(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameStore.BuyFromPopUp(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 		public void AllClearReward(RequestDto<CodeDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
 			GameStage.AllClearReward(requestDto, (response) =>

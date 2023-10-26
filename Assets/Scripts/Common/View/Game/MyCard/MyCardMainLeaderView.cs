@@ -32,12 +32,13 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject on;
         [SerializeField] private GameObject off;
 
-
+        //사용하지 않음
         [SerializeField] Image grade;
         [SerializeField] SpriteMulti gradeSprites;
 
         [SerializeField] Image gradeJewel;
         [SerializeField] SpriteMulti gradeJewelSprites;
+        //사용하지 않음
 
         [SerializeField] RawImage skill;
         [SerializeField] private CardSmallView card;
