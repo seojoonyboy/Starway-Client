@@ -2753,6 +2753,19 @@ namespace Snowballs.Client.Model
                 return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).GradeRatio;
 
             }
+            public double GetGradeStarUpItemCnt(CardGradeType grade)
+            {
+                // 추후 공식 적용 예정. (돌파, 레벨에 따른)
+
+                if (this.grade == CardGradeType.None)
+                {
+                    return 0d;
+                }
+
+                return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).StarUpItemCnt;
+
+            }
+            
 
             public double GradeRatio
             {

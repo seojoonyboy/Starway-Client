@@ -556,9 +556,7 @@ namespace Snowballs.Client.Scene
             param.rewardDesc = LocaleController.GetSystemLocale(377);
 
             param.countTitle = LocaleController.GetSystemLocale(612);
-            param.countMaxValue = "/1";
-            // <임시> 1.카드 돌파 시스템 변경
-            // param.countMaxValue = RankUpCount;
+            param.countMaxValue = "/" + this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade).ToString();
             param.countValue = itemCount.ToString();
 
             return param;
