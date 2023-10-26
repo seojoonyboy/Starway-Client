@@ -19,6 +19,8 @@ namespace Snowballs.Sheets.Data
 		public Int32 PopUpStoreUseItem;
 		public Int32 BuyItemCnt;
 		public Int32 BannerImage;
+		public Int32 PopUpName;
+		public Int32 PopUpDescription;
 		public Int32 PopUpInAppPriceKo;
 		public Int32 PopUpInAppPriceEn;
 		public String PopUpGoogleSku;
@@ -29,10 +31,10 @@ namespace Snowballs.Sheets.Data
 			if (PopUpType == default) return null;
 			return SBDataSheet.Instance.PopUpStoreType[PopUpType];
 		}
-		public List<ItemBox> GetPopUpStoreBundle()
+		public List<PackageBundle> GetPopUpStoreBundle()
 		{
 			if (PopUpStoreBundle == default) return null;
-			return SBDataSheet.Instance.GetItemBoxListByBundle(PopUpStoreBundle);
+			return SBDataSheet.Instance.GetPackageBundleListByBundle(PopUpStoreBundle);
 		}
 		public ItemProduction GetItemProductionByPopUpStoreUseItem()
 		{
@@ -43,6 +45,16 @@ namespace Snowballs.Sheets.Data
 		{
 			if (BannerImage == default) return null;
 			return SBDataSheet.Instance.StoreResource[BannerImage];
+		}
+		public StoreLocale GetStoreLocaleByPopUpName()
+		{
+			if (PopUpName == default) return null;
+			return SBDataSheet.Instance.StoreLocale[PopUpName];
+		}
+		public StoreLocale GetStoreLocaleByPopUpDescription()
+		{
+			if (PopUpDescription == default) return null;
+			return SBDataSheet.Instance.StoreLocale[PopUpDescription];
 		}
 	}
 }
