@@ -55710,17 +55710,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1471318377 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6374807358743949204, guid: 8a2df34ce0a293c4586ee025317b4600, type: 3}
-  m_PrefabInstance: {fileID: 1471318372}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1472223325
 GameObject:
   m_ObjectHideFlags: 0
@@ -79239,7 +79228,6 @@ MonoBehaviour:
   Inventory: {fileID: 1878591235}
   arrowImage: {fileID: 1373337530}
   dropdown: {fileID: 0}
-  previewImage: {fileID: 1471318377}
   resetObj: {fileID: 1838416338}
   enjoyObj: {fileID: 1547800953}
   selectObj: {fileID: 1580753503}
@@ -79252,6 +79240,7 @@ MonoBehaviour:
   frameText: {fileID: 1799938429}
   scroller: {fileID: 2126191205}
   cellViewPrefab: {fileID: 251902231307795050, guid: 3b282bbaf4e838347a7ce099542defdd, type: 3}
+  state: 0
 --- !u!1 &2086231295
 GameObject:
   m_ObjectHideFlags: 0

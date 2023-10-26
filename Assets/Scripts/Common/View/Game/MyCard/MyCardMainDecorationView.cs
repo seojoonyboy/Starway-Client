@@ -166,6 +166,12 @@ namespace Snowballs.Client.View
 
         private void InitState()
         {
+            if (SelectView != null)
+            {
+                SelectView.IsEquip(false);
+                SelectView = null;
+            }
+            
             this.enjoyButton.enabled = false;
             this.enjoyButton.gameObject.SetActive(false);
             
@@ -182,6 +188,8 @@ namespace Snowballs.Client.View
         
         private void SelectCard_BaseState(Params param)
         {
+            this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
+            
             paramBuffer = param;
             
             this.enjoyButton.enabled = true;
@@ -227,6 +235,8 @@ namespace Snowballs.Client.View
         
         private void SelectCard_OtherState(Params param)
         {
+            this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
+            
             paramBuffer = param;
             
             this.enjoyButton.enabled = true;
@@ -303,15 +313,18 @@ namespace Snowballs.Client.View
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
-
                     
                     switch (this.state)
                     {
                         case State.SelectCard_Base:
                             this.ChangeState(State.SelectCard_Base_Preview,null,rowCellView.Data);
+                            this.SelectView = rowCellView;
+                            this.SelectView.IsEquip(true);
                             break;
                         case State.SelectCard_Other:
                             this.ChangeState(State.SelectCard_Other_Preview,null,rowCellView.Data);
+                            this.SelectView = rowCellView;
+                            this.SelectView.IsEquip(true);
                             break;
                         case State.SelectCard_Base_Preview:
                             if (rowCellView == this.SelectView)
@@ -320,11 +333,13 @@ namespace Snowballs.Client.View
                             }
                             if (rowCellView.Data.isSame)
                             {
-                                this.ChangeState(State.SelectCard_Base);
+                                this.ChangeState(State.SelectCard_Base,paramBuffer);
                             }
                             else
                             {
                                 this.ChangeState(State.SelectCard_Base_Preview,null,rowCellView.Data);
+                                this.SelectView = rowCellView;
+                                this.SelectView.IsEquip(true);
                             }
                             break;
                         case State.SelectCard_Other_Preview:
@@ -334,16 +349,16 @@ namespace Snowballs.Client.View
                             }
                             if (rowCellView.Data.isSame)
                             {
-                                this.ChangeState(State.SelectCard_Other);
+                                this.ChangeState(State.SelectCard_Other,paramBuffer);
                             }
                             else
                             {
                                 this.ChangeState(State.SelectCard_Other_Preview,null,rowCellView.Data);
+                                this.SelectView = rowCellView;
+                                this.SelectView.IsEquip(true);
                             }
                             break;
                     }
-                    this.SelectView = rowCellView;
-                    this.SelectView.IsEquip(true);
                 });
             });
             return cellView;
