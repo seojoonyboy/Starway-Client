@@ -139,14 +139,14 @@ public class LoginScene : Scene
 
                     GameStorage.Instance.OpenSubStorage(new ProfileStorage());
                     GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
+                    GameStorage.Instance.OpenSubStorage(new FrameStorage());
 
                     GameScene.Instance.SetVoiceAudio();
 
                     GameStorage.PlayerStorage.InitDataSetTime(response.time);
 
                     GameStorage.Instance.OpenSubStorage(new MyCardStorage(response2.data.sonCards));
-
-
+                    
                     GameStorage.MagazineStorage.SetMagazineMessageList(response2.data.magazineMessages);
 
 

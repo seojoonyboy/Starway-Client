@@ -176,6 +176,14 @@ namespace Snowballs.Client.Model
                 return GameStorage.Instance.GetStorage<RhythmGameStorage>();
             }
         }
+        
+        public static FrameStorage FrameStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<FrameStorage>();
+            }
+        }
 
         public static float RhythmNoteSpeed
         {
@@ -374,6 +382,102 @@ namespace Snowballs.Client.Model
 
     public class FrameStorage : Storage
     {
+        // 전체 프레임
+        public List<CardFramePartsSon> allFrames = new();
+        
+        // 임시 내가 소유한 프레임
+        public List<CardFramePartsSon> havingFrames = new();
+        
+        // 임시 기본 이미지
+        // 기본 이미지는 무조건 0번으로 설정
+        public CardFramePartsSon baseFrame = new();
+        
+        // 임시 내가 장착한 프레임
+        public CardFramePartsSon equipFrame = new();
+        
+        
+        public WWWFile.DownloadPath GetBaseFramePath()
+        {
+            return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.FrameStorage.baseFrame.GetCardExtraResourceByIconImage().Address);
+        }
+        
+        public string GetBaseFrameName()
+        {
+            return LocaleController.GetLocale(GameStorage.FrameStorage.baseFrame.GetCardFrameLocaleByNameLocale());
+        }
+        
+        public void FrameListSorting(ref List<CardFramePartsSon> frameList, FrameSortType sortType, OrderType orderType)
+        {
+            switch(sortType)
+            {
+                case FrameSortType.Acquired:
+                    this.OnSortAcquired(ref frameList, orderType);
+                    break;
+
+                case FrameSortType.Word:
+                    this.OnSortWord(ref frameList, orderType);
+                    break;
+
+                case FrameSortType.Count:
+                    this.OnSortCount(ref frameList, orderType);
+                    break;
+            }
+        }
+        
+        public void OnSortAcquired(ref List<CardFramePartsSon> cardList, OrderType orderType)
+        {
+            // if (orderType == OrderType.Asc)
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+            //     });
+            // }
+            // else
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+            //     });
+            // }
+        }
+        
+        public void OnSortWord(ref List<CardFramePartsSon> cardList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()));
+                });
+            }
+            else
+            {
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()));
+                });
+            }
+        }
+        
+        public void OnSortCount(ref List<CardFramePartsSon> cardList, OrderType orderType)
+        {
+            // if (orderType == OrderType.Asc)
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(l.raw., r.AcquiredAtDateTime);
+            //     });
+            // }
+            // else
+            // {
+            //     cardList.Sort((l, r) =>
+            //     {
+            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+            //     });
+            // }
+        }
         
     }
 
@@ -718,15 +822,6 @@ namespace Snowballs.Client.Model
         private SonPlayerSubDto playerSubDto;
         public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
         
-        // 임시 내가 들고있는 프레임
-        // 기본 이미지는 무조건 0번으로 설정
-        public List<CardFramePartsSon> dummyFrameParts = new List<CardFramePartsSon>();
-        
-        // 임시 내가 장착한 프레임
-        public CardFramePartsSon dummyFramePart = new();
-
-
-        #region dummy
         // 플레이어가 가지고 있는 아이템 정보.
         public Dictionary<int, ItemDto> PlayerItem;
         // 내가 들고있는 프로필 정보.
@@ -734,99 +829,6 @@ namespace Snowballs.Client.Model
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
 
         
-        public void EquipFrame(int code)
-        {
-            this.dummyFramePart=SBDataSheet.Instance.CardFramePartsSon[code];
-        }
-        public void AddFrame(int code)
-        {
-            dummyFrameParts.Add(SBDataSheet.Instance.CardFramePartsSon[code]);
-        }
-        
-        public class FrameItem
-        {
-            public SonCardDto raw { get; private set; }
-            
-            public CardFramePartsSon frameData { get; private set; }
-        }
-        
-        public void FrameListSorting(ref List<CardFramePartsSon> frameList, FrameSortType sortType, OrderType orderType)
-        {
-            switch(sortType)
-            {
-                case FrameSortType.Acquired:
-                    this.OnSortAcquired(ref frameList, orderType);
-                    break;
-
-                case FrameSortType.Word:
-                    this.OnSortWord(ref frameList, orderType);
-                    break;
-
-                case FrameSortType.Count:
-                    this.OnSortCount(ref frameList, orderType);
-                    break;
-            }
-        }
-        
-
-        // 획득순.
-        public void OnSortAcquired(ref List<CardFramePartsSon> cardList, OrderType orderType)
-        {
-            // if (orderType == OrderType.Asc)
-            // {
-            //     cardList.Sort((l, r) =>
-            //     {
-            //         return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
-            //     });
-            // }
-            // else
-            // {
-            //     cardList.Sort((l, r) =>
-            //     {
-            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
-            //     });
-            // }
-        }
-        
-        public void OnSortWord(ref List<CardFramePartsSon> cardList, OrderType orderType)
-        {
-            if (orderType == OrderType.Asc)
-            {
-                cardList.Sort((l, r) =>
-                {
-                    return String.CompareOrdinal(LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()));
-                });
-            }
-            else
-            {
-                cardList.Sort((l, r) =>
-                {
-                    return String.CompareOrdinal(LocaleController.GetLocale(r.GetCardFrameLocaleByNameLocale()), LocaleController.GetLocale(l.GetCardFrameLocaleByNameLocale()));
-                });
-            }
-        }
-        
-        public void OnSortCount(ref List<CardFramePartsSon> cardList, OrderType orderType)
-        {
-            // if (orderType == OrderType.Asc)
-            // {
-            //     cardList.Sort((l, r) =>
-            //     {
-            //         return DateTime.Compare(l.raw., r.AcquiredAtDateTime);
-            //     });
-            // }
-            // else
-            // {
-            //     cardList.Sort((l, r) =>
-            //     {
-            //         return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
-            //     });
-            // }
-        }
-        
-        #endregion
-        
-
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
         {
@@ -1412,7 +1414,7 @@ namespace Snowballs.Client.Model
         public void AddProfile(int profileCode)
         {
             var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
-
+            
             ItemDto newItem = new ItemDto(profileCode, (int)ItemDataItemType.ProfileSon, SBDataSheet.Instance.ItemProduction[profileCode].ConnectCode, 1, String.Empty);
 
             profileList.Add(newItem);
@@ -1424,7 +1426,7 @@ namespace Snowballs.Client.Model
         public void AddIdCard(int idCardCode)
         {
             var profileList = this.playerSubDto.items.ToList();// this.playerDto.profiles.ToList();
-
+            
             ItemDto newItem = new ItemDto(idCardCode, (int)ItemDataItemType.IdCard, SBDataSheet.Instance.ItemProduction[idCardCode].ConnectCode, 1, String.Empty);
 
             profileList.Add(newItem);
@@ -5389,7 +5391,7 @@ namespace Snowballs.Client.Model
             return path;
         }
     }
-
+    
     public class ProfileSonStorage : Storage
     {
         public ProfileSonStorage() { }
@@ -6538,7 +6540,7 @@ namespace Snowballs.Client.Model
             return data;
         }
     }
-
+    
 
     public class MagazineStorage : Storage
     {

@@ -3,6 +3,7 @@ using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
+using Snowballs.Sheets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -51,6 +52,8 @@ namespace Snowballs.Client.View
             public string expText;
 
             public int levelSection;
+
+            public int equipPartsCode;
 
             public CardLargeView.Params selectedDecoCard;
 
@@ -113,71 +116,158 @@ namespace Snowballs.Client.View
         public MyCardBorderRowCellView selectView => this.SelectView;
         
         private int selectNum = -1;
+
+        public enum State
+        {
+            Init,
+            
+            SelectCard_Base,                        // 기본테두리로 장착됐을때
+            SelectCard_Other,                       // 다른테두리로 장착됐을때
+            SelectCard_Base_Preview,                // 기본테두리로 장착됐는데 테두리미리보기로 된 상태
+            SelectCard_Other_Preview,               // 다른테두리로 장착됐는데 테두리미리보기로 된 상태
+        }
+
+        public State state;
         
         private void Start()
         {
             this.scroller.Delegate = this;
-            OnRefresh(paramBuffer, true);
+            this.state = State.Init;
+
+            ChangeState(state);
+        }
+
+        public void ChangeState(State state,Params param=null,MyCardBorderRowCellView.Params frameParam=null)
+        {
+            switch (state)
+            {
+                case State.Init:
+                    this.state = State.Init;
+                    this.InitState();
+                    break;
+                case State.SelectCard_Base:
+                    this.state = State.SelectCard_Base;
+                    this.SelectCard_BaseState(param);
+                    break;
+                case State.SelectCard_Other:
+                    this.state = State.SelectCard_Other;
+                    this.SelectCard_OtherState(param);
+                    break;
+                case State.SelectCard_Base_Preview:
+                    this.state = State.SelectCard_Base_Preview;
+                    this.SelectCard_Base_PreviewState(frameParam);
+                    break;
+                case State.SelectCard_Other_Preview:
+                    this.state = State.SelectCard_Other_Preview;
+                    this.SelectCard_Other_PreviewState(frameParam);
+                    break;
+            }
+        }
+
+        private void InitState()
+        {
+            this.enjoyButton.enabled = false;
+            this.enjoyButton.gameObject.SetActive(false);
+            
+            this.resetButton.enabled = false;
+            
+            this.changeButton.enabled = false;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+            
+            this.top.gameObject.SetActive(false);
+            this.emptyObj.SetActive(true);
+            this.borderNameBg.gameObject.SetActive(false); 
+            this.selectedCard.gameObject.SetActive(false);
         }
         
-        public void OnRefresh(Params param, bool isInit=false)
+        private void SelectCard_BaseState(Params param)
         {
-            paramBuffer = isInit ? null : param;
-
-            var isSelectCard = !isInit && param.selectedDecoCard != null;
+            paramBuffer = param;
             
-            this.enjoyButton.enabled = isSelectCard;
-            this.enjoyButton.gameObject.SetActive(isSelectCard);
+            this.enjoyButton.enabled = true;
+            this.enjoyButton.gameObject.SetActive(true);
             
-            this.resetButton.enabled = !isSelectCard;
+            this.resetButton.enabled = false;
             
-            this.top.gameObject.SetActive(isSelectCard); 
-            this.emptyObj.SetActive(!isSelectCard);
-            this.borderNameBg.gameObject.SetActive(isSelectCard); 
-            this.selectedCard.gameObject.SetActive(isSelectCard);
+            this.changeButton.enabled = false;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
             
-            if (isSelectCard)
-            {
-                this.selectedCard.Refresh(param.selectedDecoCard);
-
-                RefreshFrame();
-            }
-            else
-            {
-                this.changeButton.enabled = false;
-                this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
-            }
-        }
-
-        private void RefreshFrame()
-        {
-            var isFrame = paramBuffer.frameParams != null;
+            this.top.gameObject.SetActive(true);
+            this.emptyObj.SetActive(false);
+            this.borderNameBg.gameObject.SetActive(true); 
+            this.selectedCard.gameObject.SetActive(true);
             
             WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.dummyFrameParts[0].GetCardExtraResourceByIconImage().Address);
+                AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.CardFramePartsSon[1].GetCardFrameResourceByResource().ImageAddress);
             
-            this.frameText.text = isFrame ? paramBuffer.frameParams.name : LocaleController.GetLocale(GameStorage.PlayerStorage.dummyFrameParts[0].GetCardFrameLocaleByNameLocale());
-            this.selectedCard.FrameRefresh(isFrame ? paramBuffer.frameParams.iconImageAddress : imageAddress);
+            this.paramBuffer.selectedDecoCard.borderPath = imageAddress;
+            this.frameText.text = LocaleController.GetFrameLocale(1);
+            this.selectedCard.Refresh(param.selectedDecoCard);
+        }
+        
+        private void SelectCard_Base_PreviewState(MyCardBorderRowCellView.Params frameParams)
+        {
+            this.enjoyButton.enabled = true;
+            this.enjoyButton.gameObject.SetActive(true);
             
-            this.changeButton.enabled = isFrame;
+            this.resetButton.enabled = true;
+            
+            this.changeButton.enabled = true;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+            
+            this.top.gameObject.SetActive(true);
+            this.emptyObj.SetActive(false);
+            this.borderNameBg.gameObject.SetActive(true); 
+            this.selectedCard.gameObject.SetActive(true);
 
-            this.selectNum = isFrame ? paramBuffer.frameParams.count : -1;
-            this.changeButton.GetComponent<Image>().sprite =
-                isFrame ? this.changeSpriteMulti.GetSprite(1) : this.changeSpriteMulti.GetSprite(0);
+            this.frameText.text = frameParams.name;
+            this.paramBuffer.selectedDecoCard.borderPath = frameParams.iconImageAddress;
+            this.selectedCard.Refresh(param.selectedDecoCard);
+        }
+        
+        private void SelectCard_OtherState(Params param)
+        {
+            paramBuffer = param;
             
-            if (isFrame)
-            {
-                this.SelectView.IsEquip(true);
-                this.resetButton.enabled = true;
-            }
-            else
-            {
-                if (SelectView != null)
-                {
-                    this.SelectView.IsEquip(false);
-                }
-                this.SelectView = null;
-            }
+            this.enjoyButton.enabled = true;
+            this.enjoyButton.gameObject.SetActive(true);
+            
+            this.resetButton.enabled = true;
+            
+            this.changeButton.enabled = false;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
+            
+            this.top.gameObject.SetActive(true);
+            this.emptyObj.SetActive(false);
+            this.borderNameBg.gameObject.SetActive(true); 
+            this.selectedCard.gameObject.SetActive(true);
+            
+            WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.CardFramePartsSon[paramBuffer.equipPartsCode].GetCardFrameResourceByResource().ImageAddress);
+            
+            this.paramBuffer.selectedDecoCard.borderPath = imageAddress;
+            this.frameText.text = LocaleController.GetFrameLocale(paramBuffer.equipPartsCode);
+            this.selectedCard.Refresh(param.selectedDecoCard);
+        }
+        
+        private void SelectCard_Other_PreviewState(MyCardBorderRowCellView.Params frameParams)
+        {
+            this.enjoyButton.enabled = true;
+            this.enjoyButton.gameObject.SetActive(true);
+            
+            this.resetButton.enabled = true;
+            
+            this.changeButton.enabled = true;
+            this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(1);
+            
+            this.top.gameObject.SetActive(true);
+            this.emptyObj.SetActive(false);
+            this.borderNameBg.gameObject.SetActive(true); 
+            this.selectedCard.gameObject.SetActive(true);
+            
+            this.frameText.text = frameParams.name;
+            this.paramBuffer.selectedDecoCard.borderPath = frameParams.iconImageAddress;
+            this.selectedCard.Refresh(param.selectedDecoCard);
         }
         
         public void SetData(MyCardBorderCellView.OnEventListener eventListener)
@@ -214,28 +304,49 @@ namespace Snowballs.Client.View
                 {
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
 
-                    this.IsDuplicate(rowCellView);
                     
-                    this.OnRefresh(this.paramBuffer);
+                    switch (this.state)
+                    {
+                        case State.SelectCard_Base:
+                            this.ChangeState(State.SelectCard_Base_Preview,null,rowCellView.Data);
+                            break;
+                        case State.SelectCard_Other:
+                            this.ChangeState(State.SelectCard_Other_Preview,null,rowCellView.Data);
+                            break;
+                        case State.SelectCard_Base_Preview:
+                            if (rowCellView == this.SelectView)
+                            {
+                                rowCellView.Data.isSame = !rowCellView.Data.isSame;
+                            }
+                            if (rowCellView.Data.isSame)
+                            {
+                                this.ChangeState(State.SelectCard_Base);
+                            }
+                            else
+                            {
+                                this.ChangeState(State.SelectCard_Base_Preview,null,rowCellView.Data);
+                            }
+                            break;
+                        case State.SelectCard_Other_Preview:
+                            if (rowCellView == this.SelectView)
+                            {
+                                rowCellView.Data.isSame = !rowCellView.Data.isSame;
+                            }
+                            if (rowCellView.Data.isSame)
+                            {
+                                this.ChangeState(State.SelectCard_Other);
+                            }
+                            else
+                            {
+                                this.ChangeState(State.SelectCard_Other_Preview,null,rowCellView.Data);
+                            }
+                            break;
+                    }
+                    this.SelectView = rowCellView;
+                    this.SelectView.IsEquip(true);
                 });
             });
             return cellView;
-        }
-
-        private void IsDuplicate(MyCardBorderRowCellView rowCellView)
-        {
-            // 이전 셀과 선택된 셀 비교
-            if (rowCellView == this.SelectView)
-            {
-                rowCellView.Data.isSame = !rowCellView.Data.isSame;
-            }
-            // 이전셀과 같으면 Frame 기본으로
-            this.paramBuffer.frameParams = rowCellView.Data.isSame ? null : rowCellView.Data;
-
-            // 초기화
-            rowCellView.Data.isSame = false;
-            
-            this.SelectView = rowCellView;
         }
         
         public void OnClickReset(GameObject go)
