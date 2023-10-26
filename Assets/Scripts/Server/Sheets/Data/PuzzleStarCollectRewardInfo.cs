@@ -11,9 +11,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Code;
 		public Int32 PuzzleModeType;
 		public Int32 StarItemCode;
-		public Int32 StarMinCollect;
-		public Int32 StarMaxCollect;
-		public Int32 TradeStartoItem;
+		public Int32 TradeStarToItem;
 		public Int32 StarCollectReward;
 		public Int32 StarImgResource;
 		public Int32 RewardBoxResource;

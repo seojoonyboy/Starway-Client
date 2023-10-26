@@ -11,6 +11,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Code;
 		public Int32 ArtistCode;
 		public Int32 ThemeCode;
+		public Boolean CardVoiceUse;
 		public Int32 UpdateIndex;
 		public Int32 Image;
 		public Int32 CardSkillSet;
