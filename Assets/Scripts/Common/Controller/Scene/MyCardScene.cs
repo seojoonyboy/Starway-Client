@@ -267,25 +267,37 @@ namespace Snowballs.Client.Scene
 
         public void OnMainBack(GameObject go)
         {
-            YesNoPopup.Params popup = new YesNoPopup.Params();
-            popup.Code = 39;
-            var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-            popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
-            popup.noBtnLocaleCode = data[1].DesLocale;
-            popup.yesBtnLocaleCode = data[2].DesLocale;
-
-            Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+            switch (this.myCardView.MyCardMainView.MyCardMainDecorationView.state)
             {
-                if (result1.isOnOk)
+                case MyCardMainDecorationView.State.SelectCard_Base_Preview:
+                case MyCardMainDecorationView.State.SelectCard_Other_Preview:
                 {
+                    YesNoPopup.Params popup = new YesNoPopup.Params();
+                    popup.Code = 39;
+                    var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+                    popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
+                    popup.noBtnLocaleCode = data[1].DesLocale;
+                    popup.yesBtnLocaleCode = data[2].DesLocale;
+
+                    Popup.Load("System/YesNoPopup_Card", popup, (popup1, result1) =>
+                    {
+                        if (result1.isOnOk)
+                        {
+                            LoadingIndicator.Show();
+                            SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    });
+                }
+                    break;
+                default:
                     LoadingIndicator.Show();
                     SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
-                }
-                else
-                {
-                    return;
-                }
-            });
+                    break;
+            }
         }
 
         public void OnMainHelp(GameObject go)
@@ -3851,12 +3863,7 @@ namespace Snowballs.Client.Scene
 
             var frameBundleCode = data[selectedDecoPackageItem].GetCardFrameSetSonByFrameSetCode().FrameBundle;
             
-            param.card.borderPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperLeft, MyCardStorage.SizeType.Large);
-            param.card.backPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.UpperRight, MyCardStorage.SizeType.Large);
-            param.card.logoPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.BottomLeft, MyCardStorage.SizeType.Large);
-            
-            param.card.effectPath = GameStorage.MyCardStorage.GetPartsEffectPath(frameBundleCode);
-            param.card.texturePaths = GameStorage.MyCardStorage.GetPartsEffectTexturePath(frameBundleCode);
+            param.card.borderPath = GameStorage.MyCardStorage.GetPartsPath(frameBundleCode, CardPartsType.Frame, MyCardStorage.SizeType.Large);
 
             param.packageName = LocaleController.GetLocale(SBDataSheet.Instance.CardFrameLocale[frameBundleCode]);
 

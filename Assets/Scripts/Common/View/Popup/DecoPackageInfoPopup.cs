@@ -43,8 +43,6 @@ public class DecoPackageInfoPopup : Popup
 
     public void OnRefresh(Params param)
     {
-        this.card.ClearTextureAtlas();
-
         this.card.Refresh(param.card);
         
         for(int i = 0; i < this.decoItems.Count; i++)
