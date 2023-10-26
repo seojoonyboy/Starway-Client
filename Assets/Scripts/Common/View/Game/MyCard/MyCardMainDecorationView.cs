@@ -5,6 +5,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using Snowballs.Sheets;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -171,7 +172,12 @@ namespace Snowballs.Client.View
                 SelectView.IsEquip(false);
                 SelectView = null;
             }
-            
+
+            if (paramBuffer != null)
+            {
+                this.paramBuffer.selectedDecoCard = null;
+            }
+
             this.enjoyButton.enabled = false;
             this.enjoyButton.gameObject.SetActive(false);
             

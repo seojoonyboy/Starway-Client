@@ -4118,7 +4118,7 @@ namespace Snowballs.Client.Scene
         
         public void OnBorderDrawer(GameObject go)
         {
-            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param?.selectedDecoCard == null)
+            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param.selectedDecoCard == null)
             {
                 string txt = "카드를 장착한 뒤 시도해주세요!";
                 Toast.Active(txt, 0.8f);
