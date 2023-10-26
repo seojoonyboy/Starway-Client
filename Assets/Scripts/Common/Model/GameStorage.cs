@@ -838,8 +838,8 @@ namespace Snowballs.Client.Model
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
+        #endregion
 
-        
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
         {
@@ -3673,20 +3673,52 @@ namespace Snowballs.Client.Model
             {
                 double allCriticalPercent = 0;
 
+                Dictionary<int, List<CardItem>> cardThemeDic = new Dictionary<int, List<CardItem>>();
+
                 for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
                 {
                     if (this.RhythmLeaderCards[i] != null)
                     {
-                        // 맞는지 확인 필요.
-                        double value = this.RhythmLeaderCards[i].ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
 
-                        allCriticalPercent += value;
+                        var themeCode = this.RhythmLeaderCards[i].ThemeData.Code;
+
+                        if (cardThemeDic.ContainsKey(themeCode))
+                        {
+                            var cardList = cardThemeDic[themeCode];
+                            cardList.Add(this.RhythmLeaderCards[i]);
+                        }
+                        else
+                        {
+                            List<CardItem> cardList = new List<CardItem>();
+                            cardList.Add(this.RhythmLeaderCards[i]);
+                            cardThemeDic.Add(themeCode, cardList);
+                        }
+                        // 맞는지 확인 필요.
+                        // 1차로 만들어둠.
+                        // 2장 이상 장착했을때 부터 크르티컬이 적용 되는거 같음. 수정 필요. - 2차로 수정함.
+                        //double value = this.RhythmLeaderCards[i].ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                        // allCriticalPercent += value;
+                    }
+                }
+
+                foreach (KeyValuePair<int, List<CardItem>> item in cardThemeDic)
+                {
+                    if (item.Value.Count >= 2)
+                    {
+                        foreach (CardItem card in item.Value)
+                        {
+                            double value = card.ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                            allCriticalPercent += value;
+                        }
                     }
                 }
 
                 return allCriticalPercent;
             }
         }
+
 
 
         public int RhythmLeaderCardsAllBonusScore
