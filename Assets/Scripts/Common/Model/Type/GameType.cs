@@ -277,4 +277,14 @@ namespace Snowballs.Client.Type
 		Receivable = 2,   // 달성해서 보상을 받을 수 있는 상태.
 		Complete = 3,    // 달성해서 보상까지 받은 상태.
 	}
+
+	public enum RhythmLeaderCardsGrade
+	{
+		None = 0,
+		D = 1,
+		C = 2,
+		B = 3,
+		A = 4,
+		S = 5,
+	}
 }

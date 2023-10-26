@@ -2586,7 +2586,17 @@ namespace Snowballs.Client.Model
                     return dataList.Find(x => x.Code == this.Level).LvScoreRate;
                 }
             }
-            
+
+            public int CardNoteScore
+            {
+                get
+                {
+                    var data= SBDataSheet.Instance.CardExpSon.Values.FirstOrDefault(x => x.CardLv == this.Level);
+
+                    return data.CardNoteScore;
+                }
+            }
+
             public CardGradeType grade
             {
                 get
@@ -3870,6 +3880,144 @@ namespace Snowballs.Client.Model
                         this.BestLeaderCards[bestCards[i].index - 1] = (cardResource.Find(x => x.cardID == bestCards[i].code));
                     }
                 }               
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 등급 값.
+        public float RhythmLeaderCardsGradeValue
+        {
+            get
+            {
+                float leaderCount = 0;
+                float allPlusRank = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        float rank = (float)this.RhythmLeaderCards[i].grade;
+
+                        leaderCount++;
+                        allPlusRank += rank;
+                    }
+                }
+
+                if (leaderCount == 0)
+                {
+                    return 0;
+                }
+
+                float leaderCardsGrade = allPlusRank / leaderCount;
+
+                return leaderCardsGrade;
+            }
+        }
+
+
+        // 장착한 RhythmLeaderCards 에 대한 등급.
+        public RhythmLeaderCardsGrade RhythmLeaderCardsGrade
+        {
+            get
+            {
+                float leaderCount = 0;
+                float allPlusRank = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        float rank = (float)this.RhythmLeaderCards[i].grade;
+
+                        leaderCount++;
+                        allPlusRank += rank;
+                    }
+                }
+
+                if(leaderCount == 0)
+                {
+                    return RhythmLeaderCardsGrade.D;
+                }
+
+                float leaderCardsGrade = allPlusRank / leaderCount;
+
+                return (RhythmLeaderCardsGrade)(((int)Math.Truncate(leaderCardsGrade)) + 1);
+            }
+        }
+
+
+        // 장착한 RhythmLeaderCards 에 대한 등급 추가 배율값.
+        public double RhythmLeaderCardsGradeBonusValue
+        {
+            get
+            {
+                return SBDataSheet.Instance.RhythmScoreRank[(int)RhythmLeaderCardsGrade].ScoreRank;
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 카드 테두리의 총 Life 감소 % 값.
+        public double RhythmLeaderCardsLifeDecreasePercent
+        {
+            get
+            {
+                double allLifeDecreasePercent = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)1);
+
+                        double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
+
+                        allLifeDecreasePercent += value;
+                    }
+                }
+
+                return allLifeDecreasePercent;
+            }
+        }
+
+        // 장착한 RhythmLeaderCards 에 대한 카드 크리티컬 총 % 값.
+        public double RhythmLeaderCardsAllCriticalPercent
+        {
+            get
+            {
+                double allCriticalPercent = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        // 맞는지 확인 필요.
+                        double value = this.RhythmLeaderCards[i].ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                        allCriticalPercent += value;
+                    }
+                }
+
+                return allCriticalPercent;
+            }
+        }
+
+
+        public int RhythmLeaderCardsAllBonusScore
+        {
+            get
+            {
+                int allBonusScore = 0;
+
+                for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
+                {
+                    if (this.RhythmLeaderCards[i] != null)
+                    {
+                        // 맞는지 확인 필요.
+                        int value = this.RhythmLeaderCards[i].CardNoteScore;
+
+                        allBonusScore += value;
+                    }
+                }
+
+                return allBonusScore;
             }
         }
 
