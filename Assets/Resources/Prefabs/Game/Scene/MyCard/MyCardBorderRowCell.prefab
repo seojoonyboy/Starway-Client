@@ -444,7 +444,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 1648b3992e8584d299e52c8001a853e7, type: 3}
+  m_Texture: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -622,9 +622,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   equipIcon: {fileID: 8211889944904872782}
+  mainIcon: {fileID: 4475135501293500066}
   count: {fileID: 527719278930329455}
   name: {fileID: 5186308451043492394}
-  mainIcon: {fileID: 4475135501293500066}
   icon: {fileID: 4038217301392947974}
 --- !u!114 &1796551648047359329
 MonoBehaviour:

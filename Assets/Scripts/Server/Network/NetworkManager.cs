@@ -1037,6 +1037,14 @@ namespace Snowballs.Network
 				callback(response);
 			});
 		}
+		
+		public void SetPart(RequestDto<CardPartDto> requestDto, Action<ResponseDto<SonCardResultDto>> callback)
+		{
+			GameCard.SetPart(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
 
 		public void CardGacha(RequestDto<GachaCardBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{

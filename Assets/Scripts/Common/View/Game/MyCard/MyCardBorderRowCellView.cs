@@ -13,10 +13,11 @@ namespace Snowballs.Client.View.MyCard
         }
         
         [SerializeField] private GameObject equipIcon;
+        [SerializeField] private GameObject mainIcon;
+        
         [SerializeField] private TextMeshProUGUI count;
         [SerializeField] private TextMeshProUGUI name;
         
-        [SerializeField] private GameObject mainIcon;
         [SerializeField] private RawImage icon;
         
         private Params data;

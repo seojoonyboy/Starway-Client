@@ -711,6 +711,33 @@ public class LocaleController : MonoBehaviour
 
         return result;
     }
+    
+    public static string GetFrameLocale(int frameCode)
+    {
+        string result = string.Empty;
+
+        if (SBDataSheet.Instance != null)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            if (playerStorage.Locale == "ko")
+            {
+                result = SBDataSheet.Instance.CardFramePartsSon[frameCode].GetCardFrameLocaleByNameLocale().KoKR;
+            }
+            else if (playerStorage.Locale == "en")
+            {
+                result = SBDataSheet.Instance.CardFramePartsSon[frameCode].GetCardFrameLocaleByNameLocale().EnUS;
+            }
+            else if (playerStorage.Locale == "jp")
+            {
+                result = SBDataSheet.Instance.CardFramePartsSon[frameCode].GetCardFrameLocaleByNameLocale().JaJP;
+            }
+            else if (playerStorage.Locale == "th")
+            {
+                result = SBDataSheet.Instance.CardFramePartsSon[frameCode].GetCardFrameLocaleByNameLocale().ThTH;
+            }
+        }
+        return result;
+    }
 
     public static string GetLocalePrice(PopUpStore popupStore)
     {
