@@ -38,6 +38,8 @@ namespace Snowballs.Network.Dto
 		MISSION = 21,
 		/// <summary>PASS: 22</summary>
 		PASS = 22,
+		/// <summary>POPUP_STORE: 23</summary>
+		POPUP_STORE = 23,
 		/// <summary>CP: 999</summary>
 		CP = 999,
 	}
