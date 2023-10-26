@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>스테이지 진행 결과</para>
+	/// <para>스코어 모드 스테이지 진행 결과</para>
 	/// </summary>
 	[Serializable]
 	public class StageScoreResultDto
@@ -23,7 +23,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>플레이 타임(ms)</summary>
 		public Int64 playTime;
 		/// <summary>
-		/// <para>스테이지 진행 결과</para>
+		/// <para>스코어 모드 스테이지 진행 결과</para>
 		/// </summary>
 		/// <param name="stageStartNo">스테이지 시작했을 때 전달받은 고유 번호</param>
 		/// <param name="resultKind">결과 종류      (클리어, 실패, 포기)</param>

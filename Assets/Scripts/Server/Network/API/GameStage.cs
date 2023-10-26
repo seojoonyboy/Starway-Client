@@ -63,9 +63,26 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 스테이지 시작
+		/// 스테이지 클리어 보상 교환
 		/// <summary>
-		/// <para>스테이지 시작을 서버에 알린다.</para>
+		/// <para>스테이지 클리어 보상으로 획득한 아이템을 무작위 아이템으로 교환한다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void ExchangeReward(RequestDto<PopUpStoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/stage/exchange]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<PopUpStoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/stage/exchange", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
+		/// 스코어 모드 스테이지 시작
+		/// <summary>
+		/// <para>스코어 모드 스테이지 시작을 서버에 알린다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
@@ -80,9 +97,9 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 스테이지 결과
+		/// 스코어 모드 스테이지 결과
 		/// <summary>
-		/// <para>스테이지 결과를 서버에 보낸다.</para>
+		/// <para>스코어 모드 스테이지 결과를 서버에 보낸다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
@@ -97,9 +114,9 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 올 클리어 보상 요청
+		/// 스코어 모드 올 클리어 보상 요청
 		/// <summary>
-		/// <para>올 클리어 보상을 요청한다.</para>
+		/// <para>스코어 모드 올 클리어 보상을 요청한다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
@@ -114,9 +131,9 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 시즌 보상 요청
+		/// 스코어 모드 시즌 보상 요청
 		/// <summary>
-		/// <para>시즌 보상을 요청한다.</para>
+		/// <para>스코어 모드 시즌 보상을 요청한다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>스테이지 시작 요청</para>
+	/// <para>스코어 모드 스테이지 시작 요청</para>
 	/// </summary>
 	[Serializable]
 	public class StageScoreStartDto
@@ -21,7 +21,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>장착한 스킬 카드 코드</summary>
 		public Int32[] skillCards;
 		/// <summary>
-		/// <para>스테이지 시작 요청</para>
+		/// <para>스코어 모드 스테이지 시작 요청</para>
 		/// </summary>
 		/// <param name="code">스코어 모드 코드</param>
 		/// <param name="stage">스코어 스테이지 코드</param>

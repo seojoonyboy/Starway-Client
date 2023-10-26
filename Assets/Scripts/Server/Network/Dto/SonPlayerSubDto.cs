@@ -46,6 +46,8 @@ namespace Snowballs.Network.Dto
 		public SubscriptionDto subscription;
 		/// <summary>활성화된 버프 리스트</summary>
 		public BuffDto[] buffs;
+		/// <summary>팝업 스토어</summary>
+		public StorePopUpDto[] storePopUps;
 		/// <summary>
 		/// <para>Son플레이어 추가 정보</para>
 		/// </summary>
@@ -66,7 +68,8 @@ namespace Snowballs.Network.Dto
 		/// <param name="missions">활성화된 미션 리스트</param>
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
-		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, RhythmDto[] rhythms, Int64[] rhythmFavorite, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs)
+		/// <param name="storePopUps">팝업 스토어</param>
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, RhythmDto[] rhythms, Int64[] rhythmFavorite, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs, StorePopUpDto[] storePopUps)
 		{
 			this.totalPage = totalPage;
 			this.currentPage = currentPage;
@@ -85,6 +88,7 @@ namespace Snowballs.Network.Dto
 			this.missions = missions;
 			this.subscription = subscription;
 			this.buffs = buffs;
+			this.storePopUps = storePopUps;
 		}
 	}
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Snowballs.Network.Dto
 {
 	/// <summary>
-	/// <para>다이아몬드 상점 구매를 위한 정보</para>
+	/// <para>상점 구매를 위한 정보</para>
 	/// </summary>
 	[Serializable]
 	public class StoreBuyDto
@@ -27,7 +27,7 @@ namespace Snowballs.Network.Dto
 		/// <summary>iOS 에서 영수증 구분에 사용하는 appAccountToken 값 (게임 재화일 경우 "" 빈 문자열)</summary>
 		public String appAccountToken;
 		/// <summary>
-		/// <para>다이아몬드 상점 구매를 위한 정보</para>
+		/// <para>상점 구매를 위한 정보</para>
 		/// </summary>
 		/// <param name="code">구매 상품 코드</param>
 		/// <param name="membershipCode">멤버쉽 상품일 경우 해당 시트 코드 (멤버쉽이 아니면 0)</param>
