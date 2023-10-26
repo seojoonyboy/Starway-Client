@@ -831,8 +831,7 @@ namespace Snowballs.Client.Model
 
         //리듬 즐겨찾기
         public List<long> rhythmFavorite => this.playerSubDto.rhythmFavorite.ToList();        
-
-        #region dummy
+        
         // 플레이어가 가지고 있는 아이템 정보.
         public Dictionary<int, ItemDto> PlayerItem;
         // 내가 들고있는 프로필 정보.

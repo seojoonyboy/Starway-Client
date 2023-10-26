@@ -153,7 +153,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Enjoy, (evt, arg) => { this.OnSelectCardEnjoy((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Message, (evt, arg) => { this.OnSelectCardMessage((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelHelp, (evt, arg) => { this.OnSelectCardLevelHelp((GameObject)arg); });
-            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.DecoArea, (evt, arg) => { this.OnSelectCardDecoArea((GameObject)arg); });
+            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Voice, (evt, arg) => { this.OnSelectCardVoice((GameObject)arg); });
 
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelUp, (evt, arg) => { this.OnSelectCardLevelUp((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Skill, (evt, arg) => { this.OnSelectCardSkill((GameObject)arg); });
@@ -700,19 +700,9 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        public void OnSelectCardDecoArea(GameObject go)
+        public void OnSelectCardVoice(GameObject go)
         {
-            DecoAreaPopup.Params param = this.GetDecoAreaParam(true);
-
-            param.Code = 66;
-
-            var popup = Popup.Load("DecoAreaPopup", param, (popup, result) =>
-            {
-                if (result.isOnOk)
-                {
-
-                }
-            });
+            
         }
 
         public void OnSelectCardLevelUp(GameObject go)

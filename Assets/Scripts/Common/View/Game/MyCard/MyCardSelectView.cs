@@ -327,7 +327,7 @@ namespace Snowballs.Client.View
 
             Enjoy,
             Message,
-            DecoArea,
+            Voice,
 
             LevelUp,
             Skill,
@@ -1003,10 +1003,10 @@ namespace Snowballs.Client.View
             this.DoEvent(EVENT.Message, go);
         }
 
-        public void OnClickDecoArea(GameObject go)
+        public void OnClickVoice(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
-            this.DoEvent(EVENT.DecoArea, go);
+            this.DoEvent(EVENT.Voice, go);
         }
 
 
