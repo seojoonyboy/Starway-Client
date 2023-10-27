@@ -1332,7 +1332,7 @@ namespace Snowballs.Client.Scene
                     }
                     lobbySceneGoldEffect = true;
                     
-                    //this.CheckTutorial();
+                    this.CheckTutorial();
                     
                     break;
             }
