@@ -688,7 +688,10 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectCardVoice(GameObject go)
         {
-            
+            if (this.selectedCard.CardData.CardVoiceUse)
+            {
+                GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
+            }
         }
 
         public void OnSelectCardLevelUp(GameObject go)
@@ -1489,6 +1492,7 @@ namespace Snowballs.Client.Scene
                     previousState = STATE.Main;
                                        
                     this.StateChange(STATE.SelectCard);
+                    this.OnSelectCardVoice(go);
 
                     break;
             }
