@@ -337,6 +337,7 @@ namespace Snowballs.Client.Scene
                             this.MyCardMainSrollerSetData();
             
                             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                            this.myCardView.MyCardMainView.MyCardMainDecorationView.state = MyCardMainDecorationView.State.Init;
                         }
                     });
                     break;
