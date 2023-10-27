@@ -389,6 +389,54 @@ public class PopupStorePopup : Popup
                         }
                     );
                 }
+                else
+                {
+                    string sku = selectedStoreData.Sku;
+                    
+                    CommonProcessController.BuyFromPopUp(
+                        selectedStoreData, 
+                        (PaymentItem)selectedStoreData.StoreData.PopUpStoreUseItem, 
+                        sku, 
+                        String.Empty, 
+                        String.Empty,
+                        (response, buyNo, dataCode) =>
+                        {
+                            // BuyFromRecommend 성공.
+                            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                            {
+                                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, (ackResponse) =>
+                                {
+                                    // Ack 성공.
+                                    if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                                    {
+                                        LoadingIndicator.Hide();
+
+                                        this.Hide();
+                                        ViewController.OpenRewardPopup(response.data, () =>
+                                        {
+                                            // 얻은 상품을 셋팅한다.
+                                            // GameStorage.ItemStorage.GetReward(response.data);
+                                            // this.packageItem.gameObject.SetActive(false);
+                                            // this.Show();
+                                        });
+                                    }
+                                    // Ack 실패.
+                                    else
+                                    {
+                                        LoadingIndicator.Hide();
+                                    }
+                                });
+                            }
+                            //  BuyFromRecommend 실패.
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                            }
+                        }
+                    );
+                    
+                    LoadingIndicator.Show();                                                //로딩 인디케이터 활성화
+                }
             }
             this.Show();
         });
