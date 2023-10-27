@@ -50,7 +50,9 @@ namespace Snowballs.Client.Controller
         private string cardSkillDesc;
         
         [SerializeField] private GameObject cardGlowObj;
-        
+
+        [SerializeField] protected RawImage background;
+
         private IngameParams _params;        
 
         public class Params
@@ -212,6 +214,7 @@ namespace Snowballs.Client.Controller
                 if (!InGameController.isScoreModeSelected)
                 {
                     this.GrayCard();
+                    background.gameObject.SetActive(false);
                 }
             }
         }
@@ -221,7 +224,9 @@ namespace Snowballs.Client.Controller
         /// </summary>
         public void SetEmptyCard()
         {
-            this.cardSmallView.SetEmptyCardFormat(this.emptySlotBackground);            
+            this.cardSmallView.SetEmptyCardFormat(this.emptySlotBackground);
+            background.gameObject.SetActive(true);
+            background.texture = this.emptySlotBackground;
         }
 
         public void RemoveCardListeners()
