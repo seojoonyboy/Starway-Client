@@ -4070,6 +4070,21 @@ namespace Snowballs.Client.Model
 
             return isEquip;
         }
+        
+        public bool IsRhythmEquipCard(CardItem card)
+        {
+            bool isEquip = false;
+            for (int i = 0; i < GameStorage.Instance.GetStorage<MyCardStorage>().RhythmLeaderCards.Count; i++)
+            {
+                if (GameStorage.Instance.GetStorage<MyCardStorage>().RhythmLeaderCards[i] == card)
+                {
+                    isEquip = true;
+                }
+            }
+
+            return isEquip;
+        }
+        
 
         public bool IsAllEquip()
         {
@@ -4424,7 +4439,7 @@ namespace Snowballs.Client.Model
             {
                 if (list[i].grade > CardGradeType.None)
                 {
-                    if (!IsEquipCard(list[i]))
+                    if (!IsRhythmEquipCard(list[i]))
                     {
                         if (this.PreRhythmLeaderCards != null)
                         {
@@ -4626,7 +4641,7 @@ namespace Snowballs.Client.Model
             {
                 if (list[i].grade > CardGradeType.None)
                 {
-                    if (!IsEquipCard(list[i]))
+                    if (!IsRhythmEquipCard(list[i]))
                     {
                         if (this.RhythmLeaderCards != null)
                         {

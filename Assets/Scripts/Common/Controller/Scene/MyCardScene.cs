@@ -158,9 +158,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.LevelUp, (evt, arg) => { this.OnSelectCardLevelUp((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Skill, (evt, arg) => { this.OnSelectCardSkill((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Reward, (evt, arg) => { this.OnSelectCardReward((GameObject)arg); });
-            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Decorate, (evt, arg) => { this.OnSelectCardDecorate((GameObject)arg); });
-
-
+            
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Plus, (evt, arg) => { this.OnSelectCardLevelPlusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Minus, (evt, arg) => { this.OnSelectCardLevelMinusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.AutoExp, (evt, arg) => { this.OnSelectCardAutoExp((GameObject)arg); });
@@ -217,9 +215,9 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg,true); });
 
-            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnRhythmDeckEquip((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnRhythmDeckAutoEquip((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardDeckNormalView.EVENT.Release, (evt, arg) => { this.OnRhythmDeckRelease((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnRhythmDeckEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnRhythmDeckAutoEquip((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Release, (evt, arg) => { this.OnRhythmDeckRelease((GameObject)arg); });
         }
 
 
@@ -286,10 +284,6 @@ namespace Snowballs.Client.Scene
                             LoadingIndicator.Show();
                             SceneController.OpenScene(SceneController.Scene.SelectLobby, () => { });
                         }
-                        else
-                        {
-                            return;
-                        }
                     });
                 }
                     break;
@@ -343,10 +337,6 @@ namespace Snowballs.Client.Scene
                             this.MyCardMainSrollerSetData();
             
                             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
-                        }
-                        else
-                        {
-                            return;
                         }
                     });
                     break;
@@ -543,12 +533,8 @@ namespace Snowballs.Client.Scene
 
             int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
 
-            param.isAvaliable = itemCount > 0;
+            param.isAvaliable = itemCount > this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade);
             
-            // <임시> 1.카드 돌파 시스템 변경
-            // var RankUpCount = SBDataSheet.. 
-            // param.isAvaliable = itemCount > RankUpCount
-
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
 
@@ -723,27 +709,7 @@ namespace Snowballs.Client.Scene
 
             this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
         }
-        public void OnSelectCardDecorate(GameObject go)
-        {
-            this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Decorate);
-
-            /*  var decoCount = GameStorage.StoreStorage.CardFrameGachaDisplayList.Count;
-
-              this.myCardView.MyCardSelectView.MyCardSelectDecorationView.SetData(decoCount, 1030, (cell, dataIndex) =>
-              {
-                  return this.GetDecorateSetParam(dataIndex);
-              }, (cell, dataIndex) =>
-              {
-                  OnDecoItemProbability();
-              }, (cell, dataIndex) =>
-              {
-                  OnDecoItemDetail();
-              }, (dataIndex) =>
-              {
-                  selectedDecoPackageIndex = dataIndex;
-              });*/
-        }
-
+        
         ////////////////////////////////////////////////////////////////////////////////////  임시.
 
         public class LevelItem
