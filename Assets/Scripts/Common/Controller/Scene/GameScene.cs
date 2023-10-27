@@ -708,6 +708,7 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MISSION);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.POPUP_STORE);
         }
 
         public void OnRestart()
