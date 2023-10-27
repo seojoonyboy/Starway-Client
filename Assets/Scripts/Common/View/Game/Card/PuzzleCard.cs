@@ -51,8 +51,8 @@ namespace Snowballs.Client.Controller
         
         [SerializeField] private GameObject cardGlowObj;
         
-        private IngameParams _params;
-        
+        private IngameParams _params;        
+
         public class Params
         {
             public int cardIndex;
@@ -83,7 +83,7 @@ namespace Snowballs.Client.Controller
             
             public Transform cardTransform;
             
-            public GameObject blockGlowPrefab;
+            public GameObject blockGlowPrefab;            
         }
         
         public void OnRefresh(Params p, bool isBeforeStart=false)
@@ -221,7 +221,7 @@ namespace Snowballs.Client.Controller
         /// </summary>
         public void SetEmptyCard()
         {
-            this.cardSmallView.SetEmptyCardFormat(this.emptySlotBackground);
+            this.cardSmallView.SetEmptyCardFormat(this.emptySlotBackground);            
         }
 
         public void RemoveCardListeners()

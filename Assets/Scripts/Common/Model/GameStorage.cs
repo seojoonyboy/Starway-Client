@@ -3658,9 +3658,10 @@ namespace Snowballs.Client.Model
                 for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
                 {
                     if (this.RhythmLeaderCards[i] != null)
-                    {
+                    {                        
                         int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)1);
 
+                        if (frameCode < 0) continue;
                         double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
 
                         allLifeDecreasePercent += value;

@@ -639,7 +639,7 @@ namespace Artistar.Rhythm.Core
                 this.velocityPlus.interactable = true;
             }
 
-            if(value <= 0.2f)
+            if(value <= 0.3f)
             {
                 this.velocityMinus.interactable = false;
             }
