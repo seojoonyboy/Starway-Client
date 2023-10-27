@@ -251,7 +251,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 portraitRect.anchorMin = new Vector2(0.0f, 1.0f);
                 portraitRect.anchorMax = new Vector2(0.0f, 1.0f);
                 
-                portraitRect.anchoredPosition = new Vector3(0.0f, 0.0f);
+                portraitRect.anchoredPosition = new Vector3(-8.0f, -75.0f);
             }
             //좌측 하단
             else
@@ -259,7 +259,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 portraitRect.anchorMin = new Vector2(0.0f, 0.0f);
                 portraitRect.anchorMax = new Vector2(0.0f, 0.0f);
 
-                portraitRect.anchoredPosition = new Vector3(0.0f, 100.0f);
+                portraitRect.anchoredPosition = new Vector3(-8.0f, 100.0f);
             }
         }
         //우측
@@ -272,7 +272,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 portraitRect.anchorMin = new Vector2(1.0f, 1.0f);
                 portraitRect.anchorMax = new Vector2(1.0f, 1.0f);
                 
-                portraitRect.anchoredPosition = new Vector3(0.0f, 0.0f);
+                portraitRect.anchoredPosition = new Vector3(-256.0f, 125.0f);
             }
             //우측 상단
             else

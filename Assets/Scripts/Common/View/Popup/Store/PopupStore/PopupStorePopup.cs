@@ -5,8 +5,12 @@ using System.Linq;
 using System.Text;
 using Snowballs.Client.Controller.Etc;
 using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using Snowballs.Client.View;
 using Snowballs.Client.View.PopupStorePopup;
+using Snowballs.Network;
+using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using UnityEngine;
 
@@ -30,7 +34,7 @@ public class PopupStorePopup : Popup
     [SerializeField] 
     private LoopListView2 loopListView;
 
-    private List<StoreStorage.PopupStoreData> availablePopupStoreList;
+    private List<PopupStoreStorage.PopupStoreData> availablePopupStoreList;
 
     [SerializeField]
     private GameObject leftArrowObj;
@@ -136,9 +140,12 @@ public class PopupStorePopup : Popup
         return item;
     }
 
-    private List<StoreStorage.PopupStoreData> GetAvailablePopupStoreList()
+    private List<PopupStoreStorage.PopupStoreData> GetAvailablePopupStoreList()
     {
-        return GameStorage.StoreStorage.PopupStoreDisplayList;
+        List<PopupStoreStorage.PopupStoreData> availablePopupStore = GameStorage.PopupStoreStorage
+            .GetAvailablePopupStore();
+
+        return availablePopupStore;
     }
 
     IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endTime)
@@ -262,6 +269,7 @@ public class PopupStorePopup : Popup
         SBDebug.Log("!!!");
     }
     
+    //구매 버튼 클릭
     public void OnClickPurchaseButton()
     {
         if(this.availablePopupStoreList == null) return;
@@ -272,6 +280,118 @@ public class PopupStorePopup : Popup
             string.Format("PopupStore code {0} 상품 구매 시도", 
                 selectedStoreData.Code)
         );
+        
+        this.Hide();
+        
+        ViewController.OpenBuyConfirmPopup((isOk) =>
+        {
+            if (isOk)
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
+                
+                if (selectedStoreData.IsInApp)
+                {
+                    string sku = selectedStoreData.Sku;
+                    var (requestDto,_) = CommonProcessController.GetPopupStoreRequestDto(
+                        selectedStoreData, 
+                        0, sku, 
+                        string.Empty,
+                        String.Empty
+                    );
+                    
+                    LoadingIndicator.Show();                                                //로딩 인디케이터 활성화
+                    
+                    //1. 구매 가능 상황인지 확인
+                    networkManager.InAppPopupStoreCheck(requestDto, (response) =>
+                    {
+                        //case. 구매 불가능한 상황
+                        if (response == null || (ResponseCode)response.code != ResponseCode.OK) {
+                            LoadingIndicator.Hide();                                        //로딩 인디케이터 비활성화
+                            return;
+                        }
+                        
+                        //2. 구매 프로토콜 진행 시작
+                        PurchaseController.BuyProduct(
+                            sku, 
+                            //OnRequestGameCallback...
+                            (sku, purchaseData, appAccountToken, cb) =>
+                            {
+                                //3. 구글, 애플 결제 완료 후 우리 게임서버로 전달.
+                                CommonProcessController.BuyFromPopUp(
+                                    selectedStoreData, 
+                                    0, 
+                                    sku, 
+                                    purchaseData, 
+                                    appAccountToken, 
+                                    cb
+                                );
+                            }, 
+                            //OnRequestAckCallback...
+                            (buyNo, dataCode, cb) =>
+                            {
+                                //4. Ack 처리 요청
+                                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+                            }, 
+                            //OnPurchaseResultCallback...
+                            (purchaseResult) =>
+                            {
+                                //OnPurchaseResultCallback 성공 결과
+                                if (purchaseResult.ResponseCode == ResponseCode.OK)
+                                {
+                                    if (purchaseResult.AckResponseCode == ResponseCode.OK)
+                                    {
+                                        LoadingIndicator.Hide();                            //로딩 인디케이터 비활성화
+
+                                        this.Hide();
+                                        
+                                        ViewController.OpenRewardPopup(purchaseResult.AcquiredDto, () =>
+                                        {
+                                            GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
+
+                                            if (purchaseResult.AcquiredDto != null && purchaseResult.AcquiredDto.acquiredItems != null)
+                                            {
+                                                for (int i = 0; i < purchaseResult.AcquiredDto.acquiredItems.Length; i++)
+                                                {
+                                                    var data = purchaseResult.AcquiredDto.acquiredItems[i];
+                                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product",
+                                                            value: data.count);
+                                                    }
+                                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product",
+                                                            value: data.count);
+                                                    }
+                                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
+                                                    {
+                                                        CommonProcessController.TrackEvent("Economy", "earn_heart",
+                                                            "in_app_product", value: data.count);
+                                                    }
+                                                }
+                                            }
+                                            
+                                            this.Show();
+                                        });
+                                    }
+                                    else
+                                    {
+                                        LoadingIndicator.Hide();
+                                        //OnPurchaseResultCallback Ack 실패 결과
+                                    }
+                                }
+                                else
+                                {
+                                    LoadingIndicator.Hide();
+                                    // OnPurchaseResultCallback 실패 결과
+                                }
+                            });
+                        }
+                    );
+                }
+            }
+            this.Show();
+        });
     }
 
     public void OnClickLeftArrowButton()
