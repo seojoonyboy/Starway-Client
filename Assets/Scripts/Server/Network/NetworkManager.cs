@@ -1097,6 +1097,16 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void InAppPopupStoreCheck(
+			RequestDto<StoreBuyDto> requestDto,
+			Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameStore.InAppPopUpCheck(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 		public void BuyDiamond(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
 			GameStore.BuyDiamond(requestDto, (response) =>

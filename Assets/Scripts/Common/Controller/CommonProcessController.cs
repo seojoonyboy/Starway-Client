@@ -277,7 +277,7 @@ public static class CommonProcessController
     }
 
     public static void BuyFromPopUp(
-        StoreStorage.PopupStoreData data, 
+        PopupStoreStorage.PopupStoreData data, 
         PaymentItem currencyItem, 
         string sku,
         string purchaseData, 
@@ -360,7 +360,7 @@ public static class CommonProcessController
     }
 
     public static (RequestDto<StoreBuyDto>, int) GetPopupStoreRequestDto(
-        StoreStorage.PopupStoreData data,
+        PopupStoreStorage.PopupStoreData data,
         PaymentItem currencyItem, 
         string sku, 
         string purchaseData, 
@@ -1245,6 +1245,14 @@ public static class CommonProcessController
             yield return new WaitForSeconds(sec);
             BroadcastTunnel<string, int>.Notify("Snowballs.Client.OpenScoreMode", 0);
         }
+    }
+
+    /// <summary>
+    /// 팝업 상점 발동 조건을 검사한다.
+    /// </summary>
+    public static void CheckPopupStoreConditions()
+    {
+        
     }
 
     public static void OnEventMissionUri(string subUri)

@@ -3084,7 +3084,7 @@ namespace Snowballs.Client.Scene
         IEnumerator PlayTutorial(float waitSec, int tutorialCode)
         {
             yield return new WaitForSeconds(waitSec);
-            //GameScene.Instance.TutorialManager.PlayTutorial(tutorialCode);
+            GameScene.Instance.TutorialManager.PlayTutorial(tutorialCode);
         }
 
         MyCardDeckNormalView.Param GetNormalLeaderCardParam()

@@ -322,11 +322,7 @@ public static class TextureController
     public static WWWFile.DownloadPath GetTexturePath(IDCardResourceSon resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.Address);
-
-
-                return pathKoKR;
-
-      
+        return pathKoKR;
     }
 
 

@@ -231,6 +231,7 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MISSION, this.RefreshMissionData);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.POPUP_STORE, this.RefreshPopupStoreData);
         }
         
         public static List<InvokeDto> unreceivedStageReward;
@@ -707,6 +708,7 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.DAILY_EVENT);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.PASS);
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.MISSION);
+            Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.POPUP_STORE);
         }
 
         public void OnRestart()
@@ -1353,7 +1355,24 @@ namespace Snowballs.Client.Scene
                     GameStorage.PlayerStorage.SetSubscriptionData(response.data);
                 }
             });
-         }
+        }
+
+        private void RefreshPopupStoreData(InvokeDto invokeDto)
+        {
+            // 데이터가 있으면..
+            if (!string.IsNullOrEmpty(invokeDto.resource))
+            {
+                if (GameStorage.PopupStoreStorage == null)
+                    return;
+
+                SBDebug.Log(string.Format(
+                    "<color=red>PopupStore 발생! invokeDto.resource : {0}</color>", 
+                    invokeDto.resource)
+                );
+                
+                GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
+            }
+        }
 
         private void RefreshMissionData(InvokeDto invokeDto)
         {

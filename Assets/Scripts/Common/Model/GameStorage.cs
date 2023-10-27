@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Reflection;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -182,6 +183,14 @@ namespace Snowballs.Client.Model
             get
             {
                 return GameStorage.Instance.GetStorage<FrameStorage>();
+            }
+        }
+
+        public static PopupStoreStorage PopupStoreStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<PopupStoreStorage>();
             }
         }
 
@@ -2385,8 +2394,7 @@ namespace Snowballs.Client.Model
                 if (this.Subscription != null)
                 {
                     return SBTime.Instance.dtoTimeToServerTime(this.Subscription.expiredAt);
-               }
-
+                }
                 return DateTime.MinValue;
             }
         }
@@ -2480,7 +2488,6 @@ namespace Snowballs.Client.Model
                 return false;
             }
         }
-
     }
 
     public class MyCardStorage : Storage
@@ -3651,9 +3658,10 @@ namespace Snowballs.Client.Model
                 for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
                 {
                     if (this.RhythmLeaderCards[i] != null)
-                    {
+                    {                        
                         int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)1);
 
+                        if (frameCode < 0) continue;
                         double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
 
                         allLifeDecreasePercent += value;
@@ -5386,9 +5394,6 @@ namespace Snowballs.Client.Model
         public Dictionary<int, CardGachaData> CardGachaMap { get; private set; }
         public List<CardGachaData> CardGachaDisplayList { get; private set; }
 
-        public Dictionary<int, PopupStoreData> PopupStoreMap { get; private set; }
-        public List<PopupStoreData> PopupStoreDisplayList { get; private set; }
-
         public StoreStorage()
         {
             //////////////////////// 추천 상점.ca
@@ -5523,19 +5528,6 @@ namespace Snowballs.Client.Model
             }
 
             UpdateCardGachaDataList();
-            
-            ////////////////////팝업 상점.
-            var popupStoreSheetData = SBDataSheet.Instance.PopUpStore;
-
-            this.PopupStoreMap = new Dictionary<int, PopupStoreData>();
-
-            foreach (PopUpStore data in popupStoreSheetData.Values)
-            {
-                PopupStoreData storeData = new PopupStoreData(data);
-                this.PopupStoreMap.Add(data.Code, storeData);
-            }
-            
-            this.UpdatePopupStoreDisplayList();
         }
 
 
@@ -5857,19 +5849,6 @@ namespace Snowballs.Client.Model
 
         }
 
-        public class PopupStoreData
-        {
-            public int Code { get { return this.StoreData.Code; } }
-            public bool IsInApp { get { return this.StoreData.BuyItemCnt == 0; } }
-            
-            public PopUpStore StoreData;
-
-            public PopupStoreData(PopUpStore storeData)
-            {
-                this.StoreData = storeData;
-            }
-        }
-
         public void UpdateRecommendStoreDataList()
         {
             List<RecommendStoreData> datas = new List<RecommendStoreData>();
@@ -6135,18 +6114,6 @@ namespace Snowballs.Client.Model
             }
         }
 
-
-        public void UpdatePopupStoreDisplayList()
-        {
-            if (this.PopupStoreDisplayList == null) this.PopupStoreDisplayList = new List<PopupStoreData>();
-            
-            foreach (KeyValuePair<int, PopupStoreData> mapData in this.PopupStoreMap)
-            {
-                //TODO Player에게 활성화된 팝업 스토어만 추가한다.
-                this.PopupStoreDisplayList.Add(mapData.Value);
-            }
-        }
-
         public void UpdateCardFrameGachaDataList()
         {
             List<CardFrameGachaData> datas = new List<CardFrameGachaData>();
@@ -6351,16 +6318,6 @@ namespace Snowballs.Client.Model
 
                 return newList[randomIndex];
             }
-        }
-
-        public PopupStoreData GetPopupStoreProductBySku(string sku)
-        {
-            PopupStoreData data = null;
-            foreach (PopupStoreData storeData in this.PopupStoreMap.Values)
-            {
-                
-            }
-            return data;
         }
     }
     
@@ -9293,85 +9250,196 @@ namespace Snowballs.Client.Model
     }
     
     public class TutorialProfileStorage : Storage
+    {
+        private Dictionary<int, TutorialProfile> displayList;
+        public Dictionary<int, TutorialProfile> DisplayList => this.displayList;
+
+        private Dictionary<int, DummyTutorialProfileResource> dummyTutorialResources;
+
+        public TutorialProfileStorage()
         {
-            private Dictionary<int, TutorialProfile> displayList;
-            public Dictionary<int, TutorialProfile> DisplayList => this.displayList;
-
-            private Dictionary<int, DummyTutorialProfileResource> dummyTutorialResources;
-
-            public TutorialProfileStorage()
+            //set dummy tutorial profile
             {
-                //set dummy tutorial profile
-                {
-                    // this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
-                    // DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
-                    // resource1.Code = 1;
-                    // resource1.TutorialProfileResource = 2200001;
-                    //
-                    // DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
-                    // resource2.Code = 2;
-                    // resource2.TutorialProfileResource = 2200002;
-                    //
-                    // DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
-                    // resource3.Code = 3;
-                    // resource3.TutorialProfileResource = 2200003;
-                    //
-                    // DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
-                    // resource4.Code = 4;
-                    // resource4.TutorialProfileResource = 2200004;
-                    //
-                    // DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
-                    // resource5.Code = 5;
-                    // resource5.TutorialProfileResource = 2200005;
-                    //
-                    // DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
-                    // resource6.Code = 6;
-                    // resource6.TutorialProfileResource = 2200006;
-                    //
-                    // this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
-                    // this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
-                    // this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
-                    // this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
-                    // this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
-                    // this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
-                }
-
-                this.InitMemberProfiles();
-            }
-    
-            private void InitMemberProfiles()
-            {
-                if(this.displayList != null) this.displayList.Clear();
-                else this.displayList = new Dictionary<int, TutorialProfile>();
-
-                // foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
-                // {
-                //     var tutorialResource = keyValuePair.Value;
-                //     TutorialProfile tutorialProfile = new TutorialProfile();
-                //     tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
+                // this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
+                // DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
+                // resource1.Code = 1;
+                // resource1.TutorialProfileResource = 2200001;
                 //
-                //     ItemResource targetItemResource = SBDataSheet.Instance
-                //         .ItemResource[tutorialProfile.itemResourceCode];
-                //     tutorialProfile.tutorialProfileDownloadPath = TextureController
-                //         .GetTexturePath(targetItemResource);
-                //     
-                //     this.displayList.Add(tutorialResource.Code, tutorialProfile);
-                // }
-            }
-    
-            public class TutorialProfile
-            {
-                public int itemResourceCode;
-                public WWWFile.DownloadPath tutorialProfileDownloadPath;
+                // DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
+                // resource2.Code = 2;
+                // resource2.TutorialProfileResource = 2200002;
+                //
+                // DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
+                // resource3.Code = 3;
+                // resource3.TutorialProfileResource = 2200003;
+                //
+                // DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
+                // resource4.Code = 4;
+                // resource4.TutorialProfileResource = 2200004;
+                //
+                // DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
+                // resource5.Code = 5;
+                // resource5.TutorialProfileResource = 2200005;
+                //
+                // DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
+                // resource6.Code = 6;
+                // resource6.TutorialProfileResource = 2200006;
+                //
+                // this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
+                // this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
+                // this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
+                // this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
+                // this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
+                // this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
             }
 
-            public class DummyTutorialProfileResource
+            this.InitMemberProfiles();
+        }
+
+        private void InitMemberProfiles()
+        {
+            if(this.displayList != null) this.displayList.Clear();
+            else this.displayList = new Dictionary<int, TutorialProfile>();
+
+            // foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
+            // {
+            //     var tutorialResource = keyValuePair.Value;
+            //     TutorialProfile tutorialProfile = new TutorialProfile();
+            //     tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
+            //
+            //     ItemResource targetItemResource = SBDataSheet.Instance
+            //         .ItemResource[tutorialProfile.itemResourceCode];
+            //     tutorialProfile.tutorialProfileDownloadPath = TextureController
+            //         .GetTexturePath(targetItemResource);
+            //     
+            //     this.displayList.Add(tutorialResource.Code, tutorialProfile);
+            // }
+        }
+
+        public class TutorialProfile
+        {
+            public int itemResourceCode;
+            public WWWFile.DownloadPath tutorialProfileDownloadPath;
+        }
+
+        public class DummyTutorialProfileResource
+        {
+            public Int32 Code;
+            public Int32 TutorialProfileResource;           //itemResource Code와 매핑
+        }
+    }
+
+    public class PopupStoreStorage : Storage
+    {
+        public PopupStoreStorage()
+        {
+            this.UpdateAvailablePopupStoreList();
+        }
+        
+        private List<PopupStoreData> availablePopupStoreList;
+        
+        public List<PopupStoreData> GetAvailablePopupStore()
+        {
+            return this.availablePopupStoreList;
+        }
+
+        /// <summary>
+        /// 플레이어 정보의 값을 이용해서 구매 가능 팝업 리스트 작성한다.
+        /// </summary>
+        public void UpdateAvailablePopupStoreList()
+        {
+            if(this.availablePopupStoreList == null) this.availablePopupStoreList = new List<PopupStoreData>();
+            
+            //TODO 플레이어 정보에 기반한 구매가능 팝업 리스트 세팅
+            this.AddDummyPopupStoreData();
+        }
+        
+        public void AddAvailablePopupStore(InvokeDto invokeDto)
+        {
+            string resourceStr = invokeDto.resource;
+            Int32.TryParse(resourceStr, out var popupStoreCode);
+            
+            ulong invokeValue = (ulong)invokeDto.value;     //ecma262 format
+            DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
+            
+            this.AddAvailablePopupStore(popupStoreCode, serverTime);
+        }
+
+        public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)
+        {
+            PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
+            PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
+            this.availablePopupStoreList.Add(popupStoreData);
+        }
+
+        private void AddDummyPopupStoreData()
+        {
+            foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
-                public Int32 Code;
-                public Int32 TutorialProfileResource;           //itemResource Code와 매핑
+                //종료시간은 임의로 60분 뒤로 설정한다.
+                DateTime dateTime = DateTime.Now.AddMinutes(60);
+                PopupStoreData storeData = new PopupStoreData(popUpStore, dateTime);
+                this.availablePopupStoreList.Add(storeData);
             }
         }
 
+        public class PopupStoreData
+        {
+            public int Code { get { return this.StoreData.Code; } }
+            public bool IsInApp { get { return this.StoreData.BuyItemCnt == 0; } }
+
+            private DateTime endTime;
+            public DateTime EndTime
+            {
+                get
+                {
+                    return this.EndTime;
+                }
+                set
+                {
+                    this.endTime = value;
+                }
+            }
+
+            public TimeSpan RemainTime
+            {
+                get
+                {
+                    var diffTime = this.EndTime - DateTime.Now;
+                    if(diffTime.TotalSeconds < 0) diffTime = TimeSpan.Zero;
+
+                    return diffTime;
+                }
+            }
+            
+            public string Sku
+            {
+                get
+                {
+                    if (Application.platform == RuntimePlatform.Android)
+                    {
+                        return this.StoreData.PopUpGoogleSku;
+                    }
+                    else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                    {
+                        return this.StoreData.PopUpAppleSku;
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+            }
+            
+            public PopUpStore StoreData;
+
+            public PopupStoreData(PopUpStore storeData, DateTime endTime)
+            {
+                this.StoreData = storeData;
+                this.EndTime = endTime;
+            }
+        }
+    }
 
     public class RhythmGameStorage : Storage
     {

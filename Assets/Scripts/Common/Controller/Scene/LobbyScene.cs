@@ -1332,7 +1332,7 @@ namespace Snowballs.Client.Scene
                     }
                     lobbySceneGoldEffect = true;
                     
-                    this.CheckTutorial();
+                    //this.CheckTutorial();
                     
                     break;
             }
@@ -2498,7 +2498,7 @@ namespace Snowballs.Client.Scene
         
         private void CheckTutorial()
         {
-            //GameScene.Instance.TutorialManager.PlayTutorial(1);
+            GameScene.Instance.TutorialManager.PlayTutorial(1);
         }
 
         /// <summary>
