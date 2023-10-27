@@ -1767,10 +1767,9 @@ public static class CommonProcessController
             case KWONEUNBI:
                 appName = "SWEB";
                 break;
-
-            // 아직없어서 권은비로 되어있음.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 생기면 제발 바꿔주셈.
+            
             case IKON:
-                appName = "SWEB";
+                appName = "SWIK";
                 break;
         }
 
