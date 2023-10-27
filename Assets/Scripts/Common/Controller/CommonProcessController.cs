@@ -284,7 +284,23 @@ public static class CommonProcessController
         string appAccountToken, 
         PurchaseController.OnResponseFromGameServerCallback cb)
     {
+        var networkManager = GameScene.Instance.NetworkManager;
         
+        // 서버에게 넘겨줄 RequestDto<StoreBuyDto> 반환
+        var (requestDto,buyNo) = GetPopupStoreRequestDto(data, currencyItem, sku, purchaseData, appAccountToken);
+
+        networkManager.BuyFromPopUp(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
+                // BuyFromRecommend 성공했으니 finishTransaction 처리.
+                cb(response, buyNo, data.Code);
+            }
+            else
+            {
+                cb(response, buyNo, data.Code);
+            }
+        });
     }
 
     private static void SetInAppCode(string sku,PaymentItem currencyItem,out bool isInApp, out int currencyItemValue, out int beforeCurrencyValue)
