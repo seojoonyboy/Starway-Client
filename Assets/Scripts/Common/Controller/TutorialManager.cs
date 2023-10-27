@@ -81,6 +81,9 @@ namespace Snowballs.Client.Controller.Tutorial
     
     public void PlayTutorial(int tutorialType)
     {
+#if DISABLE_TUTORIAL
+        return;
+#endif
         if(this.isPlayingTutorial) return;
         
         _tutorialCancellationToken = new CancellationTokenSource();
