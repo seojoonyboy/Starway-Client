@@ -149,6 +149,8 @@ namespace Snowballs.Client.Controller
             UseSkill = 15,                      // 스킬 사용 연출 등장 시
             Exit = 16,                           // 게임 종료 팝업 등장 시
         }
+        
+        
 
         private List<AudioClipInfo> ingameAudioClipInfos = new List<AudioClipInfo>();
         
@@ -638,6 +640,7 @@ namespace Snowballs.Client.Controller
         }
 
         public Dictionary<int, List<VoiceInfo>> VoiceMap { get; private set; }
+        public List<CardVoiceBundle> cardVoiceList { get; private set; }
 
         public class VoiceInfo
         {
@@ -681,6 +684,12 @@ namespace Snowballs.Client.Controller
             {
                 voiceList.Add(data);
             }
+            
+            cardVoiceList = new List<CardVoiceBundle>();
+            foreach (CardVoiceBundle data in SBDataSheet.Instance.CardVoiceBundle.Values)
+            {
+                cardVoiceList.Add(data);
+            }
 
             //audioVoiceClips = new AudioClip[count];
 
@@ -712,6 +721,32 @@ namespace Snowballs.Client.Controller
 
             CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
         }
+        
+        public void PlayVoice(int artistCode)
+        {
+            if (!SoundEffectAvailable)
+            {
+                return;
+            }
+
+            var Infolist = cardVoiceList;
+
+            Infolist = Infolist.FindAll(x => x.Code == artistCode);
+            
+            int index = Random.Range(0, Infolist.Count-1);
+            var data = Infolist[index];
+
+            string path = AssetPathController.PATH_FOLDER_ASSETS + data.Address;
+
+#if (UNITY_ANDROID || UNITY_IOS)
+            path = string.Format("file://{0}", path);
+#endif
+
+            int voiceIndex = cardVoiceList.FindIndex(x => x.Code == data.Code);
+
+            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+        }
+        
 
         Coroutine AutofadeInCoroutine;
         Coroutine fadeOutCoroutine;

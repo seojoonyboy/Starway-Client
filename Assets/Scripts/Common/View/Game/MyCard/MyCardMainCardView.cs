@@ -201,7 +201,6 @@ namespace Snowballs.Client.View
             {
                 rowCellView.BindEvent(MyCardRowCellView.EVENT.Item, (evt, arg) =>
                 {
-                    CommonProcessController.PlayButtonSound();
                     this.DoEvent(EVENT.Item, arg);
                 });
             });
