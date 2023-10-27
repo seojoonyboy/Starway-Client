@@ -1,7 +1,10 @@
 using System;
+using System.Collections;
 using Snowballs.Client.Foundation;
+using Snowballs.Client.Model;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
+using Snowballs.Util;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,14 +14,15 @@ namespace Snowballs.Client.View.PopupStorePopup
     public class PopupStorePackageView : MonoBehaviour
     {
         [SerializeField] private RawImage background;
-        public PopUpStore popUpStoreData;
+        public PopupStoreStorage.PopupStoreData popUpStoreData;
         public PopUpStoreType popUpStoreTypeData;
 
         private OnClickParams onClickParams;
         private Action<OnClickParams> onClickAction;
+        
         public class Params
         {
-            public PopUpStore popUpStoreData;
+            public PopupStoreStorage.PopupStoreData popupStoreData;
             public Action<OnClickParams> onClickAction;
         }
 
@@ -34,17 +38,20 @@ namespace Snowballs.Client.View.PopupStorePopup
 
         public void OnRefresh(PopupStorePackageView.Params p)
         {
-            this.popUpStoreData = p.popUpStoreData;
+            this.popUpStoreData = p.popupStoreData;
             
-            var popupStoreType = p.popUpStoreData.GetPopUpStoreTypeByPopUpType();
+            var popupStoreType = p.popupStoreData.StoreData.GetPopUpStoreTypeByPopUpType();
             this.popUpStoreTypeData = popupStoreType;
 
             //TODO BannerImage Code에 해당하는 시트 문제 없으면, 변경해야함
             this.RefreshBannerImage(102);
             // this.RefreshBannerImage(this.popUpStoreData.BannerImage);
 
-            this.onClickParams = new OnClickParams(this.popUpStoreData);
+            this.onClickParams = new OnClickParams(this.popUpStoreData.StoreData);
             this.onClickAction = p.onClickAction;
+            
+            // var signal = new CancellableSignal(() => { return this == null; });
+            // CoroutineTaskManager.AddTask(this.RemainTimeTask(signal, this.popUpStoreData.EndTime));
         }
 
         private void RefreshBannerImage(Int32 storeResourceCode)
@@ -66,6 +73,50 @@ namespace Snowballs.Client.View.PopupStorePopup
         public void OnClickPackageDetailButton()
         {
             this.onClickAction?.Invoke(this.onClickParams);
+        }
+
+        IEnumerator RemainTimeTask(CancellableSignal signal, DateTime endAt)
+        {
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            bool isPassEndTaskCalled = false;
+            do
+            {
+                now = SBTime.Instance.ServerTime;
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateRemainTimeUI(remainingTime);
+                }
+                else
+                {
+                    var lastTerm = now - endAt;
+                    
+                    //하루 유예기간
+                    if (lastTerm.TotalSeconds <= 0)
+                    {
+                        this.OnEndTime();
+                    }
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
+        }
+
+        private void UpdateRemainTimeUI(TimeSpan timeSpan)
+        {
+            //DateTime dt = new DateTime() + timeSpan;
+            //this.remainTimeText.text = dt.ToString("HH:mm:ss");
+        }
+        
+        private void OnEndTime()
+        {
+            
         }
     }
 }

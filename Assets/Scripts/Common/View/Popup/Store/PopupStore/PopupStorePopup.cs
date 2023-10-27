@@ -53,7 +53,9 @@ public class PopupStorePopup : Popup
     [SerializeField] private Texture2D emptyIconImage;
     
     private int selectedIndex = 0;
-    
+
+    private Dictionary<int, Coroutine> remainTimeTasks;
+
     public new class Params : Popup.Params
     {
         public WWWFile.DownloadPath bannerImageDownloadPath;
@@ -83,6 +85,17 @@ public class PopupStorePopup : Popup
 
         string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" };
         RedDotRecorder.Instance.RemoveRedDot(redDotArgs);
+        
+        //패키지 갯수만큼 타이머를 각각 돌린다.
+        //각각에 대한 남은 시간을 보여줘야 함
+        this.remainTimeTasks = new Dictionary<int, Coroutine>();
+
+        for (int i = 0; i < this.availablePopupStoreList.Count; i++)
+        {
+            CancellableSignal signal = new CancellableSignal(() => { return this == null; });
+            Coroutine task = StartCoroutine(RemainingTimeTask(i, signal, this.availablePopupStoreList[i].EndTime));
+            this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);
+        }
     }
 
     private void InitPagination()
@@ -133,7 +146,7 @@ public class PopupStorePopup : Popup
         
         PopupStorePackageView itemData = item.GetComponent<PopupStorePackageView>();
         PopupStorePackageView.Params itemParm = new PopupStorePackageView.Params();
-        itemParm.popUpStoreData = this.availablePopupStoreList[index].StoreData;
+        itemParm.popupStoreData = this.availablePopupStoreList[index];
         itemParm.onClickAction = OnBannerAreaClicked;
         itemData.OnRefresh(itemParm);
         
@@ -148,81 +161,47 @@ public class PopupStorePopup : Popup
         return availablePopupStore;
     }
 
-    IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endTime)
+    IEnumerator RemainingTimeTask(int dataIndex, CancellableSignal signal, DateTime endTime)
     {
         var wfef = new WaitForEndOfFrame();
 
         DateTime now;
         TimeSpan remainingTime;
+            
+        bool isPassEndTaskCalled = false;
         do
         {
-            now = this.timeFunc();
+            now = SBTime.Instance.ServerTime;
 
             if (now <= endTime)
             {
                 remainingTime = endTime - now;
-                this.UpdateSeasonRemainingTime(remainingTime);
+                this.UpdateSeasonRemainingTime(dataIndex, remainingTime);
             }
             else
             {
-                this.SetEndTime();
+                var lastTerm = now - endTime;
+                    
+                //하루 유예기간
+                if (lastTerm.TotalSeconds <= 0)
+                {
+                    this.OnEndTime();
+                }
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
         }
         while (now <= endTime);
-
-        // this.SetEndTime();
     }
     
-    private void UpdateSeasonRemainingTime(TimeSpan time)
+    private void UpdateSeasonRemainingTime(int dataIndex, TimeSpan timeSpan)
     {
-        if (time.Days >= 1)
-        {
-            int targetLocaleCode = 301;
-            string localeStr = string.Empty;
-            
-            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
-            
-            localeStr = localeStr.Replace("{0}", time.Days.ToString());
-            localeStr = localeStr.Replace("{1}", time.Hours.ToString());
-            this.remainTimeText.text = localeStr;
-        }
-        else if (time.Hours >= 1)
-        {
-            int targetLocaleCode = 302;
-            string localeStr = string.Empty;
+        var currentPageIndex = this.loopListView.CurSnapNearestItemIndex;
+        if(currentPageIndex != dataIndex) return;
 
-            localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
-            
-            localeStr = localeStr.Replace("{0}", time.Hours.ToString());
-            localeStr = localeStr.Replace("{1}", time.Minutes.ToString());
-            this.remainTimeText.text = localeStr;
-        }
-        else
-        {
-            if (time.Minutes >= 1)
-            {
-                int targetLocaleCode = 304;
-                string localeStr = string.Empty;
-                
-                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
-                
-                localeStr = localeStr.Replace("{0}", time.Minutes.ToString());
-                localeStr = localeStr.Replace("{1}", time.Seconds.ToString());
-                this.remainTimeText.text = localeStr;
-            }
-            else
-            {
-                int targetLocaleCode = 305;
-                string localeStr = string.Empty;
-                
-                localeStr = LocaleController.GetSystemLocale(targetLocaleCode);
-                
-                localeStr = localeStr.Replace("{0}", time.Seconds.ToString());
-                this.remainTimeText.text = localeStr;
-            }
-        }
+        DateTime dt = new DateTime() + timeSpan;
+        this.remainTimeText.text = dt.ToString("HH:mm:ss");
+        SBDebug.Log(dataIndex + " 남은 시간 " + dt.ToString("HH:mm:ss"));
     }
 
     private void UpdatePurchaseButtonCondition()
@@ -258,9 +237,9 @@ public class PopupStorePopup : Popup
         this.remainCountText.text = remainCountTextSB.ToString();
     }
     
-    private void SetEndTime()
+    private void OnEndTime()
     {
-        base.OnTriggerX();
+        // base.OnTriggerX();
     }
 
     private void OnBannerAreaClicked(PopupStorePackageView.OnClickParams arg)

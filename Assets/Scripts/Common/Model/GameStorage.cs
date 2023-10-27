@@ -9393,7 +9393,7 @@ namespace Snowballs.Client.Model
             {
                 get
                 {
-                    return this.EndTime;
+                    return this.endTime;
                 }
                 set
                 {
