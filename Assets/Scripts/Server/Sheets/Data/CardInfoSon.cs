@@ -12,6 +12,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 ArtistCode;
 		public Int32 ThemeCode;
 		public Boolean CardVoiceUse;
+		public Int32 CardVoiceBundleSet;
 		public Int32 UpdateIndex;
 		public Int32 Image;
 		public Int32 CardSkillSet;
@@ -39,6 +40,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (ThemeCode == default) return null;
 			return SBDataSheet.Instance.ThemeInfoSon[ThemeCode];
+		}
+		public List<CardVoiceBundle> GetCardVoiceBundleSet()
+		{
+			if (CardVoiceBundleSet == default) return null;
+			return SBDataSheet.Instance.GetCardVoiceBundleListByBundle(CardVoiceBundleSet);
 		}
 		public CardResource GetCardResourceByImage()
 		{

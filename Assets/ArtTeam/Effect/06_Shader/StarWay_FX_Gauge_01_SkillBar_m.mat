@@ -2,20 +2,24 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: StarWay_FX_Gauge_01_SkillBar_m
   m_Shader: {fileID: 4800000, guid: edbd2e6097fdd1443954f39558281f60, type: 3}
-  m_ShaderKeywords: 
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -64,7 +68,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _mian_img_tex:
-        m_Texture: {fileID: 2800000, guid: 8bb470287375db242a849dd61ea501a3, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9d9ae0b82e8e79144862102eb0935dd1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _sub_wave_tex:
@@ -96,10 +100,10 @@ Material:
     - _ZWrite: 1
     - __dirty: 0
     - _lerp: 0
-    - _main_wave_high: 0.3
-    - _main_wave_power: 0.1
+    - _main_wave_high: 0.757
+    - _main_wave_power: 0.075
     - _particle_switch: 0
-    - _sub_wave_power: 0.02
+    - _sub_wave_power: 0.1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

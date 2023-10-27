@@ -1,11 +1,9 @@
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
-using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using Snowballs.Sheets;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
