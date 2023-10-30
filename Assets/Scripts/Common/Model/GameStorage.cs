@@ -196,7 +196,7 @@ namespace Snowballs.Client.Model
 
         public static float RhythmNoteSpeed
         {
-            get { return PlayerPrefs.GetFloat("RhythmNoteSpeed", 5.0f); }
+            get { return PlayerPrefs.GetFloat("RhythmNoteSpeed", 7.0f); }
             set { PlayerPrefs.SetFloat("RhythmNoteSpeed", value); }
         }
 
@@ -9498,8 +9498,17 @@ namespace Snowballs.Client.Model
 
     public class RhythmGameStorage : Storage
     {
+        public class StartStage
+        {
+            public int musicCode;
+            public InGameLoadingData.DifficultyType difficulty;
+            public InGameLoadingData.BackgroundType type;
+        }
+
         // 리듬게임 결과 정보.
         public RhythmGameResultData RhythmGameResultData = new RhythmGameResultData(new RhythmGameResultData.Result());
+
+        public StartStage StartStageInfo = new StartStage();
 
         public List<RhythmSongList> songLists = new List<RhythmSongList>();
 

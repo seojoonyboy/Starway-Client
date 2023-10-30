@@ -33,6 +33,10 @@ namespace Artistar.Rhythm.Core
 
         public List<VideoClip> BackgroundVideoClip = new List<VideoClip>();
 
+        public Dictionary<string, VideoPlayer> BoardVideoDic = new Dictionary<string, VideoPlayer>();
+
+        public string BackgroundVideoUrl = string.Empty;
+
         public BackgroundType StageBackgroundType = BackgroundType.BackgroundStage;
 
         // 응원봉.
@@ -67,6 +71,16 @@ namespace Artistar.Rhythm.Core
         }
 
 
+        public enum DifficultyType
+        {
+            None = 0,
+            Normal = 1,
+            Hard = 2,
+            VeryHard = 3,
+            Extreme = 4,
+        }
+
+
 
         public void Clear()
         {
@@ -79,6 +93,9 @@ namespace Artistar.Rhythm.Core
             this.SortedKnots.Clear();
 
             this.BackgroundVideoClip.Clear();
+
+
+            this.BackgroundVideoUrl = string.Empty;
 
             //this.VideoPlayerType = VideoType.Background;
             this.StageBackgroundType = BackgroundType.BackgroundStage;
