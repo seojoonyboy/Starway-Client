@@ -799,7 +799,16 @@ namespace Snowballs.Client.Scene
             PopupStorePopup.Params p = new PopupStorePopup.Params();
             Popup.Load("Store/PopupStore/PopupStorePopup", p, (popup, result) =>
             {
+                if(popup == null || result == null) return;
                 
+                if (result.args != null)
+                {
+                    bool isReOpen = (bool)result.args;
+                    if (isReOpen)
+                    {
+                        OnPopupStoreBtnClicked(arg, selfObj);
+                    }
+                }
             });
         }
 

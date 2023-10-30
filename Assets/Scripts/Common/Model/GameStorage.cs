@@ -9385,17 +9385,44 @@ namespace Snowballs.Client.Model
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
             this.availablePopupStoreList.Add(popupStoreData);
+            
+            //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
+        }
+
+        private int SortByEndTimeAscending(DateTime endTime1, DateTime endTime2)
+        {
+            return DateTime.Compare(endTime1, endTime2);
+        }
+
+        public void RemoveAvailablePopupStore(int popupStoreCode)
+        {
+            if(this.availablePopupStoreList == null) return;
+
+            var targetItem = this.availablePopupStoreList.Find(x => x.Code == popupStoreCode);
+            if(targetItem == null) return;
+
+            this.availablePopupStoreList.Remove(targetItem);
         }
 
         private void AddDummyPopupStoreData()
         {
+            DateTime remainTime = DateTime.Now;
+            
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
-                //종료시간은 임의로 60분 뒤로 설정한다.
-                DateTime dateTime = DateTime.Now.AddMinutes(60);
-                PopupStoreData storeData = new PopupStoreData(popUpStore, dateTime);
+                //종료시간은 임의로 1분씩 늘어나게 설정한다.
+                remainTime = remainTime.AddSeconds(30);
+                PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
+            
+            //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
         }
 
         public class PopupStoreData
