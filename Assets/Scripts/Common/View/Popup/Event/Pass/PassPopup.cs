@@ -404,32 +404,18 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             }
         }
 
-        if (playerStorage.Locale == "ko")
+        if (this.buyCompleteButtonLocale.HasValue)
         {
-            if (this.buyCompleteButtonLocale.HasValue)
-            {
-                this.premiumAlreadyActivatedButtonText.text =
-                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].KoKR;
+            var targetSystemLocale = SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value];
+            this.premiumAlreadyActivatedButtonText.text = LocaleController.GetSystemLocale(targetSystemLocale);
+        }
+        else this.premiumAlreadyActivatedButtonText.text = "활성화 완료";
 
-                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].KoKR;
-            }
-            else this.premiumAlreadyActivatedButtonText.text = "활성화 완료";
-            
-            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].KoKR;
-        }
-        else
-        {
-            if (this.buyCompleteButtonLocale.HasValue)
-            {
-                this.premiumAlreadyActivatedButtonText.text =
-                    SBDataSheet.Instance.SystemLocale[this.buyCompleteButtonLocale.Value].EnUS;
-                
-                this.receiveAllButtonText.text = SBDataSheet.Instance.SystemLocale[83].EnUS;
-            }
-            else this.waitPurchaseButtonText.text = "활성화";
-            
-            this.waitPurchaseButtonText.text = SBDataSheet.Instance.SystemLocale[202].EnUS;
-        }
+        var receiveAllButtonSystemLocale = SBDataSheet.Instance.SystemLocale[83];
+        this.receiveAllButtonText.text = LocaleController.GetSystemLocale(receiveAllButtonSystemLocale);
+        
+        var waitPurchaseButtonSystemLocale = SBDataSheet.Instance.SystemLocale[202];
+        this.waitPurchaseButtonText.text = LocaleController.GetSystemLocale(waitPurchaseButtonSystemLocale);
 
         // if (passDto.canReceiveBonus)
         // {
