@@ -78,6 +78,7 @@ namespace Snowballs.Client.Scene
         Dictionary<FilterType, List<int>> themeSelectedList = new Dictionary<FilterType, List<int>>();
 
         private bool clickBorder;
+        private float widthOffset;
         
         private void Awake()
         {
@@ -105,6 +106,7 @@ namespace Snowballs.Client.Scene
                 this.SetTestData();
                 isInit = true;
             }
+            
             Application.targetFrameRate = 60;
         }
 
@@ -116,6 +118,20 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardMainView.MyCardMainCardView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
+
+            InitFramePos();
+        }
+
+        private void InitFramePos()
+        {
+            widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
+            
+            float offSet = this.clickBorder
+                ? 70.0f + widthOffset
+                : 700.0f + widthOffset;
+
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.localPosition =
+                new Vector3(offSet, 200.0f, 0.0f);
         }
 
         private void BindMainViewEvents()
@@ -4084,7 +4100,7 @@ namespace Snowballs.Client.Scene
         
         public void OnBorderDrawer(GameObject go)
         {
-            if (this.myCardView.MyCardMainView.MyCardMainDecorationView.param.selectedDecoCard == null)
+            if (this.selectedDecoCard == null)
             {
                 string txt = "카드를 장착한 뒤 시도해주세요!";
                 Toast.Active(txt, 0.8f);
@@ -4092,14 +4108,13 @@ namespace Snowballs.Client.Scene
             }
             
             float offSet = this.clickBorder
-                ? 700.0f
-                : 70.0f;
-
+                ? 700.0f + this.widthOffset
+                : 70.0f + this.widthOffset;
+            
             this.myCardView.MyCardMainView.MyCardMainDecorationView.arrow.gameObject.transform.localScale = 
                 this.clickBorder
                     ? new Vector3(1.0f, 1.0f, 0.0f)
                     : new Vector3(-1.0f, 1.0f, 0.0f);
-                    
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
@@ -4120,6 +4135,17 @@ namespace Snowballs.Client.Scene
             //this.MyCardMainSrollerSetData();
         }
 
+        private void SetWidthOffset(ref float offset)
+        {
+            var widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
+            
+            float offSet = this.clickBorder
+                ? 700.0f + widthOffset
+                : 70.0f + widthOffset;
+
+            //this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.position = new Vector3(offSet,200,0);
+        }
+        
         // 더미
         public static bool isInit = false;
         private void SetTestData()
