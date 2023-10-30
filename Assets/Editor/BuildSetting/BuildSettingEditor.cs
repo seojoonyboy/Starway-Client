@@ -306,7 +306,6 @@ public class BuildSettingEditor : EditorWindow
 
             public bool isSBDebug;
             public bool isEnableSelectServer;
-            public bool isAppGuard;
             public string selectedDefineString;
 
             [JsonIgnore]
@@ -466,23 +465,6 @@ public class BuildSettingEditor : EditorWindow
             }
             buildData.isEnableSelectServer = isEnableSelectServer;
 
-            isAppGuard = EditorGUILayout.Toggle(new GUIContent("- " + "APP_GUARD", "앱 가드 기능을 사용할지 말지. 사용하면 추가 작업이 필요."), buildData.isAppGuard);
-            if (isAppGuard)
-            {
-                if (!sds.Contains("APP_GUARD;"))
-                {
-                    sds = sds + "APP_GUARD;";
-                }
-            }
-            else
-            {
-                if (sds.Contains("APP_GUARD;"))
-                {
-                    sds = sds.Replace("APP_GUARD;", "");
-                }
-            }
-            buildData.isAppGuard = isAppGuard;
-
             if (!sds.Contains("UNITY_POST_PROCESSING_STACK_V2;"))
             {
                 sds = sds + "UNITY_POST_PROCESSING_STACK_V2;";
@@ -499,7 +481,6 @@ public class BuildSettingEditor : EditorWindow
 
         bool isSBDebug;
         bool isEnableSelectServer;
-        bool isAppGuard;
 
         public void Save(string path)
         {

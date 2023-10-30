@@ -14,7 +14,6 @@
   "keyaliasPass": "SBUnity3D!$",
   "isSBDebug": false,
   "isEnableSelectServer": false,
-  "isAppGuard": true,
-  "selectedDefineString": "APP_GUARD;UNITY_POST_PROCESSING_STACK_V2",
+  "selectedDefineString": "UNITY_POST_PROCESSING_STACK_V2",
   "customBuildPiplineScriptPath": ""
 }
