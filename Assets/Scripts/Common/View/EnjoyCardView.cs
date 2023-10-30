@@ -47,6 +47,12 @@ namespace Snowballs.Client.View
 
         [SerializeField]
         private TMP_Text name;
+        
+        [SerializeField]
+        private TMP_Text nameShadow;
+        
+        [SerializeField]
+        private TMP_Text theme;
 
         [SerializeField]
         private Camera mainCam;
@@ -69,6 +75,7 @@ namespace Snowballs.Client.View
         public class Params
         {
             public string name; 
+            public string theme; 
 
             public CardLargeView.Params cardParam;
 
@@ -312,6 +319,8 @@ namespace Snowballs.Client.View
 
 
             this.name.text = param.name;
+            this.nameShadow.text = param.name;
+            this.theme.text = param.theme;
 
             var decoPlaneMats = new List<Material>();
             this.decoPlaneObj.GetComponent<MeshRenderer>().GetMaterials(decoPlaneMats);

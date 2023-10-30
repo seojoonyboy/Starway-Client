@@ -82,7 +82,13 @@ public class RhythmPopup : Popup
         if(pB.albumCode == 1) albumBG.sprite = album[0];        
         else if(pB.albumCode == 2) albumBG.sprite = album[1];
         else albumBG.sprite = album[2];
-        
+
+        InitLeaderCardsBuff();
+        InitLeaderCards();
+    }
+
+    void InitLeaderCardsBuff()
+    {
         cardRank.text = GameStorage.MyCardStorage.RhythmLeaderCardsGrade.ToString();
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
@@ -90,7 +96,6 @@ public class RhythmPopup : Popup
         shieldText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent.ToString() + " %";
         CritsText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent.ToString() + " %";
         averageText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore.ToString();
-        InitLeaderCards();
     }
 
     // Update is called once per frame
@@ -156,6 +161,7 @@ public class RhythmPopup : Popup
                 Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
                 
                 InitLeaderCards();
+                InitLeaderCardsBuff();
             }
             else
             {
@@ -164,6 +170,7 @@ public class RhythmPopup : Popup
                 // 팝업을 띄우던가
             }
         });
+
     }
 
 

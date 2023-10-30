@@ -37,7 +37,8 @@ namespace Snowballs.Client.View.Lobby
 
         public AnimationType mAnimaionType = AnimationType.Clip;
 
-        List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+        //List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+        List<RhythmSongList> rhythmSongList;
 
         public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
@@ -53,11 +54,11 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-
-            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            {
-                rhythmSongList.Add(rhythmSong);                
-            }
+            rhythmSongList = GameStorage.RhythmGameStorage.RhythmSongLists;
+            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            //{
+            //    rhythmSongList.Add(rhythmSong);                
+            //}
 
             if(musicFavorite.Count == 0)
             {
@@ -287,6 +288,8 @@ namespace Snowballs.Client.View.Lobby
 
             rhythmSongList.Clear();
 
+
+
             foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
             {
                 if (albumcode == rhythmSong.RhythmAlbumSong)
@@ -294,7 +297,23 @@ namespace Snowballs.Client.View.Lobby
                     rhythmSongList.Add(rhythmSong);
                 }
             }
-            
+
+           
+            if(on.activeSelf)
+            {
+                for(int i = rhythmSongList.Count - 1; i >= 0; i--)
+                {
+                    if (musicFavorite.Count != 0)
+                    {
+                        if (musicFavorite[rhythmSongList[i].Code] == 0)
+                        {
+                            rhythmSongList.RemoveAt(i);
+                        }
+                    }
+                }
+            }
+
+
             //dataMaxCount = index+1;            
 
             loopListView.UpdateAllShownItemSnapData();
@@ -377,6 +396,7 @@ namespace Snowballs.Client.View.Lobby
         {
             off.SetActive(true);
             on.SetActive(false);
+            MusicRefresh(albumcode);
         }
 
         //즐겨찾기 On
@@ -384,6 +404,7 @@ namespace Snowballs.Client.View.Lobby
         {
             off.SetActive(false);
             on.SetActive(true);
+            MusicRefresh(albumcode);
         }
        
         public void OnSetting()

@@ -2692,6 +2692,21 @@ namespace Snowballs.Client.Model
                     return string.Format("{0} {1}", LocaleController.GetLocale(this.CardData.GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle()), LocaleController.GetLocale(this.CardData.GetThemeInfoSonByThemeCode().GetThemeLocaleSonByNameLocle()));
                 }
             }
+            public string Name
+            {
+                get
+                {
+                    return string.Format("{0}", LocaleController.GetLocale(this.CardData.GetArtistInfoSonByArtistCode().GetArtistLocaleSonByNameLocle()));
+                }
+            }
+            
+            public string Theme
+            {
+                get
+                {
+                    return string.Format("{0}", LocaleController.GetLocale(this.CardData.GetThemeInfoSonByThemeCode().GetThemeLocaleSonByNameLocle()));
+                }
+            }
 
             public bool IsRedDot
             {
