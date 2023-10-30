@@ -806,7 +806,11 @@ namespace Snowballs.Client.Scene
                     bool isReOpen = (bool)result.args;
                     if (isReOpen)
                     {
-                        OnPopupStoreBtnClicked(arg, selfObj);
+                        //남은 팝업 상점이 있는지 확인
+                        if (GameStorage.PopupStoreStorage.IsAvailablePopupStoreExist())
+                        {
+                            OnPopupStoreBtnClicked(arg, selfObj);   
+                        }
                     }
                 }
             });
@@ -2334,20 +2338,6 @@ namespace Snowballs.Client.Scene
             rightSubMenuParam.iconDatas = rightLobbyIcons
                 .OrderBy(x => x.OrderIndex)
                 .ToList();
-            
-            //더미 팝업 상점 아이콘 세팅
-            {
-                LobbyIcon dummyLobbyIcon = new LobbyIcon();
-                dummyLobbyIcon.LobbyIconType = 9;
-                dummyLobbyIcon.IconBgImage = 20;
-                dummyLobbyIcon.IconImage = 1000001;
-                dummyLobbyIcon.TimerUseBool = true;
-                dummyLobbyIcon.TimerImage = 30;
-                dummyLobbyIcon.SideSelect = 2;
-                dummyLobbyIcon.OrderIndex = 4;
-                
-                rightSubMenuParam.iconDatas.Add(dummyLobbyIcon);
-            }
             
             lobbyView.rightSubMenu.Refresh(rightSubMenuParam, OnClickSideBtn);
         }
