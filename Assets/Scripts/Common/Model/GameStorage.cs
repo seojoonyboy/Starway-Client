@@ -9372,13 +9372,25 @@ namespace Snowballs.Client.Model
             this.availablePopupStoreList.Add(popupStoreData);
         }
 
+        public void RemoveAvailablePopupStore(int popupStoreCode)
+        {
+            if(this.availablePopupStoreList == null) return;
+
+            var targetItem = this.availablePopupStoreList.Find(x => x.Code == popupStoreCode);
+            if(targetItem == null) return;
+
+            this.availablePopupStoreList.Remove(targetItem);
+        }
+
         private void AddDummyPopupStoreData()
         {
+            DateTime remainTime = DateTime.Now;
+            
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
-                //종료시간은 임의로 60분 뒤로 설정한다.
-                DateTime dateTime = DateTime.Now.AddMinutes(60);
-                PopupStoreData storeData = new PopupStoreData(popUpStore, dateTime);
+                //종료시간은 임의로 1분씩 늘어나게 설정한다.
+                remainTime = remainTime.AddSeconds(30);
+                PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
         }

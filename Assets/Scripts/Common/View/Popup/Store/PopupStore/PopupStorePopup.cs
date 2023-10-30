@@ -127,6 +127,11 @@ public class PopupStorePopup : Popup
         this.packageNameText.text = dataIndex + "번째 패키지 제목";
         
         this.paginationDotController.OnIndexChanged(dataIndex);
+
+        {
+            this.leftArrowObj.SetActive(dataIndex > 0);
+            this.rightArrowObj.SetActive(dataIndex < this.availablePopupStoreList.Count - 1);
+        }
         
         this.UpdatePurchaseButtonCondition();
     }
@@ -180,13 +185,7 @@ public class PopupStorePopup : Popup
             }
             else
             {
-                var lastTerm = now - endTime;
-                    
-                //하루 유예기간
-                if (lastTerm.TotalSeconds <= 0)
-                {
-                    this.OnEndTime();
-                }
+                this.OnEndTime(dataIndex);
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -201,7 +200,7 @@ public class PopupStorePopup : Popup
 
         DateTime dt = new DateTime() + timeSpan;
         this.remainTimeText.text = dt.ToString("HH:mm:ss");
-        SBDebug.Log(dataIndex + " 남은 시간 " + dt.ToString("HH:mm:ss"));
+        // SBDebug.Log(dataIndex + " 남은 시간 " + dt.ToString("HH:mm:ss"));
     }
 
     private void UpdatePurchaseButtonCondition()
@@ -237,9 +236,17 @@ public class PopupStorePopup : Popup
         this.remainCountText.text = remainCountTextSB.ToString();
     }
     
-    private void OnEndTime()
+    private void OnEndTime(int dataIndex)
     {
-        // base.OnTriggerX();
+        SBDebug.Log(dataIndex + "번째 상품 만료됨");
+        
+        GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(
+            this.availablePopupStoreList[dataIndex].StoreData.Code
+        );
+        
+        this.result = new Result();
+        this.result.args = true;
+        this.OnTriggerX();
     }
 
     private void OnBannerAreaClicked(PopupStorePackageView.OnClickParams arg)
