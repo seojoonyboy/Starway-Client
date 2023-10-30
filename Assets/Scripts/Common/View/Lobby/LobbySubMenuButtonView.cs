@@ -117,6 +117,8 @@ namespace Snowballs.Client.View
 
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
+            
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshPopupStore", this.RefreshPopupStoreRemainTime);
         }
 
         public void RemoveListener()
@@ -129,6 +131,8 @@ namespace Snowballs.Client.View
 
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
+            
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshPopupStore", this.RefreshPopupStoreRemainTime);
         }
         public void Refresh(Params p)
         {
@@ -297,12 +301,77 @@ namespace Snowballs.Client.View
                 //test code
                 //endAt = DateTime.Now.AddSeconds(30);
                 //end test code
-                
-                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
             }
             else if (this.lobbyIconData.LobbyIconType == 9)
             {
+                var targetPackage = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
+                if (targetPackage == null)
+                {
+                    this.gameObject.SetActive(false);
+                }
+                else
+                {
+                    this.RefreshPopupStoreRemainTime(targetPackage.Code);
+                }
+            }
+        }
+
+        private IEnumerator PopupStoreRemainTimeTask(int popupStoreCode, CancellableSignal signal, DateTime endAt)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            do
+            {
+                now = SBTime.Instance.ServerTime;
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(popupStoreCode);
+                    
+                    var availableList = GameStorage.PopupStoreStorage.GetAvailablePopupStore();
+                    if (availableList == null || availableList.Count == 0)
+                    {
+                        this.gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        var nextStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
+                        this.RefreshPopupStoreRemainTime(nextStoreData.Code);
+                    }
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
+        }
+
+        private Coroutine popupStoreRemainTimeTask;
+        private void RefreshPopupStoreRemainTime(int popupStoreCode)
+        {
+            var targetStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
+            if (targetStoreData != null)
+            {
+                var signal = new CancellableSignal(() => { return this == null; });
                 
+                if(popupStoreRemainTimeTask != null) CoroutineTaskManager.RemoveTask(popupStoreRemainTimeTask);
+
+                this.popupStoreRemainTimeTask =
+                    CoroutineTaskManager.AddTask(this.PopupStoreRemainTimeTask(
+                        popupStoreCode,    
+                        signal, 
+                        targetStoreData.EndTime
+                    )
+                );
             }
         }
 
@@ -342,34 +411,6 @@ namespace Snowballs.Client.View
                 
                 if (CancellableSignal.IsCanceled(signal)) { yield break; }
             }
-        }
-        
-        private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
-        {
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
-            var wfef = new WaitForEndOfFrame();
-
-            DateTime now;
-            TimeSpan remainingTime;
-            
-            do
-            {
-                now = this.timerFunc();
-
-                if (now <= endAt)
-                {
-                    remainingTime = endAt - now;
-                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
-                }
-                else
-                {
-                    this.OnEndTime();
-                }
-                yield return wfef;
-                if (CancellableSignal.IsCanceled(signal)) { yield break; }
-            }
-            while (now <= endAt);
         }
 
         private IEnumerator PassRemainTimeTask(CancellableSignal signal, DateTime endAt)

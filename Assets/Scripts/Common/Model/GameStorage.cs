@@ -9343,6 +9343,18 @@ namespace Snowballs.Client.Model
             return this.availablePopupStoreList;
         }
 
+        public bool IsAvailablePopupStoreExist()
+        {
+            if (this.availablePopupStoreList == null) return false;
+            return this.availablePopupStoreList.Count > 0;
+        }
+
+        public PopupStoreData GetMinimumRemainTimeStoreData()
+        {
+            //남은 시간순으로 정렬되어 있다는 가정하에...
+            return availablePopupStoreList.First();
+        }
+
         /// <summary>
         /// 플레이어 정보의 값을 이용해서 구매 가능 팝업 리스트 작성한다.
         /// </summary>
@@ -9428,14 +9440,15 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public TimeSpan RemainTime
+            public DateTime RemainTime
             {
                 get
                 {
                     var diffTime = this.EndTime - DateTime.Now;
                     if(diffTime.TotalSeconds < 0) diffTime = TimeSpan.Zero;
 
-                    return diffTime;
+                    DateTime dt = new DateTime() + diffTime;
+                    return dt;
                 }
             }
             
