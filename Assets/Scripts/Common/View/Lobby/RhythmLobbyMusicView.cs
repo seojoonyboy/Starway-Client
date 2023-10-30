@@ -37,8 +37,8 @@ namespace Snowballs.Client.View.Lobby
 
         public AnimationType mAnimaionType = AnimationType.Clip;
 
-        List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
-        //List<RhythmSongList> rhythmSongList;
+        //List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+        List<RhythmSongList> rhythmSongList;
 
         public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
@@ -54,10 +54,12 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            {
-                rhythmSongList.Add(rhythmSong);
-            }
+            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            //{
+            //    rhythmSongList.Add(rhythmSong);
+            //}
+
+            rhythmSongList = GameStorage.RhythmGameStorage.songLists;
 
             if (musicFavorite.Count == 0)
             {
@@ -114,9 +116,7 @@ namespace Snowballs.Client.View.Lobby
         }
 
         public LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
-        {
-
-            Debug.Log("index : " + index);
+        {            
 
             if (index < 0)
             {
@@ -184,8 +184,7 @@ namespace Snowballs.Client.View.Lobby
                 data.image = this.initImage;                
 
                 data.title = LocaleController.GetLocale(SBDataSheet.Instance.RhythmSongList[data.code].GetRhythmSongLocaleByRhythmSongLocale());
-
-                Debug.Log("뮤비 : " + rhythmSongList[index - 1].RhythmBackground);
+                
                 data.previewMusic = musicAudio[index - 1];
                 //data.level = rhythmSongList[index - 1].RhythmSongLevel;
                 data.level = rhythmSongList[index - 1].GetRhythmLevelTypeByRhythmSongLevel().Code;
@@ -194,7 +193,8 @@ namespace Snowballs.Client.View.Lobby
                 data.isfavorite = musicFavorite[data.code];
                 var rhythmSong = rhythmSongList[index - 1];
                 data.view = this;
-                foreach(var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
+                data.songRrade = (Type.RhythmLeaderCardsGrade)rhythmSongList[index - 1].RhythmStartRank;
+                foreach (var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
                 {
                     if(rhythmSong.RhythmBackground == bundle.Bundle)
                     {
@@ -249,13 +249,18 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.difficultyName = songLevelName;
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
-                    {
+                    {                        
                         difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
                         difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
+
+                        OnDifficulty(0);
                     }
+
                     
+
+
 
 
                     switch (state)
@@ -270,7 +275,7 @@ namespace Snowballs.Client.View.Lobby
                             break;
                     }                    
                 }
-            }
+            }            
             //state = State.Stop;
         }
 
@@ -377,18 +382,7 @@ namespace Snowballs.Client.View.Lobby
                 }
             }
 
-            for (int i = 0; i < difficultyLock.Length; i++)
-            {
-                if (i == 0)
-                {
-                    difficultyLock[i].sprite = difficultyBG[0];
-                    songLevelName = difficultyLock[i].gameObject.name;
-                }
-                else
-                {
-                    difficultyLock[i].sprite = difficultyBG[1];
-                }
-            }
+            OnDifficulty(0);
         }
 
         //즐겨찾기 Off

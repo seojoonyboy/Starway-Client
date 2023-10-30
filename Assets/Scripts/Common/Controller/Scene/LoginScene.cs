@@ -153,6 +153,8 @@ public class LoginScene : Scene
 
                     GameStorage.Instance.OpenSubStorage(new MissionStorage(response2.data.missions));
 
+                    GameStorage.Instance.OpenSubStorage(new RhythmGameStorage());
+
                     //  this.GetCardList();
                     LoadingIndicator.instance.InitPortraitDict();
 
