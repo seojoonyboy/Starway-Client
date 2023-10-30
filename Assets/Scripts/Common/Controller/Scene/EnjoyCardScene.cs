@@ -95,7 +95,8 @@ namespace Snowballs.Client.Scene
             param.signPath = TextureController.GetTexturePath(cardItem.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonBySignImage());
 
             param.grade = cardItem.grade;
-            param.name = cardItem.CardName;
+            param.name = cardItem.Name;
+            param.theme = cardItem.Theme;
             param.createdAt = cardItem.AcquiredAt;
             param.message = cardItem.Message;
             param.editionNumber = cardItem.UniqueNo;
