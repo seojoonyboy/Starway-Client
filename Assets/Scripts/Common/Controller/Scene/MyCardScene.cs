@@ -289,7 +289,8 @@ namespace Snowballs.Client.Scene
                     YesNoPopup.Params popup = new YesNoPopup.Params();
                     popup.Code = 39;
                     var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-                    popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
+                    
+                    popup.dummyContext = LocaleController.GetSystemLocale(15011);
                     popup.noBtnLocaleCode = data[1].DesLocale;
                     popup.yesBtnLocaleCode = data[2].DesLocale;
 
@@ -338,7 +339,7 @@ namespace Snowballs.Client.Scene
                     YesNoPopup.Params popup = new YesNoPopup.Params();
                     popup.Code = 39;
                     var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-                    popup.dummyContext = "적용된 테두리를 변경하지 않고 나가시겠습니까?";
+                    popup.dummyContext = LocaleController.GetSystemLocale(15011);
                     popup.noBtnLocaleCode = data[1].DesLocale;
                     popup.yesBtnLocaleCode = data[2].DesLocale;
 
@@ -3989,11 +3990,11 @@ namespace Snowballs.Client.Scene
             // 더미
             if (this.selectedDecoCard.Raw.parts.Length != 0 && this.selectedDecoCard.Raw.parts[0].code != 1)
             {
-                popup.dummyContext = "테두리를 변경 하시겠습니까? 장착한 테두리는 삭제 됩니다.";
+                popup.dummyContext = LocaleController.GetSystemLocale(15010);
             }
             else
             {
-                popup.dummyContext = "테두리를 변경 하시겠습니까?";
+                popup.dummyContext = LocaleController.GetSystemLocale(15009);
             }
             
             popup.noBtnLocaleCode = data[1].DesLocale;
@@ -4040,8 +4041,8 @@ namespace Snowballs.Client.Scene
 
             popup.Code = 39;
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-
-            popup.dummyContext = "적용되어 있는 테두리를 소모하고 초기화 시킵니다. 초기화 하시겠습니까?";
+            
+            popup.dummyContext = LocaleController.GetSystemLocale(15008);
             popup.noBtnLocaleCode = data[1].DesLocale;
             popup.yesBtnLocaleCode = data[2].DesLocale;
 

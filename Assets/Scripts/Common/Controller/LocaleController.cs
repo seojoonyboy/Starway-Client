@@ -889,4 +889,34 @@ public class LocaleController : MonoBehaviour
         }
         return result;
     }
+
+    public static string GetStoreLocale(StoreLocale storeLocale)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.StoreLocale == null) return result;
+        
+        string locale = GameStorage.PlayerStorage.Locale;
+        if (locale == "ko")
+        {
+            result = storeLocale.KoKR;
+        }
+        else if (locale == "en")
+        {
+            result = storeLocale.EnUS;
+        }
+        else if (locale == "jp")
+        {
+            result = storeLocale.JaJP;
+        }
+        else if (locale == "th")
+        {
+            result = storeLocale.ThTH;
+        }
+        else
+        {
+            result = result = storeLocale.EnUS;
+        }
+        return result;
+    }
 }

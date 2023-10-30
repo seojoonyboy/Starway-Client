@@ -126,7 +126,10 @@ public class PopupStorePopup : Popup
         SBDebug.Log("Scroll Changed : " + arg1.CurSnapNearestItemIndex);
         
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
-        this.packageNameText.text = dataIndex + "번째 패키지 제목";
+
+        var targetStoreLocale =
+            SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpName];
+        this.packageNameText.text = LocaleController.GetStoreLocale(targetStoreLocale);
         
         this.paginationDotController.OnIndexChanged(dataIndex);
 
