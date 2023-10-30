@@ -1,16 +1,11 @@
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.client.view;
-using com.snowballs.SWHJ.presenter;
-using Snowballs.Network;
 using Snowballs.Network.Dto;
-using Snowballs.Sheets;
-using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Purchasing;
-using UnityEngine.Purchasing.Security;
 
 public class PurchaseController : IStoreListener
 {
@@ -305,6 +300,16 @@ public class PurchaseController : IStoreListener
     }
 
     public void OnInitializeFailed(InitializationFailureReason error)
+    {
+        Debug.Log($"In-App Purchasing initialize failed: {error}");
+        if(PurchaseController.initializeCallback != null)
+        {
+            PurchaseController.initializeCallback(false);
+            PurchaseController.initializeCallback = null;
+        }
+    }
+    
+    public void OnInitializeFailed(InitializationFailureReason error, string message)
     {
         Debug.Log($"In-App Purchasing initialize failed: {error}");
         if(PurchaseController.initializeCallback != null)
