@@ -37,8 +37,8 @@ namespace Snowballs.Client.View.Lobby
 
         public AnimationType mAnimaionType = AnimationType.Clip;
 
-        //List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
-        List<RhythmSongList> rhythmSongList;
+        List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
+        //List<RhythmSongList> rhythmSongList;
 
         public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
@@ -54,13 +54,12 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-            rhythmSongList = GameStorage.RhythmGameStorage.RhythmSongLists;
-            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            //{
-            //    rhythmSongList.Add(rhythmSong);                
-            //}
+            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            {
+                rhythmSongList.Add(rhythmSong);
+            }
 
-            if(musicFavorite.Count == 0)
+            if (musicFavorite.Count == 0)
             {
                 for(int i = 0; i < rhythmSongList.Count; i++)
                 {
@@ -188,7 +187,8 @@ namespace Snowballs.Client.View.Lobby
 
                 Debug.Log("뮤비 : " + rhythmSongList[index - 1].RhythmBackground);
                 data.previewMusic = musicAudio[index - 1];
-                data.level = rhythmSongList[index - 1].RhythmSongLevel;
+                //data.level = rhythmSongList[index - 1].RhythmSongLevel;
+                data.level = rhythmSongList[index - 1].GetRhythmLevelTypeByRhythmSongLevel().Code;
                 data.alumCode = albumcode;
                 data.levelName = songLevelName;
                 data.isfavorite = musicFavorite[data.code];
