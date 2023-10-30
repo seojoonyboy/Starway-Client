@@ -9503,15 +9503,23 @@ namespace Snowballs.Client.Model
 
         public List<RhythmSongList> songLists = new List<RhythmSongList>();
 
+        public List<RhythmAlbumTheme> RhythmAlbum = new List<RhythmAlbumTheme>();
+
         public RhythmGameStorage()
         {
             foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
             {
                 songLists.Add(rhythmSongList);
             }
-        }
-        
 
+            foreach (RhythmAlbumTheme rhythmAlbum in SBDataSheet.Instance.RhythmAlbumTheme.Values)
+            {
+                RhythmAlbum.Add(rhythmAlbum);
+            }
+
+        }
+
+        
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
             RhythmGameResultData = new RhythmGameResultData(data);

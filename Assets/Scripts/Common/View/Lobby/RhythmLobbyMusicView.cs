@@ -231,14 +231,16 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.4f, 1);
 
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
-                    itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);                    
+                    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1100f, 145f);
                     }
                     else
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(870f, 145f);
                     }
                     
                     itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);

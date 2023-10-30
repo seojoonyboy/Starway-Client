@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using Snowballs.Client.Scene;
+using Snowballs.Client.Model;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -32,7 +33,8 @@ namespace Snowballs.Client.View.Lobby
 
         public Texture2D[] images;
 
-        List<RhythmAlbumTheme> rhythmAlbumTheme = new List<RhythmAlbumTheme>();
+        //List<RhythmAlbumTheme> rhythmAlbumTheme = new List<RhythmAlbumTheme>();
+        List<RhythmAlbumTheme> rhythmAlbumTheme;
                
         private State state;
 
@@ -44,11 +46,11 @@ namespace Snowballs.Client.View.Lobby
             
             state = State.Idle;
 
-
-            foreach (RhythmAlbumTheme rhythmAlbum in SBDataSheet.Instance.RhythmAlbumTheme.Values)
-            {
-                rhythmAlbumTheme.Add(rhythmAlbum);
-            }
+            rhythmAlbumTheme = GameStorage.RhythmGameStorage.RhythmAlbum;
+            //foreach (RhythmAlbumTheme rhythmAlbum in SBDataSheet.Instance.RhythmAlbumTheme.Values)
+            //{
+            //    rhythmAlbumTheme.Add(rhythmAlbum);
+            //}
 
             //dataMaxCount = rhythmAlbumTheme.Count;
             Debug.Log("RhythmAlbumTheme : " + rhythmAlbumTheme.Count);
@@ -126,8 +128,8 @@ namespace Snowballs.Client.View.Lobby
             data.code = SBDataSheet.Instance.RhythmAlbumTheme[index].RhythmAlbumOder;
             data.data = "비버";
             index = index - 1;
-            Debug.Log("앨범 이름 : " + SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR);
-            data.albumTitle = SBDataSheet.Instance.RhythmAlbumLocale[rhythmAlbumTheme[index].RhythmAlbumLocale].KoKR;
+            Debug.Log("앨범 이름 : " + LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale()));
+            data.albumTitle = LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale());
             //musicIndex = index;
             return data;
         }
