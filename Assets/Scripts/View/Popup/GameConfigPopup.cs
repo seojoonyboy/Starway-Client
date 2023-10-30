@@ -15,8 +15,12 @@ using Snowballs.Network.API;
 using Snowballs.Util;
 using com.snowballs.SWHJ.type;
 using Snowballs.Sheets;
-using Unity.Notifications.Android;
+
+#if UNITY_ANDROID
 using UnityEngine.Android;
+using Unity.Notifications.Android;
+#endif
+
 using UnityEngine.Serialization;
 
 public class GameConfigPopup : Popup
@@ -472,6 +476,7 @@ public class GameConfigPopup : Popup
         }
     }
 
+#if UNITY_ANDROID
     private IEnumerator AndroidRequestNotificationPermission(Action<bool> onFinished)
     {
         PermissionCallbacks pCallbacks = new PermissionCallbacks();
@@ -523,7 +528,8 @@ public class GameConfigPopup : Popup
         
         onFinished?.Invoke(isGranted);
     }
-    
+#endif
+
     public void ShowPushNotificationNoticePopup(Action callback)
     {
         Popup.Params popup = new Popup.Params();

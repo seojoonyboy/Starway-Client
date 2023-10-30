@@ -14,8 +14,11 @@ using com.snowballs.Controller.LogMonitor;
 using com.snowballs.SWHJ.client.view;
 using com.snowballs.SWHJ.client.model;
 using com.snowballs.SWHJ.type;
+
+#if UNITY_ANDROID
 using Unity.Notifications.Android;
 using UnityEngine.Android;
+#endif
 
 namespace com.snowballs.SWHJ.presenter
 {
@@ -188,6 +191,7 @@ namespace com.snowballs.SWHJ.presenter
             }
         }
 
+#if UNITY_ANDROID
         private IEnumerator RequestAndroidNotificationPermission()
         {
             SBDebug.Log("SJW RequestAndroidNotificationPermission");
@@ -224,6 +228,7 @@ namespace com.snowballs.SWHJ.presenter
             SBDebug.Log("SJW RequestAndroidNotificationPermission result : " + isFinished);
             GameStorage.IsPushNotification = isGranted;
         }
+#endif
 
         //Voice 이후에 BGM을 재생해야 해서 따로 처리
         IEnumerator PlayVoiceAndBgm()
