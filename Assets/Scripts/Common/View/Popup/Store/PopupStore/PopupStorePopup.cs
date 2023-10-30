@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Cysharp.Threading.Tasks;
 using Snowballs.Client.Controller.Etc;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
@@ -185,7 +187,7 @@ public class PopupStorePopup : Popup
             }
             else
             {
-                this.OnEndTime(dataIndex);
+                StartCoroutine(this.OnEndTime(dataIndex));
             }
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -198,8 +200,8 @@ public class PopupStorePopup : Popup
         var currentPageIndex = this.loopListView.CurSnapNearestItemIndex;
         if(currentPageIndex != dataIndex) return;
 
-        DateTime dt = new DateTime() + timeSpan;
-        this.remainTimeText.text = dt.ToString("HH:mm:ss");
+        var remainTime = this.availablePopupStoreList[dataIndex].RemainTime;
+        this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
         // SBDebug.Log(dataIndex + " 남은 시간 " + dt.ToString("HH:mm:ss"));
     }
 
@@ -236,13 +238,17 @@ public class PopupStorePopup : Popup
         this.remainCountText.text = remainCountTextSB.ToString();
     }
     
-    private void OnEndTime(int dataIndex)
+    private IEnumerator OnEndTime(int dataIndex)
     {
         SBDebug.Log(dataIndex + "번째 상품 만료됨");
         
-        GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(
+        BroadcastTunnel<string, int>.Notify(
+            "Snowballs.Client.RefreshPopupStore", 
             this.availablePopupStoreList[dataIndex].StoreData.Code
         );
+
+        yield return new WaitForSeconds(0.2f);
+        if(this == null) yield break;
         
         this.result = new Result();
         this.result.args = true;
