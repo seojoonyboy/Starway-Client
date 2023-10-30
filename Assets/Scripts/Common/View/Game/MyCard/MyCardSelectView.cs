@@ -164,6 +164,8 @@ namespace Snowballs.Client.View
         [SerializeField] private Image grade;
         [SerializeField] private SpriteMulti gradeSprites;
         [SerializeField] TMP_Text gradeText;
+        [SerializeField] TMP_Text nameText;
+        [SerializeField] TMP_Text nameShadowText;
 
         [SerializeField] TMP_Text name;
 
@@ -302,10 +304,7 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject bottom2CardSkillOff;
         [SerializeField] private GameObject bottom2RewardOff;
-
-        [SerializeField] private TMP_Text nameText1;
-        [SerializeField] private TMP_Text nameText2;
-
+        
         bool isSetScrollPosition;
         public enum EVENT
         {
@@ -428,19 +427,7 @@ namespace Snowballs.Client.View
 
             this.autoText.text = LocaleController.GetSystemLocale(361);
             this.levelUpTryText.text = LocaleController.GetSystemLocale(362);
-
-
-            if(this.nameText1 != null)
-            {
-                this.nameText1.text = "KWON";
-                // 나중에 로케일 넣어야함.
-            }
-
-            if (this.nameText2 != null)
-            {
-                this.nameText2.text = "EUNBI";
-                // 나중에 로케일 넣어야함.
-            }
+            
         }
 
         public void ChangeView(ViewState state, bool isImmediate = false)
@@ -736,6 +723,9 @@ namespace Snowballs.Client.View
 
             this.artistName.SetTexture(param.artistNamePath, true);
 
+            this.nameText.text = param.artistText;
+            this.nameShadowText.text = param.artistText;
+            
             this.themeText.text = param.themeText;
             this.artistText.text = param.artistText;
 
