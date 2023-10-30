@@ -63,6 +63,9 @@ namespace Snowballs.Client.View
         [SerializeField] 
         private Texture noneBackground;
 
+        [SerializeField] private RawImage bottomBg;
+        [SerializeField] private List<Texture2D> bottomBgImageList;
+
         public class Params
         {
             public string name; 
@@ -70,6 +73,8 @@ namespace Snowballs.Client.View
             public CardLargeView.Params cardParam;
 
             public WWWFile.DownloadPath signPath;
+
+            public Texture2D backBoard;
 
             public CardGradeType grade;
 
@@ -373,6 +378,23 @@ namespace Snowballs.Client.View
             {
                 backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("CARDS/V1/BACKBOARDS/backboard_en"));
             }*/
+
+            switch (param.grade)
+            {
+                case CardGradeType.Rank1: 
+                case CardGradeType.Rank2:
+                    bottomBg.texture = bottomBgImageList[0];
+                    backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("NewUI_StarWay/X.SelectCard/sign_back_1-2"));
+                    break;
+                case CardGradeType.Rank3:
+                    bottomBg.texture = bottomBgImageList[1];
+                    backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("NewUI_StarWay/X.SelectCard/sign_back_3"));
+                    break;
+                case CardGradeType.Rank4:
+                    bottomBg.texture = bottomBgImageList[2];
+                    backPlaneMats[0].SetTexture("_BackTex", this.LoadTexture("NewUI_StarWay/X.SelectCard/sign_back_4"));
+                    break;
+            }
 
 
             // 싸인 이미지 가져와아햠.
