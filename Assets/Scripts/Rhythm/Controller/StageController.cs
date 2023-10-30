@@ -293,7 +293,7 @@ namespace Artistar.Rhythm.Controller
                         this.SetAudioSourceTime();
                     }
 
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue - 0.09f);
                     this.isFirstMusic = false;
                 }
                 else
@@ -984,9 +984,54 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        // 터치 된 노트에 대해 다음 스텝을 처리하는 부분.
+        private void NoteResultProcessing(NoteController controller, JUDGMENT judgment)
+        {
+            PlayNoteResultEffect(controller);
+
+            controller.Note.SetNoteCheckBy(judgment);
+            controller.Note.isCount = true;
+            this.ComboPlus(controller.Note.jUDGMENT);
+
+            this.ScoreCalculator(controller);
+        }
+
+        Color color;
+        Color subColor;
+
+        private void PlayNoteResultEffect(NoteController controller)
+        {
+            if (controller.Note.effect.lightStickMove != 0)
+            {
+                this.PlayLightStick(controller.Note.effect.lightStickMove, controller.Note.effect.lightStickTime);
+            }
+
+            if (!string.IsNullOrEmpty(controller.Note.effect.color))
+            { 
+                ColorUtility.TryParseHtmlString(controller.Note.effect.color, out color);
+                ColorUtility.TryParseHtmlString(controller.Note.effect.subColor, out subColor);
+
+                this.ChangeColorLightSitck(color, subColor);
+            }
+
+
+            if(controller.Note.effect.specialEffect != 0)
+            {
+                this.PlaySpecialEffect();
+            }
+
+
+            if (!string.IsNullOrEmpty(controller.Note.effect.videoName))
+            {
+                this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
+            }
+
+        }
+
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
+ 
             double noteScore = 0d;
             double judgmentValue = 1d;
 
@@ -1075,11 +1120,13 @@ namespace Artistar.Rhythm.Controller
                         if (!controller.Note.isCount)
                         {
                             controller.Note.jUDGMENT = check;
-                            controller.Note.SetNoteCheckBy(check);
+
+                            this.NoteResultProcessing(controller, check);
+                            /*controller.Note.SetNoteCheckBy(check);
                             controller.Note.isCount = true;
                             this.ComboPlus(controller.Note.jUDGMENT);
 
-                            this.ScoreCalculator(controller);
+                            this.ScoreCalculator(controller);*/
 
                             this.delegateNoteCheck?.Invoke();
                         }
@@ -1126,11 +1173,12 @@ namespace Artistar.Rhythm.Controller
                         this.PlayTouchEffect(touchIndex);                                                
                         if(!controller.Note.isCount && controller.Note.jUDGMENT != JUDGMENT.None)
                         {
-                            this.ComboPlus(controller.Note.jUDGMENT);
+                            this.NoteResultProcessing(controller, controller.Note.jUDGMENT);
+                            /*this.ComboPlus(controller.Note.jUDGMENT);
                             controller.Note.SetNoteCheckBy(controller.Note.jUDGMENT);
                             controller.Note.isCount = true;
 
-                            this.ScoreCalculator(controller);
+                            this.ScoreCalculator(controller);*/
                         }
 
                         controller.Explode(false);
@@ -1189,11 +1237,12 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
-                                        controller.Note.SetNoteCheckBy(check);
+                                        this.NoteResultProcessing(controller, check);
+                                        /*controller.Note.SetNoteCheckBy(check);
                                         controller.Note.isCount = true;
                                         this.ComboPlus(check);
 
-                                        this.ScoreCalculator(controller);
+                                        this.ScoreCalculator(controller);*/
                                     }
 
                                     controller.Explode(true);
@@ -1407,11 +1456,13 @@ namespace Artistar.Rhythm.Controller
                             {              
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
-                                controller.Note.SetNoteCheckBy(check);
+
+                                this.NoteResultProcessing(controller, check);
+                                /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
                                 this.ComboPlus(controller.Note.jUDGMENT);
 
-                                this.ScoreCalculator(controller);
+                                this.ScoreCalculator(controller);*/
 
                                 controller.Explode(true);
 
@@ -1426,11 +1477,14 @@ namespace Artistar.Rhythm.Controller
                             GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                             this.PlayChannelEffect(note.NoteChannel - 1);
                             controller.Note.jUDGMENT = check;
+
+                            this.NoteResultProcessing(controller, check);
+                            /*
                             controller.Note.SetNoteCheckBy(check);
                             controller.Note.isCount = true;
                             this.ComboPlus(controller.Note.jUDGMENT);
 
-                            this.ScoreCalculator(controller);
+                            this.ScoreCalculator(controller);*/
 
                             controller.Explode(true);
 
