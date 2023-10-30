@@ -1664,7 +1664,8 @@ namespace Snowballs.Client.Scene
                         cardItem.cardSmallParam = ViewController.GetSmallCardView(card);
 
                         cardItem.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
-                        cardItem.itemName = card.CardName;
+                        cardItem.itemName = card.Name;
+                        cardItem.themeName = card.Theme;
 
                         int plusValue = (cardGetList.ContainsKey(cardData.Code)) ? cardGetList[cardData.Code] : 0;
                         int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(cardData.StarUpItem);

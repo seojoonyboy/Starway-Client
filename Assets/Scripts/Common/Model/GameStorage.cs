@@ -340,7 +340,7 @@ namespace Snowballs.Client.Model
             this.Open();
             this.OpenSubStorage(new TitleStorage());
             this.OpenSubStorage(new ADStorage());
-            this.OpenSubStorage(new RhythmGameStorage());
+            //this.OpenSubStorage(new RhythmGameStorage());
         }
 
         public void Open()
@@ -9501,10 +9501,16 @@ namespace Snowballs.Client.Model
         // 리듬게임 결과 정보.
         public RhythmGameResultData RhythmGameResultData = new RhythmGameResultData(new RhythmGameResultData.Result());
 
+        public List<RhythmSongList> songLists = new List<RhythmSongList>();
+
         public RhythmGameStorage()
         {
-
+            foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
+            {
+                songLists.Add(rhythmSongList);
+            }
         }
+        
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {

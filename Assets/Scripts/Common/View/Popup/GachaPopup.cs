@@ -54,6 +54,10 @@ public class GachaPopup : Popup
 
 
     [Header("Card")]
+    [SerializeField] private TMP_Text topTheme;
+    [SerializeField] private TMP_Text topName;
+    [SerializeField] private TMP_Text topNameShadow;
+    
     [SerializeField] private CanvasGroup openCardItemCanvas;
     [SerializeField] private CardLargeView cardLarge;
 
@@ -69,7 +73,8 @@ public class GachaPopup : Popup
     [SerializeField] private Texture firstFrame;
 
     [SerializeField] private Image cardBG;
-    [SerializeField] private Image titleImage;
+    [SerializeField] private GameObject titleImage;
+    [SerializeField] private GameObject blur;
 
 
     int openCount = 0;
@@ -118,6 +123,7 @@ public class GachaPopup : Popup
         public WWWFile.DownloadPath artistNamePath;
 
         public string itemName;
+        public string themeName;
 
         public bool isNew;
 
@@ -311,11 +317,13 @@ public class GachaPopup : Popup
 
     public void LightEffect(GachaItemParam param)
     {
+        if (!param.isNew) return;
+        
         CommonProcessController.PlayEffectSound("Card", 0);
         
         lightObj.gameObject.SetActive(false);
         lightObj.gameObject.SetActive(true);
-
+        
         switch (param.cardEffectType)
         {
             case CardEffectType.Normal:
@@ -363,6 +371,10 @@ public class GachaPopup : Popup
             case ItemDataItemType.CardSon:
 
                 this.cardLarge.Refresh(itemParam.cardLargeParam);
+                this.topName.text = itemParam.itemName;
+                this.topNameShadow.text =itemParam.itemName;
+                this.topTheme.text = itemParam.themeName;
+                
                 if (this.cardBG != null)
                 {
                     this.titleImage.gameObject.SetActive(true);
@@ -374,11 +386,15 @@ public class GachaPopup : Popup
                     case CardGachaOpenType.Normal:
                         this.cardDuplication.gameObject.SetActive(false);
                         this.cardMileage.gameObject.SetActive(false);
+                        
+                        this.blur.gameObject.SetActive(false);
                         break;
 
                     case CardGachaOpenType.Duplication:
                         this.cardDuplication.gameObject.SetActive(true);
                         this.cardMileage.gameObject.SetActive(false);
+                        
+                        this.blur.gameObject.SetActive(true);
 
                         this.duplicationItemImage.SetTexture(itemParam.itemPath);
                         this.duplicationItemCount.text = itemParam.count;
@@ -387,6 +403,8 @@ public class GachaPopup : Popup
                     case CardGachaOpenType.Max:
                         this.cardDuplication.gameObject.SetActive(false);
                         this.cardMileage.gameObject.SetActive(true);
+                        
+                        this.blur.gameObject.SetActive(true);
 
                         this.cardMileageCount.text = itemParam.count;
                         break;
