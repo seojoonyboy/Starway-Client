@@ -9370,6 +9370,16 @@ namespace Snowballs.Client.Model
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
             this.availablePopupStoreList.Add(popupStoreData);
+            
+            //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
+        }
+
+        private int SortByEndTimeAscending(DateTime endTime1, DateTime endTime2)
+        {
+            return DateTime.Compare(endTime1, endTime2);
         }
 
         public void RemoveAvailablePopupStore(int popupStoreCode)
@@ -9393,6 +9403,11 @@ namespace Snowballs.Client.Model
                 PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
+            
+            //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
         }
 
         public class PopupStoreData
