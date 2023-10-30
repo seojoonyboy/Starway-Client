@@ -1292,6 +1292,7 @@ MonoBehaviour:
   preview: {fileID: 1164574371897657077}
   selectSong: {fileID: 2531441619218056103}
   ranking: {fileID: 3773158630136984472}
+  rankText: {fileID: 865886576892818059}
   musicTitle: {fileID: 4023980300060105132}
   playListOff: {fileID: 4808206687239635288}
   playListOn: {fileID: 7887199919872689749}

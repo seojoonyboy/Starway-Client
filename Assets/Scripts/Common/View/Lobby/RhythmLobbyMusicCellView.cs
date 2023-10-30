@@ -1,5 +1,6 @@
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 using System;
@@ -33,6 +34,7 @@ namespace Snowballs.Client.View.Lobby
             public string levelName;
             public int isfavorite;
             public RhythmLobbyMusicView view;
+            public RhythmLeaderCardsGrade songRrade;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -42,10 +44,13 @@ namespace Snowballs.Client.View.Lobby
 
         public GameObject selectSong;
         public GameObject ranking;
+
+        public TextMeshProUGUI rankText;
         public TextMeshProUGUI musicTitle;
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
+                
 
         public RhythmLobbyMusicView musicView;
 
@@ -91,7 +96,13 @@ namespace Snowballs.Client.View.Lobby
             if(musicView != null)
             {
                 initFavorite();
-            }            
+            }
+            
+            if(bgType == 1 || bgType == 99) mvImage.SetActive(true);
+            else mvImage.SetActive(false);
+
+            rankText.text = data.songRrade.ToString();
+
         }
               
         public void OnClick(GameObject go)
