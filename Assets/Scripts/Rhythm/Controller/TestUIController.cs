@@ -374,12 +374,22 @@ namespace Artistar.Rhythm.Controller
 
             yield return new WaitForSeconds(5.0f);
 
-            GameScene.Instance.sceneCam.enabled = true;
-
-            BlackNormalFade.FadeOut(() =>
+            BaseController.stageController.RhythmSubmit((isSuccess) =>
             {
-                SceneController.OpenScene(SceneController.Scene.RhythmResult);
-                //    SceneManager.LoadScene("RhythmResult");
+                if (isSuccess)
+                {
+                    GameScene.Instance.sceneCam.enabled = true;
+
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        SceneController.OpenScene(SceneController.Scene.RhythmResult);
+                    });
+                }
+                else
+                {
+                    GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
             });
         }
 

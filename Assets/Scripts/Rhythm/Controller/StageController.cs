@@ -4,6 +4,11 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Artistar.Rhythm.Core;
 using Constants = Artistar.Rhythm.Core.Constants;
+using Snowballs.Client.Scene;
+using Snowballs.Network.Dto;
+using Snowballs.Client.Model;
+using StageMode = Artistar.Rhythm.Core.StageMode;
+using Snowballs.Util;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -1732,7 +1737,39 @@ namespace Artistar.Rhythm.Controller
             Destroy(touchEffect.gameObject);
         }
 
-#endregion
+        #endregion
+
+
+        #region Network
+
+        public void RhythmSubmit(Action<bool> callback)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            RhythmResultDto dto = new RhythmResultDto(GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo, RhythmState.COMPLETE, (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore));
+            dto.perfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
+            dto.great = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
+            dto.good = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount;
+            dto.bad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
+            dto.miss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
+            dto.maxCombo = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount;
+
+            RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            networkManager.RhythmSubmit(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    callback(true);
+                }
+                else
+                {
+                    callback(false);
+                }
+            });
+        }
+
+        #endregion
 
     }
 }
