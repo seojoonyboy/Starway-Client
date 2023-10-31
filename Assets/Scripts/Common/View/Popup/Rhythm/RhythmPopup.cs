@@ -46,6 +46,9 @@ public class RhythmPopup : Popup
     [SerializeField] private Sprite[] album;
     [SerializeField] private Image albumBG;
 
+    [SerializeField] private GameObject[] backgroundType;
+    [SerializeField] private Sprite[] backgroundTypeImage;
+
     [SerializeField] private RhythmLeaderCard[] cardSmallWithSkillViews;
 
     [SerializeField] private TextMeshProUGUI cardRank;
@@ -84,6 +87,35 @@ public class RhythmPopup : Popup
         if(pB.albumCode == 1) albumBG.sprite = album[0];        
         else if(pB.albumCode == 2) albumBG.sprite = album[1];
         else albumBG.sprite = album[2];
+
+        if(pB.backgroundType == 1)
+        {
+            backgroundType[0].SetActive(true);
+            backgroundType[1].SetActive(false);
+            backgroundType[2].SetActive(false);
+            backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[0];
+        }
+        else if(pB.backgroundType == 2)
+        {
+            backgroundType[0].SetActive(false);
+            backgroundType[1].SetActive(true);
+            backgroundType[2].SetActive(false);
+        }
+        else if (pB.backgroundType == 3)
+        {
+            backgroundType[0].SetActive(false);
+            backgroundType[1].SetActive(false);
+            backgroundType[2].SetActive(true);
+        }
+        else if (pB.backgroundType == 99)
+        {
+            backgroundType[0].SetActive(true);
+            backgroundType[1].SetActive(true);
+            backgroundType[2].SetActive(true);
+            backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[0];
+            backgroundType[1].GetComponent<Image>().sprite = backgroundTypeImage[1];
+            backgroundType[2].GetComponent<Image>().sprite = backgroundTypeImage[1];
+        }
 
         InitLeaderCardsBuff();
         InitLeaderCards();
