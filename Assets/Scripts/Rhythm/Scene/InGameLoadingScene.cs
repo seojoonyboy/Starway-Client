@@ -6,6 +6,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Snowballs.Client.Model;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -17,8 +18,8 @@ namespace Artistar.Rhythm.Core
 {
     public class InGameLoadingScene : MonoBehaviour
     {
-        const string StageFilePath = "STAGEs/0003";
-        const string AudioFilePath = "";
+        // const string StageFilePath = "STAGEs/0003";
+        // const string AudioFilePath = "";
 
         [SerializeField]
         private GameObject inputPopup;
@@ -281,9 +282,19 @@ namespace Artistar.Rhythm.Core
 
         void LoadStageFile()
         {
-            TextAsset targetFile = Resources.Load<TextAsset>(StageFilePath);
-            string json = targetFile.text;
-
+            string json = String.Empty;
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+            {
+                json = GameStorage.RhythmGameStorage.GetTutorialJsonString();
+            }
+            else
+            {
+                TextAsset targetFile = Resources.Load<TextAsset>(
+                    GameStorage.RhythmGameStorage.GetDummyStageFilePath()
+                );
+                json = targetFile.text;
+            }
+            
             JObject obj = JObject.Parse(json);
             this.LoadFromJObject(obj);
         }
@@ -593,13 +604,20 @@ namespace Artistar.Rhythm.Core
         {
             InGameLoadingScene.LoadDatas.AudioClips.Clear();
 
-            for (int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
             {
-                if (KnotType.Wave == InGameLoadingScene.LoadDatas.SortedKnots[i].knotType)
+                var audioClip = GameStorage.RhythmGameStorage.GetTutorialAudioClip();
+                InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+            }
+            else
+            {
+                for (int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
                 {
-                    var audioClip = Resources.Load<AudioClip>("STAGEs/" + ((Wave)InGameLoadingScene.LoadDatas.SortedKnots[i]).fileName.Replace(".mp3", ""));
-
-                    InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+                    if (KnotType.Wave == InGameLoadingScene.LoadDatas.SortedKnots[i].knotType)
+                    {
+                        var audioClip = Resources.Load<AudioClip>("STAGEs/" + ((Wave)InGameLoadingScene.LoadDatas.SortedKnots[i]).fileName.Replace(".mp3", ""));
+                        InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+                    }
                 }
             }
         }
@@ -609,7 +627,7 @@ namespace Artistar.Rhythm.Core
             if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
             {
 
-                //юс╫ц.
+                //О©╫с╫О©╫.
                 string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
                 //    string videoFilePath = Application.persistentDataPath + "/background/" + "Background_2.mp4";
 
@@ -642,7 +660,7 @@ namespace Artistar.Rhythm.Core
                                 InGameLoadingScene.LoadDatas.BoardVideoDic.Add(note.effect.videoName, GameScene.Instance.RhythmBoardVideoPlayers[videoFilePaths.Count]);
                             }
 
-                            //юс╫ц.
+                            //О©╫с╫О©╫.
                             string videoFilePath = Application.streamingAssetsPath + "/video/" + note.effect.videoName;
 
 

@@ -69,6 +69,10 @@ namespace Snowballs.Client.View
               this.blackImage.gameObject.SetActive(false);
               };
             }
+            else
+            {
+                callback?.Invoke();
+            }
         }
     }
 }
