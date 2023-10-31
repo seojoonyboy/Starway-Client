@@ -50,7 +50,10 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
-                
+
+        [SerializeField] private Image[] claerDiffculty;
+        [SerializeField] private Sprite[] isClaer;
+
 
         public RhythmLobbyMusicView musicView;
 
@@ -102,6 +105,11 @@ namespace Snowballs.Client.View.Lobby
             else mvImage.SetActive(false);
 
             rankText.text = data.songRrade.ToString();
+
+            claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
+            claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
+            claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
+            claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);
 
         }
               
