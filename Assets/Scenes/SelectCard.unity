@@ -5550,7 +5550,7 @@ MonoBehaviour:
   scrollerView: {fileID: 322547784}
   tenDesc: {fileID: 1521554845}
   videoPlayer: {fileID: 2079978812}
-  videoPlayerBg: {fileID: 2061695147}
+  videoPlayerBg: {fileID: 0}
   whiteVideo: {fileID: 32900000, guid: ebfd774c70de9684d847d9f75364423d, type: 3}
   yellowVideo: {fileID: 32900000, guid: 3c4e80ee1ee8335469bc68ad02c97b72, type: 3}
   prismVideo: {fileID: 32900000, guid: 59d0c7dc6f44b4141b61e5fcb857bbdf, type: 3}
