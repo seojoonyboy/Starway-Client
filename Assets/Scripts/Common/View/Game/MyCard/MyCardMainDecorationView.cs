@@ -99,6 +99,10 @@ namespace Snowballs.Client.View
         
         [SerializeField] private TextMeshProUGUI frameText;
         
+        [SerializeField] private TMP_Text resetButtonText;
+        [SerializeField] private TMP_Text selectButtonText;
+        [SerializeField] private TMP_Text changeButtonText;
+        
         
         [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
@@ -175,6 +179,10 @@ namespace Snowballs.Client.View
             {
                 this.paramBuffer.selectedDecoCard = null;
             }
+            
+            resetButtonText.text = LocaleController.GetSystemLocale(15005);
+            selectButtonText.text = LocaleController.GetSystemLocale(15006);
+            changeButtonText.text = LocaleController.GetSystemLocale(15007);
 
             this.enjoyButton.enabled = false;
             this.enjoyButton.gameObject.SetActive(false);

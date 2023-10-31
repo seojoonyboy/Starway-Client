@@ -4105,7 +4105,7 @@ namespace Snowballs.Client.Scene
         {
             if (this.selectedDecoCard == null)
             {
-                string txt = "카드를 장착한 뒤 시도해주세요!";
+                string txt = LocaleController.GetSystemLocale(15004);
                 Toast.Active(txt, 0.8f);
                 return;
             }
