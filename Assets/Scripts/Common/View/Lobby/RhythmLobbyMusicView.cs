@@ -38,7 +38,7 @@ namespace Snowballs.Client.View.Lobby
         public AnimationType mAnimaionType = AnimationType.Clip;
 
         //List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
-        List<RhythmSongList> rhythmSongList;
+        List<RhythmSongList> rhythmSongList;        
 
         public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
@@ -48,17 +48,14 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] Image[] difficultyLock;
         [SerializeField] private Sprite[] difficultyBG;
 
+        RhythmGameStorage rhythmGame = new RhythmGameStorage();
+
         int albumcode = 0;
 
         public string songLevelName;
 
         private void Start()
-        {
-            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            //{
-            //    rhythmSongList.Add(rhythmSong);
-            //}
-
+        {            
             rhythmSongList = GameStorage.RhythmGameStorage.songLists;
 
             if (musicFavorite.Count == 0)
@@ -176,33 +173,47 @@ namespace Snowballs.Client.View.Lobby
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
             RhythmLobbyMusicCellView.Params data = new();
+            
+            rhythmGame.rhythmSong.SongList = rhythmSongList[index - 1];
 
-            if (albumcode == rhythmSongList[index - 1].RhythmAlbumSong)
-            {
-                data.code = rhythmSongList[index - 1].Code;
-                data.data = "비버";
-                data.image = this.initImage;                
+            data.code = rhythmGame.rhythmSong.SongList.Code;
+            data.data = "비버";
+            data.image = this.initImage;
+            data.title = rhythmGame.rhythmSong.TitleSongLocale;
+            data.previewMusic = musicAudio[index - 1];
+            data.level = rhythmGame.rhythmSong.SongLevel;
+            data.alumCode = rhythmGame.rhythmSong.SongList.RhythmAlbumSong;
+            data.levelName = songLevelName;
+            data.isfavorite = musicFavorite[data.code];
+            data.view = this;
+            data.songRrade = (Type.RhythmLeaderCardsGrade)rhythmGame.rhythmSong.SongList.RhythmStartRank;
+            data.backgroundtype = rhythmGame.rhythmSong.PlayBackgroundType;
+            //if (albumcode == rhythmSongList[index - 1].RhythmAlbumSong)
+            //{
+            //    data.code = rhythmSongList[index - 1].Code;
+            //    data.data = "비버";
+            //    data.image = this.initImage;                
 
-                data.title = LocaleController.GetLocale(SBDataSheet.Instance.RhythmSongList[data.code].GetRhythmSongLocaleByRhythmSongLocale());
+            //    data.title = LocaleController.GetLocale(SBDataSheet.Instance.RhythmSongList[data.code].GetRhythmSongLocaleByRhythmSongLocale());
                 
-                data.previewMusic = musicAudio[index - 1];
-                //data.level = rhythmSongList[index - 1].RhythmSongLevel;
-                data.level = rhythmSongList[index - 1].GetRhythmLevelTypeByRhythmSongLevel().Code;
-                data.alumCode = albumcode;
-                data.levelName = songLevelName;
-                data.isfavorite = musicFavorite[data.code];
-                var rhythmSong = rhythmSongList[index - 1];
-                data.view = this;
-                data.songRrade = (Type.RhythmLeaderCardsGrade)rhythmSongList[index - 1].RhythmStartRank;
-                foreach (var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
-                {
-                    if(rhythmSong.RhythmBackground == bundle.Bundle)
-                    {
-                        data.backgroundtype = bundle.PlayBackgroundType;
-                        break;
-                    }
-                }                
-            }                       
+            //    data.previewMusic = musicAudio[index - 1];
+            //    //data.level = rhythmSongList[index - 1].RhythmSongLevel;
+            //    data.level = rhythmSongList[index - 1].GetRhythmLevelTypeByRhythmSongLevel().Code;
+            //    data.alumCode = albumcode;
+            //    data.levelName = songLevelName;
+            //    data.isfavorite = musicFavorite[data.code];
+            //    var rhythmSong = rhythmSongList[index - 1];
+            //    data.view = this;
+            //    data.songRrade = (Type.RhythmLeaderCardsGrade)rhythmSongList[index - 1].RhythmStartRank;
+            //    foreach (var bundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
+            //    {
+            //        if(rhythmSong.RhythmBackground == bundle.Bundle)
+            //        {
+            //            data.backgroundtype = bundle.PlayBackgroundType;
+            //            break;
+            //        }
+            //    }                
+            //}                       
             return data;
         }
 

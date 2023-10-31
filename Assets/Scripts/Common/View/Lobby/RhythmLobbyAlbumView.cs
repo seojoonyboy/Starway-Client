@@ -163,6 +163,7 @@ namespace Snowballs.Client.View.Lobby
                     if(itemScript.di == 1)
                     {
                         itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
+                        //itemScript.MainIcon.GetComponent<RawImage>() = TextureController.GetTexturePath(rhythmAlbumTheme[i].GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource());
                     }
                     else if(itemScript.di == 2)
                     {
