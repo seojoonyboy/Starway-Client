@@ -23288,7 +23288,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -130, y: 1.8}
+  m_AnchoredPosition: {x: -130, y: 1.7999992}
   m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2031914122
@@ -23660,8 +23660,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 155}
-  m_SizeDelta: {x: 1000, y: 580}
+  m_AnchoredPosition: {x: -43, y: 293}
+  m_SizeDelta: {x: 1300, y: 580}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2074019823
 MonoBehaviour:
@@ -23792,6 +23792,7 @@ MonoBehaviour:
   difficultyBG:
   - {fileID: 21300000, guid: a4e32251d5700094596a6724b53b9047, type: 3}
   - {fileID: 21300000, guid: d815fbb10b97c8c49be4cece5aa18f9c, type: 3}
+  songLevelName: 
 --- !u!1 &2112008855
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,6 +5,8 @@ using Newtonsoft.Json.Linq;
 namespace Artistar.Rhythm.Core
 {
     using Artistar.Rhythm.Controller;
+    using Snowballs.Client.Model;
+
     public class Position : Base
     {
         public UInt32 bar;
@@ -61,6 +63,59 @@ namespace Artistar.Rhythm.Core
             this.startChannel = (UInt32)obj["startChannel"];
             this.endChannel = (UInt32)obj["endChannel"];
             this.offset = (float)obj["offset"];
+        }
+    }
+
+
+    public class Effect : Base
+    {
+        public string color;
+        public string subColor;
+        public int lightStickMove;
+        public float lightStickTime;
+        public string laneColor;
+        public int specialEffect;
+        public string videoName;
+        public int videoType;
+
+        public Effect()
+        {
+            this.color = string.Empty;
+            this.subColor = string.Empty;
+        }
+
+        public Effect(string color, string subColor)
+        {
+            this.color = color;
+            this.subColor = subColor;
+        }
+
+        public override void LoadFromJObject(JObject obj)
+        {
+            if (obj.ContainsKey("color"))
+                this.color = (string)obj["color"];
+
+            if (obj.ContainsKey("subColor"))
+                this.subColor = (string)obj["subColor"];
+
+            if(obj.ContainsKey("lightStickMove"))
+            this.lightStickMove = (int)obj["lightStickMove"];
+
+            if (obj.ContainsKey("lightStickTime"))
+                this.lightStickTime = (float)obj["lightStickTime"];
+
+            if (obj.ContainsKey("laneColor"))
+                this.laneColor = (string)obj["laneColor"];
+
+            if (obj.ContainsKey("specialEffect"))
+                this.specialEffect = (int)obj["specialEffect"];
+
+            if (obj.ContainsKey("videoName"))
+                this.videoName = (string)obj["videoName"];
+
+            if (obj.ContainsKey("videoType"))
+                this.videoType = (int)obj["videoType"];
+
         }
     }
 
@@ -136,7 +191,6 @@ namespace Artistar.Rhythm.Core
         }
     }
 
-
     public class Note : Knot
     {
         public NoteType type;
@@ -147,6 +201,7 @@ namespace Artistar.Rhythm.Core
         public bool isCount;
         public bool isLastNote;
         public bool isBoosterNote;
+        public Effect effect;
 
         public Note() : base(KnotType.Note)
         {
@@ -158,15 +213,20 @@ namespace Artistar.Rhythm.Core
             this.isCount = false;
             this.isLastNote = false;
             this.isBoosterNote = false;
+            this.effect = new Effect();
         }
+
+
 
         public override void LoadFromJObject(JObject obj)
         {
             base.LoadFromJObject(obj);
             this.type = (NoteType)(int)obj["type"];
             // NOTE: forwardLine, backwardLine은 여기에 가져오지 않음
+            this.effect.LoadFromJObject(obj["effect"] as JObject);
         }
 
+      
         float ratio;
         public void SetScoreBy(float distance)
         {
@@ -396,7 +456,7 @@ namespace Artistar.Rhythm.Core
         {
             base.LoadFromJObject(obj);
             //this.velocity = (float)obj["velocity"];
-            this.velocity = PlayerPrefs.GetFloat("velocity", 1.0f);
+            this.velocity = 1f + ((7f - GameStorage.RhythmNoteSpeed) * 0.2f); //PlayerPrefs.GetFloat("velocity", 1.0f);
         }
     }
 

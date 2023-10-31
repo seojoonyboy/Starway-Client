@@ -68,12 +68,15 @@ namespace Artistar.Rhythm.Controller
                     {
                         controller.Explode(true);
                         GameEffectController.PlayChannelTouchEffect(controller.Note.NoteChannel, controller.Note.type);
-                        controller.Note.SetNoteCheckBy(check);
 
                         controller.Note.jUDGMENT = check;
 
+                        this.NoteResultProcessing(controller, check);
+
+                        /*
+                        controller.Note.SetNoteCheckBy(check);
                         this.ComboPlus(controller.Note.jUDGMENT);
-                        this.ScoreCalculator(controller);
+                        this.ScoreCalculator(controller);*/
 
                         if (null != this.delegateUpdateDashboard)
                             isRefreshDashboard = true;
@@ -92,14 +95,16 @@ namespace Artistar.Rhythm.Controller
                                 controller.BeginTouch();
 
                                 GameEffectController.PlayChannelTouchEffect(controller.Note.NoteChannel, controller.Note.type);
-                                controller.Note.SetNoteCheckBy(check);
+
                                 controller.Note.jUDGMENT = check;
 
+                                this.NoteResultProcessing(controller, check);
+                                /*
+                                controller.Note.SetNoteCheckBy(check);
                                 this.ComboPlus(controller.Note.jUDGMENT);
+                                this.ScoreCalculator(controller);*/
 
                                 this.stage.score += controller.Note.score;
-                                this.ScoreCalculator(controller);
-
                                 controller.Explode(true);
 
 
@@ -166,11 +171,12 @@ namespace Artistar.Rhythm.Controller
 
                             
                                 controller.Note.jUDGMENT = JUDGMENT.Perfect;
+
+                                this.NoteResultProcessing(controller, check);
+                                /*
                                 controller.Note.SetNoteCheckBy(check);
-
                                 this.ComboPlus(controller.Note.jUDGMENT);
-
-                                this.ScoreCalculator(controller);
+                                this.ScoreCalculator(controller);*/
 
                                 controller.Explode(true);
 
@@ -246,10 +252,12 @@ namespace Artistar.Rhythm.Controller
                                     auto.effect.DestroyEffect();
                                 }
 
-                                controller.Note.SetNoteCheckBy(check);
+                                this.NoteResultProcessing(controller, check);
+
+                                /*controller.Note.SetNoteCheckBy(check);
                                 this.ComboPlus(controller.Note.jUDGMENT);
 
-                                this.ScoreCalculator(controller);
+                                this.ScoreCalculator(controller);*/
 
                                 controller.Explode(true);
 

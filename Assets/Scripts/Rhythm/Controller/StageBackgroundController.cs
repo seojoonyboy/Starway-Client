@@ -2,6 +2,8 @@
 using UnityEngine.Video;
 using UnityEngine.UI;
 using Artistar.Rhythm.Core;
+using System;
+using System.Collections;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -10,6 +12,17 @@ namespace Artistar.Rhythm.Controller
     /// </summary>
     public partial class StageController : BaseController
     {
+
+        public enum LightStickPlayType
+        {
+            None = 0,
+            ToLeft = 1,
+            ToRight = 2,
+            ToDown = 3,
+            ToUp = 4,
+            AllLighting = 5,
+            Blink = 6,
+        }
 
 
 
@@ -55,15 +68,119 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private GameObject videoBorder;
 
+
+        [SerializeField]
+        private ParticleSystems[] lightSticks;
+
+
+        [Serializable]
+        public class ParticleSystems
+        {
+            public GameObject parentObj;
+            public ParticleSystem[] particles;
+        }
+
         #endregion
 
+        private LightStickPlayType currentPlayLightStick = LightStickPlayType.None;
 
+        ParticleSystem.MinMaxGradient grad = new ParticleSystem.MinMaxGradient();
+
+
+        public void ChangeColorLightSitck(Color mainColor, Color subColor)
+        {
+            grad.mode = ParticleSystemGradientMode.TwoColors;
+            grad.colorMin = mainColor;
+            grad.colorMax = subColor;
+
+            for (int i = 0; i < lightSticks[(int)currentPlayLightStick - 1].particles.Length; i++)
+            {
+                var main = lightSticks[(int)currentPlayLightStick - 1].particles[i].main;
+                main.startColor = grad;
+            }
+        }
+
+        IEnumerator _co;
+
+        public void PlayLightStick(int index, float time)
+        {
+            if (_co != null)
+            {
+                StopCoroutine(_co);
+            }
+
+            currentPlayLightStick = (LightStickPlayType)(index);
+
+            for (int i = 0; i < lightSticks.Length; i++)
+            {
+                if (lightSticks[i].parentObj.activeInHierarchy)
+                {
+                    lightSticks[i].parentObj.SetActive(false);
+                }
+            }
+
+            _co = ActiveLightStick(lightSticks[index - 1].parentObj, time);
+
+            StartCoroutine(_co);
+        }
+
+        IEnumerator ActiveLightStick(GameObject obj, float playTime)
+        {
+            obj.SetActive(true);
+            yield return new WaitForSeconds(playTime);
+
+            currentPlayLightStick = LightStickPlayType.None;
+            obj.SetActive(false);
+        }
+
+
+        private void PlaySpecialEffect()
+        {
+
+        }
+
+
+        private void PlayBackgroundVideo(int type, string name)
+        {
+            var videoPlayer = InGameLoadingScene.LoadDatas.BoardVideoDic[name];
+
+            switch(type)
+            {
+                case 1:
+                    videoLeft.texture = videoPlayer.targetTexture;
+                    videoRight.texture = videoPlayer.targetTexture;
+
+                    break;
+
+                case 2:
+                    videoLeft.texture = videoPlayer.targetTexture;
+                
+                    break;
+
+                case 3:
+                    videoRight.texture = videoPlayer.targetTexture;
+                    break;
+
+            }
+     
+            videoPlayer.Play();
+
+
+           /* string videoFilePath = Application.persistentDataPath + "/video/" + name;
+#if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
+            videoFilePath = string.Format("file://{0}", videoFilePath);
+#endif
+            Debug.Log("Video Path ko : " + videoFilePath);
+
+            this.videoPlayer.url = videoFilePath;
+            this.videoPlayer.Play();*/
+        }
 
         #region Private Methods
 
         private void SetLoopReachedEventHandler()
         {
-            this.videoPlayer.loopPointReached += LoopPointReached;
+         //   this.videoPlayer.loopPointReached += LoopPointReached;
         }
 
         private void LoopPointReached(VideoPlayer videoPlayer)
@@ -78,12 +195,14 @@ namespace Artistar.Rhythm.Controller
 
         private void SetBackgroundSetting()
         {
+         //   PlayLightStick(0, 15, Color.red, Color.blue);
+
             switch (InGameLoadingScene.LoadDatas.StageBackgroundType)
             {
                 case InGameLoadingData.BackgroundType.FullVideo:
 
                     // 임시임.
-                    this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BackgroundVideoClip[0];
+                 //   this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BackgroundVideoClip[0];
 
                     this.fullVideoBackground.SetActive(true);
                     this.fullPicture.gameObject.SetActive(false);
@@ -112,7 +231,7 @@ namespace Artistar.Rhythm.Controller
                 case InGameLoadingData.BackgroundType.BackgroundStage:
 
                     // 임시임.
-                    this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BoardVideoClips[UnityEngine.Random.Range(0, InGameLoadingScene.LoadDatas.BoardVideoClips.Count)];
+                    //this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BoardVideoClips[UnityEngine.Random.Range(0, InGameLoadingScene.LoadDatas.BoardVideoClips.Count)];
 
                     this.fullVideoBackground.SetActive(false);
                     this.fullPicture.gameObject.SetActive(false);

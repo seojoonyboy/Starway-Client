@@ -44,6 +44,13 @@ namespace Snowballs.Client.Scene
         [SerializeField] private VideoPlayer _videoPlayer;
         public VideoPlayer VideoPlayer => this._videoPlayer;
 
+        [SerializeField] private VideoPlayer rhythmBackgroundVideoPlayer;
+        public VideoPlayer RhythmBackgroundVideoPlayer => this.rhythmBackgroundVideoPlayer;
+
+        [SerializeField] private VideoPlayer[] rhythmBoardVideoPlayers;
+        public VideoPlayer[] RhythmBoardVideoPlayers => this.rhythmBoardVideoPlayers;
+
+
         [SerializeField] private IconResource _iconResource;
         public IconResource IconResource => this._iconResource;
         public NetworkManager NetworkManager => this.networkManager;

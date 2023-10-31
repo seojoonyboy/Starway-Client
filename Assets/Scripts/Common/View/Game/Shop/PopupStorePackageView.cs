@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Sheets;
@@ -14,6 +15,9 @@ namespace Snowballs.Client.View.PopupStorePopup
     public class PopupStorePackageView : MonoBehaviour
     {
         [SerializeField] private RawImage background;
+        [SerializeField] private Transform rewardItemsParent;           //보상 이미지 표시 영역 (부모)
+        [SerializeField] private GameObject rewardItemViewPoolObj;      //보상 영역 Pool Object
+        
         public PopupStoreStorage.PopupStoreData popUpStoreData;
         public PopUpStoreType popUpStoreTypeData;
 
@@ -45,13 +49,32 @@ namespace Snowballs.Client.View.PopupStorePopup
 
             //TODO BannerImage Code에 해당하는 시트 문제 없으면, 변경해야함
             this.RefreshBannerImage(102);
-            // this.RefreshBannerImage(this.popUpStoreData.BannerImage);
 
             this.onClickParams = new OnClickParams(this.popUpStoreData.StoreData);
             this.onClickAction = p.onClickAction;
+
+            var storeBundles = this.popUpStoreData.StoreData.GetPopUpStoreBundle();
+            this.RefreshRewardItems(storeBundles);
+        }
+
+        private void RefreshRewardItems(List<PackageBundle> storeBundles)
+        {
+            foreach (Transform reward in this.rewardItemsParent) { Destroy(reward.gameObject); }
             
-            // var signal = new CancellableSignal(() => { return this == null; });
-            // CoroutineTaskManager.AddTask(this.RemainTimeTask(signal, this.popUpStoreData.EndTime));
+            foreach (PackageBundle storeBundle in storeBundles)
+            {
+                ItemProduction itemProduction = storeBundle.GetItemProductionByItem();
+                if(itemProduction == null) continue;
+                
+                int itemResourceCode = itemProduction.IconImage;
+                ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
+                WWWFile.DownloadPath texturePath = TextureController.GetTexturePath(itemResource);
+
+                GameObject rewardViewObj = Instantiate(this.rewardItemViewPoolObj, this.rewardItemsParent);
+                rewardViewObj.SetActive(true);
+                PopupStorePackageRewardView rewardView = rewardViewObj.GetComponent<PopupStorePackageRewardView>();
+                rewardView.OnRefresh(texturePath, storeBundle.Quantity);
+            }
         }
 
         private void RefreshBannerImage(Int32 storeResourceCode)

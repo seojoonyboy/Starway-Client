@@ -49,6 +49,7 @@ public class PopupStorePopup : Popup
 
     [Space(10)] 
     [SerializeField] private GameObject purchaseButton;
+    [SerializeField] private Button purchaseButtonComp;
     [SerializeField] private TextMeshProUGUI priceText;
     [SerializeField] private TextMeshProUGUI remainCountText;
     [SerializeField] private RawImage paymentIconImage;
@@ -245,17 +246,24 @@ public class PopupStorePopup : Popup
     {
         SBDebug.Log(dataIndex + "번째 상품 만료됨");
         
-        BroadcastTunnel<string, int>.Notify(
-            "Snowballs.Client.RefreshPopupStore", 
-            this.availablePopupStoreList[dataIndex].StoreData.Code
-        );
+        if (this.availablePopupStoreList.Count == 0)
+        {
+            this.purchaseButtonComp.interactable = false;
+        }
+        else
+        {
+            BroadcastTunnel<string, int>.Notify(
+                "Snowballs.Client.RefreshPopupStore", 
+                this.availablePopupStoreList[dataIndex].StoreData.Code
+            );
 
-        yield return new WaitForSeconds(0.2f);
-        if(this == null) yield break;
+            yield return new WaitForSeconds(0.2f);
+            if(this == null) yield break;
         
-        this.result = new Result();
-        this.result.args = true;
-        this.OnTriggerX();
+            this.result = new Result();
+            this.result.args = true;
+            this.OnTriggerX();
+        }
     }
 
     private void OnBannerAreaClicked(PopupStorePackageView.OnClickParams arg)

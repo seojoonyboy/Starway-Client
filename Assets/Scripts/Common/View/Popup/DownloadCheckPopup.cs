@@ -1,5 +1,8 @@
-﻿using Snowballs.Client.Scene;
+﻿using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
 using Snowballs.Client.View;
+using Snowballs.Network.Dto;
+using Snowballs.Util;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -59,24 +62,8 @@ public class DownloadCheckPopup : Popup
         {
             this.context.text = "진입중...";
             LoadingIndicator.Show();
-            BlackNormalFade.FadeOut(() =>
-            {
-                // 이거때문에 안됨. 공용으로 호출하게 수정필요.
-                GoodsView.Instance.canChangeView = true;
 
-                TextureController.ClearTextures();
-                Resources.UnloadUnusedAssets();
-                GC.Collect();
-
-                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
-                {
-                    param.rhythmPopup.Close();
-                    this.Close();
-                    LoadingIndicator.Hide();
-
-                });
-            });
+            this.RhythmStart();
         }
     }
 
@@ -202,7 +189,7 @@ public class DownloadCheckPopup : Popup
            this.gaugeValue.fillAmount = progress * 0.01f;
 
            SBDebug.Log(progress);
-       })); ;
+       }));
     }
 
     IEnumerator downloadWithProgress(string url, System.Action<float> progress)
@@ -239,6 +226,25 @@ public class DownloadCheckPopup : Popup
 
                 yield return new WaitForSeconds(1f);
 
+                this.RhythmStart();
+            }
+        }
+    }
+
+    public void RhythmStart()
+    {
+        this.Hide();
+
+        var networkManager = GameScene.Instance.NetworkManager;
+
+        RhythmStartDto dto = new RhythmStartDto(11, 5, 1);
+
+        RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+        networkManager.RhythmStart(requestDto, (response) =>
+        {
+            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+            {
                 BlackNormalFade.FadeOut(() =>
                 {
                     Params param = this.paramBuffer as DownloadCheckPopup.Params;
@@ -246,10 +252,15 @@ public class DownloadCheckPopup : Popup
                     // 이거때문에 안됨. 공용으로 호출하게 수정필요.
                     GoodsView.Instance.canChangeView = true;
 
-
                     TextureController.ClearTextures();
                     Resources.UnloadUnusedAssets();
                     GC.Collect();
+
+                    GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+                    GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
+                    GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
+                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;
+                    GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
                     SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                     SceneController.OpenScene(SceneController.Scene.Orientation, () =>
@@ -259,7 +270,14 @@ public class DownloadCheckPopup : Popup
                         LoadingIndicator.Hide();
                     });
                 });
+
             }
-        }
+            else
+            {
+              
+            }
+        });
     }
+
+
 }

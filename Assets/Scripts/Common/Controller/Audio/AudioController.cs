@@ -193,6 +193,7 @@ namespace Snowballs.Client.Controller
                             audioBGM.Play();
                         }
                         break;
+                    case SceneController.Scene.Orientation:
                     case SceneController.Scene.RhythmLobby:
                     case SceneController.Scene.RhythmInGameLoading:
                     case SceneController.Scene.RhythmInGame:

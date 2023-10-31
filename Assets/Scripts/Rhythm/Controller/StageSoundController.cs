@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Artistar.Rhythm.Core;
+using Snowballs.Client.Model;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -52,7 +53,7 @@ namespace Artistar.Rhythm.Controller
 
         private void InitSoundController()
         {
-            this.audioSyncValue = PlayerPrefs.GetFloat("sync", 0);
+            this.audioSyncValue = GameStorage.RhythmNoteTiming * 0.1f;
             this.audioControlValue = PlayerPrefs.GetInt("control", 1);
         }
 
