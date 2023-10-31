@@ -45,6 +45,8 @@ public class GachaPopup : Popup
     [SerializeField] private RawImage artistNameImage;
     [SerializeField] private TMP_Text itemName;
     [SerializeField] private TMP_Text themeTitle;
+    
+    [SerializeField] private Texture popupBackGround;
 
     [Header("LevelItem")]
     [SerializeField] private CanvasGroup openLevelUpItemCanvas;
@@ -75,6 +77,8 @@ public class GachaPopup : Popup
     [SerializeField] private Image cardBG;
     [SerializeField] private GameObject titleImage;
     [SerializeField] private GameObject blur;
+
+    [SerializeField] private GameObject gachaEffect;
 
 
     int openCount = 0;
@@ -142,6 +146,8 @@ public class GachaPopup : Popup
         this.confirmButtonText.text = LocaleController.GetSystemLocale(105);
         this.videoSkipButtonText.text = LocaleController.GetSystemLocale(103);
         this.gachaSkipButtonText.text = LocaleController.GetSystemLocale(104);
+        
+        InitSortingName();
     }
 
     public override void OnOpen()
@@ -199,8 +205,15 @@ public class GachaPopup : Popup
         Params param = this.paramBuffer as GachaPopup.Params;
 
         param.videoPlayer.Stop();
-        param.videoPlayerBg.Play();
-      //  mScreen.texture = param.videoPlayerBg.texture;
+        if (param.videoPlayerBg != null)
+        {
+            param.videoPlayerBg.Play();
+        }
+        else
+        {
+            this.mScreen.texture = this.popupBackGround;
+            this.gachaEffect.SetActive(true);
+        }
 
         this.OpenCard();
     }
@@ -350,6 +363,15 @@ public class GachaPopup : Popup
         {
             cardEffect.SetActive(false);
         }
+    }
+    
+    private void InitSortingName()
+    {
+        var buttonCanvas = this.transform.Find("Buttons")?.GetComponent<Canvas>();
+        if (buttonCanvas != null) buttonCanvas.sortingLayerName = "IngameModal";
+        
+        var uiCanvas = this.transform.Find("UI")?.GetComponent<Canvas>();
+        if (uiCanvas != null) uiCanvas.sortingLayerName = "IngameModal";
     }
 
     private void SetGachaItem()
@@ -522,8 +544,15 @@ public class GachaPopup : Popup
         //param.videoPlayer.time = 0;
         param.videoPlayer.Stop();
 
-        param.videoPlayerBg.Play();
-       // mScreen.texture = param.videoPlayerBg.texture;
+        if (param.videoPlayerBg != null)
+        {
+            param.videoPlayerBg.Play();
+        }
+        else
+        {
+            this.mScreen.texture = this.popupBackGround;
+            this.gachaEffect.SetActive(true);
+        }
 
         this.OpenCard();
     }
@@ -537,7 +566,14 @@ public class GachaPopup : Popup
         param.videoPlayer.loopPointReached -= EndReached;
 
       //  param.videoPlayerBg.time = 0;
-        param.videoPlayerBg.Stop();
+        if (param.videoPlayerBg != null)
+        { 
+            param.videoPlayerBg.Play();
+        }
+        else
+        {
+            this.gachaEffect.SetActive(false);
+        }
 
        // Application.targetFrameRate = 60;
 
