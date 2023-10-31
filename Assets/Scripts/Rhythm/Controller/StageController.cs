@@ -593,7 +593,7 @@ namespace Artistar.Rhythm.Controller
 
         private void SetNewTick(float tick)
         {
-            SBDebug.Log("tick : " + tick);
+            // SBDebug.Log("tick : " + tick);
             this.newTick = tick;
         }
 
