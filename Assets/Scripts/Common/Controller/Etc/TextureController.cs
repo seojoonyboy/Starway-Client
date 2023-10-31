@@ -278,6 +278,47 @@ public static class TextureController
     public static WWWFile.DownloadPath GetTexturePath(SystemResource resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+        var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);        
+        var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);        
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+            else if(GameStorage.PlayerStorage.Locale.Equals("en"))
+            {
+                return pathEnUS;
+            }
+            else if (GameStorage.PlayerStorage.Locale.Equals("jp"))
+            {
+                return pathJaJP;
+            }
+        }
+        else
+        {
+            if(Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+            else if(Application.systemLanguage == SystemLanguage.English)
+            {
+                return pathEnUS;
+            }
+            else if (Application.systemLanguage == SystemLanguage.Japanese)
+            {
+                return pathJaJP;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+    public static WWWFile.DownloadPath GetTexturePath(RhythmAlbumCoverResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+        var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
 
         if (GameStorage.PlayerStorage != null)
         {
@@ -288,14 +329,19 @@ public static class TextureController
         }
         else
         {
-            if(Application.systemLanguage == SystemLanguage.Korean)
+            if (Application.systemLanguage == SystemLanguage.Korean)
             {
                 return pathKoKR;
+            }
+            if (Application.systemLanguage == SystemLanguage.English)
+            {
+                return pathEnUS;
             }
         }
 
         return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
     }
+
 
     public static WWWFile.DownloadPath GetTexturePath(ProfileResource resource)
     {
@@ -306,7 +352,7 @@ public static class TextureController
             if (GameStorage.PlayerStorage.Locale.Equals("ko"))
             {
                 return pathKoKR;
-            }
+            }           
         }
         else
         {
