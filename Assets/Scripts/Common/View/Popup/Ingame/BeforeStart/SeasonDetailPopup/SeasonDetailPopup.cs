@@ -59,10 +59,10 @@ public class SeasonDetailPopup : Popup
 
 
 
-        SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
-        rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
-        rankingViewParam.detailPopup = this;
-        this.rankingView.InitScroller(rankingViewParam);
+        //SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
+        //rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;
+        //rankingViewParam.detailPopup = this;
+        //this.rankingView.InitScroller(rankingViewParam);
 
 
 
@@ -80,7 +80,7 @@ public class SeasonDetailPopup : Popup
     private void InitLocales()
     {
         this.mainView.InitLocales();
-        this.rankingView.InitLocales();
+        //this.rankingView.InitLocales();
         this.rewardView.InitLocales();
     }
 
@@ -88,7 +88,7 @@ public class SeasonDetailPopup : Popup
     {
         CommonProcessController.PlayButtonSound();
         this.mainView.ToggleUI(menuIndex == 0);
-        this.rankingView.ToggleUI(menuIndex == 1);
+        //this.rankingView.ToggleUI(menuIndex == 1);
         this.rewardView.ToggleUI(menuIndex == 2);
         
         if (menuIndex == 0)
@@ -233,11 +233,11 @@ public class SeasonDetailPopup : Popup
         param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
         Params pB = this.paramBuffer as Params;
-        pB.parentPopup.Hide();
+        //pB.parentPopup.Hide();
         this.Hide();
         var popup = Popup.Load("HelpPopup", param, (popup, result) =>
         {
-            pB.parentPopup.Show();
+            //pB.parentPopup.Show();
             this.Show();
         });
     }
