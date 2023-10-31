@@ -3229,7 +3229,7 @@ namespace Snowballs.Client.Scene
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         //leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
-                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                        leader.level = string.Format("<color=#FCFF1F>{0}</color>/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
