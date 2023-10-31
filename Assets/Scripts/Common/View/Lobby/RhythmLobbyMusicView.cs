@@ -47,8 +47,7 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] Image[] difficultyLock;
         [SerializeField] private Sprite[] difficultyBG;
-
-        RhythmGameStorage rhythmGame = new RhythmGameStorage();
+        
 
         int albumcode = 0;
 
@@ -173,21 +172,21 @@ namespace Snowballs.Client.View.Lobby
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
             RhythmLobbyMusicCellView.Params data = new();
-            
-            rhythmGame.rhythmSong.SongList = rhythmSongList[index - 1];
 
-            data.code = rhythmGame.rhythmSong.SongList.Code;
+            GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];
+
+            data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;
             data.data = "비버";
             data.image = this.initImage;
-            data.title = rhythmGame.rhythmSong.TitleSongLocale;
+            data.title = GameStorage.RhythmGameStorage.rhythmSong.TitleSongLocale;
             data.previewMusic = musicAudio[index - 1];
-            data.level = rhythmGame.rhythmSong.SongLevel;
-            data.alumCode = rhythmGame.rhythmSong.SongList.RhythmAlbumSong;
+            data.level = GameStorage.RhythmGameStorage.rhythmSong.SongLevel;
+            data.alumCode = GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmAlbumSong;
             data.levelName = songLevelName;
             data.isfavorite = musicFavorite[data.code];
             data.view = this;
-            data.songRrade = (Type.RhythmLeaderCardsGrade)rhythmGame.rhythmSong.SongList.RhythmStartRank;
-            data.backgroundtype = rhythmGame.rhythmSong.PlayBackgroundType;
+            data.songRrade = (Type.RhythmLeaderCardsGrade)GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmStartRank;
+            data.backgroundtype = GameStorage.RhythmGameStorage.rhythmSong.PlayBackgroundType;
             //if (albumcode == rhythmSongList[index - 1].RhythmAlbumSong)
             //{
             //    data.code = rhythmSongList[index - 1].Code;
