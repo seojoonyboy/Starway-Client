@@ -226,11 +226,12 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.BindEvent(MyCardDeckBattleView.EVENT.BlockScore, (evt, arg) => { this.OnBattleDeckBlockScore((GameObject)arg); });
             
             
-            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Back, (evt, arg) => { this.OnDeckBack((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Lobby, (evt, arg) => { this.OnDeckLobby((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
-            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardDeckView.EVENT.Normal, (evt, arg) => { this.OnDeckNormal((GameObject)arg,true); });
-
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardRhythmDeckView.EVENT.Back, (evt, arg) => { this.OnDeckBack((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardRhythmDeckView.EVENT.Lobby, (evt, arg) => { this.OnDeckLobby((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardRhythmDeckView.EVENT.Help, (evt, arg) => { this.OnDeckHelp((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardRhythmDeckView.EVENT.Normal, (evt, arg) => { this.OnRhythmDeckNormal((GameObject)arg); });
+            this.myCardView.MyCardRhythmDeckView.BindEvent(MyCardRhythmDeckView.EVENT.Battle, (evt, arg) => { this.OnRhythmDeckBattle((GameObject)arg); });
+            
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnRhythmDeckEquip((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnRhythmDeckAutoEquip((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Release, (evt, arg) => { this.OnRhythmDeckRelease((GameObject)arg); });
@@ -1402,13 +1403,21 @@ namespace Snowballs.Client.Scene
             });
         }
 
-        public void OnDeckNormal(GameObject go,bool isRhythm=false)
+        public void OnDeckNormal(GameObject go)
         {
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal);
         }
         public void OnDeckBattle(GameObject go)
         {
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Battle);
+        }
+        public void OnRhythmDeckNormal(GameObject go)
+        {
+            this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardRhythmDeckView.ViewState.Normal);
+        }
+        public void OnRhythmDeckBattle(GameObject go)
+        {
+            this.myCardView.MyCardRhythmDeckView.ChangeView(MyCardRhythmDeckView.ViewState.Battle);
         }
 
         public void OnMyCardSort(GameObject go)
@@ -2204,7 +2213,7 @@ namespace Snowballs.Client.Scene
                 param.namePath = TextureController.GetTexturePath(this.selectedDecoCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
                 param.themeText = LocaleController.GetLocale(this.selectedDecoCard.ThemeData.GetThemeLocaleSonByNameLocle());
-                param.cardText = LocaleController.GetLocale(this.selectedDecoCard.ArtistData.GetArtistLocaleSonByNameLocle());
+                param.memberText = selectedCard.Name;
 
                 param.levelTitle = "LV.";
                 param.levelText = string.Format("{0}/{1}", this.selectedDecoCard.Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);

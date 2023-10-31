@@ -30,7 +30,7 @@ namespace Snowballs.Client.View
             public WWWFile.DownloadPath namePath;
 
             public string themeText;
-            public string cardText;
+            public string memberText;
 
             public string levelTitle;
             public string levelText;
@@ -66,8 +66,8 @@ namespace Snowballs.Client.View
         [Header("Top")]
         [SerializeField] private GameObject top;
         
-        [SerializeField] private TextMeshProUGUI groupText;
         [SerializeField] private TextMeshProUGUI memberText;
+        [SerializeField] private TextMeshProUGUI shadowText;
         
         
         [Header("Middle")]
@@ -223,6 +223,9 @@ namespace Snowballs.Client.View
             this.paramBuffer = param;
 
             RefreshButton(false);
+
+            this.memberText.text = param.memberText;
+            this.shadowText.text = param.memberText;
 
             if (this.state == State.SelectCard_Base_Preview)
                 this.paramBuffer.equipPartsCode = 1;

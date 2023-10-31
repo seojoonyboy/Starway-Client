@@ -12,6 +12,8 @@ namespace Snowballs.Client.View
     {
         [SerializeField] private MyCardRhythmDeckNormalView myCardRhythmDeckNormalView;
         public MyCardRhythmDeckNormalView MyCardRhythmDeckNormalView { get { return this.myCardRhythmDeckNormalView; } }
+
+        [SerializeField] private GameObject battleObj;
         
         [SerializeField] private GameObject viewObj;
 
@@ -43,6 +45,7 @@ namespace Snowballs.Client.View
         public enum ViewState
         {
             Normal,
+            Battle
         }
 
         private void InitLocalizeTextSettings()
@@ -91,6 +94,8 @@ namespace Snowballs.Client.View
             {
 
                 case ViewState.Normal:
+                    this.battleObj.SetActive(false);
+                    
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
                     
                     this.normalText.gameObject.SetActive(true);
@@ -98,8 +103,17 @@ namespace Snowballs.Client.View
 
                     this.scoreText.gameObject.SetActive(false);
                     this.scoreSubText.gameObject.SetActive(true);
-
                     break;
+                case ViewState.Battle:
+                    this.normalText.gameObject.SetActive(false);
+                    this.normalSubText.gameObject.SetActive(true);
+
+                    this.scoreText.gameObject.SetActive(true);
+                    this.scoreSubText.gameObject.SetActive(false);
+                    
+                    this.battleObj.SetActive(true);
+                    break;
+                
             }
 
             SetMainMenuButton(state);

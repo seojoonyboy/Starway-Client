@@ -18,6 +18,9 @@ public class StarBoxOpenPopup : Popup
     [SerializeField] private TMP_Text countText;
 
 
+    [SerializeField] private Button tenButton;
+
+
     public new class Params : Popup.Params
     {
         public string oneOpenText;
@@ -25,6 +28,8 @@ public class StarBoxOpenPopup : Popup
 
         public Action onOneOpenDelegate;
         public Action onTenOpenDelegate;
+
+        public bool isTenOpenAvaliable;
     }
 
     public override void OnOpen()
@@ -33,6 +38,7 @@ public class StarBoxOpenPopup : Popup
 
         base.OnOpen();
 
+        tenButton.interactable = param.isTenOpenAvaliable;
     }
 
 
