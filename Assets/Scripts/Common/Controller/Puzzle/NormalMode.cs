@@ -45,8 +45,25 @@ namespace Snowballs.Client.View.Puzzle
         [SerializeField] private BoosterItemView[] boosterItemViews;
         [SerializeField] private RawImage[] missionIcons;
         [SerializeField] private GameObject infiniteBox;
-        [SerializeField] private GameObject starBox;
+     
 
+        [Header("StarBox")]
+        [SerializeField] private GameObject starBox;
+        [SerializeField] private GameObject starBoxRedDot;
+        [SerializeField] private TextMeshProUGUI starBoxRedCount;
+        [SerializeField] private TextMeshProUGUI starBoxGaugeCount;
+        [SerializeField] private Image starBoxGauge;
+        [SerializeField] private GameObject starBoxEffect;
+
+
+        public class StarBoxParam
+        {
+            public string gaugeText;
+            public float gaugeValue;
+            public bool isOpenAvaliable;
+            public string redDotNumber;
+            public bool isEffect;
+        }
 
         public void BeforeStartDate()
         {
@@ -230,6 +247,18 @@ namespace Snowballs.Client.View.Puzzle
                     break;
             }
 
+        }
+
+
+        public void RefreshStarBoxButton(StarBoxParam param)
+        {
+            this.starBoxRedDot.SetActive(param.isOpenAvaliable);
+            this.starBoxRedCount.text = param.redDotNumber;
+
+            this.starBoxGauge.fillAmount = param.gaugeValue;
+            this.starBoxGaugeCount.text = param.gaugeText;
+
+            this.starBoxEffect.SetActive(param.isEffect);
         }
 
         //일반 모드 시작

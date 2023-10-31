@@ -227,6 +227,7 @@ namespace Snowballs.Client.Scene
                     this.InitStartButton(lobbyView);
                     //일반 모드                    
                     normalMode.BeforeStartDate();
+                    normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
                     //일반 모드
                     // 스코어 모드
                     scoreMode.SetSeasonData();
@@ -1006,23 +1007,40 @@ namespace Snowballs.Client.Scene
         {
             SBDebug.Log("OnStarBoxBtnClicked !");
 
-            // 20 은 나중에 테이블에서 가져와야함.
-            if(GameStorage.PlayerStorage.Star >= 20)
+            var nextPlayInfo = GameStorage.PlayerStorage.LoadNextPlayInfo();
+
+            PuzzleModeType mode = PuzzleModeType.Normal;
+
+            if (nextPlayInfo.stageMode == StageMode.STARWAY)
             {
-                this.OnOpenStarBoxPopup();
+                mode = PuzzleModeType.Starway;
+            }
+
+            var data = SBDataSheet.Instance.PuzzleStarCollectRewardInfo.Values.FirstOrDefault(x => x.PuzzleModeType == (int)mode);
+
+            // 20 은 나중에 테이블에서 가져와야함.
+            if (GameStorage.PlayerStorage.Star >= data.TradeStarToItem)
+            {
+                this.OnOpenStarBoxPopup(data);
             }
             else
             {
-                this.OnOpenStarBoxNotEnoughPopup();
+                this.OnOpenStarBoxNotEnoughPopup(data);
             }
         }
 
-        private void OnOpenStarBoxPopup()
+        private void OnOpenStarBoxPopup(PuzzleStarCollectRewardInfo data)
         {
             StarBoxOpenPopup.Params popupParam = new StarBoxOpenPopup.Params();
+
             popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
-            popupParam.dummyContext = "현재 스타열쇠가 10개 있습니다.\n스타 박스를 오픈하시겠습니까?";
-         
+
+            int keyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)data.TradeStarToItem));
+
+            popupParam.dummyContext = string.Format("현재 스타열쇠가 {0}개 있습니다.\n스타 박스를 오픈하시겠습니까 ?", keyCount);
+
+            popupParam.isTenOpenAvaliable = (keyCount >= 10);
+
             popupParam.onOneOpenDelegate = () =>
             {
                 SBDebug.Log("onOneOpenDelegate !");
@@ -1043,14 +1061,14 @@ namespace Snowballs.Client.Scene
         }
 
 
-        private void OnOpenStarBoxNotEnoughPopup()
+        private void OnOpenStarBoxNotEnoughPopup(PuzzleStarCollectRewardInfo data)
         {
             StarBoxNotEnoughPopup.Params popupParam = new StarBoxNotEnoughPopup.Params();
             popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
-            popupParam.dummyContext = "스타를 20개 더 모으면 개봉이 가능합니다.";
+            popupParam.dummyContext = string.Format("스타를 {0}개 더 모으면 개봉이 가능합니다.", data.TradeStarToItem - GameStorage.PlayerStorage.Star);
             popupParam.dummyYesBtnContext = "확인";
-            popupParam.countText = "0/20";
-            popupParam.gaugeValue = 0f;
+            popupParam.countText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star, data.TradeStarToItem);
+            popupParam.gaugeValue = ((float)GameStorage.PlayerStorage.Star) / ((float)data.TradeStarToItem);
 
             Popup.Load("StarBoxNotEnoughPopup", popupParam, (popup, result) =>
             {
@@ -1264,5 +1282,31 @@ namespace Snowballs.Client.Scene
 
             return param;
         }
+
+
+        NormalMode.StarBoxParam GetStarBoxParam()
+        {
+            NormalMode.StarBoxParam param = new NormalMode.StarBoxParam();
+
+            var nextPlayInfo = GameStorage.PlayerStorage.LoadNextPlayInfo();
+
+            PuzzleModeType mode = PuzzleModeType.Normal;
+
+            if (nextPlayInfo.stageMode == StageMode.STARWAY)
+            {
+                mode = PuzzleModeType.Starway;
+            }
+
+            var data = SBDataSheet.Instance.PuzzleStarCollectRewardInfo.Values.FirstOrDefault(x => x.PuzzleModeType == (int)mode);
+
+            param.isOpenAvaliable = GameStorage.PlayerStorage.Star >= data.TradeStarToItem;
+            param.redDotNumber = ((int)Math.Truncate(((float)GameStorage.PlayerStorage.Star / (float)data.TradeStarToItem))).ToString();
+            param.gaugeText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star % data.TradeStarToItem, data.TradeStarToItem);
+            param.gaugeValue = ((float)(GameStorage.PlayerStorage.Star % data.TradeStarToItem)) / (float)data.TradeStarToItem;
+            param.isEffect = param.isOpenAvaliable;
+
+            return param;
+        }
+
     }
 }

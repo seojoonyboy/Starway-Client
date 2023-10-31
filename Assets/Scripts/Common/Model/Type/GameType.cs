@@ -280,4 +280,12 @@ namespace Snowballs.Client.Type
 		A = 4,
 		S = 5,
 	}
+
+	public enum PuzzleModeType
+    {
+		None = 0,
+		Normal = 1,
+		Starway = 2,
+		Infinity = 3,
+    }
 }
