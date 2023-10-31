@@ -180,6 +180,15 @@ namespace Snowballs.Client.View
                 this.paramBuffer.selectedDecoCard = null;
             }
             
+            dropdown.options.Clear();
+
+            for (int i = 0; i < 3; i++)
+            {
+                TMP_Dropdown.OptionData optionData = new();
+                optionData.text = LocaleController.GetSystemLocale(15012 + i);
+                dropdown.options.Add(optionData);
+            }
+            
             resetButtonText.text = LocaleController.GetSystemLocale(15005);
             selectButtonText.text = LocaleController.GetSystemLocale(15006);
             changeButtonText.text = LocaleController.GetSystemLocale(15007);
