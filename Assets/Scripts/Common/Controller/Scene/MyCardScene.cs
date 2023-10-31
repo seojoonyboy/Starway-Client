@@ -2925,6 +2925,10 @@ namespace Snowballs.Client.Scene
                         }
                         // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     }
+                    else if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Deck)
+                    {
+                        this.OnDeck(null);
+                    }
                     else
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);

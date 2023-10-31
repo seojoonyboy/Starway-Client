@@ -843,6 +843,18 @@ public static class CommonProcessController
 
         switch (mainUri)
         {
+            case "PuzzleLobby":
+                OpenPuzzleLobbyUri(() => { });
+                break;
+            
+            case "RhythmLobby":
+                OpenRhythmLobbyUri();
+                break;
+            
+            case "PackageBanner":
+                OpenPackageBannerUri(callback);
+                break;
+            
             case "Store":
                 OnStoreUri(subUri);
                 break;
@@ -891,7 +903,7 @@ public static class CommonProcessController
                 break;
             
             case "ScoreMode":
-                OpenPuzzleLobbyScene();
+                OpenScoreModeUri();
                 break;
             
             case "Pass":
@@ -938,6 +950,8 @@ public static class CommonProcessController
             case "MyCard":
             case "CardGacha":
             case "ScoreMode":    
+            case "PuzzleLobby":
+            case "RhythmLobby":    
                 isClose = true;
                 break;
 
@@ -947,6 +961,25 @@ public static class CommonProcessController
         }
 
         return isClose;
+    }
+
+    public static void OpenRhythmLobbyUri()
+    {
+        LoadingIndicator.Show();
+        SceneController.OpenScene(SceneController.Scene.RhythmLobby, () =>
+        {
+            LoadingIndicator.Hide();
+        });
+    }
+
+    public static void OpenPuzzleLobbyUri(Action cb)
+    {
+        LoadingIndicator.Show();
+        SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () =>
+        {
+            LoadingIndicator.Hide();
+            cb?.Invoke();
+        });
     }
 
     public static void OnStoreUri(string subUri)
@@ -991,7 +1024,6 @@ public static class CommonProcessController
         });
     }
 
-
     public static void OnMyCardUri(string subUri)
     {
         LoadingIndicator.Show();
@@ -1000,6 +1032,14 @@ public static class CommonProcessController
         {
             case "Deco":
                 GameStorage.MyCardForcedView = MyCardMainView.ViewState.Decoration;
+                break;
+            
+            case "Deck":
+                GameStorage.MyCardForcedView = MyCardMainView.ViewState.Deck;
+                break;
+            
+            case "Inven":
+                GameStorage.MyCardForcedView = MyCardMainView.ViewState.MyCard;
                 break;
         }
 
@@ -1243,17 +1283,22 @@ public static class CommonProcessController
         });
     }
 
-    public static void OpenPuzzleLobbyScene()
+    public static void OpenScoreModeUri()
     {
         //퍼즐 로비가 아닌 경우, 퍼즐 로비로 이동시킨다.
         if (SceneController.currentSceneSceneId != SceneController.Scene.PuzzleLobby)
         {
-            SceneController.OpenScene(SceneController.Scene.PuzzleLobby);
-            CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.2f));
+            OpenPuzzleLobbyUri(() =>
+            {
+                CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.2f));
+            });
         }
         else
         {
-            CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.0f));
+            OpenPuzzleLobbyUri(() =>
+            {
+                CoroutineTaskManager.AddTask(InvokeScoreModeActiveEvent(0.0f));
+            });
         }
 
         IEnumerator InvokeScoreModeActiveEvent(float sec)
@@ -1263,12 +1308,12 @@ public static class CommonProcessController
         }
     }
 
-    /// <summary>
-    /// 팝업 상점 발동 조건을 검사한다.
-    /// </summary>
-    public static void CheckPopupStoreConditions()
+    public static void OpenPackageBannerUri(Action onClose)
     {
-        
+        ViewController.OpenAvailableRecommendPackageListPopup(() =>
+        {
+            onClose?.Invoke();
+        });
     }
 
     public static void OnEventMissionUri(string subUri)
