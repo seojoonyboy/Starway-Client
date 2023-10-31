@@ -76317,7 +76317,7 @@ MonoBehaviour:
   valueSprites: {fileID: 1327419132}
   enjoyButton: {fileID: 1142072842}
   messageButton: {fileID: 1674617372}
-  decoAreaButton: {fileID: 0}
+  voiceAreaButton: {fileID: 791160589}
   fullPartsDecoAreaButton: {fileID: 0}
   enableMenu: {fileID: 1624546678}
   disableMenu: {fileID: 1956384087}
@@ -76417,8 +76417,6 @@ MonoBehaviour:
   bottom2RewardOn: {fileID: 1201546330}
   bottom2CardSkillOff: {fileID: 1957807240}
   bottom2RewardOff: {fileID: 900920664}
-  nameText1: {fileID: 1160948938}
-  nameText2: {fileID: 0}
 --- !u!1 &2046338640
 GameObject:
   m_ObjectHideFlags: 0

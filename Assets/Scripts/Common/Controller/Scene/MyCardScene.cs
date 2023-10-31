@@ -706,10 +706,7 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectCardVoice(GameObject go)
         {
-            if (this.selectedCard.CardData.CardVoiceUse)
-            {
-                GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
-            }
+            GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
         }
 
         public void OnSelectCardLevelUp(GameObject go)
@@ -3355,6 +3352,7 @@ namespace Snowballs.Client.Scene
                 param.grade = this.selectedCard.grade;
 
                 param.isFullPartsCard = this.selectedCard.CardData.IsFullPartsCard;
+                param.isVoice = this.selectedCard.CardData.CardVoiceUse;
 
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);

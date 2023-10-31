@@ -81,7 +81,7 @@ namespace Snowballs.Client.View
 
         [SerializeField] private Button enjoyButton;
         [SerializeField] private Button messageButton;
-        [SerializeField] private Button decoAreaButton;
+        [SerializeField] private Button voiceAreaButton;
         [SerializeField] private Button fullPartsDecoAreaButton;
 
 
@@ -124,6 +124,7 @@ namespace Snowballs.Client.View
             public string decoBonusScore;
 
             public bool isFullPartsCard;
+            public bool isVoice;
 
             public bool isEquip;
 
@@ -661,7 +662,8 @@ namespace Snowballs.Client.View
                     
                     if(this.levelUpButton != null)
                         this.levelUpButton.gameObject.SetActive(true);
-
+                    
+                    this.voiceAreaButton.gameObject.SetActive(param.isVoice);
                     // if (param.isFullPartsCard)
                     // {
                     //     this.decoAreaButton.gameObject.SetActive(false);
