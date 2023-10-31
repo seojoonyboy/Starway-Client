@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 using Artistar.Rhythm.Core;
+using Snowballs.Client.Controller.Tutorial;
 using Constants = Artistar.Rhythm.Core.Constants;
 using Snowballs.Client.Scene;
 using Snowballs.Network.Dto;
@@ -592,6 +593,7 @@ namespace Artistar.Rhythm.Controller
 
         private void SetNewTick(float tick)
         {
+            SBDebug.Log("tick : " + tick);
             this.newTick = tick;
         }
 

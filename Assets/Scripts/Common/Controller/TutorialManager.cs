@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Artistar.Rhythm.Controller;
 using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;
@@ -43,6 +44,7 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private RectTransform textUIRect;                  //SWIK : 튜토리얼용 텍스트 박스 Rect
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
+    [SerializeField] private GameObject ingameDimmedObj;                //SWIK : 튜토리얼 인겡미 전용 Dimmed GameObject
     [SerializeField] private GameObject portraitImage;                  //SWIK : 튜토리얼용 텍스트의 초상화 이미지
     [SerializeField] private RectTransform softMaskRect;                //SWIK : 튜토리얼용 SoftMask Rect [Punch용 이미지]
     [SerializeField] private Camera gameSceneCam;                       //SWIK : GameScene 카메라
@@ -78,7 +80,9 @@ namespace Snowballs.Client.Controller.Tutorial
 
     //현재 튜토리얼 진행중인 상태인가?
     private bool isPlayingTutorial = false;
-    
+
+    private TestUIController _testUIController;
+    private Artistar.Rhythm.Controller.StageController _stageController;
     public void PlayTutorial(int tutorialType)
     {
 #if DISABLE_TUTORIAL
@@ -90,17 +94,49 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
-        this.Run(tutorialSet).Forget();
+        this.Run(tutorialSet, false).Forget();
     }
 
-    private async UniTask Run(List<TutorialCommon> set)
+    public void PlayRhythmIngameTutorial(
+        int tutorialType, 
+        TestUIController controller, 
+        Artistar.Rhythm.Controller.StageController stageController)
+    {
+#if DISABLE_TUTORIAL
+        return;
+#endif
+        this._testUIController = controller;
+        this._stageController = stageController;
+        
+        this._testUIController.OnClickPlayOrPause();
+        
+        if(this.isPlayingTutorial) return;
+        
+        _tutorialCancellationToken = new CancellationTokenSource();
+        
+        this.skipButtonObj.SetActive(false);
+        var tutorialSet = this.GetTutorialCommonDict(tutorialType);
+        
+        //Dummy
+        tutorialSet[0].TargetObject = 3;
+        tutorialSet[1].TargetObject = 8;
+        tutorialSet[2].TargetObject = 30;
+        tutorialSet[3].TargetObject = 45;
+        
+        this.Run(tutorialSet, true).Forget();
+    }
+
+    private async UniTask Run(List<TutorialCommon> set, bool isRhythmIngame)
     {
         this.isPlayingTutorial = true;
         
         if (PopupRoot.Instance.IsPopupExist())
         {
             SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
-            await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
+            if (!isRhythmIngame)
+            {
+                await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
+            }
         }
      
         GameScene.Instance.LockBackButton();
@@ -109,7 +145,29 @@ namespace Snowballs.Client.Controller.Tutorial
         {
             try
             {
-                await WaitClick(row);
+                if (!isRhythmIngame)
+                {
+                    this.ingameDimmedObj.SetActive(false);
+                    await WaitClick(row);
+                }
+                else
+                {
+                    if (row.TargetObject != -1)
+                    {
+                        this._testUIController.OnClickPlayOrPause();
+                        this.gameSceneCam.enabled = false;
+
+                        await UniTask.WaitUntil(
+                            () => this._stageController.newTick >= row.TargetObject
+                        );
+                        
+                        this._testUIController.OnClickPlayOrPause();
+                        this.gameSceneCam.enabled = true;
+                    }
+                    
+                    this.ingameDimmedObj.SetActive(true);
+                    await WaitSeconds(row);
+                }
             }
             catch (OperationCanceledException e)
             {
@@ -118,8 +176,35 @@ namespace Snowballs.Client.Controller.Tutorial
             }
         }
         
+        if(isRhythmIngame) _testUIController.OnClickPlayOrPause();
+        
         GameScene.Instance.UnLockBackButton();
         this.CloseTutorial();
+    }
+
+    private async UniTask WaitSeconds(TutorialCommon commonData)
+    {
+        if(!this.maskCanvas.activeSelf) this.maskCanvas.SetActive(true);
+        
+        this.HighlightTarget(commonData);
+        
+        string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
+
+        int portraitXPos = commonData.PortraitXPos;
+        int portraitYPos = commonData.PortraitYPos;
+        this.SetPortraitPosition(portraitXPos, portraitYPos);
+
+        int textBoxYPos = commonData.TextYPos;
+        this.SetTextBoxPosition(textBoxYPos);
+
+        this.canTextTyping = true;
+        
+        this.cancelTextAnimToken = new CancellationTokenSource();
+        this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
+
+        this.skipButtonObj.SetActive(commonData.TutorialSkip);
+        
+        await UniTask.Delay(TimeSpan.FromSeconds(commonData.RhythmIngameTime));
     }
 
     private async UniTask WaitClick(TutorialCommon commonData)

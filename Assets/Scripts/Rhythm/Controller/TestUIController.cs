@@ -144,11 +144,19 @@ namespace Artistar.Rhythm.Controller
             // StartCoroutine(ABC());
             instance = this;
 
-            BlackNormalFade.FadeIn(() =>
-            {
-            });
+            BlackNormalFade.FadeIn(() => { });
 
-            GameScene.Instance.sceneCam.enabled = false;
+            //TODO 리듬게임인 경우 N초 후에 게임을 일시정지 하면서 등장한다.
+            //튜토리얼 중간에 일시정지도 필요하다.
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+            {
+                GameScene.Instance.sceneCam.enabled = true;
+                GameScene.Instance.TutorialManager.PlayRhythmIngameTutorial(11, this, stageController);
+            }
+            else
+            {
+                GameScene.Instance.sceneCam.enabled = false;
+            }
         }
 
         IEnumerator ABC()
