@@ -70,7 +70,7 @@ namespace Snowballs.Client.View
 
                 if (this.level != null)
                 {
-                    this.level.text = "LV."+param.level;
+                    this.level.text = "LV."+ param.level;
                 }
 
                 this.card.Refresh(param.cardParam);
