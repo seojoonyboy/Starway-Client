@@ -78825,7 +78825,7 @@ MonoBehaviour:
   emptyObj: {fileID: 548072914}
   Inventory: {fileID: 1878591235}
   arrowImage: {fileID: 1373337530}
-  dropdown: {fileID: 0}
+  dropdown: {fileID: 567191791}
   resetObj: {fileID: 1838416338}
   enjoyObj: {fileID: 1547800953}
   selectObj: {fileID: 1580753503}
