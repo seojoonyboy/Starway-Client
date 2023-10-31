@@ -1476,6 +1476,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}
   - {fileID: 21300000, guid: 49dc801764b1b064eb422ed73a9243d7, type: 3}
   albumBG: {fileID: 2105195465839241032}
+  backgroundType:
+  - {fileID: 2400576999127699102}
+  - {fileID: 1992455690592159381}
+  - {fileID: 2904901004576451218}
+  backgroundTypeImage:
+  - {fileID: 21300000, guid: 87a82b47afd0d6948a40c16eae3c4c45, type: 3}
+  - {fileID: 21300000, guid: 828187eae8f64eb42a9f2439f26c09d5, type: 3}
   cardSmallWithSkillViews:
   - {fileID: 2116208205224281353}
   - {fileID: 1067114103206476359}
@@ -1629,7 +1636,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 828187eae8f64eb42a9f2439f26c09d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 87a82b47afd0d6948a40c16eae3c4c45, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2114,7 +2121,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 828187eae8f64eb42a9f2439f26c09d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 87a82b47afd0d6948a40c16eae3c4c45, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2694,7 +2701,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 828187eae8f64eb42a9f2439f26c09d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 87a82b47afd0d6948a40c16eae3c4c45, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
