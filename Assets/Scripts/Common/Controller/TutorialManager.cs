@@ -148,6 +148,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 if (!isRhythmIngame)
                 {
                     this.ingameDimmedObj.SetActive(false);
+                    this.softMask.SetActive(true);
                     await WaitClick(row);
                 }
                 else
@@ -166,6 +167,8 @@ namespace Snowballs.Client.Controller.Tutorial
                     }
                     
                     this.ingameDimmedObj.SetActive(true);
+                    this.softMask.SetActive(false);
+                    this.skipButtonObj.SetActive(false);
                     await WaitSeconds(row);
                 }
             }
@@ -202,8 +205,6 @@ namespace Snowballs.Client.Controller.Tutorial
         this.cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
-        this.skipButtonObj.SetActive(commonData.TutorialSkip);
-        
         await UniTask.Delay(TimeSpan.FromSeconds(commonData.RhythmIngameTime));
     }
 
