@@ -9511,9 +9511,13 @@ namespace Snowballs.Client.Model
 
         public StartStage StartStageInfo = new StartStage();
 
+        //노래 리스트
         public List<RhythmSongList> songLists = new List<RhythmSongList>();
 
+        //앨범 리스트
         public List<RhythmAlbumTheme> RhythmAlbum = new List<RhythmAlbumTheme>();
+
+        public RhythmSong rhythmSong = new RhythmSong();        
 
         public RhythmGameStorage()
         {
@@ -9527,8 +9531,64 @@ namespace Snowballs.Client.Model
                 RhythmAlbum.Add(rhythmAlbum);
             }
 
+            foreach(RhythmBackgroundBundle rhythmBackgroundBundle in SBDataSheet.Instance.RhythmBackgroundBundle.Values)
+            {
+                rhythmSong.backgroundBundle.Add(rhythmBackgroundBundle);
+            }
+
         }
 
+        public class RhythmSong
+        {
+            public RhythmSongList SongList;
+
+            public RhythmAlbumTheme AlbumList;
+
+            public List<RhythmBackgroundBundle> backgroundBundle = new List<RhythmBackgroundBundle>();
+
+            public RhythmDto rhythmDtos;
+
+            public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
+
+            public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
+
+            public string RhythmAlbumSongLocale 
+            { get 
+                {
+                    string AlbumSongLocale = "";
+                    if (AlbumList.Code == SongList.RhythmAlbumSong)
+                    {
+                         AlbumSongLocale  =  LocaleController.GetLocale(AlbumList.GetRhythmAlbumLocaleByRhythmAlbumLocale());
+                    }
+                    return AlbumSongLocale;
+                } 
+            }
+
+            public int SongLevel
+            {
+                get
+                {
+                    return SongList.GetRhythmLevelTypeByRhythmSongLevel().Code;
+                }
+            }
+
+            public int PlayBackgroundType
+            {
+                get
+                {
+                    int type = 0;
+                    foreach (var bundle in backgroundBundle)
+                    {
+                        if (SongList.RhythmBackground == bundle.Bundle)
+                        {
+                            type = bundle.PlayBackgroundType;
+                            break;
+                        }
+                    }
+                    return type;
+                }
+            }
+        }
 
 
         

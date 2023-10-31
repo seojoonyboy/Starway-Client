@@ -1761,7 +1761,7 @@ RectTransform:
   m_GameObject: {fileID: 168772931}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1034766418}
@@ -1845,7 +1845,7 @@ MonoBehaviour:
   footerObj: {fileID: 754486143}
   finishText: {fileID: 89573518}
   allClearRewardButton: {fileID: 1251751299}
-  allClearReceivedButton: {fileID: 358464049}
+  allClearReceivedButton: {fileID: 2020658062}
   rightTopHeaderText: {fileID: 1761805761}
   footerMissionText: {fileID: 32984253}
   footerMissionButtonText: {fileID: 32984253}
@@ -9359,7 +9359,7 @@ MonoBehaviour:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 21300000, guid: 1fa64e34de1848345bf2582c0bf724c1, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: a28a62a1ee94ecb4394b905fb0515e51, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -9371,8 +9371,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 168772936}
+        m_TargetAssemblyTypeName: Snowballs.Client.View.Puzzle.ScoreMode, Assembly-CSharp
         m_MethodName: OnClickAllClearReward
         m_Mode: 1
         m_Arguments:
@@ -9403,7 +9403,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 47501632f0654cb45821f53dc3bfd24f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 00e11be0ae39c144ba04305a6c12e9a7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10165,8 +10165,8 @@ RectTransform:
   m_GameObject: {fileID: 1471387836}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 917088887}
   - {fileID: 1143603056}
