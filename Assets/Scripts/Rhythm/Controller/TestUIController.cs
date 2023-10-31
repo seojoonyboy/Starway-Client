@@ -37,6 +37,7 @@ namespace Artistar.Rhythm.Controller
         public GameObject check;
         public TextMeshProUGUI textComboScore;
         public GameObject noteCombo;
+        public Image imageContinue;
         public Image imageAutoType;
         public Color32 autoOnColor;
         public Color32 autoOffColor;
@@ -66,6 +67,8 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private GameObject pausePopup;
 
+        [SerializeField]
+        private GameObject failPopup;
 
         [SerializeField]
         private GameObject countPoup;
@@ -219,7 +222,25 @@ namespace Artistar.Rhythm.Controller
            {
                this.imageAutoType.color = this.autoOffColor;
            }
-        }        // 델리게이트
+        }
+
+        public void OnClickContinuePlay()
+        {
+            bool isFailPopup = InGameLoadingScene.LoadDatas.IsSceneStatus;
+
+            if (isFailPopup)
+            {
+                this.imageContinue.color = this.autoOffColor;
+                InGameLoadingScene.LoadDatas.IsSceneStatus = false;
+            }
+            else
+            {
+                this.imageContinue.color = this.autoOnColor;
+                InGameLoadingScene.LoadDatas.IsSceneStatus = true;
+            }
+        }
+
+
 
         StringBuilder scoreSB = new StringBuilder();
 
@@ -281,14 +302,15 @@ namespace Artistar.Rhythm.Controller
             health -= damage;
             Gauge.fillAmount = health / 100;            
 
-            if (health <= 10)
+            if (health <= 0)
             {
                 health = 0;
                 Gauge.fillAmount = 0;
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
-                    OnClickPlayOrPause();
-                    StartCoroutine(loadScene());
+                    //OnClickPlayOrPause();
+                    //  StartCoroutine(loadScene());
+                    this.OpenFailPopup();
                 }                
             }
             LifeGauge.text = string.Format("{0} / 100", health);
@@ -299,14 +321,15 @@ namespace Artistar.Rhythm.Controller
             health -= damage * 0.5f;
             Gauge.fillAmount = health / 100;
 
-            if (health <= 10 * 0.5f)
+            if (health <= 0)
             {
                 health = 0;
                 Gauge.fillAmount = 0;
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
-                    OnClickPlayOrPause();
-                    StartCoroutine(loadScene());
+                    this.OpenFailPopup();
+                    //OnClickPlayOrPause();
+                    //  StartCoroutine(loadScene());
                 }
             }
             LifeGauge.text = string.Format("{0} / 100", health);
@@ -323,6 +346,12 @@ namespace Artistar.Rhythm.Controller
 
             this.textComboScore.gameObject.SetActive(false);
             this.noteCombo.gameObject.SetActive(false);
+        }
+
+        public void OpenFailPopup()
+        {
+            OnClickPlayOrPause();
+            failPopup.SetActive(true);
         }
 
         public void Completed(UInt32 reserved)
@@ -559,7 +588,7 @@ namespace Artistar.Rhythm.Controller
             this.pausePopup.SetActive(true);
         }
 
-        public void OnClickResume()
+        public void OnClickPausePopupResume()
         {
             this.pausePopup.SetActive(false);
             this.countPoup.SetActive(true);
@@ -590,7 +619,7 @@ namespace Artistar.Rhythm.Controller
             OnClickPlayOrPause();
         }
 
-        public void OnClickRetry()
+        public void OnClickPausePopupRetry()
         {
             stage.Restart();
 
@@ -607,7 +636,7 @@ namespace Artistar.Rhythm.Controller
         }
 
 
-        public void OnClickQuit()
+        public void OnClickPausePopupQuit()
         {
             stage.Restart();
 
@@ -622,6 +651,54 @@ namespace Artistar.Rhythm.Controller
                     LoadingIndicator.Hide();
                 });
             });
+        }
+
+
+        public void OnClickFailPopupRetry()
+        {
+            stage.Restart();
+
+            GameScene.Instance.sceneCam.enabled = true;
+
+            LoadingIndicator.Show();
+            BlackNormalFade.FadeOut(() =>
+            {
+                SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+            });
+        }
+
+
+        public void OnClickFailPopupQuit()
+        {
+            stage.Restart();
+
+            GameScene.Instance.sceneCam.enabled = true;
+
+            LoadingIndicator.Show();
+            BlackNormalFade.FadeOut(() =>
+            {
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
+            });
+        }
+
+        public void OnClickFailPopupContinue()
+        {
+            this.failPopup.SetActive(false);
+            this.countPoup.SetActive(true);
+
+            health = 100f;
+            Gauge.fillAmount = 1f;
+
+            LifeGauge.text = string.Format("{0} / 100", health);
+
+            StartCoroutine(ResumeCount());
         }
     }
 }

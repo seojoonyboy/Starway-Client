@@ -56,7 +56,7 @@ namespace Snowballs.Client.View
         // 해상도에 따른 타이틀 이미지 위치를 빈 공간 중앙으로 조절하기 위해.
         IEnumerator SetTitlePosition()
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForEndOfFrame();
             this.title.SetAnchors(UIExtention.AnchorPresets.TopCenter, 0f, (tempTitle.rect.height *-1f -50) * 0.5f);
         }
 

@@ -107,17 +107,17 @@ namespace Snowballs.Client.Scene
                         GameScene.Instance.RefreshMenuUI(false);
                     }
 
-                    BlackNormalFade.FadeIn(() =>
-                    {
-
-                    });
-
                     break;
 
                 case STATE.ResizingCanvasFinished:
 
                     this.rhythmResultView.SetTitleTransform();
                     this.StateChange(STATE.Main);
+
+                    BlackNormalFade.FadeIn(() =>
+                    {
+
+                    });
 
                     break;
 
