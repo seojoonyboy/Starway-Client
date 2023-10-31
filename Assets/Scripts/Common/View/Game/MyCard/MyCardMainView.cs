@@ -61,6 +61,7 @@ namespace Snowballs.Client.View
         {
             MyCard,
             Decoration,
+            Deck
         }
 
         public void Start()
