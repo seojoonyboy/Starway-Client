@@ -745,7 +745,7 @@ public static class ViewController
         GameStorage.MyCardStorage.SetEnjoyCard(cardItem);
     }
 
-    public static void OpenAvailableRecommendPackageListPopup()
+    public static void OpenAvailableRecommendPackageListPopup(Action onClose = null)
     {
         List<StoreStorage.RecommendStoreData> displayRecommendStoreList = GameStorage.StoreStorage.RecommendStoreDisplayList;
         RecommendStoreListPopup.Params p = new RecommendStoreListPopup.Params();
@@ -761,6 +761,7 @@ public static class ViewController
                     LoadingIndicator.Hide();
                 });   
             }
+            onClose?.Invoke();
         });
     }
 
