@@ -9498,12 +9498,40 @@ namespace Snowballs.Client.Model
 
     public class RhythmGameStorage : Storage
     {
+        private const string stageDummyFilePath = "STAGEs/0003";
+        private const string stageTutorialFilePath = "STAGEs/tutorial_pattern";
+        private const string stageTutorialOGGFilePath = "STAGEs/tutorial_pattern.ogg";
+        
         public class StartStage
         {
             public int rhythmStartNo;
             public int musicCode;
             public InGameLoadingData.DifficultyType difficulty;
             public InGameLoadingData.BackgroundType type;
+
+            public bool isTutorial = false;
+
+            public bool IsTutorial()
+            {
+                return isTutorial;
+            }
+        }
+
+        public string GetDummyStageFilePath()
+        {
+            return stageDummyFilePath;
+        }
+
+        public string GetTutorialJsonString()
+        {
+            TextAsset targetFile = Resources.Load<TextAsset>(stageTutorialFilePath);
+            return targetFile.text;
+        }
+
+        public AudioClip GetTutorialAudioClip()
+        {
+            var audioClip = Resources.Load<AudioClip>(stageTutorialOGGFilePath.Replace(".ogg", ""));
+            return audioClip;
         }
 
         // 리듬게임 결과 정보.
