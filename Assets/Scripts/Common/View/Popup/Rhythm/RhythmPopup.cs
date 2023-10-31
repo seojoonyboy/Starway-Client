@@ -22,6 +22,7 @@ using TMPro;
 using UnityEngine.UI;
 using NaughtyAttributes;
 using Snowballs.Client.Scene;
+using static Artistar.Rhythm.Core.InGameLoadingData;
 
 public class RhythmPopup : Popup
 {
@@ -62,6 +63,7 @@ public class RhythmPopup : Popup
         public string rank;
         public string score;
         public int albumCode;
+        public int backgroundType;
 
     }
 
@@ -120,9 +122,19 @@ public class RhythmPopup : Popup
         Debug.Log("곡 코드 : " + songCode);
         Debug.Log("곡 명 : " + titleSong.text);
 
+        Params pB = this.paramBuffer as RhythmPopup.Params;
+
+
         DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
+        
         param.rhythmPopup = this;
-        Popup.Load("DownloadCheckPopup", param, (popup, result) => { });
+        Popup.Load("DownloadCheckPopup", param, (popup, result) => 
+        {
+            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
+            GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)pB.backgroundType;
+            GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
+        });
     }
 
     public void OnRhythmDeckAutoEquip(GameObject go)
