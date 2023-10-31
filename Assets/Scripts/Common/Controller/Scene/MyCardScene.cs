@@ -706,10 +706,7 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectCardVoice(GameObject go)
         {
-            if (this.selectedCard.CardData.CardVoiceUse)
-            {
-                GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
-            }
+            GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
         }
 
         public void OnSelectCardLevelUp(GameObject go)
@@ -3236,7 +3233,7 @@ namespace Snowballs.Client.Scene
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         //leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
-                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                        leader.level = string.Format("<color=#FCFF1F>{0}</color>/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
                     }
                     else
                     {
@@ -3359,6 +3356,7 @@ namespace Snowballs.Client.Scene
                 param.grade = this.selectedCard.grade;
 
                 param.isFullPartsCard = this.selectedCard.CardData.IsFullPartsCard;
+                param.isVoice = this.selectedCard.CardData.CardVoiceUse;
 
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);

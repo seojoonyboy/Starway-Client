@@ -9500,6 +9500,7 @@ namespace Snowballs.Client.Model
     {
         public class StartStage
         {
+            public int rhythmStartNo;
             public int musicCode;
             public InGameLoadingData.DifficultyType difficulty;
             public InGameLoadingData.BackgroundType type;
@@ -9527,6 +9528,8 @@ namespace Snowballs.Client.Model
             }
 
         }
+
+
 
         
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
