@@ -24,6 +24,7 @@ namespace Snowballs.Sheets.Data
 		public Boolean TUTOType;
 		public Int32 LimitTime;
 		public Int32 LocaleTime;
+		public Int32 RhythmIngameTime;
 
 		public TutorialType GetTutorialTypeByTutorialType()
 		{
