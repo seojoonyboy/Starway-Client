@@ -36,7 +36,8 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
-        [SerializeField] Sprite[] tabs;
+        [SerializeField] Sprite[] tabsLeft;
+        [SerializeField] Sprite[] tabsRight;
 
         [SerializeField] private GameObject scoreOn;
         [SerializeField] private GameObject scoreOff;
@@ -97,8 +98,8 @@ namespace Snowballs.Client.View
                 scoreOff.SetActive(false);
                 normalOff.SetActive(true);
                 normalOn.SetActive(false);
-                score.sprite = tabs[0];
-                normal.sprite = tabs[1];
+                score.sprite = tabsRight[0];
+                normal.sprite = tabsLeft[1];
 
                 score.transform.SetSiblingIndex(-1);
                 normal.transform.SetSiblingIndex(0);                
@@ -111,8 +112,8 @@ namespace Snowballs.Client.View
                 scoreOff.SetActive(true);
                 normalOff.SetActive(false);
                 normalOn.SetActive(true);
-                score.sprite = tabs[1];
-                normal.sprite = tabs[0];
+                score.sprite = tabsRight[1];
+                normal.sprite = tabsLeft[0];
 
                 score.transform.SetSiblingIndex(0);
                 normal.transform.SetSiblingIndex(-1);
