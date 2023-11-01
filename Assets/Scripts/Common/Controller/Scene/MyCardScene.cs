@@ -4039,6 +4039,13 @@ namespace Snowballs.Client.Scene
                             
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             
+                            // 여기서 GameStorage 삭제처리를 해줘야한다.
+                            var equipFrame=GameStorage.FrameStorage.FindFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code);
+
+                            GameStorage.FrameStorage.havingFrames.Remove(equipFrame);
+                            
+                            TestScrollerSetData(true);
+                            
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
                         }
                     });
@@ -4198,6 +4205,8 @@ namespace Snowballs.Client.Scene
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
         {
+            if (GameStorage.FrameStorage.havingFrames.Count <= dataIndex) return null;
+            
             MyCardBorderRowCellView.Params param = new();
             
             param.code = GameStorage.FrameStorage.havingFrames[dataIndex].Code;

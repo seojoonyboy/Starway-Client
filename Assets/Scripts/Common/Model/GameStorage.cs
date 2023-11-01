@@ -415,6 +415,11 @@ namespace Snowballs.Client.Model
         {
             return LocaleController.GetLocale(GameStorage.FrameStorage.baseFrame.GetCardFrameLocaleByNameLocale());
         }
+
+        public CardFramePartsSon FindFrame(int code)
+        {
+            return this.havingFrames.Find(x => x.Code==code);
+        }
         
         public void FrameListSorting(ref List<CardFramePartsSon> frameList, FrameSortType sortType, OrderType orderType)
         {

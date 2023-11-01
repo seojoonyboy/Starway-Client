@@ -14,6 +14,8 @@ namespace Snowballs.Client.View.MyCard
         
         [SerializeField] private GameObject equipIcon;
         [SerializeField] private GameObject mainIcon;
+        [SerializeField] private GameObject nameBg;
+        [SerializeField] private Button button;
         
         [SerializeField] private TextMeshProUGUI count;
         [SerializeField] private TextMeshProUGUI name;
@@ -38,7 +40,14 @@ namespace Snowballs.Client.View.MyCard
 
         public void Refresh(MyCardBorderRowCellView.Params param)
         {
-            if (param == null) return;
+            this.mainIcon.SetActive(param != null);
+            this.nameBg.SetActive(param != null);
+            this.button.enabled = (param != null);
+            
+            if (param == null)
+            {
+                return;
+            }
 
             data = param;
 
