@@ -3625,7 +3625,7 @@ GameObject:
   - component: {fileID: 922670946}
   - component: {fileID: 922670945}
   m_Layer: 5
-  m_Name: Boarder
+  m_Name: Difficult
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7470,7 +7470,7 @@ GameObject:
   - component: {fileID: 1511894382}
   - component: {fileID: 1511894381}
   m_Layer: 5
-  m_Name: Boarder
+  m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9353,7 +9353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB534\uB530\uB77C"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
@@ -9691,7 +9691,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: f01365aecbe186c4b95807f6609873c7, type: 3}
+  m_Texture: {fileID: 2800000, guid: 4e3463179fa683044802a59c0675754f, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -10646,7 +10646,12 @@ MonoBehaviour:
   velocityMinus: {fileID: 1440832669}
   controlInput: {fileID: 1319346126}
   syncInput: {fileID: 1187424035}
-  videoPlayers: {fileID: 1201748123}
+  difficult: {fileID: 922670946}
+  difficultBorder: {fileID: 1511894382}
+  difficultSprites: {fileID: 922670945}
+  difficultBorderSprites: {fileID: 1511894381}
+  album: {fileID: 1788482221}
+  title: {fileID: 1771775368}
 --- !u!4 &2109371944
 Transform:
   m_ObjectHideFlags: 0

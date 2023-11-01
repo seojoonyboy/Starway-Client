@@ -134,9 +134,16 @@ namespace Artistar.Rhythm.Controller
         }
 
 
-        private void PlaySpecialEffect()
+        private void PlaySpecialEffect(int effect)
         {
-
+            if(effect == 1)
+            {
+                PlayFlowerEffect();
+            }
+            else if(effect == 2)
+            {
+                PlayFireworkEffect();
+            }
         }
 
 

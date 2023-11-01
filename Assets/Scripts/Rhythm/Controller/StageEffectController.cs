@@ -42,6 +42,15 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         Gradient rainbowSubGradiant;
 
+
+
+        [SerializeField]
+        private GameObject effectFlower;
+
+
+        [SerializeField]
+        private GameObject effectFirework;
+
         #endregion
 
 
@@ -91,6 +100,17 @@ namespace Artistar.Rhythm.Controller
 
 
         #region Private Methods
+
+        private void PlayFlowerEffect()
+        {
+            this.effectFlower.SetActive(true);
+        }
+
+        private void PlayFireworkEffect()
+        {
+            this.effectFirework.SetActive(true);
+        }
+
 
         // 프로토 타입때 사용하던 함수. 수정필요.
         private void SetBackgroundLight()

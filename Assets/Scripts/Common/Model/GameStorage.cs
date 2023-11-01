@@ -421,6 +421,11 @@ namespace Snowballs.Client.Model
         {
             return LocaleController.GetLocale(GameStorage.FrameStorage.baseFrame.GetCardFrameLocaleByNameLocale());
         }
+
+        public CardFramePartsSon FindFrame(int code)
+        {
+            return this.havingFrames.Find(x => x.Code==code);
+        }
         
         public void FrameListSorting(ref List<CardFramePartsSon> frameList, FrameSortType sortType, OrderType orderType)
         {
@@ -837,13 +842,6 @@ namespace Snowballs.Client.Model
         private SonPlayerSubDto playerSubDto;
         public SonPlayerSubDto PlayerSubDto => this.playerSubDto;
         
-        // 임시 내가 들고있는 프레임
-        // 기본 이미지는 무조건 0번으로 설정
-        public List<CardFramePartsSon> dummyFrameParts = new List<CardFramePartsSon>();
-        
-        // 임시 내가 장착한 프레임
-        public CardFramePartsSon dummyFramePart = new();
-
         //리듬 즐겨찾기
         public List<long> rhythmFavorite => this.playerSubDto.rhythmFavorite.ToList();        
         
@@ -852,6 +850,9 @@ namespace Snowballs.Client.Model
         // 내가 들고있는 프로필 정보.
         public Dictionary<int, ProfileSon> MyProfileData = new Dictionary<int, ProfileSon>();
         public Dictionary<int, IDCardInfoSon> MyIdCardData = new Dictionary<int, IDCardInfoSon>();
+        
+        // 플레이어가 가지고 있는 테두리
+        public Dictionary<int, CardFramePartsSon> MyFrameData = new Dictionary<int, CardFramePartsSon>();
 
         // 내 프로필 정보에 획득한 프로필을 추가한다.
         public void AddMyProfile(int code)
@@ -891,6 +892,25 @@ namespace Snowballs.Client.Model
 
             return false;
         }
+        
+        public void AddMyFrame(int code)
+        {
+            if (!this.MyFrameData.ContainsKey(code))
+            {
+                this.MyFrameData.Add(code, SBDataSheet.Instance.CardFramePartsSon[code]);
+            }
+        }
+
+        // 내 명함 정보에 해당 명함이 있는지 확인한다.
+        public bool CheckMyFrame(int code)
+        {
+            if (this.MyFrameData.ContainsKey(code))
+            {
+                return true;
+            }
+
+            return false;
+        }
 
         // 추후에 PlayerDto에서 받아오도록 변경
         private IDCardInfoSon _idCard;
@@ -923,6 +943,8 @@ namespace Snowballs.Client.Model
         private ItemDto subscriptionGachaTicket;             //꾸미기 티켓
 
         private ItemDto star; // 별. (퍼즐 게임 클리어 수집 재화)
+        
+        private ItemDto frame; // 프레임
 
         private Dictionary<int, CountingDto> cardGacha;
         private Dictionary<int, CountingDto> diaStore;
@@ -1352,6 +1374,9 @@ namespace Snowballs.Client.Model
                         break;
                     case ItemDataItemType.IdCard:
                         this.AddMyIdCard(data.connectCode);
+                        break;
+                    case ItemDataItemType.Frame:
+                        this.AddMyFrame(data.connectCode);
                         break;
 
                     case ItemDataItemType.SpecialMagazinePicture:
@@ -7161,6 +7186,9 @@ namespace Snowballs.Client.Model
                         case ItemDataItemType.IdCard:
                             AddIdCardItem(acquiredDto.acquiredItems[i].code);
                             break;
+                        case ItemDataItemType.Frame:
+                            AddFrameItem(acquiredDto.acquiredItems[i].code);
+                            break;
                         case ItemDataItemType.SpecialMagazinePicture:
                             AddSpecialMagazinePicture(acquiredDto.acquiredItems[i].code);
                             break;
@@ -7243,6 +7271,13 @@ namespace Snowballs.Client.Model
         int idCardCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
 
         GameStorage.PlayerStorage.AddMyIdCard(idCardCode);
+    }
+    
+    private void AddFrameItem(int itemCode)
+    {
+        int frameCode = SBDataSheet.Instance.ItemProduction[itemCode].ConnectCode;
+
+        GameStorage.PlayerStorage.AddMyFrame(frameCode);
     }
     private void AddSpecialMagazinePicture(int itemCode)
     {
