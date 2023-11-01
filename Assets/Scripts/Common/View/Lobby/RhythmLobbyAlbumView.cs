@@ -161,7 +161,7 @@ namespace Snowballs.Client.View.Lobby
                 {
                     // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.4f, 1);                   
+                    scale = Mathf.Clamp(scale, 0.7f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     //if(itemScript.di == 1)
