@@ -4042,6 +4042,7 @@ namespace Snowballs.Client.Scene
                             // 여기서 GameStorage 삭제처리를 해줘야한다.
                             var equipFrame=GameStorage.FrameStorage.FindFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code);
 
+                            // ItemDto가 가지고있는 Value를 하나 감소시켜야함
                             GameStorage.FrameStorage.havingFrames.Remove(equipFrame);
                             
                             TestScrollerSetData();
