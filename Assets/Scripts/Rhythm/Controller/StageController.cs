@@ -1024,7 +1024,7 @@ namespace Artistar.Rhythm.Controller
 
             if(controller.Note.effect.specialEffect != 0)
             {
-                this.PlaySpecialEffect();
+                this.PlaySpecialEffect(controller.Note.effect.specialEffect);
             }
 
 

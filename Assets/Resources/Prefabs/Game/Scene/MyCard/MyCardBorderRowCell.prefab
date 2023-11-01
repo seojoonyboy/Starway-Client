@@ -623,6 +623,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   equipIcon: {fileID: 8211889944904872782}
   mainIcon: {fileID: 4475135501293500066}
+  nameBg: {fileID: 2149948836431205907}
+  button: {fileID: 741894533370308912}
   count: {fileID: 527719278930329455}
   name: {fileID: 5186308451043492394}
   icon: {fileID: 4038217301392947974}
