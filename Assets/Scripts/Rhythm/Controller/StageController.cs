@@ -10,6 +10,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Client.Model;
 using StageMode = Artistar.Rhythm.Core.StageMode;
 using Snowballs.Util;
+using Snowballs.Client.Controller;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -183,6 +184,7 @@ namespace Artistar.Rhythm.Controller
                         {
                             this.musicAudioSource.Play();
                             this.isFirstMusic = true;
+                            musicAudioSource.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
                         }
                         else
                             this.musicAudioSource.Pause();

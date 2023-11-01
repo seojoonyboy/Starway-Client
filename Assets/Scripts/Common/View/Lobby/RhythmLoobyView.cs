@@ -17,6 +17,12 @@ namespace Snowballs.Client.View.Rhythm
 
         public static RhythmLoobyView instance = null;
 
+
+        public enum EVENT
+        {
+            ProfileBtnClicked = 0,
+        }
+
         private void Awake()
         {
             instance = this;
@@ -32,6 +38,12 @@ namespace Snowballs.Client.View.Rhythm
         void Update()
         {
 
+        }
+
+        public void OnProfileBtn()
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.ProfileBtnClicked);
         }
     }
 }

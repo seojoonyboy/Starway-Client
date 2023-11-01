@@ -16,7 +16,8 @@ namespace Snowballs.Client.View.Lobby
         {
             public int code;
             public string data;
-            public string albumTitle;            
+            public string albumTitle;
+            public WWWFile.DownloadPath texture;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -38,7 +39,8 @@ namespace Snowballs.Client.View.Lobby
             albumData = data;
             mItemDataIndex = itemIndex;
             albumTitle.text = data.albumTitle;
-            code = data.code;            
+            code = data.code;
+            MainIcon.GetComponent<RawImage>().SetTexture(data.texture);
         }
         
         public void OnClick(GameObject go)
