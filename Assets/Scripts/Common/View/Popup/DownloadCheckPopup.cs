@@ -262,6 +262,12 @@ public class DownloadCheckPopup : Popup
                     GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;
                     GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
+                    SBDebug.Log("------------------------------------------------------------------");
+                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
+                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
+                    SBDebug.Log("------------------------------------------------------------------");
+
                     SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                     SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                     {

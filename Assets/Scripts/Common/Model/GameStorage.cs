@@ -9367,6 +9367,7 @@ namespace Snowballs.Client.Model
         public PopupStoreData GetMinimumRemainTimeStoreData()
         {
             //남은 시간순으로 정렬되어 있다는 가정하에...
+            if (this.availablePopupStoreList == null || this.availablePopupStoreList.Count == 0) return null;
             return availablePopupStoreList.First();
         }
 

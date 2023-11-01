@@ -6545,7 +6545,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6421677479437341452
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6586,6 +6586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   screenButton: {fileID: 2072943264617647159}
   uiParentObj: {fileID: 0}
+  achieveStarText: {fileID: 1637341204705647549}
   touchToExitText: {fileID: 3751211943363496481}
   normalClearAnimObj: {fileID: 544806932084092276}
   normalClearAnimator: {fileID: 4132246770701048597}
@@ -10432,8 +10433,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC5F4\uC1E0 \uD68D\uB4DD\uAE4C\uC9C0 \uC2A4\uD0C0 <color=#F3DA4F>999</color>\uAC1C\uB97C
-    \uB354 \uC218\uC9D1\uD558\uC138\uC694!"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e8d25c95c4488c2438ef42ac8e8798b4, type: 2}
@@ -10460,7 +10460,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
