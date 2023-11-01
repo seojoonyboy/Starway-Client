@@ -39,6 +39,8 @@ namespace Artistar.Rhythm.Core
 
         public BackgroundType StageBackgroundType = BackgroundType.BackgroundStage;
 
+        public Texture2D bacgroundImage;
+
         // 응원봉.
         public bool IsLightStick = true;
 

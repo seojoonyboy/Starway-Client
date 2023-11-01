@@ -23,6 +23,8 @@ using UnityEngine.UI;
 using NaughtyAttributes;
 using Snowballs.Client.Scene;
 using static Artistar.Rhythm.Core.InGameLoadingData;
+using Cysharp.Threading.Tasks;
+using UnityEngine.Networking;
 
 public class RhythmPopup : Popup
 {
@@ -157,31 +159,30 @@ public class RhythmPopup : Popup
         Debug.Log("곡 코드 : " + songCode);
         Debug.Log("곡 명 : " + titleSong.text);
 
-        GoodsView.Instance.canChangeView = false;
+        // 일단 묶어둠 필요에 따라 추가 구현 필요
+        void GoodEffect()
+        {
+            GoodsView.Instance.canChangeView = false;
 
-        GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-        goodsEffects.GoodsAnimate(
-            1,
-            TailEffectType.RhythmTicket,
-            2.0f,
-            GoodsView.Instance.HeartIconPos,
-            startBtn.transform,
-            () =>
-            {
+            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+            goodsEffects.GoodsAnimate(
+                1,
+                TailEffectType.RhythmTicket,
+                2.0f,
+                GoodsView.Instance.HeartIconPos,
+                startBtn.transform,
+                () =>
+                {
                     //첫플레이시 튜토리얼 진행여부를 묻는 팝업을 먼저 띄운다.
                     //수락하면 시작 직전 팝업은 따로 띄우지 않고 튜토리얼 노트로 인게임을 진입한다.
                     //거부하면 기존에 선택한 팝업을 띄운다.
                     //TODO : 실제 Locale 적용
 
                 });
+        }
 
 
         Params pB = this.paramBuffer as RhythmPopup.Params;
-
-
-        DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
-
-        param.rhythmPopup = this;
 
         GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
         GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
@@ -198,10 +199,77 @@ public class RhythmPopup : Popup
         }
         GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)backgroundTypeNumber;
         GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
-        
-        Popup.Load("DownloadCheckPopup", param, (popup, result) => 
-        {            
-        });
+
+    
+        DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
+
+        param.rhythmPopup = this;
+        param.musicCode = pB.code;
+        param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
+
+        if (!GameStorage.RhythmGameStorage.IsCheckMusicVersion)
+        {
+            this.CheckFileSize((isSuccess, text) =>
+            {
+                param.isNeedDownload = true;
+                param.dummyContext = text;
+                Popup.Load("DownloadCheckPopup", param, (popup, result) =>
+                {
+                });
+            });
+        }
+        else
+        {
+            param.isNeedDownload = false;
+            Popup.Load("DownloadCheckPopup", param, (popup, result) =>
+            {
+            });
+        }
+    }
+
+    private void CheckFileSize(Action<bool, string> callback)
+    {
+        string[] musicUrl = SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode].RhythmSongLink.Split("?v=");
+
+        StartCoroutine(GetFileSize(musicUrl[0], (size) =>
+        {
+            var mbSize = this.ToMegaByte(size);
+
+            if (mbSize < 1.0d)
+            {
+                mbSize = 1.0d;
+            }
+
+            string text  = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
+
+            callback(true, text);
+     
+        }));
+    }
+    IEnumerator GetFileSize(string url, Action<uint> resut)
+    {
+        UnityWebRequest uwr = UnityWebRequest.Head(url);
+        yield return uwr.SendWebRequest();
+        string size = uwr.GetResponseHeader("Content-Length");
+
+        if (uwr.result != UnityWebRequest.Result.Success)
+        {
+            SBDebug.Log("Download title image error : " + uwr.result);
+            if (resut != null)
+                resut(0);
+        }
+        else
+        {
+            if (resut != null)
+                resut(Convert.ToUInt32(size));
+        }
+    }
+
+    private double ToMegaByte(uint byteSize)
+    {
+        const int scale = 1024;
+        float mbSize = (float)byteSize / scale / scale;
+        return Math.Round(mbSize, 2);
     }
 
     public void OnRhythmDeckAutoEquip(GameObject go)

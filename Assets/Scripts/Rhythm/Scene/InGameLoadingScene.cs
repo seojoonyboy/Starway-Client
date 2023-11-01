@@ -160,7 +160,7 @@ namespace Artistar.Rhythm.Core
 
             await this.LoadVideo();
 
-            this.LoadAudio();
+            await this.LoadAudioTask();
 
             // SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
 
@@ -191,13 +191,34 @@ namespace Artistar.Rhythm.Core
             }
         }
 
+        async UniTask BackgroundPictureAsync(WWWFile.DownloadPath path)
+        {
+            bool isResult = false;
+            TextureController.GetTexture(path, true, (isSuccess, newTexture) =>
+            {
+                if (isSuccess)
+                {
+                    InGameLoadingScene.LoadDatas.bacgroundImage = newTexture;
+                }
+                else
+                {
+                    // 기본으로 셋팅해주자.
+                }
+
+                isResult = true;
+
+            });
+
+            await UniTask.WaitUntil(() => isResult);
+        }
+
         async UniTask BackgroundVideoAsync(string url)
         {
             string videoFilePath = url;
 #if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
             videoFilePath = string.Format("file://{0}", videoFilePath);
 #endif
-            Debug.Log("Video Path ko : " + videoFilePath);
+            SBDebug.Log("Video Path ko : " + videoFilePath);
 
             GameScene.Instance.RhythmBackgroundVideoPlayer.url = videoFilePath;
 
@@ -223,7 +244,7 @@ namespace Artistar.Rhythm.Core
 #if (UNITY_ANDROID || UNITY_IOS) //&& !UNITY_EDITOR
                 videoFilePath = string.Format("file://{0}", videoFilePath);
 #endif
-                Debug.Log("Video Path ko : " + videoFilePath);
+                SBDebug.Log("Video Path ko : " + videoFilePath);
 
                 GameScene.Instance.RhythmBoardVideoPlayers[i].url = videoFilePath;
 
@@ -277,7 +298,7 @@ namespace Artistar.Rhythm.Core
 
                 if (www.result == UnityWebRequest.Result.ConnectionError)
                 {
-                    Debug.Log(www.error);
+                    SBDebug.Log(www.error);
                 }
                 else
                 {
@@ -320,10 +341,15 @@ namespace Artistar.Rhythm.Core
             }
             else
             {
-                TextAsset targetFile = Resources.Load<TextAsset>(
+                if (File.Exists(GameStorage.RhythmGameStorage.GetPlaySongNotePath))
+                {
+                    json = File.ReadAllText(GameStorage.RhythmGameStorage.GetPlaySongNotePath);
+                }
+
+                /*TextAsset targetFile = Resources.Load<TextAsset>(
                     GameStorage.RhythmGameStorage.GetDummyStageFilePath()
                 );
-                json = targetFile.text;
+                json = targetFile.text;*/
             }
             
             JObject obj = JObject.Parse(json);
@@ -631,6 +657,37 @@ namespace Artistar.Rhythm.Core
             ((Note)(InGameLoadingScene.LoadDatas.SortedKnots[InGameLoadingScene.LoadDatas.SortedKnots.Count - 1])).isLastNote = true;
         }
 
+        public async UniTask LoadAudioTask()
+        {
+            InGameLoadingScene.LoadDatas.AudioClips.Clear();
+
+            await LoadAudioAsync(GameStorage.RhythmGameStorage.GetPlaySongMusicPath);
+
+        }
+        async UniTask LoadAudioAsync(string path)
+        {
+            bool isResult = false;
+
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
+            {
+                await www.SendWebRequest();
+
+                if (www.result == UnityWebRequest.Result.ConnectionError)
+                {
+                    SBDebug.Log(www.error);
+                }
+                else
+                {
+                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+                    InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+                }
+
+                isResult = true;
+            }
+
+            await UniTask.WaitUntil(() => isResult);
+        }
+
         public void LoadAudio()
         {
             InGameLoadingScene.LoadDatas.AudioClips.Clear();
@@ -655,12 +712,50 @@ namespace Artistar.Rhythm.Core
 
         public async UniTask LoadVideo()
         {
-            if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
+            if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullPicture)
             {
+                var data = GameStorage.RhythmGameStorage.StartStageInfo;
+                var backgroundList = SBDataSheet.Instance.RhythmSongList[data.musicCode].GetRhythmBackground();
 
+                var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullPicture).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                /*TextureController.GetTexture(TextureController.GetTexturePath(resourceData), true, (isSuccess, newTexture) =>
+                {
+                    if (isSuccess)
+                    {
+                        InGameLoadingScene.LoadDatas.bacgroundImage = newTexture;
+                    }
+                    else
+                    {
+                        // 기본으로 셋팅해주자.
+                    }
+                });*/
+                await BackgroundPictureAsync(TextureController.GetTexturePath(resourceData));
+            }
+            else if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
+            {
+                var data = GameStorage.RhythmGameStorage.StartStageInfo;
+                var backgroundList = SBDataSheet.Instance.RhythmSongList[data.musicCode].GetRhythmBackground();
+
+                // SBDataSheet.Instance.RhythmBackgroundBundle[101].GetRhythmPlayBackgoundResourceByRhythmPlayBackgound
+                //   backgroundList
+
+                var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullVideo).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+                string resourcePath = string.Empty;
+
+                if (GameStorage.PlayerStorage.Locale == "ko")
+                {
+                    resourcePath = resourceData.KoKRAddress;
+                }
+                else
+                {
+                    resourcePath = resourceData.EnUSAddress;
+                }
                 //�ӽ�.
-                string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
-                //    string videoFilePath = Application.persistentDataPath + "/background/" + "Background_2.mp4";
+
+                string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+            //    string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
+
 
                 await BackgroundVideoAsync(videoFilePath);
                 //InGameLoadingScene.LoadDatas.BackgroundVideoClip.Clear();
@@ -675,6 +770,35 @@ namespace Artistar.Rhythm.Core
             {
 
                 List<string> videoFilePaths = new List<string>();
+
+                var data = GameStorage.RhythmGameStorage.StartStageInfo;
+                var backgroundList = SBDataSheet.Instance.RhythmSongList[data.musicCode].GetRhythmBackground();
+
+                // SBDataSheet.Instance.RhythmBackgroundBundle[101].GetRhythmPlayBackgoundResourceByRhythmPlayBackgound
+                //   backgroundList
+
+                var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.BackgroundStage).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+                string resourcePath = string.Empty;
+
+                if (GameStorage.PlayerStorage.Locale == "ko")
+                {
+                    resourcePath = resourceData.KoKRAddress;
+                }
+                else
+                {
+                    resourcePath = resourceData.EnUSAddress;
+                }
+                string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+
+                if (!InGameLoadingScene.LoadDatas.BoardVideoDic.ContainsKey(resourcePath))
+                {
+                    InGameLoadingScene.LoadDatas.BoardVideoDic.Add(resourcePath, GameScene.Instance.RhythmBoardVideoPlayers[0]);
+                }
+
+                videoFilePaths.Add(videoFilePath);
+                // await BackgroundVideoAsync(videoFilePath);
+
+                ///////////////////////////////
 
                 for (int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
                 {
@@ -692,10 +816,10 @@ namespace Artistar.Rhythm.Core
                             }
 
                             //�ӽ�.
-                            string videoFilePath = Application.streamingAssetsPath + "/video/" + note.effect.videoName;
+                            string boardVideoFilePath = Application.streamingAssetsPath + "/video/" + note.effect.videoName;
 
 
-                            videoFilePaths.Add(videoFilePath);
+                            videoFilePaths.Add(boardVideoFilePath);
                         }
                     }
                 }
@@ -712,15 +836,11 @@ namespace Artistar.Rhythm.Core
                     }
                 }*/
             }
-            else
-            {
-               
-            }
         }
 
         public void SetSetting()
         {
-            if(this.videoBackground.isOn)
+            /*if(this.videoBackground.isOn)
             {
                 InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.FullVideo;
             }
@@ -731,7 +851,7 @@ namespace Artistar.Rhythm.Core
             else
             {
                 InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.BackgroundStage;
-            }
+            }*/
 
             InGameLoadingScene.LoadDatas.VideoAlpha = this.videoAlphaSlider.value;
 
@@ -739,6 +859,19 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.IsLight = this.effectLight.isOn;
             InGameLoadingScene.LoadDatas.IsStatusUI = this.effectStatusUI.isOn;
             InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
+
+            if(GameStorage.RhythmGameStorage.StartStageInfo.type == InGameLoadingData.BackgroundType.FullPicture)
+            {
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.FullPicture;
+            }
+            else if (GameStorage.RhythmGameStorage.StartStageInfo.type == InGameLoadingData.BackgroundType.FullVideo)
+            {
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.FullVideo;
+            }
+            else if (GameStorage.RhythmGameStorage.StartStageInfo.type == InGameLoadingData.BackgroundType.BackgroundStage)
+            {
+                InGameLoadingScene.LoadDatas.StageBackgroundType = InGameLoadingData.BackgroundType.BackgroundStage;
+            }
         }
 
 

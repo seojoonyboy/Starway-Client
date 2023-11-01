@@ -14,10 +14,8 @@ using UnityEngine.UI;
 
 public class DownloadCheckPopup : Popup
 {
-    // 임시임.
-    string url = "https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_5MB_OGG.ogg?v=5";
-    string musicCode = "100";
-
+    string url = string.Empty;
+    int musicCode = 0;
 
     int urlVersion = 0;
     int txtVersion = 0;
@@ -25,6 +23,10 @@ public class DownloadCheckPopup : Popup
     public new class Params : Popup.Params
     {
         public RhythmPopup rhythmPopup;
+        public bool isNeedDownload;
+        public int musicCode;
+        public string musicUrl;
+        public string musicFilePath;
     }
 
     [SerializeField]
@@ -42,9 +44,22 @@ public class DownloadCheckPopup : Popup
 
         base.OnOpen();
 
+        url = param.musicFilePath;
+        musicCode = param.musicCode;
+
         this.gauge.SetActive(false);
 
-        string[] a = url.Split("?v=");
+        if (param.isNeedDownload)
+        {
+
+        }
+        else
+        {
+            LoadingIndicator.Show();
+            this.RhythmStart();
+        }
+
+        /*string[] a = url.Split("?v=");
 
         Debug.Log(a.Length);
         Debug.Log(a[0]);
@@ -64,7 +79,7 @@ public class DownloadCheckPopup : Popup
             LoadingIndicator.Show();
 
             this.RhythmStart();
-        }
+        }*/
     }
 
     void SaveVersionTextData()
@@ -271,6 +286,7 @@ public class DownloadCheckPopup : Popup
                     SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                     SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                     {
+                        this.result.isOnOk = true;
                         param.rhythmPopup.Close();
                         this.Close();
                         LoadingIndicator.Hide();

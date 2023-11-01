@@ -9651,8 +9651,104 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public string GetPlaySongNotePath
+        {
+            get
+            {
+                string path = string.Empty;
 
-        
+                var data = SBDataSheet.Instance.RhythmSongList[StartStageInfo.musicCode];
+
+                switch (StartStageInfo.difficulty)
+                {
+                    case InGameLoadingData.DifficultyType.Normal:
+                        path = AssetPathController.PATH_FOLDER_ASSETS + data.APattenAddress;
+                        break;
+
+                    case InGameLoadingData.DifficultyType.Hard:
+                        path = AssetPathController.PATH_FOLDER_ASSETS + data.BPattenAddress;
+                        break;
+
+                    case InGameLoadingData.DifficultyType.VeryHard:
+                        path = AssetPathController.PATH_FOLDER_ASSETS + data.CPattenAddress;
+                        break;
+
+                    case InGameLoadingData.DifficultyType.Extreme:
+                        path = AssetPathController.PATH_FOLDER_ASSETS + data.DPattenAddress;
+                        break;
+                }
+                return path;
+            }
+        }
+
+        public string GetPlaySongMusicPath
+        {
+            get
+            {
+                string path = string.Empty;
+
+                var data = SBDataSheet.Instance.RhythmSongList[StartStageInfo.musicCode];
+
+                path = Path.Combine(Application.persistentDataPath + "/music", GameStorage.RhythmGameStorage.StartStageInfo.musicCode + ".ogg");
+
+#if (UNITY_ANDROID || UNITY_IOS)
+                path = string.Format("file://{0}", path);
+#endif
+                return path;
+            }
+        }
+
+        public int GetPlaySongMusicVersion
+        {
+            get
+            {
+                int urlVersion = 0;
+                string path =  SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode].RhythmSongLink;
+
+                string[] a = path.Split("?v=");
+
+                urlVersion = Convert.ToInt32(a[1]);
+
+                return urlVersion;
+            }
+        }
+
+        public int GetPlaySongMusicInstalledVersion
+        {
+            get
+            {
+                int installedVersion = 0;
+
+                string path = Application.persistentDataPath + "/music";
+
+                DirectoryInfo di = new DirectoryInfo(path);
+                if (di.Exists == false)
+                {
+                    di.Create();
+                }
+
+                string dataPath = Path.Combine(path, GameStorage.RhythmGameStorage.StartStageInfo.musicCode + ".txt");
+
+                if (File.Exists(dataPath))
+                {
+                    StreamReader sr = new StreamReader(dataPath);
+                    installedVersion = Convert.ToInt32(sr.ReadToEnd());
+                    sr.Close();
+                }
+
+                return installedVersion;
+            }
+        }
+
+        public bool IsCheckMusicVersion
+        {
+            get
+            {
+                return GetPlaySongMusicInstalledVersion >= GetPlaySongMusicVersion;
+            }
+        }
+
+
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
             RhythmGameResultData = new RhythmGameResultData(data);

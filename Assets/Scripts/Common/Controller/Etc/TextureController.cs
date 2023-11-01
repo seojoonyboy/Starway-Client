@@ -595,6 +595,29 @@ public static class TextureController
     }
 
 
+    public static WWWFile.DownloadPath GetTexturePath(RhythmPlayBackgoundResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+
+        if (GameStorage.PlayerStorage != null)
+        {
+            if (GameStorage.PlayerStorage.Locale.Equals("ko"))
+            {
+                return pathKoKR;
+            }
+        }
+        else
+        {
+            if (Application.systemLanguage == SystemLanguage.Korean)
+            {
+                return pathKoKR;
+            }
+        }
+
+        return new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+    }
+
+
     public static void InitThumbNailImages()
     {
         if(SBDataSheet.Instance == null) return;
