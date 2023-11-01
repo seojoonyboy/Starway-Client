@@ -203,12 +203,12 @@ namespace Snowballs.Client.View.Lobby
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
                 {
-                    float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
+                    //float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
                     
-                    scale = Mathf.Clamp(scale, 0.4f, 1);
+                    //scale = Mathf.Clamp(scale, 0.4f, 1);
 
-                    itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
-                    itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);                    
+                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
+                    //itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);                    
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
@@ -306,12 +306,12 @@ namespace Snowballs.Client.View.Lobby
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
                 {
-                    float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
+                    //float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
 
-                    scale = Mathf.Clamp(scale, 0.4f, 1);
+                    //scale = Mathf.Clamp(scale, 0.4f, 1);
 
-                    itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
-                    itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
+                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
+                    //itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
