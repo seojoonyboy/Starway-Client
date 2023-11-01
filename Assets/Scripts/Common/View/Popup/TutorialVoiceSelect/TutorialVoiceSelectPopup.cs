@@ -40,6 +40,8 @@ public class TutorialVoiceSelectPopup : Popup
             
             itemView.OnRefresh(voiceSelectItemView);
         }
+        
+        this.OnSelected(this.voiceSelectItemViews[0].ItemResourceCode);
     }
 
     private void OnSelected(int selectedVoiceCode)

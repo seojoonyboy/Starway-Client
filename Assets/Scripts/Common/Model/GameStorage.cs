@@ -9310,43 +9310,42 @@ namespace Snowballs.Client.Model
         private Dictionary<int, TutorialProfile> displayList;
         public Dictionary<int, TutorialProfile> DisplayList => this.displayList;
 
-        private Dictionary<int, DummyTutorialProfileResource> dummyTutorialResources;
+        private Dictionary<int, TutorialProfileResource> tutorialResources;
 
         public TutorialProfileStorage()
         {
-            //set dummy tutorial profile
             {
-                // this.dummyTutorialResources = new Dictionary<int, DummyTutorialProfileResource>();
-                // DummyTutorialProfileResource resource1 = new DummyTutorialProfileResource();
-                // resource1.Code = 1;
-                // resource1.TutorialProfileResource = 2200001;
-                //
-                // DummyTutorialProfileResource resource2 = new DummyTutorialProfileResource();
-                // resource2.Code = 2;
-                // resource2.TutorialProfileResource = 2200002;
-                //
-                // DummyTutorialProfileResource resource3 = new DummyTutorialProfileResource();
-                // resource3.Code = 3;
-                // resource3.TutorialProfileResource = 2200003;
-                //
-                // DummyTutorialProfileResource resource4 = new DummyTutorialProfileResource();
-                // resource4.Code = 4;
-                // resource4.TutorialProfileResource = 2200004;
-                //
-                // DummyTutorialProfileResource resource5 = new DummyTutorialProfileResource();
-                // resource5.Code = 5;
-                // resource5.TutorialProfileResource = 2200005;
-                //
-                // DummyTutorialProfileResource resource6 = new DummyTutorialProfileResource();
-                // resource6.Code = 6;
-                // resource6.TutorialProfileResource = 2200006;
-                //
-                // this.dummyTutorialResources.Add(resource1.TutorialProfileResource, resource1);
-                // this.dummyTutorialResources.Add(resource2.TutorialProfileResource, resource2);
-                // this.dummyTutorialResources.Add(resource3.TutorialProfileResource, resource3);
-                // this.dummyTutorialResources.Add(resource4.TutorialProfileResource, resource4);
-                // this.dummyTutorialResources.Add(resource5.TutorialProfileResource, resource5);
-                // this.dummyTutorialResources.Add(resource6.TutorialProfileResource, resource6);
+                this.tutorialResources = new Dictionary<int, TutorialProfileResource>();
+                TutorialProfileResource resource1 = new TutorialProfileResource();
+                resource1.Code = 1;
+                resource1.tutorialProfileResourceCode = 2001000;
+                
+                TutorialProfileResource resource2 = new TutorialProfileResource();
+                resource2.Code = 2;
+                resource2.tutorialProfileResourceCode = 2002000;
+                
+                TutorialProfileResource resource3 = new TutorialProfileResource();
+                resource3.Code = 3;
+                resource3.tutorialProfileResourceCode = 2003000;
+                
+                TutorialProfileResource resource4 = new TutorialProfileResource();
+                resource4.Code = 4;
+                resource4.tutorialProfileResourceCode = 2004000;
+                
+                TutorialProfileResource resource5 = new TutorialProfileResource();
+                resource5.Code = 5;
+                resource5.tutorialProfileResourceCode = 2005000;
+                
+                TutorialProfileResource resource6 = new TutorialProfileResource();
+                resource6.Code = 6;
+                resource6.tutorialProfileResourceCode = 2006000;
+                
+                this.tutorialResources.Add(resource1.tutorialProfileResourceCode, resource1);
+                this.tutorialResources.Add(resource2.tutorialProfileResourceCode, resource2);
+                this.tutorialResources.Add(resource3.tutorialProfileResourceCode, resource3);
+                this.tutorialResources.Add(resource4.tutorialProfileResourceCode, resource4);
+                this.tutorialResources.Add(resource5.tutorialProfileResourceCode, resource5);
+                this.tutorialResources.Add(resource6.tutorialProfileResourceCode, resource6);
             }
 
             this.InitMemberProfiles();
@@ -9357,19 +9356,19 @@ namespace Snowballs.Client.Model
             if(this.displayList != null) this.displayList.Clear();
             else this.displayList = new Dictionary<int, TutorialProfile>();
 
-            // foreach (KeyValuePair<int, DummyTutorialProfileResource> keyValuePair in this.dummyTutorialResources)
-            // {
-            //     var tutorialResource = keyValuePair.Value;
-            //     TutorialProfile tutorialProfile = new TutorialProfile();
-            //     tutorialProfile.itemResourceCode = tutorialResource.TutorialProfileResource;
-            //
-            //     ItemResource targetItemResource = SBDataSheet.Instance
-            //         .ItemResource[tutorialProfile.itemResourceCode];
-            //     tutorialProfile.tutorialProfileDownloadPath = TextureController
-            //         .GetTexturePath(targetItemResource);
-            //     
-            //     this.displayList.Add(tutorialResource.Code, tutorialProfile);
-            // }
+            foreach (KeyValuePair<int, TutorialProfileResource> keyValuePair in this.tutorialResources)
+            {
+                var tutorialResource = keyValuePair.Value;
+                TutorialProfile tutorialProfile = new TutorialProfile();
+                tutorialProfile.itemResourceCode = tutorialResource.tutorialProfileResourceCode;
+            
+                ItemResource targetItemResource = SBDataSheet.Instance
+                    .ItemResource[tutorialProfile.itemResourceCode];
+                tutorialProfile.tutorialProfileDownloadPath = TextureController
+                    .GetTexturePath(targetItemResource);
+                
+                this.displayList.Add(tutorialResource.Code, tutorialProfile);
+            }
         }
 
         public class TutorialProfile
@@ -9378,10 +9377,10 @@ namespace Snowballs.Client.Model
             public WWWFile.DownloadPath tutorialProfileDownloadPath;
         }
 
-        public class DummyTutorialProfileResource
+        public class TutorialProfileResource
         {
             public Int32 Code;
-            public Int32 TutorialProfileResource;           //itemResource Code와 매핑
+            public Int32 tutorialProfileResourceCode;           //itemResource Code와 매핑
         }
     }
 

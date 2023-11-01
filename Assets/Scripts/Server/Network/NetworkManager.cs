@@ -813,31 +813,16 @@ namespace Snowballs.Network
 						//닉네임 입력 최종 완료
 						if (response.code == (int)ResponseCode.OK)
 						{
-							// LoadingIndicator.Hide();
-							//
-							// CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) =>
-							// {
-							// 	LoadingIndicator.Show();
-							// 	
-							// 	Debug.Log("SJW #3 GamePlayer.Init response code : " + response.code);
-							// 	GetPlayerInfo((response) => {
-							// 		
-							// 		GetPlayerSubInfo((response2) =>
-							// 		{
-							// 			LoadingIndicator.Hide();
-							// 			cb(response, response2);
-							// 		});
-							// 	});
-							// });
-							LoadingIndicator.Show();
-							
-							Debug.Log("SJW #3 GamePlayer.Init response code : " + response.code);
-							GetPlayerInfo((response) => {
-									
-								GetPlayerSubInfo((response2) =>
-								{
-									LoadingIndicator.Hide();
-									cb(response, response2);
+							LoadingIndicator.Hide();
+							CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) =>
+							{
+								LoadingIndicator.Show();
+								GetPlayerInfo((_response) => {
+									GetPlayerSubInfo((response2) =>
+									{
+										LoadingIndicator.Hide();
+										cb(_response, response2);
+									});
 								});
 							});
 						}
