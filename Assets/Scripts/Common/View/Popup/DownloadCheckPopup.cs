@@ -256,10 +256,10 @@ public class DownloadCheckPopup : Popup
                     Resources.UnloadUnusedAssets();
                     GC.Collect();
 
-                    GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+                    /*GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
                     GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
                     GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
-                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;
+                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;*/
                     GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
                     SBDebug.Log("------------------------------------------------------------------");
