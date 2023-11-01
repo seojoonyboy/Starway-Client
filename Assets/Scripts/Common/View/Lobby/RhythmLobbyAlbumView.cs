@@ -42,7 +42,7 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-            //GameScene.Instance.TutorialManager.PlayTutorial(10);
+            GameScene.Instance.TutorialManager.PlayTutorial(10);
             
             state = State.Idle;
 
