@@ -90,6 +90,8 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
+        SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
+        
         _tutorialCancellationToken = new CancellationTokenSource();
         
         this.skipButtonObj.SetActive(false);
@@ -449,6 +451,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 return GameObject.Find(TutorialPath.GAME_SCENE_CANVAS).GetComponent<TutorialContentLink>();
             
             case "PuzzleGameLobby":
+            case "ScoreMode":   
                 return GameObject.Find(TutorialPath.PUZZLE_LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
             
             case "Magazine":

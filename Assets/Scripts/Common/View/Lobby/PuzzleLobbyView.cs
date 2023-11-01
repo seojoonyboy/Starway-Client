@@ -1,3 +1,4 @@
+using Snowballs.Client.Scene;
 using UnityEngine;
 using Snowballs.Client.View;
 using Snowballs.Network.Dto;
@@ -92,6 +93,8 @@ namespace Snowballs.Client.View
             isScoeMode = isMode;
             if(isScoeMode)
             {
+                GameScene.Instance.TutorialManager.PlayTutorial(9);
+                
                 scoreMode.transform.localScale = Vector3.one;
                 normalMode.transform.localScale = Vector3.zero;
                 scoreOn.SetActive(true);
@@ -106,6 +109,8 @@ namespace Snowballs.Client.View
             }
             else
             {
+                GameScene.Instance.TutorialManager.PlayTutorial(12);
+                
                 scoreMode.transform.localScale = Vector3.zero;
                 normalMode.transform.localScale = Vector3.one;
                 scoreOn.SetActive(false);

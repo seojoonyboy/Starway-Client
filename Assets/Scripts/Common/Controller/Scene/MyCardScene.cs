@@ -375,6 +375,8 @@ namespace Snowballs.Client.Scene
 
         public void OnDecoration(GameObject go)
         {
+            GameScene.Instance.TutorialManager.PlayTutorial(7);
+            
             TestScrollerSetData();
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.Init);
