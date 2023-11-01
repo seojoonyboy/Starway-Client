@@ -18756,7 +18756,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1493600537}
   m_Father: {fileID: 8833406956537242370}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -21090,7 +21091,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8833406956537242370}
+    m_TransformParent: {fileID: 1591998153245597427}
     m_Modifications:
     - target: {fileID: 5695246038648094765, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_Player.play
@@ -21102,7 +21103,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21122,15 +21123,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7361078654330296141, guid: 4a655981604e7c648b6dbe663e65b6b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -21850,7 +21851,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1591998153245597427}
-  - {fileID: 1493600537}
   m_Father: {fileID: 2246733121816289162}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
