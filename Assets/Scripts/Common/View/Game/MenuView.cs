@@ -3,6 +3,7 @@ using System;
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using DG.Tweening;
+using Snowballs.Sheets;
 using UnityEngine.UI;
 
 namespace Snowballs.Client.View
@@ -36,11 +37,15 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject puzzleLobbyParticle;
         [SerializeField] private GameObject rhythmLobbyParticle;
 
-
+        [Space(10)]
         [SerializeField] private Image puzzleLobby;
         [SerializeField] private Image selectLobby;
         [SerializeField] private Image rhythmLobby;
 
+        [SerializeField] private GameObject puzzleLobbyButtonObj;
+        [SerializeField] private GameObject selectLobbyButtonObj;
+        [SerializeField] private GameObject rhythmLobbyButtonObj;
+        
         [SerializeField] private Canvas canvas;
         
         private const string menuSoundName = "menu_button";
@@ -147,6 +152,36 @@ namespace Snowballs.Client.View
                 case SceneController.Scene.InGame:
                     this.gameObject.SetActive(false);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// GameConfig에 따라 로비 버튼을 on/off 처리
+        /// </summary>
+        public void InitLobbyMenuButtonConfig()
+        {
+            if(SBDataSheet.Instance.GameConfig == null) return;
+
+            int selectLobbyConfigCode = 23;
+            int puzzleLobbyConfigCode = 24;
+            int rhythmLobbyConfigCode = 25;
+            
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(selectLobbyConfigCode))
+            {
+                var isOn = SBDataSheet.Instance.GameConfig[selectLobbyConfigCode].booleanValue;
+                this.selectLobbyButtonObj.gameObject.SetActive(isOn);
+            }
+
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(puzzleLobbyConfigCode))
+            {
+                var isOn = SBDataSheet.Instance.GameConfig[puzzleLobbyConfigCode].booleanValue;
+                this.puzzleLobbyButtonObj.gameObject.SetActive(isOn);
+            }
+
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(rhythmLobbyConfigCode))
+            {
+                var isOn = SBDataSheet.Instance.GameConfig[rhythmLobbyConfigCode].booleanValue;
+                this.rhythmLobbyButtonObj.gameObject.SetActive(isOn);
             }
         }
 

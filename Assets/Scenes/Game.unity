@@ -7041,6 +7041,9 @@ MonoBehaviour:
   puzzleLobby: {fileID: 1346791876}
   selectLobby: {fileID: 1502701549}
   rhythmLobby: {fileID: 1832057748}
+  puzzleLobbyButtonObj: {fileID: 176000166}
+  selectLobbyButtonObj: {fileID: 1051302448}
+  rhythmLobbyButtonObj: {fileID: 759978530}
   canvas: {fileID: 8608032407070857770}
 --- !u!224 &926901965
 RectTransform:

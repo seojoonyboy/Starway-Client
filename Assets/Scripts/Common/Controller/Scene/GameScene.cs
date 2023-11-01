@@ -1228,7 +1228,9 @@ namespace Snowballs.Client.Scene
             if(scene == SceneController.Scene.PuzzleLobby || scene == SceneController.Scene.RhythmLobby || scene == SceneController.Scene.SelectLobby)
             {
                 sceneGet = scene;
-            }            
+            }
+
+            this.menuView.InitLobbyMenuButtonConfig();
         }
        
         public void RefreshAudio(SceneController.Scene scene)
