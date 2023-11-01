@@ -4044,7 +4044,7 @@ namespace Snowballs.Client.Scene
 
                             GameStorage.FrameStorage.havingFrames.Remove(equipFrame);
                             
-                            TestScrollerSetData(true);
+                            TestScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
                         }
