@@ -13,6 +13,8 @@ namespace Snowballs.Client.View.ingame
 {
     public class IngameNormalModeResultView : IngameResultView
     {
+        [SerializeField] private TextMeshProUGUI achieveStarText;
+
         [SerializeField] private TextMeshProUGUI touchToExitText;
         
         [SerializeField] private GameObject normalClearAnimObj;
@@ -33,6 +35,7 @@ namespace Snowballs.Client.View.ingame
         {
             public Action onClickToExitCallback;
             public double normalBlockScore;
+            public string achieveStarText;
         }
         
         public void Refresh(Params p)
@@ -54,6 +57,9 @@ namespace Snowballs.Client.View.ingame
                     new Color32(255, 255, 255, 0), 1.0f)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Yoyo);
+
+            //achieveStarText.text = p.achieveStarText;
+            achieveStarText.DOText(p.achieveStarText, 2);
         }
 
         private void InitBg()
