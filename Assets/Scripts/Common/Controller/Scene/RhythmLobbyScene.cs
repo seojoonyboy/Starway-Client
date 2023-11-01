@@ -93,7 +93,7 @@ namespace Snowballs.Client.Scene
 
             if(Input.GetMouseButtonUp(0))
             {
-                vla = volumSlider.value;
+                vla = Mathf.Floor(volumSlider.value * 10f) / 10f;
                 GameStorage.RhythmBGM = vla;
                 isClick = false;
             }               
