@@ -432,6 +432,11 @@ namespace Snowballs.Client.Controller.Tutorial
         
         GameScene.Instance.UnLockBackButton();
         this.isPlayingTutorial = false;
+        
+        this.textUICanvasText.text = String.Empty;
+        
+        if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
+        if(this.cancelTextAnimToken != null) this._tutorialCancellationToken.Cancel();
     }
 
     private void SetContextImmediately(string context)
@@ -447,6 +452,7 @@ namespace Snowballs.Client.Controller.Tutorial
             case "Lobby":
                 return GameObject.Find(TutorialPath.LOBBY_VIEW_CANVAS).GetComponent<TutorialContentLink>();
             
+            case "RhythmGamePlayPopup":
             case "Game":
                 return GameObject.Find(TutorialPath.GAME_SCENE_CANVAS).GetComponent<TutorialContentLink>();
             

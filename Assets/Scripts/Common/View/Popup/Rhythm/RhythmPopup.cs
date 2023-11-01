@@ -120,6 +120,8 @@ public class RhythmPopup : Popup
 
         InitLeaderCardsBuff();
         InitLeaderCards();
+        
+        GameScene.Instance.TutorialManager.PlayTutorial(13);
     }
 
     void InitLeaderCardsBuff()
