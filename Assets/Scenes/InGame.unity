@@ -15036,8 +15036,8 @@ MonoBehaviour:
   longSizeResizeLimitRatio: 2.4
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 515181355765784820}
-  _rearCanvas: {fileID: 0}
-  _frontCanvas: {fileID: 0}
+  _rearCanvas: {fileID: 4145464477528794320}
+  _frontCanvas: {fileID: 392453965735993969}
   _standardRatioFixedCanvas: {fileID: 893892120204164663}
   _paddingCanvas: {fileID: 4297461737684347147}
   _rootCanvasScaler: {fileID: 5925216909101260677}
