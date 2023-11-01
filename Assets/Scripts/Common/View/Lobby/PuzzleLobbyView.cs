@@ -99,6 +99,9 @@ namespace Snowballs.Client.View
                 normalOn.SetActive(false);
                 score.sprite = tabs[0];
                 normal.sprite = tabs[1];
+
+                score.transform.SetSiblingIndex(-1);
+                normal.transform.SetSiblingIndex(0);                
             }
             else
             {
@@ -110,6 +113,9 @@ namespace Snowballs.Client.View
                 normalOn.SetActive(true);
                 score.sprite = tabs[1];
                 normal.sprite = tabs[0];
+
+                score.transform.SetSiblingIndex(0);
+                normal.transform.SetSiblingIndex(-1);
             }            
         }
 

@@ -193,6 +193,8 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
+        this.SetTextBoxSize();
+        
         int portraitXPos = commonData.PortraitXPos;
         int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
@@ -216,6 +218,8 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
+        this.SetTextBoxSize();
+        
         int portraitXPos = commonData.PortraitXPos;
         int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
@@ -300,31 +304,6 @@ namespace Snowballs.Client.Controller.Tutorial
     private void SetTextBoxPosition(int yPos)
     {
         //yPos 0 : 하단, 1 : 중간, 2 : 상단
-        switch (yPos)
-        {
-            case 0:
-                this.textUIRect.anchorMin = new Vector2(0, 0);
-                this.textUIRect.anchorMax = new Vector2(1, 0);
-                this.textUIRect.pivot = new Vector2(0.5f, 0);
-                this.textUIRect.anchoredPosition = new Vector2(0, 15f);
-                this.textUIRect.localPosition = new Vector3(0, -945f);
-                break;
-            case 1:
-                this.textUIRect.anchorMin = new Vector2(0, 0.5f);
-                this.textUIRect.anchorMax = new Vector2(1, 0.5f);
-                this.textUIRect.pivot = new Vector2(0.5f, 0.5f);
-                this.textUIRect.anchoredPosition = new Vector2(0, 0);
-                this.textUIRect.localPosition = new Vector3(0, 0);
-                break;
-            case 2:
-                this.textUIRect.anchorMin = new Vector2(0, 1);
-                this.textUIRect.anchorMax = new Vector2(1, 1);
-                this.textUIRect.pivot = new Vector2(0.5f, 1);
-                this.textUIRect.anchoredPosition = new Vector2(0, -120f);
-                this.textUIRect.localPosition = new Vector3(0, 840f);
-                break;
-        }
-        // RectTransform textBoxRect = this.
     }
 
     private void SetPortraitPosition(int xPos, int yPos)
@@ -371,6 +350,27 @@ namespace Snowballs.Client.Controller.Tutorial
 
                 portraitRect.anchoredPosition = new Vector3(0.0f, 100.0f);
             }
+        }
+    }
+
+    private void SetTextBoxSize()
+    {
+        bool isPortrait = Screen.width < Screen.height;
+
+        float imageWidth = 1066f;
+        float imageHeight = 633f;
+        float ratio = imageWidth / imageHeight;
+        
+        //세로 모드인 경우
+        if (isPortrait)
+        {
+            
+        }
+        
+        //가로 모드인 경우
+        else
+        {
+            
         }
     }
 

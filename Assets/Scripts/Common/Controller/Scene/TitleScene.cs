@@ -68,16 +68,13 @@ namespace Snowballs.Client.Scene
         private void ResizingCanvas()
         {
             this.SetState(STATE.ResizingCanvas);
-            resolutionController.Open(() =>
+            if (GameStorage.UID != 0)
             {
-                if (GameStorage.UID != 0)
-                {
 #if APP_GUARD
-                     AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
+                AppGuardUnityManager.Instance.setUserId(GameStorage.UID.ToString());
 #endif
-                }
-                StartCoroutine(this.Initialize());
-            });
+            }
+            StartCoroutine(this.Initialize());
         }
 
         private IEnumerator Initialize(bool isSkipLogo = false)

@@ -2,6 +2,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using System;
 using System.Collections;
@@ -27,14 +28,16 @@ namespace Snowballs.Client.View.Lobby
             public string data;
             public AudioClip previewMusic;
             public Sprite image;
-            public string title;
-            public int backgroundtype;
+            public string title;            
+            public bool MV;
+            public bool Normal;
+            public bool Stage;
             public int level;
             public int alumCode;
             public string levelName;
             public int isfavorite;
             public RhythmLobbyMusicView view;
-            public RhythmLeaderCardsGrade songRrade;
+            public RhythmLeaderCardsGrade songRrade;            
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -59,8 +62,6 @@ namespace Snowballs.Client.View.Lobby
 
         public GameObject mvImage;
 
-        //public GameObject lockIcon;
-
         private Params musicData;
 
         public bool action;
@@ -81,6 +82,10 @@ namespace Snowballs.Client.View.Lobby
 
         public GameObject BG;
 
+        public bool isMv;
+        public bool isNormal;
+        public bool isStage;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
@@ -88,8 +93,7 @@ namespace Snowballs.Client.View.Lobby
             preview.clip = data.previewMusic;            
             MainIcon.GetComponent<Image>().sprite = data.image;
             musicTitle.text = data.title;
-            idCode = data.code;
-            bgType = data.backgroundtype;
+            idCode = data.code;            
             difficulty = data.level;
             difficultyName = data.levelName;
             albumSong = data.alumCode;
@@ -100,9 +104,12 @@ namespace Snowballs.Client.View.Lobby
             {
                 initFavorite();
             }
-            
-            if(bgType == 1 || bgType == 99) mvImage.SetActive(true);
-            else mvImage.SetActive(false);
+
+            mvImage.SetActive(isMv);
+            isMv = data.MV;
+            isNormal = data.Normal;
+            isStage = data.Stage;
+
 
             rankText.text = data.songRrade.ToString();
 
@@ -152,20 +159,13 @@ namespace Snowballs.Client.View.Lobby
             action = !action;
             playListOff.SetActive(!action);
             playListOn.SetActive(action);            
-            //SonPlayerSubDto sonPlayerSubDto;
-            //sonPlayerSubDto.rhythmFavorite
-            //GameStorage.PlayerStorage.PlayerSubDto.rhythmFavorite;
-
+            
             var networkManager = GameScene.Instance.NetworkManager;
-
-            //if (action) GameStorage.PlayerStorage.rhythmFavorite.Add(idCode);
-            //else GameStorage.PlayerStorage.rhythmFavorite.Remove(idCode);
 
             //지정은 1 해제는 0
             CodeValueDto codeValue = null;
             if(playListOn.activeSelf) codeValue = new CodeValueDto(idCode, 1);
             else codeValue = new CodeValueDto(idCode, 0);
-
 
             RequestDto<CodeValueDto> requestDto = new RequestDto<CodeValueDto>(0, codeValue, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

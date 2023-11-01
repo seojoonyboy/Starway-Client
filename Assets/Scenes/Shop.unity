@@ -40011,7 +40011,7 @@ MonoBehaviour:
     bottom: 0
     top: 0
     right: 0
-  influence: 1
+  influence: 0.7
   flipPadding: 0
 --- !u!223 &7224492316351425632
 Canvas:
@@ -40144,7 +40144,7 @@ MonoBehaviour:
     bottom: 0
     top: 0
     right: 0
-  influence: 1
+  influence: 0.7
   flipPadding: 0
 --- !u!224 &8643284648264172279
 RectTransform:

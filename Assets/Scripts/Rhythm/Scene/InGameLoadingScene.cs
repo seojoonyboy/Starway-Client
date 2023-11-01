@@ -13,6 +13,8 @@ using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using Snowballs.Client.Foundation;
+using Snowballs.Sheets;
 
 namespace Artistar.Rhythm.Core
 {
@@ -75,8 +77,26 @@ namespace Artistar.Rhythm.Core
         [SerializeField]
         private TMP_Text syncInput;
 
+        //    [SerializeField]
+        //     private GameObject videoPlayers;
+
         [SerializeField]
-        private GameObject videoPlayers;
+        private Image difficult;
+
+        [SerializeField]
+        private Image difficultBorder;
+
+        [SerializeField]
+        private SpriteMulti difficultSprites;
+
+        [SerializeField]
+        private SpriteMulti difficultBorderSprites;
+
+        [SerializeField]
+        private RawImage album;
+
+        [SerializeField]
+        private TMP_Text title;
 
         public static InGameLoadingData LoadDatas = new InGameLoadingData();
 
@@ -102,6 +122,17 @@ namespace Artistar.Rhythm.Core
 #endif
 
             //DontDestroyOnLoad(videoPlayers);
+
+            this.difficult.sprite = this.difficultSprites.GetSprite((int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty -1);
+            this.difficult.SetNativeSize();
+            this.difficultBorder.sprite = this.difficultBorderSprites.GetSprite((int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty - 1);
+
+            var song = SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode];
+            var album = song.GetRhythmAlbumThemeByRhythmAlbumSong();
+
+            this.album.SetTexture(TextureController.GetTexturePath(album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource()));
+
+            this.title.text = LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale()) ;
 
             BlackNormalFade.FadeIn(() =>
             {

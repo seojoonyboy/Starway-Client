@@ -7141,7 +7141,7 @@ MonoBehaviour:
     bottom: 0
     top: 0
     right: 0
-  influence: 1
+  influence: 0.7
   flipPadding: 0
 --- !u!224 &8366188515568137904
 RectTransform:
@@ -7273,5 +7273,5 @@ MonoBehaviour:
     bottom: 0
     top: 0
     right: 0
-  influence: 1
+  influence: 0.7
   flipPadding: 0

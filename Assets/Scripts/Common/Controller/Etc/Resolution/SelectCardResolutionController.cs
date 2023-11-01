@@ -7,6 +7,5 @@ public class SelectCardResolutionController : ResolutionControllerBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        
     }
 }

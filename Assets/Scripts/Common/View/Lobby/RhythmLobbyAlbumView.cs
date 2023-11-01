@@ -125,11 +125,15 @@ namespace Snowballs.Client.View.Lobby
         {
             RhythmLobbyAlbumCellView.Params data = new();
 
+            if (rhythmAlbumTheme.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.AlbumList = rhythmAlbumTheme[index - 1];
+            
+
             data.code = SBDataSheet.Instance.RhythmAlbumTheme[index].RhythmAlbumOder;
             data.data = "비버";
             index = index - 1;
             Debug.Log("앨범 이름 : " + LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale()));
             data.albumTitle = LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale());
+            data.texture = TextureController.GetTexturePath(GameStorage.RhythmGameStorage.rhythmSong.AlbumCover);
             //musicIndex = index;
             return data;
         }
@@ -160,19 +164,19 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.4f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    if(itemScript.di == 1)
-                    {
-                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
-                        //itemScript.MainIcon.GetComponent<RawImage>() = TextureController.GetTexturePath(rhythmAlbumTheme[i].GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource());
-                    }
-                    else if(itemScript.di == 2)
-                    {
-                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[1];
-                    }
-                    else
-                    {
-                        itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
-                    }                    
+                    //if(itemScript.di == 1)
+                    //{
+                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
+                    //    //itemScript.MainIcon.GetComponent<RawImage>() = TextureController.GetTexturePath(rhythmAlbumTheme[i].GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource());
+                    //}
+                    //else if(itemScript.di == 2)
+                    //{
+                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[1];
+                    //}
+                    //else
+                    //{
+                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
+                    //}                    
                     itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);

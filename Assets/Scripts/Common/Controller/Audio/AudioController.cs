@@ -148,6 +148,7 @@ namespace Snowballs.Client.Controller
             SkillGaugeMax = 14,            // 스킬 게이지가 MAX가 되었을 때 
             UseSkill = 15,                      // 스킬 사용 연출 등장 시
             Exit = 16,                           // 게임 종료 팝업 등장 시
+            RhythmInGame = 17,              // 리듬 인게임 BGM
         }
         
         
@@ -746,6 +747,24 @@ namespace Snowballs.Client.Controller
             int voiceIndex = cardVoiceList.FindIndex(x => x.Code == data.Code);
 
             CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+        }
+
+        public void SetRhythmBGM(VoiceBundle voiceBundle, float volume)
+        {
+            if(voiceBundle == VoiceBundle.RhythmInGame)
+            {
+                GameStorage.RhythmBGM = volume;
+            }
+        }
+
+        public float GetRhythmBGM(VoiceBundle voiceBundle)
+        {
+            float volume = 0;
+            if (voiceBundle == VoiceBundle.RhythmInGame)
+            {
+                volume =  GameStorage.RhythmBGM;
+            }
+            return volume;
         }
         
 

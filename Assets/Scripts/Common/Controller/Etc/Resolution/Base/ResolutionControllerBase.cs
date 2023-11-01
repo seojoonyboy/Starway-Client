@@ -43,9 +43,11 @@ public class ResolutionControllerBase : MonoBehaviour
     public void Open(Action onComplete = null)
     {
         this.CheckScreenType();
-        onComplete?.Invoke();
+        this.ResizeRearCanvas();
+        this.ResizeFrontCanvas();
         
-        this.OnOpen();
+        onComplete?.Invoke();
+        // this.OnOpen();
     }
 
     public float GetPaddingHeight
@@ -89,8 +91,6 @@ public class ResolutionControllerBase : MonoBehaviour
 
     protected virtual void OnOpen()
     {
-        this.ResizeRearCanvas();
-        this.ResizeFrontCanvas();
         // this.ResizePaddingCanvas();
     }
 
@@ -107,11 +107,13 @@ public class ResolutionControllerBase : MonoBehaviour
             float canvasWidth = Screen.width;
             float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
             
+            if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
+                targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
+            
             canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
             canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
+            canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
             canvasRect.sizeDelta = new Vector2(0, targetHeight);
-            
-            this._fullStretchCanvasHeight = targetHeight;
         }
         //가로로 긴 경우
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide) { }
@@ -119,9 +121,11 @@ public class ResolutionControllerBase : MonoBehaviour
         
         // float refWidth = this._rootCanvasScaler.referenceResolution.x;
         // float targetHeight = (float)(Screen.height * refWidth) / Screen.width;
+        
+        if (safePadding != null) { safePadding.enabled = true; }
     }
 
-    protected virtual void ResizeFrontCanvas()
+    private void ResizeFrontCanvas()
     {
         //1. Safe Padding이 있으면 Off 해주고
         var safePadding = this._frontCanvas.GetComponent<SafePadding>();
@@ -135,6 +139,9 @@ public class ResolutionControllerBase : MonoBehaviour
             //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
             float canvasWidth = Screen.width;
             float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
+            
+            if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
+                targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
             
             canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
             canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
@@ -154,6 +161,8 @@ public class ResolutionControllerBase : MonoBehaviour
             float targetHeight = Screen.height;
             this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
         }
+        
+        if (safePadding != null) { safePadding.enabled = true; }
     }
 
     protected virtual void ResizePaddingCanvas()
