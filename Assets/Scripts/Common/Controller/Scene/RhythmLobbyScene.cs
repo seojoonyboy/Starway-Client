@@ -16,6 +16,8 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Client.View.Rhythm;
 using Snowballs.Sheets.Data;
+using System.Collections.Generic;
+using TMPro;
 
 namespace Snowballs.Client.Scene
 {
@@ -32,6 +34,13 @@ namespace Snowballs.Client.Scene
         public static RhythmLobbyScene instance = null;
 
         public static bool lobbySceneGoldEffect = false;
+
+        [SerializeField] private Slider volumSlider;
+        [SerializeField] private TextMeshProUGUI volumText;
+
+        float vla = 0;
+
+        bool isClick = false;
 
         public enum STATE
         {
@@ -57,6 +66,10 @@ namespace Snowballs.Client.Scene
 
             this.StateChange(STATE.ResizingCanvas);
             Application.targetFrameRate = 60;
+
+            volumSlider.value = GameStorage.RhythmBGM;
+            vla = volumSlider.value;
+            volumText.text = (vla * 100).ToString("F0") + " %";
         }
 
         void Start()
@@ -64,12 +77,35 @@ namespace Snowballs.Client.Scene
             this.BindMainViewEvents();
         }
 
+        void Update()
+        {            
+
+            if(Input.GetMouseButtonDown(0))
+            {
+                isClick = true;
+            }
+
+            if(isClick)
+            {
+                vla = volumSlider.value;
+                volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
+            }
+
+            if(Input.GetMouseButtonUp(0))
+            {
+                vla = volumSlider.value;
+                GameStorage.RhythmBGM = vla;
+                isClick = false;
+            }               
+        }
+
         private void BindMainViewEvents()
         {
             this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
-            this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };            
+            this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
+            this.mainSceneView.BindEvent(RhythmLoobyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
         }
 
         public void OnClick(GameObject arg)
@@ -84,7 +120,7 @@ namespace Snowballs.Client.Scene
         public void OnSelectSong(GameObject arg)
         {
             PlayerStorage playerStorage = GameStorage.PlayerStorage;
-            
+
             // 리듬티켓이 없을때 처리
             // if (playerStorage.Clover <= 0)
             // {
@@ -109,55 +145,44 @@ namespace Snowballs.Client.Scene
             //     return;
             // }
 
-            GoodsView.Instance.canChangeView = false;
 
-            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-            goodsEffects.GoodsAnimate(
-                1,
-                TailEffectType.RhythmTicket,
-                2.0f,
-                GoodsView.Instance.HeartIconPos,
-                arg.transform,
-                () =>
+            YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
+            yesNoPopupParm.headerText = "안내";
+            yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
+            yesNoPopupParm.yesBtnText = "진행하기";
+            yesNoPopupParm.noBtnText = "건너뛰기";
+            YesNoPopup popup = Popup
+                .Load("System/YesNoPopup", yesNoPopupParm, (popup, result) =>
                 {
-                    //첫플레이시 튜토리얼 진행여부를 묻는 팝업을 먼저 띄운다.
-                    //수락하면 시작 직전 팝업은 따로 띄우지 않고 튜토리얼 노트로 인게임을 진입한다.
-                    //거부하면 기존에 선택한 팝업을 띄운다.
-                    //TODO : 실제 Locale 적용
-                    YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
-                    yesNoPopupParm.headerText = "안내";
-                    yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
-                    yesNoPopupParm.yesBtnText = "진행하기";
-                    yesNoPopupParm.noBtnText = "건너뛰기";
-                    YesNoPopup popup = Popup
-                        .Load("System/YesNoPopup", yesNoPopupParm, (popup, result) =>
-                        {
                             //튜토리얼 진행
                             if (result.isOnOk)
-                            {
-                                RequestTutorialPlay();
-                            }
+                    {
+                        RequestTutorialPlay();
+                    }
                             //기존 리듬 준비 팝업 띄우기
                             else
-                            {
-                                var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
-                                RhythmPopup.Params param = new RhythmPopup.Params();
-                                param.Title = itemView.musicTitle.text;
-                                param.code = itemView.idCode;
-                                param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
-                                param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
-                                param.rank = null;
-                                param.score = null;
-                                param.albumCode = itemView.albumSong;
-                                param.backgroundType = itemView.bgType;
-                                Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
-                                {
-                                    RequestGameStartProtocol();
-                                });
-                            }
-                        }) as YesNoPopup;
-                    popup.RefreshUIText(yesNoPopupParm);
-                });
+                    {
+                        var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
+                        RhythmPopup.Params param = new RhythmPopup.Params();
+                        param.Title = itemView.musicTitle.text;
+                        param.code = itemView.idCode;
+                        param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
+                        param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
+                        param.rank = null;
+                        param.score = null;
+                        param.albumCode = itemView.albumSong;
+                        param.isMV = itemView.isMv;
+                        param.isNormal = itemView.isNormal;
+                        param.isStage = itemView.isStage;
+                        Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+                        {
+                            RequestGameStartProtocol();
+                        });
+                    }
+                }) as YesNoPopup;
+            popup.RefreshUIText(yesNoPopupParm);
+
+            
 
 
             void RequestGameStartProtocol()
@@ -337,7 +362,7 @@ namespace Snowballs.Client.Scene
 
             int equipedProfile = playerStorage.EquipedProfile;
 
-            LobbyView lobbyView = this.mainSceneView as LobbyView;
+            RhythmLoobyView lobbyView = this.myLobbyView as RhythmLoobyView;
             portraitViewParams.onClickCallback = () => { lobbyView.OnProfileBtn(); };
 
             if (equipedProfile != 0)
@@ -442,6 +467,120 @@ namespace Snowballs.Client.Scene
                 () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
             );
             GameStorage.PlayerStorage.StageClearGoldCount = 0;
+        }
+
+        private void OnProfileBtnClicked(int evt, object go)
+        {
+            //MyInfoPopup.Params p = new MyInfoPopup.Params();
+            RenewMyinfoPopup.Params p = new RenewMyinfoPopup.Params();
+            p.Code = 2;
+            p.nickNameHeaderLocaleCode = 10101;
+            p.uidHeaderLocaleCode = 10102;
+            p.subPanelHeader1LocaleCode = 10103;
+            p.subPanelHeader2LocaleCode = 10104;
+            p.leaderCardHeaderLocaleCode = 10113;
+            p.magazineHeaderLocaleCode = 10114;
+            p.cardInvenHeaderLocaleCode = 10107;
+            p.haveCardNumberTextLocaleCode = 10108;
+            p.inventoryStatusTextLocaleCode = 10109;
+            p.gameConfigButtonLocaleCode = 10110;
+            //p.totalCardCode = 10208;
+            p.profileChange = 10112;
+            p.businessCardChange = 10111;
+
+            p.cardParams = this.GetLeaderCardParam();
+
+            int magazineDelegateCode = GameStorage.PlayerStorage.GetDelegatePicture;
+            MagazineKind kind = GameStorage.PlayerStorage.GetDelegatePictureKind;
+
+            if (magazineDelegateCode != 0)
+            {
+                if (kind == MagazineKind.STAGE)
+                {
+                    var magazineResource = SBDataSheet.Instance
+                        .StageMagazinePicture[magazineDelegateCode]
+                        .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+                else
+                {
+                    var magazineResource = SBDataSheet.Instance
+                     .SpecialMagazinePicture[magazineDelegateCode]
+                     .GetMagazineResourceBySmallImage();
+
+                    p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                }
+            }
+            else
+            {
+                p.magazinePath = null;
+            }
+
+            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
+
+            // 팝업 접근 
+            // 테스트용 
+
+            //Popup.Load("Profile/testProfile", p, (popup, result) => { });
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+            ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            int equipedProfile = playerStorage.EquipedProfile;
+
+            var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+            if (profileImagePath != null)
+            {
+
+                // var imagePath = TextureController.GetTexturePath();
+                pathList.Add(downloadPath);
+            }
+            LoadingIndicator.Show();
+            TextureController.PreloadTexture(pathList, (result) =>
+            {
+                LoadingIndicator.Hide();
+                Popup.Load("Profile/RenewMyinfoPopup", p, (popup, result) => {
+                });
+            });
+        }
+
+        List<MyCardMainLeaderView.Param> GetLeaderCardParam()
+        {
+            List<MyCardMainLeaderView.Param> param = new List<MyCardMainLeaderView.Param>();
+
+            for (int i = 0; i < 9; i++)
+            {
+                MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
+
+                var cards = GameStorage.MyCardStorage.BestLeaderCards;
+
+                if (i < cards.Count)
+                {
+                    if (cards[i] != null)
+                    {
+                        leader.isEquip = true;
+                        leader.grade = cards[i].grade;
+                        leader.cardParam = ViewController.GetSmallCardView(cards[i]);
+                        leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
+                    }
+                    else
+                    {
+                        leader.isEquip = false;
+                    }
+                }
+                else
+                {
+                    leader.isEquip = false;
+                }
+
+                param.Add(leader);
+            }
+
+            return param;
         }
     }
 }

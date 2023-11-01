@@ -54,8 +54,12 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI cardRank;
     [SerializeField] private Image leaderCardsRank;
 
+    [SerializeField] private GameObject startBtn;
+
 
     private int songCode;
+
+    private int backgroundTypeNumber = 0;
 
     public new class Params : Popup.Params
     {
@@ -65,8 +69,10 @@ public class RhythmPopup : Popup
         public string difficultyLock;
         public string rank;
         public string score;
-        public int albumCode;
-        public int backgroundType;
+        public int albumCode;        
+        public bool isMV;
+        public bool isNormal;
+        public bool isStage;
 
     }
 
@@ -88,33 +94,28 @@ public class RhythmPopup : Popup
         else if(pB.albumCode == 2) albumBG.sprite = album[1];
         else albumBG.sprite = album[2];
 
-        if(pB.backgroundType == 1)
+
+        backgroundType[0].SetActive(pB.isMV);
+        backgroundType[1].SetActive(pB.isNormal);
+        backgroundType[2].SetActive(pB.isStage);
+
+        if(pB.isMV)
         {
-            backgroundType[0].SetActive(true);
-            backgroundType[1].SetActive(false);
-            backgroundType[2].SetActive(false);
-            backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[0];
-        }
-        else if(pB.backgroundType == 2)
-        {
-            backgroundType[0].SetActive(false);
-            backgroundType[1].SetActive(true);
-            backgroundType[2].SetActive(false);
-        }
-        else if (pB.backgroundType == 3)
-        {
-            backgroundType[0].SetActive(false);
-            backgroundType[1].SetActive(false);
-            backgroundType[2].SetActive(true);
-        }
-        else if (pB.backgroundType == 99)
-        {
-            backgroundType[0].SetActive(true);
-            backgroundType[1].SetActive(true);
-            backgroundType[2].SetActive(true);
             backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[0];
             backgroundType[1].GetComponent<Image>().sprite = backgroundTypeImage[1];
             backgroundType[2].GetComponent<Image>().sprite = backgroundTypeImage[1];
+        }
+        else if(!pB.isMV && pB.isNormal)
+        {
+            backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[1];
+            backgroundType[1].GetComponent<Image>().sprite = backgroundTypeImage[0];
+            backgroundType[2].GetComponent<Image>().sprite = backgroundTypeImage[1];
+        }
+        else if (!pB.isMV && !pB.isNormal && pB.isStage)
+        {
+            backgroundType[0].GetComponent<Image>().sprite = backgroundTypeImage[1];
+            backgroundType[1].GetComponent<Image>().sprite = backgroundTypeImage[1];
+            backgroundType[2].GetComponent<Image>().sprite = backgroundTypeImage[0];
         }
 
         InitLeaderCardsBuff();
@@ -154,18 +155,39 @@ public class RhythmPopup : Popup
         Debug.Log("곡 코드 : " + songCode);
         Debug.Log("곡 명 : " + titleSong.text);
 
+        GoodsView.Instance.canChangeView = false;
+
+        GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+        goodsEffects.GoodsAnimate(
+            1,
+            TailEffectType.RhythmTicket,
+            2.0f,
+            GoodsView.Instance.HeartIconPos,
+            startBtn.transform,
+            () =>
+            {
+                    //첫플레이시 튜토리얼 진행여부를 묻는 팝업을 먼저 띄운다.
+                    //수락하면 시작 직전 팝업은 따로 띄우지 않고 튜토리얼 노트로 인게임을 진입한다.
+                    //거부하면 기존에 선택한 팝업을 띄운다.
+                    //TODO : 실제 Locale 적용
+
+                });
+
+
         Params pB = this.paramBuffer as RhythmPopup.Params;
 
 
         DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
-        
+
         param.rhythmPopup = this;
+
+        GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+        GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
+        GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)backgroundTypeNumber;
+        GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
+        
         Popup.Load("DownloadCheckPopup", param, (popup, result) => 
-        {
-            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
-            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
-            GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)pB.backgroundType;
-            GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
+        {            
         });
     }
 
@@ -260,5 +282,22 @@ public class RhythmPopup : Popup
         {
             this.OnTriggerX();
         }));
+    }
+
+    public void backgroundTypeOnOff(int number)
+    {
+        for(int i = 0; i < backgroundType.Length; i++)
+        {
+            if(number == i)
+            {
+                backgroundType[i].GetComponent<Image>().sprite = backgroundTypeImage[0];
+            }
+            else
+            {
+                backgroundType[i].GetComponent<Image>().sprite = backgroundTypeImage[1];
+            }
+        }
+
+        backgroundTypeNumber = (number + 1);
     }
 }

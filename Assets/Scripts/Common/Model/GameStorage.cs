@@ -206,6 +206,12 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetFloat("RhythmNoteTiming", value); }
         }
 
+        public static float RhythmBGM
+        {
+            get { return PlayerPrefs.GetFloat("RhythmBGM", 1.0f); }
+            set { PlayerPrefs.SetFloat("RhythmBGM", value); }
+        }
+
         public static int SelectedTutorialVoiceCode
         {
             get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", 2200001); }
@@ -9601,20 +9607,12 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public int PlayBackgroundType
+            public RhythmAlbumCoverResource AlbumCover
             {
+
                 get
                 {
-                    int type = 0;
-                    foreach (var bundle in backgroundBundle)
-                    {
-                        if (SongList.RhythmBackground == bundle.Bundle)
-                        {
-                            type = bundle.PlayBackgroundType;
-                            break;
-                        }
-                    }
-                    return type;
+                    return AlbumList.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
                 }
             }
         }
