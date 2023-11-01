@@ -183,6 +183,17 @@ public class RhythmPopup : Popup
 
         GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
         GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
+        if(backgroundTypeNumber == 0)
+        {
+            for(int i = 0; i < backgroundType.Length; i++)
+            {
+                if (backgroundType[i].activeSelf)
+                {
+                    backgroundTypeNumber = i + 1;
+                    break;
+                }
+            }
+        }
         GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)backgroundTypeNumber;
         GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
         
