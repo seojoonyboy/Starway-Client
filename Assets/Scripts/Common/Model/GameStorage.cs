@@ -9556,6 +9556,187 @@ namespace Snowballs.Client.Model
             {
                 return isTutorial;
             }
+
+            public string GetPlaySongNotePath
+            {
+                get
+                {
+                    string path = string.Empty;
+
+                    var data = SBDataSheet.Instance.RhythmSongList[musicCode];
+
+                    switch (difficulty)
+                    {
+                        case InGameLoadingData.DifficultyType.Normal:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + data.APattenAddress;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.Hard:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + data.BPattenAddress;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.VeryHard:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + data.CPattenAddress;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.Extreme:
+                            path = AssetPathController.PATH_FOLDER_ASSETS + data.DPattenAddress;
+                            break;
+                    }
+                    return path;
+                }
+            }
+
+
+            public string GetPlaySongMusicPath
+            {
+                get
+                {
+                    string path = string.Empty;
+
+                    var data = SBDataSheet.Instance.RhythmSongList[musicCode];
+
+                    path = Path.Combine(Application.persistentDataPath + "/music", musicCode + ".ogg");
+
+#if (UNITY_ANDROID || UNITY_IOS)
+                    path = string.Format("file://{0}", path);
+#endif
+                    return path;
+                }
+            }
+
+            public int GetPlaySongMusicVersion
+            {
+                get
+                {
+                    int urlVersion = 0;
+                    string path = SBDataSheet.Instance.RhythmSongList[musicCode].RhythmSongLink;
+
+                    string[] a = path.Split("?v=");
+
+                    urlVersion = Convert.ToInt32(a[1]);
+
+                    return urlVersion;
+                }
+            }
+
+            public int GetPlaySongMusicInstalledVersion
+            {
+                get
+                {
+                    int installedVersion = 0;
+
+                    string path = Application.persistentDataPath + "/music";
+
+                    DirectoryInfo di = new DirectoryInfo(path);
+                    if (di.Exists == false)
+                    {
+                        di.Create();
+                    }
+
+                    string dataPath = Path.Combine(path, musicCode + ".txt");
+
+                    if (File.Exists(dataPath))
+                    {
+                        StreamReader sr = new StreamReader(dataPath);
+                        installedVersion = Convert.ToInt32(sr.ReadToEnd());
+                        sr.Close();
+                    }
+
+                    return installedVersion;
+                }
+            }
+
+            public bool IsCheckMusicVersion
+            {
+                get
+                {
+                    return GetPlaySongMusicInstalledVersion >= GetPlaySongMusicVersion;
+                }
+            }
+
+            public int BoosterNoteCount
+            {
+                get 
+                {
+                    var data = SBDataSheet.Instance.RhythmSongList[musicCode];
+                    int count = 0;
+                    switch (difficulty)
+                    {
+                        case InGameLoadingData.DifficultyType.Normal:
+                            count = data.APattenBoosterNoteCnt;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.Hard:
+                            count = data.BPattenBoosterNoteCnt;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.VeryHard:
+                            count = data.CPattenBoosterNoteCnt;
+                            break;
+
+                        case InGameLoadingData.DifficultyType.Extreme:
+                            count = data.DPattenBoosterNoteCnt;
+                            break;
+                    }
+
+                    return count;
+                }
+            }
+
+            public WWWFile.DownloadPath GetFullPictureImagePath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.RhythmSongList[musicCode].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullPicture).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    return TextureController.GetTexturePath(resourceData);
+                }
+            }
+
+            public string GetFullVideoPath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.RhythmSongList[musicCode].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullVideo).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+
+                    return videoFilePath;
+                }
+            }
+
+            public string GetBackgroundBoardVideoResourcePath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.RhythmSongList[musicCode].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.BackgroundStage).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    return resourcePath;
+                }
+            }
+            public string GetBackgroundBoardVideoPath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.RhythmSongList[musicCode].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.BackgroundStage).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+
+                    return videoFilePath;
+                }
+            }
+
         }
 
         public string GetDummyStageFilePath()
@@ -9651,102 +9832,7 @@ namespace Snowballs.Client.Model
             }
         }
 
-        public string GetPlaySongNotePath
-        {
-            get
-            {
-                string path = string.Empty;
 
-                var data = SBDataSheet.Instance.RhythmSongList[StartStageInfo.musicCode];
-
-                switch (StartStageInfo.difficulty)
-                {
-                    case InGameLoadingData.DifficultyType.Normal:
-                        path = AssetPathController.PATH_FOLDER_ASSETS + data.APattenAddress;
-                        break;
-
-                    case InGameLoadingData.DifficultyType.Hard:
-                        path = AssetPathController.PATH_FOLDER_ASSETS + data.BPattenAddress;
-                        break;
-
-                    case InGameLoadingData.DifficultyType.VeryHard:
-                        path = AssetPathController.PATH_FOLDER_ASSETS + data.CPattenAddress;
-                        break;
-
-                    case InGameLoadingData.DifficultyType.Extreme:
-                        path = AssetPathController.PATH_FOLDER_ASSETS + data.DPattenAddress;
-                        break;
-                }
-                return path;
-            }
-        }
-
-        public string GetPlaySongMusicPath
-        {
-            get
-            {
-                string path = string.Empty;
-
-                var data = SBDataSheet.Instance.RhythmSongList[StartStageInfo.musicCode];
-
-                path = Path.Combine(Application.persistentDataPath + "/music", GameStorage.RhythmGameStorage.StartStageInfo.musicCode + ".ogg");
-
-#if (UNITY_ANDROID || UNITY_IOS)
-                path = string.Format("file://{0}", path);
-#endif
-                return path;
-            }
-        }
-
-        public int GetPlaySongMusicVersion
-        {
-            get
-            {
-                int urlVersion = 0;
-                string path =  SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode].RhythmSongLink;
-
-                string[] a = path.Split("?v=");
-
-                urlVersion = Convert.ToInt32(a[1]);
-
-                return urlVersion;
-            }
-        }
-
-        public int GetPlaySongMusicInstalledVersion
-        {
-            get
-            {
-                int installedVersion = 0;
-
-                string path = Application.persistentDataPath + "/music";
-
-                DirectoryInfo di = new DirectoryInfo(path);
-                if (di.Exists == false)
-                {
-                    di.Create();
-                }
-
-                string dataPath = Path.Combine(path, GameStorage.RhythmGameStorage.StartStageInfo.musicCode + ".txt");
-
-                if (File.Exists(dataPath))
-                {
-                    StreamReader sr = new StreamReader(dataPath);
-                    installedVersion = Convert.ToInt32(sr.ReadToEnd());
-                    sr.Close();
-                }
-
-                return installedVersion;
-            }
-        }
-
-        public bool IsCheckMusicVersion
-        {
-            get
-            {
-                return GetPlaySongMusicInstalledVersion >= GetPlaySongMusicVersion;
-            }
-        }
 
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)

@@ -207,7 +207,7 @@ public class RhythmPopup : Popup
         param.musicCode = pB.code;
         param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
 
-        if (!GameStorage.RhythmGameStorage.IsCheckMusicVersion)
+        if (!GameStorage.RhythmGameStorage.StartStageInfo.IsCheckMusicVersion)
         {
             this.CheckFileSize((isSuccess, text) =>
             {
