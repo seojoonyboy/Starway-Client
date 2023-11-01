@@ -12,6 +12,8 @@ namespace Snowballs.Client.View
 {
     public class RecommendCellView : EnhancedScrollerCellView
     {
+        [SerializeField] private bool moveEffectDisable;
+        
         public delegate Params OnGetParamDelegate(RecommendCellView view, int dataIndex);
         OnGetParamDelegate onGetParamDelegate;
 
@@ -64,12 +66,15 @@ namespace Snowballs.Client.View
 
                 Int32 name = this.gameObject.name.ToInt32();
                 
-                if(name<5 && !ShopScene.effectCheck)
+                if(!moveEffectDisable && name<5 && !ShopScene.effectCheck)
                     StartCoroutine(WaitEffect());
                 else
                 {
-                    DOTween.Init();
-                    ShopScene.effectCheck = true;
+                    if (!moveEffectDisable)
+                    {
+                        DOTween.Init();
+                        ShopScene.effectCheck = true;
+                    }
                 }
 
                 switch (param.productType)
@@ -113,7 +118,6 @@ namespace Snowballs.Client.View
 
         IEnumerator WaitEffect()
         {
-            DOTween.Rewind("Shop");
             yield return null;
             var obj = this.gameObject;
             MoveEffect.ShopEffect(MoveEffect.MOVETYPE.Shop, obj, obj.name);

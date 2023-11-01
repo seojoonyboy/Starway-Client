@@ -253,7 +253,7 @@ MonoBehaviour:
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
-  packagePrefab: {fileID: 1461329867617805450, guid: 5c31aff1748a52d4fb0dd057177b7ac6, type: 3}
+  packagePrefab: {fileID: 1461329867617805450, guid: ae610b0700431ae4f91cc17f5ca3511c, type: 3}
   scroller: {fileID: 3684568583500213112}
 --- !u!1 &3831403929753401504
 GameObject:
