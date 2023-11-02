@@ -867,13 +867,11 @@ public class LocaleController : MonoBehaviour
 
         if (GameStorage.PlayerStorage.Locale == "ko")
         {
-            result = AssetPathController.PATH_FOLDER_ASSETS +
-                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].KoKRAddress;
+            result = SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].KoKRAddress;
         }
         else
         {
-            result = AssetPathController.PATH_FOLDER_ASSETS +
-                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].EnUSAddress;
+            result = SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].EnUSAddress;
         }
 
         return result;
