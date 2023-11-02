@@ -886,14 +886,14 @@ namespace Snowballs.Client.Model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return l.Raw.value > r.Raw.value ? 1 : -1;
+                    return (l.Raw.value > r.Raw.value) ? 1 : (l.Raw.value < r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return l.Raw.value < r.Raw.value ? 1 : -1;
+                    return (l.Raw.value < r.Raw.value) ? 1 : (l.Raw.value > r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
                 });
             }
         }
