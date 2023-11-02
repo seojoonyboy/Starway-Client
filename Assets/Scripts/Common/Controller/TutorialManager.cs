@@ -118,13 +118,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
-        
-        //Dummy
-        tutorialSet[0].TargetObject = 3;
-        tutorialSet[1].TargetObject = 8;
-        tutorialSet[2].TargetObject = 30;
-        tutorialSet[3].TargetObject = 45;
-        
+
         this.Run(tutorialType, tutorialSet, true).Forget();
     }
 
@@ -363,18 +357,22 @@ namespace Snowballs.Client.Controller.Tutorial
 
         float imageWidth = 1066f;
         float imageHeight = 633f;
-        float ratio = imageWidth / imageHeight;
         
         //세로 모드인 경우
         if (isPortrait)
         {
-            
+            this.textUIRect.sizeDelta = new Vector2(1066f, 633f);
+            this.textUICanvasText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -280f);
+            this.textUICanvasText.fontSizeMax = 55f;
         }
         
-        //가로 모드인 경우
+        //가로 모드인 경우 
         else
         {
-            
+            //가로, 세로 해상도 영역 내에서 비율을 유지하면서 적당한 크기까지 늘려준다.
+            this.textUIRect.sizeDelta = new Vector2(1920f, imageHeight * 1920f / imageWidth);
+            this.textUICanvasText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -400f);
+            this.textUICanvasText.fontSizeMax = 85f;
         }
     }
 
