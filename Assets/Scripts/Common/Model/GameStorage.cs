@@ -829,6 +829,11 @@ namespace Snowballs.Client.Model
                 }
             }
         }
+
+        public int GetFrameCount(int frameCode)
+        {
+            return (int)this.myFrame.Find(x => x.Raw.code == frameCode).Raw.value;
+        }
         
         public void FrameListSorting(ref List<FrameItem> frameList, FrameSortType sortType, OrderType orderType)
         {
