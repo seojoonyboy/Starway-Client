@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class PopupRootResolutionController : MonoBehaviour
 {
+    [SerializeField] private RectTransform rootCanvasRect;
     [SerializeField] private RectTransform canvasRect;
     [SerializeField] private CanvasScaler canvasScaler;
     
@@ -48,8 +49,8 @@ public class PopupRootResolutionController : MonoBehaviour
             float canvasWidth = this.screen.width;
             float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
             
-            if (targetHeight >= canvasRect.rect.height)
-                targetHeight = canvasRect.rect.height;
+            if (targetHeight >= rootCanvasRect.rect.height)
+                targetHeight = rootCanvasRect.rect.height;
             
             popupParentRect.anchorMin = new Vector2(0.0f, 0.5f);
             popupParentRect.anchorMax = new Vector2(1.0f, 0.5f);
