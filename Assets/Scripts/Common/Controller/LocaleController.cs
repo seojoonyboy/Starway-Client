@@ -859,6 +859,27 @@ public class LocaleController : MonoBehaviour
         return result;
     }
 
+    public static string GetRhythmPlayBackgoundResourceLocalePath(RhythmPlayBackgoundResource rhythmPlayBackgoundResource)
+    {
+        string result = String.Empty;
+        if (SBDataSheet.Instance == null) return result;
+        if (SBDataSheet.Instance.RhythmPlayBackgoundResource == null) return result;
+
+        if (GameStorage.PlayerStorage.Locale == "ko")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].KoKRAddress;
+        }
+        else
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].EnUSAddress;
+        }
+
+        return result;
+    }
+
+
     public static string GetTutorialTextLocale(Int32 tutorialLocaleCode)
     {
         string result = String.Empty;

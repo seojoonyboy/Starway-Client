@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using Artistar.Rhythm.Core;
 using System;
 using System.Collections;
+using Snowballs.Client.Scene;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -209,7 +210,8 @@ namespace Artistar.Rhythm.Controller
                 case InGameLoadingData.BackgroundType.FullVideo:
 
                     // 임시임.
-                 //   this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BackgroundVideoClip[0];
+                    //   this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BackgroundVideoClip[0];
+                    this.fullVideo.texture = GameScene.Instance.RhythmBackgroundVideoPlayer.targetTexture;
 
                     this.fullVideoBackground.SetActive(true);
                     this.fullPicture.gameObject.SetActive(false);
@@ -220,9 +222,13 @@ namespace Artistar.Rhythm.Controller
                     this.stageBackgroundImage.gameObject.SetActive(false);
                     this.videoBorder.SetActive(false);
 
+                    GameScene.Instance.RhythmBackgroundVideoPlayer.Play();
+
                     break;
 
                 case InGameLoadingData.BackgroundType.FullPicture:
+
+                    this.fullPicture.texture = InGameLoadingScene.LoadDatas.bacgroundImage;
 
                     this.fullVideoBackground.SetActive(false);
                     this.fullPicture.gameObject.SetActive(true);
@@ -237,6 +243,10 @@ namespace Artistar.Rhythm.Controller
 
                 case InGameLoadingData.BackgroundType.BackgroundStage:
 
+                    var videoPlayer = GameScene.Instance.RhythmBoardVideoPlayers[0];
+
+                    videoLeft.texture = videoPlayer.targetTexture;
+                    videoRight.texture = videoPlayer.targetTexture;
                     // 임시임.
                     //this.videoPlayer.clip = InGameLoadingScene.LoadDatas.BoardVideoClips[UnityEngine.Random.Range(0, InGameLoadingScene.LoadDatas.BoardVideoClips.Count)];
 
@@ -248,6 +258,8 @@ namespace Artistar.Rhythm.Controller
                     this.stageEffect.SetActive(true);
                     this.stageBackgroundImage.gameObject.SetActive(true);
                     this.videoBorder.SetActive(true);
+
+                    videoPlayer.Play();
 
                     break;
             }
