@@ -332,7 +332,22 @@ namespace Snowballs.Client.View
 
             if (param.cardParam.borderPath == null)
             {
-                frontPlaneMats[0].SetTexture("_DecoTex", Texture2D.blackTexture);
+                switch (param.grade)
+                {
+                    case CardGradeType.None:
+                    case CardGradeType.Rank1:
+                    case CardGradeType.Rank2:
+                        frontPlaneMats[0].SetTexture("_DecoTex", Resources.Load("NewUI_StarWay/X.SelectCard/1",typeof(Texture2D)) as Texture2D);
+                        break;
+                    case CardGradeType.Rank3:
+                        frontPlaneMats[0].SetTexture("_DecoTex", Resources.Load("NewUI_StarWay/X.SelectCard/1_3",typeof(Texture2D)) as Texture2D);
+                        break;
+                    case CardGradeType.Rank4:
+                        frontPlaneMats[0].SetTexture("_DecoTex", Resources.Load("NewUI_StarWay/X.SelectCard/1_4",typeof(Texture2D)) as Texture2D);
+                        break;
+                }
+                
+                //frontPlaneMats[0].SetTexture("_DecoTex", Texture2D.blackTexture);
             }
             else
             {
