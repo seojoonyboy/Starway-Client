@@ -139,7 +139,6 @@ public class LoginScene : Scene
 
                     GameStorage.Instance.OpenSubStorage(new ProfileStorage());
                     GameStorage.Instance.OpenSubStorage(new ProfileSonStorage());
-                    GameStorage.Instance.OpenSubStorage(new FrameStorage());
                     GameStorage.Instance.OpenSubStorage(new PopupStoreStorage());
                     
                     GameScene.Instance.SetVoiceAudio();

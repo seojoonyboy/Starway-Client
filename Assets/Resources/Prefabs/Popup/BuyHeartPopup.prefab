@@ -66,9 +66,9 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   heart: {fileID: 5220318271286672253}
   heartCount: {fileID: 3760743915165719925}
-  buttonResourceIconImage: {fileID: 0}
-  buyButtonText: {fileID: 0}
-  price: {fileID: 0}
+  buttonResourceIconImage: {fileID: 495473761092578860}
+  buyButtonText: {fileID: 4929173676169683241}
+  price: {fileID: 925491460728037475}
   packageItem: {fileID: 1679685173923318083}
   revokeText: {fileID: 6386160862239297759}
 --- !u!1 &865621823034320786
@@ -710,9 +710,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BuyCloverPopup, Assembly-CSharp
-        m_MethodName: OnClickBuyClover
+      - m_Target: {fileID: 8407712530593530256}
+        m_TargetAssemblyTypeName: BuyHeartPopup, Assembly-CSharp
+        m_MethodName: OnClickBuyHeart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1512,11 +1512,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1528,7 +1528,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -34.375
       objectReference: {fileID: 0}
     - target: {fileID: 5795095266057472559, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_Pivot.x

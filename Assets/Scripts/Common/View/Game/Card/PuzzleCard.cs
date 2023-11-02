@@ -103,6 +103,7 @@ namespace Snowballs.Client.Controller
             if (isBeforeStart)
             {
                 this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
+                background.gameObject.SetActive(false);
             }
         }
         
@@ -213,8 +214,7 @@ namespace Snowballs.Client.Controller
             
                 if (!InGameController.isScoreModeSelected)
                 {
-                    this.GrayCard();
-                    background.gameObject.SetActive(false);
+                    this.GrayCard();                    
                 }
             }
         }

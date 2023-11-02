@@ -100,13 +100,6 @@ namespace Snowballs.Client.Scene
 
             Instance = this;
             
-            // 더미
-            if (!isInit)
-            {
-                this.SetTestData();
-                isInit = true;
-            }
-            
             Application.targetFrameRate = 60;
         }
 
@@ -377,7 +370,7 @@ namespace Snowballs.Client.Scene
         {
             GameScene.Instance.TutorialManager.PlayTutorial(7);
             
-            TestScrollerSetData();
+            FrameScrollerSetData();
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.Init);
             this.SetMyCardSceneSelectedCard(null);
@@ -2238,10 +2231,11 @@ namespace Snowballs.Client.Scene
                 param.bonusScore = this.selectedDecoCard.DecoScore.ConvertCommaString();
 
                 param.grade = this.selectedDecoCard.grade;
-                param.equipPartsCode = this.selectedDecoCard.Raw.parts.Length != 0 ? this.selectedDecoCard.Raw.parts[0].code : 1;
-                
-                // param.bonusMaxTitle = "꾸미기 점수 MAX";
-                // param.bonusMaxScore = "10,000";
+
+                param.equipPartsCode =
+                    (this.selectedCard.Raw.parts != null && this.selectedDecoCard.Raw.parts.Length != 0)
+                        ? this.selectedDecoCard.Raw.parts[0].code
+                        : 0;
             }
 
             
@@ -4038,16 +4032,14 @@ namespace Snowballs.Client.Scene
 
                             response.data.card = this.selectedDecoCard.Raw;
                             response.data.card.parts = part;
+                            // 더미
                             
                             GameStorage.MyCardStorage.AddCard(response.data.card);
+                            GameStorage.ItemStorage.GetReward(response.data.item);
                             
-                            // 여기서 GameStorage 삭제처리를 해줘야한다.
-                            var equipFrame=GameStorage.FrameStorage.FindFrame(this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code);
-
-                            // ItemDto가 가지고있는 Value를 하나 감소시켜야함
-                            GameStorage.FrameStorage.havingFrames.Remove(equipFrame);
+                            GameStorage.PlayerStorage.ClearFrameData();
                             
-                            TestScrollerSetData();
+                            FrameScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
                         }
@@ -4071,10 +4063,34 @@ namespace Snowballs.Client.Scene
             {
                 if (result1.isOnOk)
                 {
-                    // 더미
-                    this.selectedDecoCard.Raw.parts[0].part = 1;
-                    this.selectedDecoCard.Raw.parts[0].code = 1;
-                    this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,this.GetDecorateParam());
+                    // 서버 통신 후 
+                    var networkManager = GameScene.Instance.NetworkManager;
+                    
+                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.selectedDecoCard.Raw.parts[0].code, 0);
+
+                    RequestDto<CardPartDto> requestDto = new RequestDto<CardPartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+                    networkManager.SetPart(requestDto, (response) =>
+                    {
+                        LoadingIndicator.Hide();
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            // 더미
+                            response.data.card = this.selectedCard.Raw;
+                            response.data.card.parts = null;
+                            // 더미
+                            
+                            GameStorage.MyCardStorage.AddCard(response.data.card);
+                            GameStorage.ItemStorage.GetReward(response.data.item);
+                            
+                            GameStorage.PlayerStorage.ClearFrameData();
+                            
+                            FrameScrollerSetData();
+                            
+                            this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,GetDecorateParam());
+                        }
+                    });
                 }
             });
         }
@@ -4099,25 +4115,30 @@ namespace Snowballs.Client.Scene
             switch (select.value)
             {
                 case 0:
-                    SBDebug.Log("가나다순");
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Word;
+                    ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+                    this.FrameScrollerSetData();
                     break;
                 case 1:
-                    SBDebug.Log("획득순");
+                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
+                    //ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+                    //this.FrameScrollerSetData();
                     break;
                 case 2:
-                    SBDebug.Log("수량순");
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Count;
+                    ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+                    this.FrameScrollerSetData();
                     break;
             }
         }
         
         public void OnMyBorderOrder(SwitchToggle go)
         {
-            SBDebug.Log("정렬 시작!" + go.ToggleIsOn);
-            //GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+            GameStorage.MyFrameOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
 
-            //ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+            ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
             
-            //this.MyCardMainSrollerSetData();
+            this.FrameScrollerSetData();
         }
         
         public void OnBorderDrawer(GameObject go)
@@ -4146,57 +4167,13 @@ namespace Snowballs.Client.Scene
                     });
         }
         
-        public void OnMyFrameOrder(SwitchToggle go)
+        public void FrameScrollerSetData()
         {
-            GameStorage.MyCardOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+            if (GameStorage.PlayerStorage.myFrame.Count == 0 )
+            {
+                GameStorage.PlayerStorage.AddMyFrame();
+            }
 
-            //ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (FrameSortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
-
-            //  GameStorage.MyCardStorage.OnSortMyFilterCard((SortType)GameStorage.MyCardSortType);
-
-            //this.MyCardMainSrollerSetData();
-        }
-
-        private void SetWidthOffset(ref float offset)
-        {
-            var widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
-            
-            float offSet = this.clickBorder
-                ? 700.0f + widthOffset
-                : 70.0f + widthOffset;
-
-            //this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.position = new Vector3(offSet,200,0);
-        }
-        
-        // 더미
-        public static bool isInit = false;
-        private void SetTestData()
-        {
-            var list = SBDataSheet.Instance.CardFramePartsSon.Values.ToList();
-            
-            var cardFrame0 = list.Find(x => x.Code == 3);
-            var cardFrame1 = list.Find(x => x.Code == 7);
-            var cardFrame2 = list.Find(x => x.Code == 17);
-            var cardFrame3 = list.Find(x => x.Code == 27);
-            var cardFrame4 = list.Find(x => x.Code == 37);
-            var cardFrame5 = list.Find(x => x.Code == 47);
-
-            // 기본이미지 1로
-            GameStorage.FrameStorage.baseFrame = list.Find(x => x.Code == 1);
-            
-            // 장착이미지 1로
-            GameStorage.FrameStorage.equipFrame = list.Find(x => x.Code == 1);
-            
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame0);
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame1);
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame2);
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame3);
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame4);
-            GameStorage.FrameStorage.havingFrames.Add(cardFrame5);
-        }
-        
-        public void TestScrollerSetData()
-        {
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {
                 // 해당 리스트, 배열의 아이템 인덱스 값.
@@ -4208,21 +4185,21 @@ namespace Snowballs.Client.Scene
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
         {
-            if (GameStorage.FrameStorage.havingFrames.Count <= dataIndex) return null;
+            if (dataIndex >= GameStorage.PlayerStorage.myFrame.Count) return null;
             
             MyCardBorderRowCellView.Params param = new();
-            
-            param.code = GameStorage.FrameStorage.havingFrames[dataIndex].Code;
-            param.frameShieldRatio = GameStorage.FrameStorage.havingFrames[dataIndex].FrameShieldRatio;
-            param.name= LocaleController.GetLocale(GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameLocaleByNameLocale());
-            param.resourceAddress = GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameResourceByResource().ImageAddress;
-            param.iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                AssetPathController.PATH_FOLDER_ASSETS + GameStorage.FrameStorage.havingFrames[dataIndex].GetCardFrameResourceByResource().ImageAddress);
-            
-            param.frameBounsScore = GameStorage.FrameStorage.havingFrames[dataIndex].FrameBonusScore;
 
-            // 소지갯수 추후에 바꿔야함
-            param.count = dataIndex;
+            param.code = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.Code;
+            param.frameShieldRatio = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.FrameShieldRatio;
+            param.name= LocaleController.GetLocale(GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameLocaleByNameLocale());
+            param.resourceAddress = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress;
+            param.iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
+                 AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress);
+            
+            param.frameBounsScore = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.FrameBonusScore;
+            
+            param.count = GameStorage.PlayerStorage.myFrame[dataIndex].Raw.value;
+            param.updateAt = GameStorage.PlayerStorage.myFrame[dataIndex].Raw.updatedAt;
             
             return param;
         }

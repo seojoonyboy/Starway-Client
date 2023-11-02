@@ -869,6 +869,8 @@ namespace Snowballs.Client.View.Puzzle
                     if (leaderCards[i] == null)
                     {
                         cardView.SetEmptyCard();
+                        PuzzleCard.Params cardParam = new PuzzleCard.Params();
+                        cardView.OnRefresh(cardParam, true);
                     }
                     else
                     {

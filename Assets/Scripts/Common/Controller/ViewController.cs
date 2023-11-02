@@ -33,6 +33,21 @@ public static class ViewController
         // 추후에 GameStorage에서 바꿔야함
         param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Small);
         
+        switch (cardItem.grade)
+        {
+            case CardGradeType.None:
+            case CardGradeType.Rank1:
+            case CardGradeType.Rank2:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank3:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_3",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank4:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_4",typeof(Texture2D)) as Texture2D;
+                break;
+        }
+        
         return param;
     }
 
@@ -46,6 +61,21 @@ public static class ViewController
         
         // 추후에 GameStorage에서 바꿔야함
         param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Large);
+
+        switch (cardItem.grade)
+        {
+            case CardGradeType.None:
+            case CardGradeType.Rank1:
+            case CardGradeType.Rank2:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank3:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_3",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank4:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_4",typeof(Texture2D)) as Texture2D;
+                break;
+        }
         
         return param;
     }
@@ -737,6 +767,10 @@ public static class ViewController
     {
         GameStorage.MyCardStorage.CardListSorting(ref list, sortType, orderType);
     }
+    public static void GetFrameListSorting(List<PlayerStorage.FrameItem> list, FrameSortType sortType, OrderType orderType)
+    {
+        GameStorage.PlayerStorage.FrameListSorting(ref list, sortType, orderType);
+    }
 
 
     public static void SetEnjoyCard(SonCardDto card)
@@ -1047,6 +1081,52 @@ public static class ViewController
         });
     }
 
+    public static void OpenRhythmTicketBuyPopup(Action<bool> callback = null)
+    {
+        BuyRhythmTicketPopup.Params popup = new BuyRhythmTicketPopup.Params();
+
+        popup.Code = 100;
+
+        var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
+
+        popup.contextLocaleCode = data[0].DesLocale;
+        popup.rhythmTicketPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
+        popup.buyButtonText = LocaleController.GetSystemLocale(data[1].DesLocale);
+
+        popup.data = SBDataSheet.Instance.StagePurchaseInfo[10];
+        popup.price = SBDataSheet.Instance.StagePurchaseInfo[10].PriceValue.ConvertCommaString();
+
+        int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[10].PriceItem;
+        int itemResourceCode = SBDataSheet.Instance.ItemProduction[itemProductionCode].IconImage;
+        ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
+        popup.buttonIconPath = TextureController.GetTexturePath(itemResource);
+
+        var recommendStoreDataPool = GameStorage.StoreStorage.GetRecommendStorePackagesByPopupCode(popup.Code);
+
+        if (recommendStoreDataPool.Count > 0)
+        {
+            int rndIndex = Random.Range(0, recommendStoreDataPool.Count);
+            var recommendData = recommendStoreDataPool[rndIndex];
+
+            if (recommendData != null)
+            {
+                popup.recommendStoreData = recommendData;
+                popup.packageParam = ViewController.GetPackageParam(recommendData);
+            }
+            else
+            {
+                popup.packageParam = null;
+            }
+        }
+
+        popup.revokeText = LocaleController.GetSystemLocale(26);
+
+        Popup.Load("BuyRhythmTicketPopup", popup, (pop, result) =>
+        {
+            if (callback != null)
+                callback(result.isOnOk);
+        });
+    }
 
     public static void OpenBuyGoldPopup(Action<bool> callback = null)
     {
