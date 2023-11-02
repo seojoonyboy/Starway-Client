@@ -682,7 +682,7 @@ namespace Artistar.Rhythm.Core
 
             if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
             {
-                await LoadAudioAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetTutorialSongMusicPath);
+                await LoadAudioAsync(GameStorage.RhythmGameStorage.GetTutorialSongMusicPath);
             }
             else
             {
@@ -756,7 +756,7 @@ namespace Artistar.Rhythm.Core
                 if (rhythmGameStorage.StartStageInfo.IsTutorial())
                 {
                     await this.BackgroundPictureAsync(
-                        GameStorage.RhythmGameStorage.StartStageInfo.GetTutorialFullPictureImagePath
+                        GameStorage.RhythmGameStorage.GetTutorialFullPictureImagePath
                     );
                 }
                 else

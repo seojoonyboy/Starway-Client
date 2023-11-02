@@ -211,6 +211,8 @@ namespace Snowballs.Client.Scene
 
         public void OnRhythmTutorialStart()
         {
+            if(!GameStorage.RhythmGameStorage.IsTutorialSongMusicFileExist()) return;
+            
             LoadingIndicator.Show();
             
             GoodsView.Instance.canChangeView = true;
