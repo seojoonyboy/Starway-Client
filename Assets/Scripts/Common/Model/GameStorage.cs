@@ -3732,6 +3732,24 @@ namespace Snowballs.Client.Model
             }
         }
 
+        /// <summary>
+        /// N번째 리더 카드의 실드 퍼센트지 가져온다.
+        /// </summary>
+        /// <param name="cardIndex"></param>
+        /// <returns></returns>
+        public double RhythmLeaderCardLifeDecreasePercent(int cardIndex)
+        {
+            try
+            {
+                int frameCode = this.RhythmLeaderCards[cardIndex].GetPartPackageId((CardPartsType)1);
+                if (frameCode < 0) return 0;
+                
+                double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
+                return value;
+            }
+            catch (Exception ex) { return 0; }
+        }
+
         // 장착한 RhythmLeaderCards 에 대한 카드 크리티컬 총 % 값.
         public double RhythmLeaderCardsAllCriticalPercent
         {

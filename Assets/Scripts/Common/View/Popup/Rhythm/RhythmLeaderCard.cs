@@ -17,7 +17,8 @@ namespace Snowballs.Client.View
         }
 
         public class Param
-        {            
+        {
+            public string rearCardMessage;
             public bool isEquip;
             public CardGradeType grade;
             public CardSmallView.Params cardParam;            
@@ -28,8 +29,11 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject off;
 
         [SerializeField] private CardSmallView card;
-        
+        [SerializeField] private GameObject rearCardImageObj;       //카드 뒷면 이미지
+        [SerializeField] private TextMeshProUGUI rearCardMessage;
 
+        private string _rearCardMessage;
+        private bool isFliped = false;
         public void Refresh(Param param)
         {
             if(param.isEquip)
@@ -44,6 +48,11 @@ namespace Snowballs.Client.View
                 this.on.SetActive(false);
                 this.off.SetActive(true);
             }
+
+            _rearCardMessage = param.rearCardMessage;
+            this.rearCardMessage.text = _rearCardMessage;
+            
+            OnActivateFrontCard();
         }
 
         public void OnClickEquip(GameObject go)
@@ -56,6 +65,25 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Card, go);
+        }
+
+        public void OnActivateRearCard()
+        {
+            if (this.isFliped)
+            {
+                this.OnActivateFrontCard();
+            }
+            else
+            {
+                this.isFliped = true;
+                this.rearCardImageObj.SetActive(true);
+            }
+        }
+
+        public void OnActivateFrontCard()
+        {
+            this.isFliped = false;
+            this.rearCardImageObj.SetActive(false);
         }
     }
 }

@@ -338,10 +338,9 @@ public class RhythmPopup : Popup
                 leader.isEquip = false;
             }
 
+            leader.rearCardMessage = GameStorage.MyCardStorage.RhythmLeaderCardLifeDecreasePercent(i).ToString() + " %";
             cardSmallWithSkillViews[i].Refresh(leader);
         }
-
-
     }
 
     CardSmallView.Params GetSmallCardParam(MyCardStorage.CardItem card)
@@ -379,5 +378,16 @@ public class RhythmPopup : Popup
         }
 
         backgroundTypeNumber = (number + 1);
+    }
+
+    public void OnClickCardRearViewButton()
+    {
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
+        var leaderCards = myCardStorage.RhythmLeaderCards;
+        if (leaderCards == null) leaderCards = new List<MyCardStorage.CardItem>();        
+        for (int i = 0; i < leaderCards.Count; i++)
+        {
+            cardSmallWithSkillViews[i].OnActivateRearCard();
+        }
     }
 }
