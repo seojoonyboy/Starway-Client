@@ -96,7 +96,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
-        this.Run(tutorialSet, false).Forget();
+        this.Run(tutorialType, tutorialSet, false).Forget();
     }
 
     public void PlayRhythmIngameTutorial(
@@ -125,14 +125,16 @@ namespace Snowballs.Client.Controller.Tutorial
         tutorialSet[2].TargetObject = 30;
         tutorialSet[3].TargetObject = 45;
         
-        this.Run(tutorialSet, true).Forget();
+        this.Run(tutorialType, tutorialSet, true).Forget();
     }
 
-    private async UniTask Run(List<TutorialCommon> set, bool isRhythmIngame)
+    private async UniTask Run(int tutorialType, List<TutorialCommon> set, bool isRhythmIngame)
     {
         this.isPlayingTutorial = true;
+
+        int[] popupWaitExceptTutorialTypes = new int[] { 13 };
         
-        if (PopupRoot.Instance.IsPopupExist())
+        if (!popupWaitExceptTutorialTypes.Contains(tutorialType) && PopupRoot.Instance.IsPopupExist())
         {
             SBDebug.Log("팝업이 존재하여 튜터리얼 대기");
             if (!isRhythmIngame)
@@ -395,6 +397,8 @@ namespace Snowballs.Client.Controller.Tutorial
     
     private async UniTask TextTyping(string context, float totalSec, CancellationTokenSource token)
     {
+        if(string.IsNullOrEmpty(context)) return;
+        
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
 

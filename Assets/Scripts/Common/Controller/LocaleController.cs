@@ -885,8 +885,10 @@ public class LocaleController : MonoBehaviour
         }
         else
         {
-            result = result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
         }
+
+        if (string.IsNullOrEmpty(result)) result = "Context Empty";
         return result;
     }
 
