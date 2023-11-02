@@ -700,6 +700,9 @@ namespace Snowballs.Client.Controller.Tutorial
     //로비용 튜토리얼 영상 재생
     public void OpenFullScreenTutorialVideo(int code, Action onFinished)
     {
+        //사용하지 않음
+        return;
+        
         if(!this.isOpened) return;
         
         this.ClearOutRenderTexture(this.tutorialVideoPlayer.targetTexture);
