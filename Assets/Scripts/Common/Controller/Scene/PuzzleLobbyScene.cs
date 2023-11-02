@@ -99,6 +99,8 @@ namespace Snowballs.Client.Scene
         {
             PuzzleLobbyView lobbyView = mainSceneView as PuzzleLobbyView;
 
+            GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.Depth;
+
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
 
@@ -311,6 +313,7 @@ namespace Snowballs.Client.Scene
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
+                    GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
 
                     if (SceneController.previousSceneId == SceneController.Scene.InGame)
                     {

@@ -20,6 +20,7 @@ namespace Snowballs.Client.View
             Gold,
             Diamond,
             Clover,
+            RhythmTicket,
             Mail,
         }
         
@@ -274,6 +275,15 @@ namespace Snowballs.Client.View
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Clover, go);
         }
+
+        public void OnRhythmTicket(GameObject go)
+        {
+            if (SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
+
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.RhythmTicket, go);
+        }
+
 
         public void OnGold(GameObject go)
         {

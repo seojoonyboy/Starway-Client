@@ -28,8 +28,8 @@ namespace Snowballs.Client.Etc
             if (this.isOpened)
                 return;
 
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWIK.AddActiveItem", this.OnConsumeItemEvent);
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWIK.AddUsableItem", this.OnConsumeItemEvent);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.AddActiveItem", this.OnConsumeItemEvent);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.AddUsableItem", this.OnConsumeItemEvent);
 
             this.isOpened = true;
         }
@@ -67,12 +67,12 @@ namespace Snowballs.Client.Etc
             this.chargeAmount = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeValue;
             this.chargeStandard = SBDataSheet.Instance.TimeChargeItemInfo[timeChargeInfoCode].ChargeMaxValue;
 
-            if (playerStorage.Clover < this.chargeStandard)
+            if (playerStorage.RhythmTicket < this.chargeStandard)
             {
                 // 충전을 하기 시작한 서버 시간
                 // 추후에 리듬으로 수정
                 var dtoChargeRefTime = SBTime.Instance
-                    .dtoTimeToServerTime(playerStorage.CloverDto.chargeReferenceTime);
+                    .dtoTimeToServerTime(playerStorage.RhythmTicketDto.chargeReferenceTime);
 
                 // 추후에 리듬으로 수정
                 this.BeginRhythmTicketAutoChargeTimer(dtoChargeRefTime);
@@ -81,18 +81,18 @@ namespace Snowballs.Client.Etc
             {
                 // 추후에 리듬으로 수정
                 this.StopTimer();
-                if (playerStorage.Clover >= this.chargeStandard)
+                if (playerStorage.RhythmTicket >= this.chargeStandard)
                 {
                     this.rhythmTicketTimerText.text = "MAX";
                 }
 
-                if (playerStorage.Clover > 99)
+                if (playerStorage.RhythmTicket > 99)
                 {
                     this.rhythmTicketAmountText.text = "99+";
                 }
                 else
                 {
-                    this.rhythmTicketAmountText.text = playerStorage.Clover.ToString();
+                    this.rhythmTicketAmountText.text = playerStorage.RhythmTicket.ToString();
                 }
             }
         }
@@ -107,21 +107,21 @@ namespace Snowballs.Client.Etc
             if (!gameObject.activeInHierarchy) return;
 
 
-            this.timerCoroutine1 = StartCoroutine(CloverAutoChargeRemainingTimeTask(signal, serverBeginTime));
+            this.timerCoroutine1 = StartCoroutine(RhythmTicketAutoChargeRemainingTimeTask(signal, serverBeginTime));
 
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-            if (playerStorage.Clover > 99)
+            if (playerStorage.RhythmTicket > 99)
             {
                 this.rhythmTicketAmountText.text = "99+";
                 this.rhythmTicketTimerText.text = "MAX";
             }
             else
             {
-                this.rhythmTicketAmountText.text = playerStorage.Clover.ToString();
+                this.rhythmTicketAmountText.text = playerStorage.RhythmTicket.ToString();
             }
 
-            Debug.Log("<color=yellow>CLOVER 자동충전 동작시킵니다.</color>");
+            Debug.Log("<color=yellow>RhythmTicket 자동충전 동작시킵니다.</color>");
         }
 
         Coroutine timerCoroutine1 = null;
@@ -134,7 +134,7 @@ namespace Snowballs.Client.Etc
             if (timerCoroutine1 != null) StopCoroutine(timerCoroutine1);
         }
 
-        IEnumerator CloverAutoChargeRemainingTimeTask(CancellableSignal signal, DateTime serverBeginTime)
+        IEnumerator RhythmTicketAutoChargeRemainingTimeTask(CancellableSignal signal, DateTime serverBeginTime)
         {
             yield return null;
 
@@ -162,18 +162,18 @@ namespace Snowballs.Client.Etc
                 }
                 else
                 {
-                    SBDebug.Log("CloverAutoChargeRemainingTimeTask 타임아웃!");
+                    SBDebug.Log("RhythmTicketAutoChargeRemainingTimeTask 타임아웃!");
                     PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-                    playerStorage.Clover += this.chargeAmount;
+                    playerStorage.RhythmTicket += this.chargeAmount;
 
                     SBDebug.Log("AddSec : " + this.chargeTime);
                     DateTime nextDateTime = SBTime.Instance.UTCServerTime;
 
-                    SBDebug.Log(string.Format("playerStorage.CloverDto.chargeReferenceTime : {0}", nextDateTime));
-                    SBDebug.Log(string.Format("playerStorage.CloverDto.nextDateTime.ToString('o') : {0}",
+                    SBDebug.Log(string.Format("playerStorage.RhythmTicketDto.chargeReferenceTime : {0}", nextDateTime));
+                    SBDebug.Log(string.Format("playerStorage.RhythmTicketDto.nextDateTime.ToString('o') : {0}",
                         nextDateTime.ToString("o")));
 
-                    this.rhythmTicketAmountText.text = playerStorage.Clover.ToString();
+                    this.rhythmTicketAmountText.text = playerStorage.RhythmTicket.ToString();
 
                     this.CheckCondition();
                 }
