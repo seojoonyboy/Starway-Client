@@ -44,6 +44,7 @@ namespace Snowballs.Client.View
                 }
                 else
                 {
+                    this.border.gameObject.SetActive(true);
                     this.border.texture = p.borderTextrue;
                 }
             }
