@@ -1,6 +1,8 @@
+using System;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
+using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using Snowballs.Sheets;
 using TMPro;
@@ -81,8 +83,6 @@ namespace Snowballs.Client.View
         public GameObject arrow => this.arrowImage;
 
         [SerializeField] private TMP_Dropdown dropdown;
-        public TMP_Dropdown Dropdown => this.dropdown;
-        
         
         [Header("Bottom")]
         [SerializeField] private GameObject resetObj;
@@ -108,11 +108,9 @@ namespace Snowballs.Client.View
         [SerializeField] private EnhancedScroller scroller;
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
         
-        [Header("Etc")]
         MyCardBorderCellView.OnEventListener onEventListener;
         
         private Params paramBuffer = null;
-        public Params param => this.paramBuffer;
 
         // 미리보기로 선택된 데이터
         private MyCardBorderRowCellView SelectView = null;
@@ -228,13 +226,22 @@ namespace Snowballs.Client.View
             this.shadowText.text = param.memberText;
 
             if (this.state == State.SelectCard_Base_Preview)
-                this.paramBuffer.equipPartsCode = 1;
+                this.paramBuffer.equipPartsCode = 0;
             
-            WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource().ImageAddress);
-            
-            this.paramBuffer.selectedDecoCard.borderPath = imageAddress;
-            this.frameText.text = LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
+            if (this.paramBuffer.equipPartsCode != 0)
+            {
+                WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty,
+                    AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance
+                        .CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource()
+                        .ImageAddress);
+                this.paramBuffer.selectedDecoCard.borderPath = imageAddress;
+            }
+            else
+            {
+                this.paramBuffer.selectedDecoCard.borderPath = null;
+            }
+
+            this.frameText.text = this.paramBuffer.equipPartsCode==0 ? String.Empty : LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
             this.selectedCard.Refresh(param.selectedDecoCard);
         }
         
@@ -264,8 +271,7 @@ namespace Snowballs.Client.View
         
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
-            // 임시
-            return 2;
+            return GameStorage.PlayerStorage.myFrame.Count < 3 ? 1 : GameStorage.PlayerStorage.myFrame.Count / 3;
         }
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {

@@ -10,6 +10,8 @@ namespace Snowballs.Client.View
             public WWWFile.DownloadPath artistPath;
             
             public WWWFile.DownloadPath borderPath;
+
+            public Texture2D borderTextrue;
         }
 
         protected Params paramBuffer = null;
@@ -42,8 +44,7 @@ namespace Snowballs.Client.View
                 }
                 else
                 {
-                    // 임시
-                    this.border.gameObject.SetActive(true);
+                    this.border.texture = p.borderTextrue;
                 }
             }
         }

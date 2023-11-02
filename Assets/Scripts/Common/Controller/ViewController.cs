@@ -33,6 +33,21 @@ public static class ViewController
         // 추후에 GameStorage에서 바꿔야함
         param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Small);
         
+        switch (cardItem.grade)
+        {
+            case CardGradeType.None:
+            case CardGradeType.Rank1:
+            case CardGradeType.Rank2:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank3:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_3",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank4:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_4",typeof(Texture2D)) as Texture2D;
+                break;
+        }
+        
         return param;
     }
 
@@ -46,6 +61,21 @@ public static class ViewController
         
         // 추후에 GameStorage에서 바꿔야함
         param.borderPath = cardItem.GetFramePath(MyCardStorage.SizeType.Large);
+
+        switch (cardItem.grade)
+        {
+            case CardGradeType.None:
+            case CardGradeType.Rank1:
+            case CardGradeType.Rank2:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank3:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_3",typeof(Texture2D)) as Texture2D;
+                break;
+            case CardGradeType.Rank4:
+                param.borderTextrue = Resources.Load("NewUI_StarWay/X.SelectCard/1_4",typeof(Texture2D)) as Texture2D;
+                break;
+        }
         
         return param;
     }
@@ -736,6 +766,10 @@ public static class ViewController
     public static void GetCardListSorting(List<MyCardStorage.CardItem> list, SortType sortType, OrderType orderType)
     {
         GameStorage.MyCardStorage.CardListSorting(ref list, sortType, orderType);
+    }
+    public static void GetFrameListSorting(List<PlayerStorage.FrameItem> list, FrameSortType sortType, OrderType orderType)
+    {
+        GameStorage.PlayerStorage.FrameListSorting(ref list, sortType, orderType);
     }
 
 

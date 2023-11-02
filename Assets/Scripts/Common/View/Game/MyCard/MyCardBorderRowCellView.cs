@@ -34,7 +34,9 @@ namespace Snowballs.Client.View.MyCard
             public WWWFile.DownloadPath iconImageAddress;
             public int frameBounsScore;
 
-            public int count;
+            public long count;
+            public string updateAt;
+            
             public bool isSame;
         }
 

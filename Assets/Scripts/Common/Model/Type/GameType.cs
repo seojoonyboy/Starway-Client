@@ -109,9 +109,9 @@ namespace Snowballs.Client.Type
 		EnhanceItem = 11,    // 카드 돌파 아이템.
 		CardSon = 12,			// 신규 카드.
 		ProfileSon = 13,         // 신규 프로필.
+		Frame = 14, // 테두리
         IdCard= 16,         // 신규 명함.
 		WishPoint = 17, // 천장 포인트.
-		Frame = 18, // 테두리
 	}
 
 	// 추천상점 상품 타입.
