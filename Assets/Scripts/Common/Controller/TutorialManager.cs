@@ -74,8 +74,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
     public void OnClickSkipButton()
     {
-        if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
-        if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
+        isSkipButtonClicked = true;
+        this.CloseTutorial();
     }
 
     //현재 튜토리얼 진행중인 상태인가?
@@ -208,8 +208,19 @@ namespace Snowballs.Client.Controller.Tutorial
         await UniTask.Delay(TimeSpan.FromSeconds(commonData.RhythmIngameTime));
     }
 
+    public void OnClickCanvas()
+    {
+        isScreenClicked = true;
+    }
+
+    private bool isScreenClicked = false;
+    private bool isSkipButtonClicked = false;
+    
     private async UniTask WaitClick(TutorialCommon commonData)
     {
+        this.isScreenClicked = false;
+        this.isSkipButtonClicked = false;
+        
         if(!this.maskCanvas.activeSelf) this.maskCanvas.SetActive(true);
         
         this.HighlightTarget(commonData);
@@ -234,16 +245,17 @@ namespace Snowballs.Client.Controller.Tutorial
         
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);
         
-        await UniTask.WaitUntil(
-            () => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape), 
-            PlayerLoopTiming.Update, 
-            _tutorialCancellationToken.Token
-        );
+        this.cancelTextAnimToken.Token.ThrowIfCancellationRequested();
+        this._tutorialCancellationToken.Token.ThrowIfCancellationRequested();
         
+        await UniTask.WaitUntil(() => isScreenClicked || isSkipButtonClicked);
+
+        if (isSkipButtonClicked) { return; }
+
         //텍스트 타이핑이 끝나지 않은 상태인 경우 타이핑 효과는 강제 종료하고, 클릭을 대기한다.
         if (this.IsTypingText)
         {
-            cancelTextAnimToken.Cancel();
+            this.cancelTextAnimToken.Cancel();
             this.IsTypingText = false;
             this.textUICanvasText.text = String.Empty;
 
@@ -252,14 +264,18 @@ namespace Snowballs.Client.Controller.Tutorial
             SBDebug.Log("화면 터치 1차 발생 !");
             
             //한번 더 화면을 터치하면 다음 단계로 넘어간다
-            await UniTask.WaitUntil(() => Input.anyKeyDown && !Input.GetKeyDown(KeyCode.Escape));
+            
+            this.isScreenClicked = false;
+            await UniTask.WaitUntil(() => 
+                isScreenClicked, 
+                PlayerLoopTiming.Update,
+                _tutorialCancellationToken.Token
+            );
         }
 
         this.textUICanvas.gameObject.SetActive(false);
         this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");
-        
-        //TODO : 보상이 존재하면 보상 획득에 대한 토스트 메시지 발생시킴 [그 외에 연출은 없음]
     }
 
     private void HighlightTarget(TutorialCommon commonRowData)
@@ -438,7 +454,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.textUICanvasText.text = String.Empty;
         
         if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
-        if(this.cancelTextAnimToken != null) this._tutorialCancellationToken.Cancel();
+        if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
     }
 
     private void SetContextImmediately(string context)
