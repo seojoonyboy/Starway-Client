@@ -99,6 +99,8 @@ namespace Snowballs.Client.Scene
         {
             PuzzleLobbyView lobbyView = mainSceneView as PuzzleLobbyView;
 
+            GameScene.Instance.sceneCam.clearFlags = CameraClearFlags.Depth;
+
             GameScene.Instance.GoodsView.gameObject.SetActive(true);
             this.BindMainViewEvents();
 
