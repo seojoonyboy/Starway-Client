@@ -127,12 +127,25 @@ namespace Artistar.Rhythm.Core
             this.difficult.SetNativeSize();
             this.difficultBorder.sprite = this.difficultBorderSprites.GetSprite((int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty - 1);
 
-            var song = SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode];
-            var album = song.GetRhythmAlbumThemeByRhythmAlbumSong();
+            var rhythmGameStorageStartStageInfo = GameStorage.RhythmGameStorage.StartStageInfo;
+            if (rhythmGameStorageStartStageInfo.IsTutorial())
+            {
+                var song = SBDataSheet.Instance.RhythmSongList[1011];
+                var album = song.GetRhythmAlbumThemeByRhythmAlbumSong();
 
-            this.album.SetTexture(TextureController.GetTexturePath(album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource()));
+                this.album.SetTexture(TextureController.GetTexturePath(album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource()));
 
-            this.title.text = LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale()) ;
+                this.title.text = LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale()) ;
+            }
+            else
+            {
+                var song = SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode];
+                var album = song.GetRhythmAlbumThemeByRhythmAlbumSong();
+
+                this.album.SetTexture(TextureController.GetTexturePath(album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource()));
+
+                this.title.text = LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale()) ;
+            }
 
             BlackNormalFade.FadeIn(() =>
             {
@@ -154,7 +167,10 @@ namespace Artistar.Rhythm.Core
 
             this.LoadSortedKnots();
 
-            this.SetBoosterNote();
+            if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+            {
+                this.SetBoosterNote();   
+            }
 
             this.SetSetting();
 
@@ -664,7 +680,14 @@ namespace Artistar.Rhythm.Core
         {
             InGameLoadingScene.LoadDatas.AudioClips.Clear();
 
-            await LoadAudioAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetPlaySongMusicPath);
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+            {
+                await LoadAudioAsync(GameStorage.RhythmGameStorage.GetTutorialSongMusicPath);
+            }
+            else
+            {
+                await LoadAudioAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetPlaySongMusicPath);   
+            }
 
         }
         async UniTask LoadAudioAsync(string path)
@@ -715,6 +738,7 @@ namespace Artistar.Rhythm.Core
 
         public async UniTask LoadVideo()
         {
+            var rhythmGameStorage = GameStorage.RhythmGameStorage;
             if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullPicture)
             {
                 /*TextureController.GetTexture(TextureController.GetTexturePath(resourceData), true, (isSuccess, newTexture) =>
@@ -729,14 +753,34 @@ namespace Artistar.Rhythm.Core
                     }
                 });*/
 
-                await this.BackgroundPictureAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetFullPictureImagePath);
+                if (rhythmGameStorage.StartStageInfo.IsTutorial())
+                {
+                    await this.BackgroundPictureAsync(
+                        GameStorage.RhythmGameStorage.GetTutorialFullPictureImagePath
+                    );
+                }
+                else
+                {
+                    await this.BackgroundPictureAsync(
+                        GameStorage.RhythmGameStorage.StartStageInfo.GetFullPictureImagePath
+                    );
+                }
             }
             else if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
             {
-            //    string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
-
-
-                await BackgroundVideoAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetFullVideoPath);
+                //string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
+                if (rhythmGameStorage.StartStageInfo.IsTutorial())
+                {
+                    await BackgroundVideoAsync(
+                        rhythmGameStorage.StartStageInfo.GetTutorialFullVideoPath
+                    );
+                }
+                else
+                {
+                    await BackgroundVideoAsync(
+                        rhythmGameStorage.StartStageInfo.GetFullVideoPath
+                    );
+                }
                 //InGameLoadingScene.LoadDatas.BackgroundVideoClip.Clear();
 
                 // int videoNumber = UnityEngine.Random.Range(1, 5);
@@ -749,8 +793,12 @@ namespace Artistar.Rhythm.Core
             {
                 List<string> videoFilePaths = new List<string>();
 
-                string resourcePath = GameStorage.RhythmGameStorage.StartStageInfo.GetBackgroundBoardVideoResourcePath;
-                string videoFilePath = GameStorage.RhythmGameStorage.StartStageInfo.GetBackgroundBoardVideoPath;
+                string resourcePath = rhythmGameStorage.StartStageInfo.IsTutorial() ? 
+                    GameStorage.RhythmGameStorage.StartStageInfo.GetTutorialBackgroundBoardVideoResourcePath : 
+                    GameStorage.RhythmGameStorage.StartStageInfo.GetBackgroundBoardVideoResourcePath;
+                string videoFilePath = rhythmGameStorage.StartStageInfo.IsTutorial() ?
+                    GameStorage.RhythmGameStorage.StartStageInfo.GetTutorialBackgroundBoardVideoPath : 
+                    GameStorage.RhythmGameStorage.StartStageInfo.GetBackgroundBoardVideoPath;
 
                 if (!InGameLoadingScene.LoadDatas.BoardVideoDic.ContainsKey(resourcePath))
                 {

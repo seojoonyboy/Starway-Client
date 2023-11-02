@@ -215,15 +215,14 @@ public class RhythmPopup : Popup
                 param.dummyContext = text;
                 Popup.Load("DownloadCheckPopup", param, (popup, result) =>
                 {
+                    if(result.isOnOk) this.OnTriggerOk();
+                    else this.OnTriggerX();
                 });
             });
         }
         else
         {
-            param.isNeedDownload = false;
-            Popup.Load("DownloadCheckPopup", param, (popup, result) =>
-            {
-            });
+            this.OnTriggerOk();
         }
     }
 

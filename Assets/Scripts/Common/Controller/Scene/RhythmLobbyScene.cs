@@ -17,7 +17,9 @@ using Snowballs.Sheets;
 using Snowballs.Client.View.Rhythm;
 using Snowballs.Sheets.Data;
 using System.Collections.Generic;
+using Snowballs.Util;
 using TMPro;
+using UnityEngine.Networking;
 
 namespace Snowballs.Client.Scene
 {
@@ -119,48 +121,23 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectSong(GameObject arg)
         {
-            PlayerStorage playerStorage = GameStorage.PlayerStorage;
-
-            // 리듬티켓이 없을때 처리
-            // if (playerStorage.Clover <= 0)
-            // {
-            //     this.parentPopup.Hide();
-            //     this.Hide();
-            //     
-            //     ViewController.OpenCloverBuyPopup((isOnOk) =>
-            //     {
-            //         if (isOnOk)
-            //         {
-            //             
-            //         }
-            //         else
-            //         {
-            //             
-            //         }
-            //         
-            //         this.parentPopup.Show();
-            //         this.Show();
-            //     });
-            //     
-            //     return;
-            // }
-
-
             YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
             yesNoPopupParm.headerText = "안내";
             yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
             yesNoPopupParm.yesBtnText = "진행하기";
             yesNoPopupParm.noBtnText = "건너뛰기";
-            YesNoPopup popup = Popup
-                .Load("System/YesNoPopup", yesNoPopupParm, (popup, result) =>
+            YesNoPopup popup = Popup.Load(
+                "System/YesNoPopup", 
+                yesNoPopupParm, 
+                (popup, result) =>
                 {
-                            //튜토리얼 진행
-                            if (result.isOnOk)
+                    //튜토리얼 진행
+                    if (result.isOnOk)
                     {
-                        RequestTutorialPlay();
+                        this.OnRhythmTutorialStart();
                     }
-                            //기존 리듬 준비 팝업 띄우기
-                            else
+                    //기존 리듬 준비 팝업 띄우기
+                    else
                     {
                         var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
                         RhythmPopup.Params param = new RhythmPopup.Params();
@@ -176,52 +153,129 @@ namespace Snowballs.Client.Scene
                         param.isStage = itemView.isStage;
                         Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
                         {
-                            RequestGameStartProtocol();
+                            if(result.isOnOk) this.OnRhythmStart();
+                            else { }
                         });
-                    }
-                }) as YesNoPopup;
-            popup.RefreshUIText(yesNoPopupParm);
-
+                    } 
+                }
+            ) as YesNoPopup;
             
+            popup.RefreshUIText(yesNoPopupParm);
+        }
+        
+        private void CheckFileSize(string filePath, Action<bool, string> callback)
+        {
+            string[] musicUrl = filePath.Split("?v=");
 
-
-            void RequestGameStartProtocol()
+            StartCoroutine(GetFileSize(musicUrl[0], (size) =>
             {
-                // Dto 세팅 해야함
-                // GameRhythm.ScoreStart(startRequestDto, responseDto =>
-                // {
-                //     if (responseDto.code == (int)ResponseCode.OK)
-                //     {
-                //         GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
-                //         GameScene.Instance.CloverAutoCharger.CheckCondition();
-                //     }
-                // });
-                // 
-            }
+                var mbSize = this.ToMegaByte(size);
 
-            void RequestTutorialPlay()
-            {
-                LoadingIndicator.Show();
-                
-                GoodsView.Instance.canChangeView = true;
-
-                TextureController.ClearTextures();
-                Resources.UnloadUnusedAssets();
-                GC.Collect();
-
-                GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
-                GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
-                GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
-                
-                GameStorage.RhythmGameStorage.StartStageInfo.isTutorial = true;
-                
-                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                if (mbSize < 1.0d)
                 {
-                    LoadingIndicator.Hide();
-                });
+                    mbSize = 1.0d;
+                }
+
+                string text  = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
+
+                callback(true, text);
+     
+            }));
+                
+            IEnumerator GetFileSize(string url, Action<uint> resut)
+            {
+                UnityWebRequest uwr = UnityWebRequest.Head(url);
+                yield return uwr.SendWebRequest();
+                string size = uwr.GetResponseHeader("Content-Length");
+
+                if (uwr.result != UnityWebRequest.Result.Success)
+                {
+                    SBDebug.Log("Download title image error : " + uwr.result);
+                    if (resut != null)
+                        resut(0);
+                }
+                else
+                {
+                    if (resut != null)
+                        resut(Convert.ToUInt32(size));
+                }
             }
-        }        
+        }
+        
+        private double ToMegaByte(uint byteSize)
+        {
+            const int scale = 1024;
+            float mbSize = (float)byteSize / scale / scale;
+            return Math.Round(mbSize, 2);
+        }
+
+        public void OnRhythmTutorialStart()
+        {
+            if(!GameStorage.RhythmGameStorage.IsTutorialSongMusicFileExist()) return;
+            
+            LoadingIndicator.Show();
+            
+            GoodsView.Instance.canChangeView = true;
+            
+            TextureController.ClearTextures();
+            Resources.UnloadUnusedAssets();
+            GC.Collect();
+            
+            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
+            GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
+            
+            GameStorage.RhythmGameStorage.StartStageInfo.isTutorial = true;
+            
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () => { LoadingIndicator.Hide(); });
+        }
+
+        //리듬 시작! [프로토콜 보내고 인게임 진입]
+        public void OnRhythmStart()
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            RhythmStartDto dto = new RhythmStartDto(11, 5, 1);
+
+            RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+            LoadingIndicator.Show();
+            networkManager.RhythmStart(requestDto, (response) =>
+            {
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+                        GoodsView.Instance.canChangeView = true;
+
+                        TextureController.ClearTextures();
+                        Resources.UnloadUnusedAssets();
+                        GC.Collect();
+
+                        /*GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+                        GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
+                        GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
+                        GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;*/
+                        GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+
+                        SBDebug.Log("------------------------------------------------------------------");
+                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
+                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
+                        SBDebug.Log("------------------------------------------------------------------");
+
+                        SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                        SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+                }
+            });
+        }
+        
         public void OnSongRanking(GameObject arg)
         {
             var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
