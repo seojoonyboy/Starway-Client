@@ -1,4 +1,5 @@
 using System;
+using System.Management.Instrumentation;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
@@ -54,6 +55,7 @@ namespace Snowballs.Client.View
 
             public int levelSection;
 
+            public string frameText;
             public int equipPartsCode;
 
             public CardLargeView.Params selectedDecoCard;
@@ -84,12 +86,16 @@ namespace Snowballs.Client.View
 
         [SerializeField] private TMP_Dropdown dropdown;
         
+        [SerializeField] private GameObject buttonEnabled;
+        public GameObject ButtonEnabled => this.buttonEnabled;
+        
         [Header("Bottom")]
         [SerializeField] private GameObject resetObj;
         [SerializeField] private GameObject enjoyObj;
         [SerializeField] private GameObject selectObj;
         [SerializeField] private GameObject changeObj;
         [SerializeField] private GameObject borderNameBg;
+        [SerializeField] private GameObject dropDownCheck;
         
         [SerializeField] private Button resetButton;
         [SerializeField] private Button enjoyButton;
@@ -102,6 +108,8 @@ namespace Snowballs.Client.View
         [SerializeField] private TMP_Text resetButtonText;
         [SerializeField] private TMP_Text selectButtonText;
         [SerializeField] private TMP_Text changeButtonText;
+
+        [SerializeField] private TMP_Text dropDownText;
         
         
         [Header("EnhancedScroller")]
@@ -186,7 +194,8 @@ namespace Snowballs.Client.View
                 optionData.text = LocaleController.GetSystemLocale(15012 + i);
                 dropdown.options.Add(optionData);
             }
-            
+
+            dropDownText.text = LocaleController.GetSystemLocale(15013);
             resetButtonText.text = LocaleController.GetSystemLocale(15005);
             selectButtonText.text = LocaleController.GetSystemLocale(15006);
             changeButtonText.text = LocaleController.GetSystemLocale(15007);
@@ -240,8 +249,9 @@ namespace Snowballs.Client.View
             {
                 this.paramBuffer.selectedDecoCard.borderPath = null;
             }
-
-            this.frameText.text = this.paramBuffer.equipPartsCode==0 ? String.Empty : LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
+            
+            this.frameText.text = this.paramBuffer.equipPartsCode == 0 ? this.paramBuffer.frameText :LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
+            
             this.selectedCard.Refresh(param.selectedDecoCard);
         }
         
@@ -346,6 +356,12 @@ namespace Snowballs.Client.View
             this.SelectView = rowCellView;
             this.SelectView.IsEquip(true);
         }
+
+        public void SetDropDownText(TMP_Dropdown select)
+        {
+            this.dropDownText.text = select.options[select.value].text;
+        }
+        
         
         public void OnClickReset(GameObject go)
         {

@@ -19,6 +19,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
 using Snowballs.Client.View.MyCard;
 using TMPro;
+using UnityEditor;
 using UnityEngine.UI;
 
 namespace Snowballs.Client.Scene
@@ -261,14 +262,19 @@ namespace Snowballs.Client.Scene
 
         public bool IsTopGoodsViewOn()
         {
-            if((STATE)this.State == STATE.Main && this.myCardView.MyCardMainView.State == MyCardMainView.ViewState.Decoration)
+            if((STATE)this.State == STATE.SelectCard)
             {
                 return true;
             }
-            else if((STATE)this.State == STATE.SelectCard)
-            {
-                return true;
-            }
+            
+            // if((STATE)this.State == STATE.Main && this.myCardView.MyCardMainView.State == MyCardMainView.ViewState.Decoration)
+            // {
+            //     return true;
+            // }
+            // else if((STATE)this.State == STATE.SelectCard)
+            // {
+            //     return true;
+            // }
 
             return false;
         }
@@ -2236,13 +2242,24 @@ namespace Snowballs.Client.Scene
                     (this.selectedCard.Raw.parts != null && this.selectedDecoCard.Raw.parts.Length != 0)
                         ? this.selectedDecoCard.Raw.parts[0].code
                         : 0;
+                 
+                switch (this.selectedDecoCard.grade)
+                {
+                    case CardGradeType.None:
+                    case CardGradeType.Rank1:
+                        param.frameText = LocaleController.GetFrameLocale(4000001);
+                        break;
+                    case CardGradeType.Rank2:
+                        param.frameText = LocaleController.GetFrameLocale(4000002);
+                        break;
+                    case CardGradeType.Rank3:
+                        param.frameText = LocaleController.GetFrameLocale(4000003);
+                        break;
+                    case CardGradeType.Rank4:
+                        param.frameText = LocaleController.GetFrameLocale(4000004);
+                        break;
+                }
             }
-
-            
-
-            //param.decoPayValue = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.Gold && x.LockCount == CheckLockCount()).Value.ConvertCommaString();
-            //param.decoTicketValue = GameStorage.StoreStorage.CardFrameGachaDisplayList[selectedDecoPackageIndex].StoreData.GetPrice().Find(x => x.PriceItem == (int)PaymentItem.DecoTicket && x.LockCount == CheckLockCount()).Value.ConvertCommaString();
-
             return param;
         }
         
@@ -3994,16 +4011,11 @@ namespace Snowballs.Client.Scene
             YesNoPopup.Params popup = new YesNoPopup.Params();
             popup.Code = 39;
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
-            // 더미
-            if (this.selectedDecoCard.Raw.parts.Length != 0 && this.selectedDecoCard.Raw.parts[0].code != 1)
-            {
-                popup.dummyContext = LocaleController.GetSystemLocale(15010);
-            }
-            else
-            {
-                popup.dummyContext = LocaleController.GetSystemLocale(15009);
-            }
-            
+
+            popup.dummyContext =
+                (this.selectedDecoCard.Raw.parts.Length != 0 && this.selectedDecoCard.Raw.parts[0].code != 1)
+                    ? LocaleController.GetSystemLocale(15010)
+                    : LocaleController.GetSystemLocale(15009);
             popup.noBtnLocaleCode = data[1].DesLocale;
             popup.yesBtnLocaleCode = data[2].DesLocale;
             
@@ -4066,7 +4078,7 @@ namespace Snowballs.Client.Scene
                     // 서버 통신 후 
                     var networkManager = GameScene.Instance.NetworkManager;
                     
-                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.selectedDecoCard.Raw.parts[0].code, 0);
+                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.selectedDecoCard.Raw.parts[0].code, GameStorage.PlayerStorage.GetFrameCount(this.selectedDecoCard.Raw.parts[0].code));
 
                     RequestDto<CardPartDto> requestDto = new RequestDto<CardPartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -4115,21 +4127,26 @@ namespace Snowballs.Client.Scene
             switch (select.value)
             {
                 case 0:
-                    GameStorage.MyFrameSortType = (int)FrameSortType.Word;
-                    ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
-                    this.FrameScrollerSetData();
+                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
+                    RefreshDropDown(select);
                     break;
                 case 1:
-                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
-                    //ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
-                    //this.FrameScrollerSetData();
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Word;
+                    RefreshDropDown(select);
                     break;
                 case 2:
-                    GameStorage.MyFrameSortType = (int)FrameSortType.Count;
-                    ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
-                    this.FrameScrollerSetData();
+                    //GameStorage.MyFrameSortType = (int)FrameSortType.Count;
+                    RefreshDropDown(select);
                     break;
             }
+        }
+
+        private void RefreshDropDown(TMP_Dropdown select)
+        {
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetDropDownText(select);
+            
+            ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+            this.FrameScrollerSetData();
         }
         
         public void OnMyBorderOrder(SwitchToggle go)
@@ -4149,6 +4166,14 @@ namespace Snowballs.Client.Scene
                 Toast.Active(txt, 0.8f);
                 return;
             }
+
+            foreach (var button in this.myCardView.TopButtonList)
+            {
+                button.enabled = this.clickBorder;
+            }
+            
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.ButtonEnabled.SetActive(!this.clickBorder);
+            
             
             float offSet = this.clickBorder
                 ? 700.0f + this.widthOffset

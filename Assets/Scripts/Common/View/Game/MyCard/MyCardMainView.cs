@@ -106,7 +106,7 @@ namespace Snowballs.Client.View
 
                     SetMainMeneButton(state);
 
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
                     break;
             }

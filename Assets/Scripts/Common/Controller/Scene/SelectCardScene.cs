@@ -2302,7 +2302,7 @@ namespace Snowballs.Client.Scene
             param.eventCardTitle = LocaleController.GetSystemLocale(494);
 
             param.probabilityTitle = LocaleController.GetSystemLocale(495);
-            param.probabilityDetailText = string.Format(LocaleController.GetSystemLocale(496) , gachaData.StoreData.CardProbability, gachaData.StoreData.LvUpProbability);
+            param.probabilityDetailText = LocaleController.GetSystemLocale(496);
             
             switch (CommonProcessController.GetNameString())
             {

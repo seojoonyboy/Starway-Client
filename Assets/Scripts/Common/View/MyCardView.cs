@@ -81,6 +81,9 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject puzzleOff;
         [SerializeField] private GameObject rhythmOn;
         [SerializeField] private GameObject rhythmOff;
+
+        [SerializeField] private List<Button> topButtonList;
+        public List<Button> TopButtonList => this.topButtonList;
         
         
         public void RefreshTop(MyCardScene.STATE state)
