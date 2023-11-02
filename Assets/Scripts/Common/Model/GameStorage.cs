@@ -9578,6 +9578,22 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public string GetTutorialSongMusicPath
+            {
+                get
+                {
+                    string path = string.Empty;
+
+                    var data = SBDataSheet.Instance.TutorialStageInfo[1];
+                    path = Path.Combine(AssetPathController.PATH_FOLDER_ASSETS + data.TutorialSongLink);
+                    
+#if (UNITY_ANDROID || UNITY_IOS)
+                    path = string.Format("file://{0}", path);
+#endif
+                    return path;
+                }
+            }
+
             public int GetPlaySongMusicVersion
             {
                 get
@@ -9657,6 +9673,18 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public WWWFile.DownloadPath GetTutorialFullPictureImagePath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.TutorialStageInfo[1].GetRhythmBackground();
+                    
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullPicture).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    return TextureController.GetTexturePath(resourceData);
+                }
+            }
+
             public WWWFile.DownloadPath GetFullPictureImagePath
             {
                 get
@@ -9665,6 +9693,21 @@ namespace Snowballs.Client.Model
                     var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullPicture).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
 
                     return TextureController.GetTexturePath(resourceData);
+                }
+            }
+
+            public string GetTutorialFullVideoPath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.TutorialStageInfo[1].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(x => x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.FullVideo).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+                    
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+
+                    return videoFilePath;
                 }
             }
 
@@ -9683,6 +9726,21 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public string GetTutorialBackgroundBoardVideoResourcePath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.TutorialStageInfo[1].GetRhythmBackground();
+                    var resourceData = backgroundList.Find(
+                        x => 
+                            x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.BackgroundStage).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    return resourcePath;
+                }
+            }
+
             public string GetBackgroundBoardVideoResourcePath
             {
                 get
@@ -9695,6 +9753,24 @@ namespace Snowballs.Client.Model
                     return resourcePath;
                 }
             }
+
+            public string GetTutorialBackgroundBoardVideoPath
+            {
+                get
+                {
+                    var backgroundList = SBDataSheet.Instance.TutorialStageInfo[1].GetRhythmBackground();
+                    var resourceData = backgroundList
+                        .Find(x => 
+                            x.PlayBackgroundType == (int)InGameLoadingData.BackgroundType.BackgroundStage).GetRhythmPlayBackgoundResourceByRhythmPlayBackgound();
+
+                    string resourcePath = LocaleController.GetRhythmPlayBackgoundResourceLocalePath(resourceData);
+
+                    string videoFilePath = AssetPathController.PATH_FOLDER_ASSETS + resourcePath;
+
+                    return videoFilePath;
+                }
+            }
+            
             public string GetBackgroundBoardVideoPath
             {
                 get
