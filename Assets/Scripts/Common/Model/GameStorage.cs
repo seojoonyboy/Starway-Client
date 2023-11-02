@@ -813,13 +813,9 @@ namespace Snowballs.Client.Model
             return false;
         }
         
-        public void ClearFrameData()
-        {
-            this.myFrame.Clear();
-        }
-        
         public void AddMyFrame()
         {
+            this.myFrame.Clear();
             foreach (var data in GameStorage.PlayerStorage.PlayerItem)
             {
                 if (data.Value.type == 14)

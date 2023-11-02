@@ -4049,8 +4049,6 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
                             
-                            GameStorage.PlayerStorage.ClearFrameData();
-                            
                             FrameScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
@@ -4095,8 +4093,6 @@ namespace Snowballs.Client.Scene
                             
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
-                            
-                            GameStorage.PlayerStorage.ClearFrameData();
                             
                             FrameScrollerSetData();
                             
@@ -4194,10 +4190,7 @@ namespace Snowballs.Client.Scene
         
         public void FrameScrollerSetData()
         {
-            if (GameStorage.PlayerStorage.myFrame.Count == 0 )
-            {
-                GameStorage.PlayerStorage.AddMyFrame();
-            }
+            GameStorage.PlayerStorage.AddMyFrame();
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {
