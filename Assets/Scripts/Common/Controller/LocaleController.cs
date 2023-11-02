@@ -867,13 +867,11 @@ public class LocaleController : MonoBehaviour
 
         if (GameStorage.PlayerStorage.Locale == "ko")
         {
-            result = AssetPathController.PATH_FOLDER_ASSETS +
-                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].KoKRAddress;
+            result = SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].KoKRAddress;
         }
         else
         {
-            result = AssetPathController.PATH_FOLDER_ASSETS +
-                     SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].EnUSAddress;
+            result = SBDataSheet.Instance.RhythmPlayBackgoundResource[rhythmPlayBackgoundResource.Code].EnUSAddress;
         }
 
         return result;
@@ -906,8 +904,10 @@ public class LocaleController : MonoBehaviour
         }
         else
         {
-            result = result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
+            result = SBDataSheet.Instance.TutorialLocale[tutorialLocaleCode].EnUS;
         }
+
+        if (string.IsNullOrEmpty(result)) result = "Context Empty";
         return result;
     }
 
