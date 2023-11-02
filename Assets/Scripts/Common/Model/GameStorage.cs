@@ -913,6 +913,7 @@ namespace Snowballs.Client.Model
         private ItemDto diamond;
         private ItemDto heart;
         private ItemDto clover;
+        private ItemDto rhythmTicket;
         private ItemDto mileage;
 
         private ItemDto eventTicket;            //이벤트 뽑기 티켓
@@ -1048,8 +1049,29 @@ namespace Snowballs.Client.Model
             }
         }
 
+
+        public long RhythmTicket
+        {
+            get
+            {
+                if (this.rhythmTicket != null)
+                {
+                    return this.rhythmTicket.value;
+                }
+                SBDebug.LogWarning("RhythmTicketDto 값을 찾을 수 없음!");
+                return 0;
+            }
+            set
+            {
+                this.rhythmTicket.value = value;
+                SBDebug.Log(string.Format("<color=green>리듬티켓 변경 {0}개</color>", value));
+            }
+        }
+
         public ItemDto HeartDto => this.heart;
         public ItemDto CloverDto => this.clover;
+
+        public ItemDto RhythmTicketDto => this.rhythmTicket;
 
         public long Mileage => (this.mileage != null) ? this.mileage.value : 0;
 
@@ -1805,7 +1827,11 @@ namespace Snowballs.Client.Model
                     case (int)PaymentItem.Clover:
                         this.clover = itemDto;
                         break;
-                    
+
+                    case (int)PaymentItem.RhythmTicket:
+                        this.rhythmTicket = itemDto;
+                        break;
+
                     case (int)PaymentItem.SlotItem1:
                         this.slotItem1 = itemDto;
                         break;
@@ -7145,6 +7171,11 @@ namespace Snowballs.Client.Model
                             {
                                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.Clover);
                             }
+                            else if (acquiredDto.acquiredItems[i].code == 46)
+                            {
+                                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.AddUsableItem", (int)PaymentItem.RhythmTicket);
+                            }
+
                             break;
 
                         case ItemDataItemType.ActiveItem:

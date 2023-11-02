@@ -142,6 +142,9 @@ public class SceneController : MonoBehaviour
         if(GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
             GameScene.Instance.CloverAutoCharger.CheckCondition();
 
+        if (GameScene.Instance != null && GameScene.Instance.RhythmTicketAutoCharger != null)
+            GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
+
         if (scene != Scene.Orientation)
             SceneController.currentSceneSceneId = scene;
 

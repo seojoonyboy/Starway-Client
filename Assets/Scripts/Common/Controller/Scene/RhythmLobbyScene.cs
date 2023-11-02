@@ -320,6 +320,7 @@ namespace Snowballs.Client.Scene
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
+                    GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
 
                     //if (SceneController.previousSceneId == SceneController.Scene.InGame)
                     //{

@@ -25,6 +25,7 @@ using Kino;
 using Snowballs.Client.Controller.Etc;
 using Snowballs.Network.API;
 using UnityEngine.SceneManagement;
+using Snowballs.Client.Etc;
 
 namespace Snowballs.Client.Scene
 {
@@ -72,6 +73,9 @@ namespace Snowballs.Client.Scene
 
         [SerializeField] private CloverAutoCharger _cloverAutoCharger;
         public CloverAutoCharger CloverAutoCharger => this._cloverAutoCharger;
+
+        [SerializeField] private RhythmTicketAutoCharger _rhythmTicketAutoCharger;
+        public RhythmTicketAutoCharger RhythmTicketAutoCharger => this._rhythmTicketAutoCharger;
 
         public GameSceneResolutionController ResolutionController => this.resolutionController;
         public Camera sceneCam;
@@ -197,6 +201,7 @@ namespace Snowballs.Client.Scene
 
             this.goodsView.BindEvent(GoodsView.EVENT.Heart, this.OnHeartBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Clover, this.OnCloverBtnClicked);
+            this.goodsView.BindEvent(GoodsView.EVENT.RhythmTicket, this.OnRhythmTicketBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Gold, this.OnGoldBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Diamond, this.OnDiamondBtnClicked);
             this.goodsView.BindEvent(GoodsView.EVENT.Mail, this.OnMailBoxBtnClicked);
@@ -896,6 +901,32 @@ namespace Snowballs.Client.Scene
             else
             {
                 ViewController.OpenCloverBuyPopup((isOk) => { });
+            }
+        }
+
+
+        public void OnRhythmTicketBtnClicked(int evt, object go)
+        {
+            // 임시로 주석
+            /*if (GameStorage.PlayerStorage.RhythmTicket >= SBDataSheet.Instance.TimeChargeItemInfo[3].ChargeMaxValue)
+            {
+                Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[19].MsgLocale), 0.8f);
+                return;
+            }*/
+
+            if (PopupRoot.Instance.FindPopup("BuyRhythmTicketPopup"))
+            {
+                return;
+            }
+
+            bool isGameScene = SceneController.currentSceneSceneId == SceneController.Scene.InGame;
+            if (isGameScene)
+            {
+                ViewController.OpenRhythmTicketBuyPopup((isOk) => { });
+            }
+            else
+            {
+                ViewController.OpenRhythmTicketBuyPopup((isOk) => { });
             }
         }
 

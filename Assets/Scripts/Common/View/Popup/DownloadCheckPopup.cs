@@ -252,7 +252,7 @@ public class DownloadCheckPopup : Popup
 
         var networkManager = GameScene.Instance.NetworkManager;
 
-        RhythmStartDto dto = new RhythmStartDto(11, 5, 1);
+        RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
 
         RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

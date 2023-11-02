@@ -155,7 +155,8 @@ namespace Snowballs.Client.Scene
 
             GameScene.Instance.HeartAutoCharger.OnOpen();
             GameScene.Instance.CloverAutoCharger.OnOpen();
-            
+            GameScene.Instance.RhythmTicketAutoCharger.OnOpen();
+
             switch (CommonProcessController.GetNameString())
             {
                 // 권은비 이후 부터는 제거
@@ -1335,6 +1336,7 @@ namespace Snowballs.Client.Scene
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
+                    GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
 
                     if (SceneController.previousSceneId == SceneController.Scene.InGame)
                     {
