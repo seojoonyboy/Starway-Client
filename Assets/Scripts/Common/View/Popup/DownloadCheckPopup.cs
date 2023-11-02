@@ -48,38 +48,6 @@ public class DownloadCheckPopup : Popup
         musicCode = param.musicCode;
 
         this.gauge.SetActive(false);
-
-        if (param.isNeedDownload)
-        {
-
-        }
-        else
-        {
-            LoadingIndicator.Show();
-            this.RhythmStart();
-        }
-
-        /*string[] a = url.Split("?v=");
-
-        Debug.Log(a.Length);
-        Debug.Log(a[0]);
-        Debug.Log(a[1]);
-
-        urlVersion = Convert.ToInt32(a[1]);
-
-        this.LoadVersionTextData();
-
-        if (urlVersion > txtVersion)
-        {
-            this.CheckFileSize();
-        }
-        else
-        {
-            this.context.text = "진입중...";
-            LoadingIndicator.Show();
-
-            this.RhythmStart();
-        }*/
     }
 
     void SaveVersionTextData()
@@ -126,55 +94,6 @@ public class DownloadCheckPopup : Popup
             sr.Close();
         }
     }
-
-    // 이전 팝업에서 체크 하도록 수정 해야함. 일단 만들어 놓음.
-    private void CheckFileSize()
-    {
-        string[] musicUrl = url.Split("?v=");
-
-        StartCoroutine(GetFileSize(musicUrl[0],
-        (size) =>
-        {
-            var mbSize = this.ToMegaByte(size);
-
-            if (mbSize < 1.0d)
-            {
-                mbSize = 1.0d;
-            }
-
-            this.context.text = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
-
-            SBDebug.Log(string.Format(LocaleController.GetBuiltInLocale(2), mbSize));
-
-        }));
-    }
-
-    IEnumerator GetFileSize(string url, Action<uint> resut)
-    {
-        UnityWebRequest uwr = UnityWebRequest.Head(url);
-        yield return uwr.SendWebRequest();
-        string size = uwr.GetResponseHeader("Content-Length");
-
-        if (uwr.result != UnityWebRequest.Result.Success)
-        {
-            SBDebug.Log("Download title image error : " + uwr.result);
-            if (resut != null)
-                resut(0);
-        }
-        else
-        {
-            if (resut != null)
-                resut(Convert.ToUInt32(size));
-        }
-    }
-
-    private double ToMegaByte(uint byteSize)
-    {
-        const int scale = 1024;
-        float mbSize = (float)byteSize / scale / scale;
-        return Math.Round(mbSize, 2);
-    }
-
 
     public void OnClickDownLoad()
     {
@@ -241,7 +160,7 @@ public class DownloadCheckPopup : Popup
 
                 yield return new WaitForSeconds(1f);
 
-                this.RhythmStart();
+                this.OnTriggerOk();
             }
         }
     }
@@ -300,6 +219,4 @@ public class DownloadCheckPopup : Popup
             }
         });
     }
-
-
 }

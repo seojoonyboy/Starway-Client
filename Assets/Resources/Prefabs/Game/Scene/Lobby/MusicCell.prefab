@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 220, y: 15}
-  m_SizeDelta: {x: 400, y: 65}
+  m_SizeDelta: {x: 500, y: 65}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3642944608864058277
 CanvasRenderer:
@@ -93,10 +93,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 65
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1313,6 +1313,9 @@ MonoBehaviour:
   albumSong: 0
   difficultyName: 
   BG: {fileID: 3160381429493014060}
+  isMv: 0
+  isNormal: 0
+  isStage: 0
 --- !u!114 &6098666392496377503
 MonoBehaviour:
   m_ObjectHideFlags: 0
