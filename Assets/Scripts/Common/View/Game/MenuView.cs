@@ -199,8 +199,6 @@ namespace Snowballs.Client.View
         {
             this.DoEvent(EVENT.ArtBook, go);
 
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_magazine", 1);
-
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
             artBookItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
@@ -212,8 +210,6 @@ namespace Snowballs.Client.View
         public void OnMyCard(GameObject go)
         {
             this.DoEvent(EVENT.MyCard, go);
-
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_mycard", 1);
 
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
@@ -230,8 +226,6 @@ namespace Snowballs.Client.View
             this.selectMode.SetActive(false);
             this.touchPanel.SetActive(false);
             active = false;
-
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
             
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
@@ -244,8 +238,6 @@ namespace Snowballs.Client.View
         public void OnSelectCard(GameObject go)
         {
             this.DoEvent(EVENT.SelectCard, go);
-
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_cardgatcha", 1);
 
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
@@ -262,7 +254,6 @@ namespace Snowballs.Client.View
             this.DoEvent(EVENT.Shop, go);
 
             GameStorage.ShopPageType = ShopPageType.Recommend;
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_shop", 1);
 
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
@@ -279,9 +270,6 @@ namespace Snowballs.Client.View
             this.selectMode.SetActive(false);
             this.touchPanel.SetActive(false);
             active = false;
-
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
-
             CommonProcessController.PlayEffectSound("Lobby", 1);
 
             lobbyItem.transform.DOPunchScale(new Vector3(0.2f, -0.2f, -0.2f), 0.35f, 1, 0.1f).OnComplete(() =>
@@ -297,8 +285,6 @@ namespace Snowballs.Client.View
             this.selectMode.SetActive(false);
             this.touchPanel.SetActive(false);
             active = false;
-
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_lobby", 1);
 
             CommonProcessController.PlayEffectSound("Lobby", 1);
 

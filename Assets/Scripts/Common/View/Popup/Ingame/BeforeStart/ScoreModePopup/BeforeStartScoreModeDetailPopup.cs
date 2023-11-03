@@ -445,49 +445,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                             for (int i = 0; i < consumePayment.Count; i++)
                             {
                                 GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-
-                                switch (consumePayment[i])
-                                {
-                                    case PaymentItem.SlotItem1:
-                                        CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
-                                        break;
-
-                                    case PaymentItem.SlotItem2:
-                                        CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
-                                        break;
-
-                                    case PaymentItem.SlotItem3:
-                                        CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
-                                        break;
-                                }
                             }
-
-                            //TODO TrackEvent 구성
-                            /*
-                            if (consumePayment.Count > 0)
-                            {
-                                switch (stageStartDto.mode)
-                                {
-                                    case StageMode.NORMAL:
-                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
-                                        break;
-
-                                    case StageMode.CHALLENGE:
-                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
-                                        break;
-
-                                    case StageMode.INFINITE:
-                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
-                                        break;
-                                    case StageMode.HARD:
-                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
-                                        break;
-                                    case StageMode.STARWAY:
-                                        CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
-                                        break;
-                                }
-                            }
-                            */
 
                             GameStorage.PlayerStorage.UpdateItem(responseDto.data.item.items);
                             GameScene.Instance.CloverAutoCharger.CheckCondition();

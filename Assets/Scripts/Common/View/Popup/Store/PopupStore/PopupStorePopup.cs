@@ -350,29 +350,6 @@ public class PopupStorePopup : Popup
                                         ViewController.OpenRewardPopup(purchaseResult.AcquiredDto, () =>
                                         {
                                             GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
-
-                                            if (purchaseResult.AcquiredDto != null && purchaseResult.AcquiredDto.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < purchaseResult.AcquiredDto.acquiredItems.Length; i++)
-                                                {
-                                                    var data = purchaseResult.AcquiredDto.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product",
-                                                            value: data.count);
-                                                    }
-                                                    else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product",
-                                                            value: data.count);
-                                                    }
-                                                    else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_heart",
-                                                            "in_app_product", value: data.count);
-                                                    }
-                                                }
-                                            }
                                             
                                             this.Show();
                                         });

@@ -719,9 +719,6 @@ namespace Snowballs.Client.Scene
                         // BuyGold 성공.
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            CommonProcessController.TrackEvent("Economy", "use_dia", "buy_gold", "Shop", data.GoodsPrice);
-                            CommonProcessController.TrackEvent("Economy", "earn_gold", "buy_gold", value: data.GoodsPrice);
-
                             CommonProcessController.Ack(CommonProcessController.AckType.Gold, buyNo, dataCode, (ackResponse) =>
                             {
                                 // Ack 성공.
@@ -837,20 +834,6 @@ namespace Snowballs.Client.Scene
                                     ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                     {
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                                        // Tapjoy Custom Event.
-                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                        {
-                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                            {
-                                                var data = result.AcquiredDto.acquiredItems[i];
-                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
-                                                        "in_app_product", value: data.count);
-                                                }
-                                            }
-                                        }
                                     });
                                 }
                                 else
@@ -918,8 +901,6 @@ namespace Snowballs.Client.Scene
                         // BuyByMileage 성공.
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            CommonProcessController.TrackEvent("Economy", "use_mileage", data.GoodsPrice);
-
                             CommonProcessController.Ack(CommonProcessController.AckType.Mileage, buyNo, dataCode, (ackResponse) =>
                             {
                                 // Ack 성공.
@@ -933,20 +914,6 @@ namespace Snowballs.Client.Scene
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
-
-                                        // Tapjoy Custom Event.
-                                        if (response.data != null && response.data.acquiredItems != null)
-                                        {
-                                            for (int i = 0; i < response.data.acquiredItems.Length; i++)
-                                            {
-                                                var data = response.data.acquiredItems[i];
-                                                if ((PaymentItem)data.code == PaymentItem.Heart)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_heart", "buy_heart_by_mileage", value: data.count);
-                                                }
-                                            }
-                                        }
-
                                     });
                                     /*List<VariationItemDto> items = response.data.acquiredItems.ToList();
 
@@ -1092,29 +1059,6 @@ namespace Snowballs.Client.Scene
                                     ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                     {
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                        {
-                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                            {
-                                                var data = result.AcquiredDto.acquiredItems[i];
-                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
-                                                        "in_app_product", value: data.count);
-                                                }
-                                                else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_gold",
-                                                        "in_app_product", value: data.count);
-                                                }
-                                                else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_heart",
-                                                        "in_app_product", value: data.count);
-                                                }
-                                            }
-                                        }
 
                                         OnRecommendView(null);
                                     });

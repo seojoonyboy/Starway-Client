@@ -413,8 +413,6 @@ public class RenewMyinfoPopup : Popup
 
         this.Hide();
 
-        TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_setting", 1);
-
         Popup.Load("GameConfigPopup", p, (popup, result1) =>
         {
             this.Show();
@@ -567,7 +565,6 @@ public class RenewMyinfoPopup : Popup
     public void Profile()
     {
         CommonProcessController.PlayButtonSound();
-        TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
 
         ProfileController.Open();
     }
