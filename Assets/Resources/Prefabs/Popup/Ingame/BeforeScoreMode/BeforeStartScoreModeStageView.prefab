@@ -1359,7 +1359,7 @@ MonoBehaviour:
   mainImage: {fileID: 4526592691479715135}
   headerArea: {fileID: 6455601483299608211}
   bodyArea: {fileID: 2975018575009989468}
-  timeAttackIcon: {fileID: 21300000, guid: b26ef7e4f3888c94ab65fede626dea72, type: 3}
+  timeAttackIcon: {fileID: 21300000, guid: 04d96eba43008b44facd4c3dd377ec46, type: 3}
   playIcon: {fileID: 21300000, guid: 447db43252236284b9db4965786162cb, type: 3}
   timeAttackHeaderObj: {fileID: 6801067541860786336}
   missionInfoHeaderObj: {fileID: 3632202507180241896}
@@ -2259,8 +2259,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4.460327, y: 0}
-  m_SizeDelta: {x: -8.9207, y: 140}
+  m_AnchoredPosition: {x: 3, y: -22}
+  m_SizeDelta: {x: -66, y: 140}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1928114038134332556
 CanvasRenderer:
