@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Snowballs.Client.Foundation;
 
 public class EventMissionListItemView : EnhancedScrollerCellView
 {
@@ -120,7 +121,7 @@ public class EventMissionListItemView : EnhancedScrollerCellView
                 RewardItemView.Param itemParam = new RewardItemView.Param();
                 itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                 itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                itemParam.count = string.Format("X{0}", this._data.ClearRewardBoxItems[i].ItemQuantity);
+                itemParam.count = string.Format("X{0}", this._data.ClearRewardBoxItems[i].ItemQuantity.ConvertCommaString());
 
                 popup.itemParam.Add(itemParam);
             }
