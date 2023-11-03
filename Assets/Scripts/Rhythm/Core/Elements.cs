@@ -92,6 +92,9 @@ namespace Artistar.Rhythm.Core
 
         public override void LoadFromJObject(JObject obj)
         {
+            if (obj == null)
+                return;
+
             if (obj.ContainsKey("color"))
                 this.color = (string)obj["color"];
 
