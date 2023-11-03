@@ -36,11 +36,12 @@ namespace Snowballs.Client.View.MyCard
 
             public long count;
             public string updateAt;
-            
+
+            public bool isEquip;
             public bool isSame;
         }
 
-        public void Refresh(MyCardBorderRowCellView.Params param)
+        public void Refresh(MyCardBorderRowCellView.Params param,int equipCode)
         {
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
@@ -57,7 +58,7 @@ namespace Snowballs.Client.View.MyCard
             
             TextureController.SetTexture(this.icon,param.iconImageAddress);
             
-            this.equipIcon.SetActive(false);
+            this.equipIcon.SetActive(data.code == equipCode);
             
             this.count.text = param.count.ToString();
         }

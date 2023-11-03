@@ -370,6 +370,11 @@ public static class TextureController
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.Address);
         return pathKoKR;
     }
+    public static WWWFile.DownloadPath GetTexturePath(CardFrameResource resource)
+    {
+        var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.ImageAddress);
+        return pathKoKR;
+    }
 
 
     public static WWWFile.DownloadPath GetTexturePath(ItemResource resource)
