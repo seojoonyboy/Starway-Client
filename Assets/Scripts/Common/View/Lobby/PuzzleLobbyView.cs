@@ -4,6 +4,7 @@ using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using TMPro;
 
 namespace Snowballs.Client.View
 {
@@ -40,11 +41,11 @@ namespace Snowballs.Client.View
         [SerializeField] Sprite[] tabsLeft;
         [SerializeField] Sprite[] tabsRight;
 
-        [SerializeField] private GameObject scoreOn;
-        [SerializeField] private GameObject scoreOff;
+        [SerializeField] private TextMeshProUGUI scoreOn;
+        [SerializeField] private TextMeshProUGUI scoreOff;
 
-        [SerializeField] private GameObject normalOn;
-        [SerializeField] private GameObject normalOff;
+        [SerializeField] private TextMeshProUGUI normalOn;
+        [SerializeField] private TextMeshProUGUI normalOff;
 
         [SerializeField] private Image normal;
         [SerializeField] private Image score;
@@ -68,6 +69,11 @@ namespace Snowballs.Client.View
         void Start()
         {
             instance = this;
+            scoreOn.text = LocaleController.GetSystemLocale(40061);
+            scoreOff.text = LocaleController.GetSystemLocale(40061);
+            normalOn.text = LocaleController.GetSystemLocale(40060);
+            normalOff.text = LocaleController.GetSystemLocale(40060);
+            Debug.Log(LocaleController.GetSystemLocale(40060));
         }
 
         // Update is called once per frame
@@ -97,10 +103,10 @@ namespace Snowballs.Client.View
 
                 scoreMode.transform.localPosition = new Vector3(0, -90, 0);
                 normalMode.transform.localPosition = new Vector3(10000, 0, 0);
-                scoreOn.SetActive(true);
-                scoreOff.SetActive(false);
-                normalOff.SetActive(true);
-                normalOn.SetActive(false);
+                scoreOn.gameObject.SetActive(true);
+                scoreOff.gameObject.SetActive(false);
+                normalOff.gameObject.SetActive(true);
+                normalOn.gameObject.SetActive(false);
                 score.sprite = tabsRight[0];
                 normal.sprite = tabsLeft[1];
 
@@ -113,10 +119,10 @@ namespace Snowballs.Client.View
                 
                 scoreMode.transform.localPosition = new Vector3(10000, 0, 0);
                 normalMode.transform.localPosition = new Vector3(0, -90, 0);
-                scoreOn.SetActive(false);
-                scoreOff.SetActive(true);
-                normalOff.SetActive(false);
-                normalOn.SetActive(true);
+                scoreOn.gameObject.SetActive(false);
+                scoreOff.gameObject.SetActive(true);
+                normalOff.gameObject.SetActive(false);
+                normalOn.gameObject.SetActive(true);
                 score.sprite = tabsRight[1];
                 normal.sprite = tabsLeft[0];
 

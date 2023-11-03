@@ -229,7 +229,7 @@ namespace Snowballs.Client.Scene
                     normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
                     //일반 모드
                     // 스코어 모드
-                    scoreMode.SetSeasconInit();
+                    //scoreMode.SetSeasconInit();
                     scoreMode.SetSeasonData();
                     //scoreMode.SetRewardButton(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     //scoreMode.InitLocales(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
