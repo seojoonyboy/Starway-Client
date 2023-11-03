@@ -215,6 +215,8 @@ namespace Snowballs.Client.View
         
         private void SelectCard(Params param)
         {
+            this.selectFrameCode = -1;
+            
             this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
             
             this.paramBuffer = param;
@@ -287,54 +289,39 @@ namespace Snowballs.Client.View
                     switch (this.state)
                     {
                         case State.SelectCard_Base:
-                            this.RefreshClick(State.SelectCard_Base_Preview, rowCellView);
+                            this.state = State.SelectCard_Base_Preview;
                             break;
                         
                         case State.SelectCard_Other:
-                            this.RefreshClick(State.SelectCard_Other_Preview, rowCellView);
-                            break;
-                        
-                        case State.SelectCard_Base_Preview:
-                            if (selectFrameCode == rowCellView.Data.code)
-                            {
-                                this.selectFrameCode = -1;
-                                this.ChangeState(State.SelectCard_Base, this.paramBuffer);
-                            }
-                            else
-                            {
-                                this.RefreshClick(State.SelectCard_Base_Preview, rowCellView);
-                            }
-                            break;
-                        case State.SelectCard_Other_Preview:
-                            if (selectFrameCode == rowCellView.Data.code)
-                            {
-                                this.selectFrameCode = -1;
-                                this.ChangeState(State.SelectCard_Other, this.paramBuffer);
-                            }
-                            else
-                            {
-                                this.RefreshClick(State.SelectCard_Other_Preview, rowCellView);
-                            }
+                            this.state = State.SelectCard_Other_Preview;
                             break;
                     }
+                    this.RefreshClick(this.state, rowCellView);
                     this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
                 });
             });
             return cellView;
         }
 
-        private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView)
+        private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView,bool isBase=false)
         {
-            this.paramBuffer.frameParams = rowCellView.Data;
-            this.selectFrameCode = rowCellView.Data.code;
-            this.ChangeState(stateInfo,this.paramBuffer);
+            if (selectFrameCode == rowCellView.Data.code)
+            {
+                this.selectFrameCode = -1;
+                this.ChangeState(isBase ? State.SelectCard_Base : State.SelectCard_Other, this.paramBuffer);
+            }
+            else
+            {
+                this.paramBuffer.frameParams = rowCellView.Data;
+                this.selectFrameCode = rowCellView.Data.code;
+                this.ChangeState(stateInfo,this.paramBuffer);
+            }
         }
 
         public void SetDropDownText(TMP_Dropdown select)
         {
             this.dropDownText.text = select.options[select.value].text;
         }
-        
         
         public void OnClickReset(GameObject go)
         {

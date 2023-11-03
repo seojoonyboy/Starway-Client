@@ -64,22 +64,9 @@ namespace Snowballs.Client.Scene
 
             AssetPathController.Open();
 #if UNITY_IOS && !UNITY_EDITOR
-            this.CheckAppTrackingTransparency(() =>
-            {
-                SceneManager.LoadScene("Game", LoadSceneMode.Additive);
 
-                StartCoroutine(LoadSceneWait());
+            StartCoroutine(RequestAppTrackingTransparency());
 
-                IEnumerator LoadSceneWait()
-                {
-                    yield return new WaitUntil(() => GameScene.Instance == null);
-
-                    this.SetState(STATE.SelectServer);
-                    this.WaitSelectServer();
-
-                    GameScene.Instance.AudioController.ReadAudioExcelSheetData();
-                }
-            });
 #else
             SceneManager.LoadScene("Game", LoadSceneMode.Additive);
 
@@ -88,14 +75,38 @@ namespace Snowballs.Client.Scene
             IEnumerator LoadSceneWait()
             {
                 yield return new WaitUntil(() => GameScene.Instance == null);
-                
+
                 this.SetState(STATE.SelectServer);
                 this.WaitSelectServer();
-                
+
                 GameScene.Instance.AudioController.ReadAudioExcelSheetData();
             }
+
 #endif
         }
+#if UNITY_IOS && !UNITY_EDITOR
+        IEnumerator RequestAppTrackingTransparency(()
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            this.CheckAppTrackingTransparency(() =>
+            {
+                StartCoroutine(AddGameScene());
+            });
+            }
+
+        IEnumerator AddGameScene()
+        {
+            SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+
+             yield return new WaitUntil(() => GameScene.Instance == null);
+
+            this.SetState(STATE.SelectServer);
+            this.WaitSelectServer();
+
+            GameScene.Instance.AudioController.ReadAudioExcelSheetData();
+        }
+#endif
 
 
 #if UNITY_IOS && !UNITY_EDITOR
