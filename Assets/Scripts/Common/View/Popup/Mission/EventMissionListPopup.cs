@@ -17,6 +17,7 @@ using UnityEngine.UI;
 using static Snowballs.Client.Foundation.UIExtention;
 using static MissionPopup;
 using MissionType = Snowballs.Client.Type.MissionType;
+using Snowballs.Client.Foundation;
 
 public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 {
@@ -411,7 +412,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 RewardItemView.Param itemParam = new RewardItemView.Param();
                 itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                 itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity);
+                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity.ConvertCommaString());
 
                 popup.itemParam.Add(itemParam);
             }
@@ -494,7 +495,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
                 RewardItemView.Param itemParam = new RewardItemView.Param();
                 itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                 itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity);
+                itemParam.count = string.Format("X{0}", pB.ClearRewardBoxItems[i].ItemQuantity.ConvertCommaString());
 
                 popup.itemParam.Add(itemParam);
             }

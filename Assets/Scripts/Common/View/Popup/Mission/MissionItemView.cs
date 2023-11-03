@@ -16,7 +16,7 @@ using Snowballs.Util;
 using Snowballs.Sheets.Data;
 using System;
 using System.Linq;
-
+using Snowballs.Client.Foundation;
 
 public delegate void SelectedDelegate(EnhancedScrollerCellView cellView);
 
@@ -150,7 +150,7 @@ public class MissionItemView : EnhancedScrollerCellView
                 RewardItemView.Param itemParam = new RewardItemView.Param();
                 itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                 itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                itemParam.count = string.Format("X{0}", this._data.itemBoxes[i].ItemQuantity);
+                itemParam.count = string.Format("X{0}", this._data.itemBoxes[i].ItemQuantity.ConvertCommaString());
 
                 popup.itemParam.Add(itemParam);
             }
