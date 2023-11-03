@@ -94,7 +94,13 @@ namespace Snowballs.Client.Scene
             // OnDeck에서 조절해주는 부분이 있기때문에
             if (myCardForcedState == ViewState.ClickCard)
             {
+                CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 8));
                 OnDeck(null);
+            }
+            else if (myCardForcedState == ViewState.ClickMenu)
+            {
+                CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
+                
             }
             else if(myCardForcedState == ViewState.ClickRhythm)
             {
@@ -2959,12 +2965,9 @@ namespace Snowballs.Client.Scene
                     {
                         this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
                     }
-
-                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
                     break;
 
                 case STATE.SelectCard:
-
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
 
                     this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
@@ -3112,17 +3115,7 @@ namespace Snowballs.Client.Scene
                             Debug.Log("57 Video Finished");
                         });
                     }
-                    else
-                    {
-
-                    }
-
-                    //GameScene.Instance.InActiveGoodsView();
-
-                    CoroutineTaskManager.AddTask(this.PlayTutorial(0.8f, 8));
                     break;
-
-                
             }
         }
         
