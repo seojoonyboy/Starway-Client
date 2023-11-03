@@ -1311,6 +1311,7 @@ namespace Snowballs.Client.Scene
                     this.OpenEventNoticePopups(() => 
                     {
                         this.CheckSubscriptionPopup();
+                        this.CheckTutorial();
                     });
 
                     //다가올(예정) 이벤트를 대기한다.
@@ -1345,9 +1346,7 @@ namespace Snowballs.Client.Scene
                         }
                     }
                     lobbySceneGoldEffect = true;
-                    
-                    this.CheckTutorial();
-                    
+
                     break;
             }
         }
@@ -1379,6 +1378,7 @@ namespace Snowballs.Client.Scene
                 bool isUrlMoved = false;
                 if (GameStorage.EventNoticeTodayDate == SBTime.Instance.ServerTime.ToString("yyyyMMdd") || GameStorage.EventStorage.EventNoticeDisplayList.Count == 0)
                 {
+                    cb?.Invoke(true);
                     yield break;
                 }
                 else
@@ -1401,8 +1401,10 @@ namespace Snowballs.Client.Scene
                             cb?.Invoke(isUrlMoved);
                         });
                     }
+                    else { isFinished = true; }
                 }
                 yield return new WaitUntil(() => isFinished);
+                cb?.Invoke(true);
             }
 
             IEnumerator PassOpenNoticePopupTask()
