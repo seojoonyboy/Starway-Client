@@ -213,7 +213,7 @@ namespace Snowballs.Client.View.Puzzle
                                 : localeHeaderText
                             : dummyHeaderText;
                         //this.hardHeaderText.gameObject.SetActive(true);
-                        this.headerText.gameObject.SetActive(false);
+                        //this.headerText.gameObject.SetActive(false);
                     }
                     else
                     {
