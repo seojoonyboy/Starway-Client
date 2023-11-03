@@ -21,6 +21,8 @@ using Snowballs.Util;
 using Snowballs.Client.Ext.Event;
 using Artistar.Rhythm.Core;
 using StageMode = Snowballs.Network.Dto.StageMode;
+using UnityEngine.Networking;
+using Cysharp.Threading.Tasks;
 
 namespace Snowballs.Client.Model
 {
@@ -9928,7 +9930,7 @@ namespace Snowballs.Client.Model
 
         public RhythmSong rhythmSong = new RhythmSong();        
 
-        public RhythmGameStorage()
+        public RhythmGameStorage(RhythmDto[] dtos)
         {
             foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
             {
@@ -9945,6 +9947,17 @@ namespace Snowballs.Client.Model
                 rhythmSong.backgroundBundle.Add(rhythmBackgroundBundle);
             }
 
+            foreach(RhythmDto rhythmdto in dtos)
+            {
+                rhythmSong.rhythmDtos.Add(rhythmdto);
+            }
+
+            foreach(RhythmPlayPreviewMusic privew in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
+            {
+                rhythmSong.previewMusics.Add(privew);
+            }
+
+            //PreViewInit();
         }
 
         public class RhythmSong
@@ -9955,9 +9968,11 @@ namespace Snowballs.Client.Model
 
             public List<RhythmBackgroundBundle> backgroundBundle = new List<RhythmBackgroundBundle>();
 
-            public RhythmDto rhythmDtos;
+            public List<RhythmDto> rhythmDtos = new List<RhythmDto>();
 
-            public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
+            public List<RhythmPlayPreviewMusic> previewMusics = new List<RhythmPlayPreviewMusic>();
+
+            public Dictionary<int, AudioClip> musicPreview = new Dictionary<int, AudioClip>();
 
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
@@ -9989,10 +10004,111 @@ namespace Snowballs.Client.Model
                     return AlbumList.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
                 }
             }
+
+            public bool Favorate
+            {
+                get
+                {
+                    bool fav = false;
+                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if(SongList.Code == rhythmDtos[i].code)
+                        {
+                            fav = rhythmDtos[i].favorate;
+                            break;
+                        }
+                    }
+
+                    return fav;
+                }
+            }
+
+            public string PreviePath
+            {
+                get
+                {
+                    string path = String.Empty;
+
+                    if (SBDataSheet.Instance.RhythmPlayPreviewMusic == null)
+                    {
+                        path = String.Empty;
+                    }
+                    else
+                    {
+                        if (!SBDataSheet.Instance.RhythmPlayPreviewMusic.ContainsCode(SongList.Code)) return null;
+
+                        if (GameStorage.PlayerStorage.Locale == "ko")
+                        {
+                            path = AssetPathController.PATH_FOLDER_ASSETS +
+                                                SBDataSheet.Instance.RhythmPlayPreviewMusic[SongList.Code].KoKRAddress;
+                            path = string.Format("file://{0}", path);
+                        }
+                        else if (GameStorage.PlayerStorage.Locale == "en")
+                        {
+                            path = AssetPathController.PATH_FOLDER_ASSETS +
+                                                SBDataSheet.Instance.RhythmPlayPreviewMusic[SongList.Code].EnUSAddress;
+                            path = string.Format("file://{0}", path);
+                        }
+                    }
+
+                    return path;
+                }
+            }                        
         }
 
 
+        public void PreViewInit()
+        {
+            string path = String.Empty;
+            for(int i = 0; i < rhythmSong.previewMusics.Count; i++)
+            {
+                if(rhythmSong.previewMusics[i].Code == songLists[i].Code)
+                {
+                    if (GameStorage.PlayerStorage.Locale == "ko")
+                    {
+                        path = rhythmSong.previewMusics[i].KoKRAddress;
+                    }
+                    else if (GameStorage.PlayerStorage.Locale == "en")
+                    {
+                        path = rhythmSong.previewMusics[i].EnUSAddress;
+                    }
 
+                    LoadAudioPriveTask(path).Forget();
+                }                
+            }                        
+        }
+
+        public async UniTask LoadAudioPriveTask(string path)
+        {
+            //await LoadAudioAsync(GameStorage.RhythmGameStorage.rhythmSong.PreviePath);
+            await LoadAudioAsync(path);
+        }
+        async UniTask LoadAudioAsync(string path)
+        {
+            bool isResult = false;
+
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
+            {
+                await www.SendWebRequest();
+
+                if (www.result == UnityWebRequest.Result.ConnectionError)
+                {
+                    SBDebug.Log(www.error);
+                }
+                else
+                {
+                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+                    if (!rhythmSong.musicPreview.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
+                    {
+                        rhythmSong.musicPreview.Add(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code, audioClip);
+                    }
+                }
+
+                isResult = true;
+            }
+
+            await UniTask.WaitUntil(() => isResult);
+        }
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
