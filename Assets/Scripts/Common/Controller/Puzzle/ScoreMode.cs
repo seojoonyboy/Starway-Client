@@ -44,6 +44,36 @@ namespace Snowballs.Client.View.Puzzle
         private int currentInfoDataIndex = 0;
         bool isTween = false;
 
+
+        public void SetSeasconInit()
+        {
+            var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+
+            if (SBTime.Instance.ServerTime >= pB.DT_StartAt && SBTime.Instance.ServerTime <= pB.DT_AdjustEndAt)
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                LoadingIndicator.Show();
+
+                CommonProcessController.SeasonRank(pB.Code, (success) =>
+                {
+
+                });
+            }
+            else
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                {
+                    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    //this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }
+        }
+
         public void SetSeasonData()
         {
 
@@ -72,7 +102,45 @@ namespace Snowballs.Client.View.Puzzle
 
                 CommonProcessController.SeasonRank(pB.Code, (success) =>
                 {
+                    if(success)
+                    {
+                        if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
+                        {
+                            LoadingIndicator.Hide();
 
+                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                            GameScene.Instance.GoodsView.gameObject.SetActive(true);
+
+                            this.SetStageData(pB.Code);
+                            this.SetRewardButton(pB.Code);
+                            this.InitLocales(pB.Code);
+                        }
+                        else
+                        {
+                            CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
+                            {
+                                LoadingIndicator.Hide();
+
+                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
+                                if (success)
+                                {
+                                    this.SetStageData(pB.Code);
+                                    this.SetRewardButton(pB.Code);
+                                    this.InitLocales(pB.Code);
+                                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                                }
+                                else
+                                {
+                                    SBDebug.Log("실패.");
+                                }
+                            });
+                        }                        
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                        SBDebug.Log("실패.");
+                    }                   
                 });
             }
             else
@@ -87,7 +155,7 @@ namespace Snowballs.Client.View.Puzzle
                 return;
             }
 
-
+            LoadingIndicator.Hide();
 
             int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
@@ -141,6 +209,10 @@ namespace Snowballs.Client.View.Puzzle
         {
             var stageDataList = SBDataSheet.Instance.ScoreModeInfoSon[p].GetSeasonStage();
 
+            //SetSeasconInit();
+
+
+            //var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p);
             var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p);
 
             bool isAllClearReward = true;

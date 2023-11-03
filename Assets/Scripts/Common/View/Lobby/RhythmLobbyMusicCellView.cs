@@ -37,7 +37,8 @@ namespace Snowballs.Client.View.Lobby
             public string levelName;
             public int isfavorite;
             public RhythmLobbyMusicView view;
-            public RhythmLeaderCardsGrade songRrade;            
+            public RhythmLeaderCardsGrade songRrade;
+            public bool favorite;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -86,6 +87,8 @@ namespace Snowballs.Client.View.Lobby
         public bool isNormal;
         public bool isStage;
 
+        bool isFavorite;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
@@ -110,7 +113,7 @@ namespace Snowballs.Client.View.Lobby
             isNormal = data.Normal;
             isStage = data.Stage;
 
-
+            isFavorite = data.favorite;
             rankText.text = data.songRrade.ToString();
 
             claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
@@ -142,16 +145,28 @@ namespace Snowballs.Client.View.Lobby
 
         void initFavorite()
         {
-            if (musicView.musicFavorite[idCode] == 0)
+            //if (musicView.musicFavorite[idCode] == 0)
+            //{
+            //    playListOff.SetActive(true);
+            //    playListOn.SetActive(false);
+            //}
+            //else
+            //{
+            //    playListOff.SetActive(false);
+            //    playListOn.SetActive(true);
+            //}
+
+            if(isFavorite)
             {
-                playListOff.SetActive(true);
-                playListOn.SetActive(false);
+                playListOn.SetActive(true);
+                playListOff.SetActive(false);
             }
             else
             {
-                playListOff.SetActive(false);
-                playListOn.SetActive(true);
+                playListOn.SetActive(false);
+                playListOff.SetActive(true);
             }
+
         }
 
         public void OnPlayList()

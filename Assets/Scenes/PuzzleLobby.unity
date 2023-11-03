@@ -2812,10 +2812,10 @@ MonoBehaviour:
   tabsRight:
   - {fileID: 21300000, guid: 813df459f720e4a4b9114217b7eece04, type: 3}
   - {fileID: 21300000, guid: 2cc5a529a71772247b9b37d916b8d1ad, type: 3}
-  scoreOn: {fileID: 1902939525}
-  scoreOff: {fileID: 358464049}
-  normalOn: {fileID: 858303127}
-  normalOff: {fileID: 28342614}
+  scoreOn: {fileID: 1902939527}
+  scoreOff: {fileID: 358464051}
+  normalOn: {fileID: 858303129}
+  normalOff: {fileID: 28342616}
   normal: {fileID: 500246533}
   score: {fileID: 1151660896}
   infiniteModeButtonView: {fileID: 0}
