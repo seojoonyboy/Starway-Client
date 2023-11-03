@@ -868,7 +868,7 @@ namespace Snowballs.Client.Scene
                     RewardItemView.Param itemParam = new RewardItemView.Param();
                     itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                     itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                    itemParam.count = string.Format("X{0}", boxItems[i].ItemQuantity);
+                    itemParam.count = string.Format("X{0}", boxItems[i].ItemQuantity.ConvertCommaString());
 
                     popup.itemParam.Add(itemParam);
                 }

@@ -545,7 +545,7 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
                 RewardItemView.Param itemParam = new RewardItemView.Param();
                 itemParam.itemPath = TextureController.GetTexturePath(item.GetItemResourceByIconImage());
                 itemParam.itemName = LocaleController.GetLocale(item.GetItemLocaleByNameLocale());
-                itemParam.count = string.Format("X{0}", pB.itemBoxes[i].ItemQuantity);
+                itemParam.count = string.Format("X{0}", pB.itemBoxes[i].ItemQuantity.ConvertCommaString());
 
                 popup.itemParam.Add(itemParam);
             }
