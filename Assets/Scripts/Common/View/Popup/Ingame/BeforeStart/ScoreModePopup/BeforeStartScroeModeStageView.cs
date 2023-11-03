@@ -121,6 +121,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             this.myScoreParentObj.SetActive(false);
             this.dropDownImage1.SetActive(false);
             this.dropDownImage2.SetActive(true);
+            //headerAreaStageNameHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(107f, -2f);
         }
         else
         {
@@ -128,6 +129,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
             this.myScoreParentObj.SetActive(true);
             this.dropDownImage1.SetActive(true);
             this.dropDownImage2.SetActive(false);
+            //headerAreaStageNameHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(107f, -26f);
         }
 
         this.startButton.interactable = !data.isNotStart;
