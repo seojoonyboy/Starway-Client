@@ -203,47 +203,6 @@ public class BuyUnlimitedPopup : Popup
             // BuyByMileage 성공.
             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
             {
-
-                switch((PaymentItem)data.ProvideItem)
-                {
-                    case PaymentItem.SlotItem1:
-                        CommonProcessController.TrackEvent("BuyStageItem", "ready_buy_cross", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "buy_cross", value: data.PriceValue);
-                        break;
-
-                    case PaymentItem.SlotItem2:
-                        CommonProcessController.TrackEvent("BuyStageItem", "ready_buy_bomb", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "buy_bomb", value: data.PriceValue);
-                        break;
-
-                    case PaymentItem.SlotItem3:
-                        CommonProcessController.TrackEvent("BuyStageItem", "ready_buy_mirrorball", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "buy_mirrorball", value: data.PriceValue);
-                        break;
-                }
-
-                
-
-
-                var nextPlayInfo = GameStorage.PlayerStorage.LoadNextPlayInfo();
-
-                switch (nextPlayInfo.stageMode)
-                {
-                    case StageMode.NORMAL:
-                        CommonProcessController.TrackEvent("StageItem", "stage_buyitem", "Normal", nextPlayInfo.stageLevel.ToString(), 1);
-                        break;
-
-                    case StageMode.CHALLENGE:
-                        CommonProcessController.TrackEvent("StageItem", "stage_buyitem", "Challenge", nextPlayInfo.stageLevel.ToString(), 1);
-                        break;
-
-                    case StageMode.INFINITE:
-                        CommonProcessController.TrackEvent("StageItem", "stage_buyitem", "Infinite", nextPlayInfo.stageLevel.ToString(), 1);
-                        break;
-                }
-
-
-
                 CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
                 {
                     // Ack 성공.
@@ -363,30 +322,6 @@ public class BuyUnlimitedPopup : Popup
                             ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                             {
                                 GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-
-                                if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                {
-                                    for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                    {
-                                        var data = result.AcquiredDto.acquiredItems[i];
-                                        if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                        {
-                                            CommonProcessController.TrackEvent("Economy", "earn_dia", "in_app_product",
-                                                value: data.count);
-                                        }
-                                        else if ((PaymentItem)data.code == PaymentItem.Gold)
-                                        {
-                                            CommonProcessController.TrackEvent("Economy", "earn_gold", "in_app_product",
-                                                value: data.count);
-                                        }
-                                        else if ((PaymentItem)data.code == PaymentItem.Heart)
-                                        {
-                                            CommonProcessController.TrackEvent("Economy", "earn_heart",
-                                                "in_app_product", value: data.count);
-                                        }
-                                    }
-                                }
-
 
                                 this.packageItem.gameObject.SetActive(false);
 

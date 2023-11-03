@@ -1496,34 +1496,6 @@ public static class CommonProcessController
             action();
         }
     }
-    
-
-    // 나중에 ! 붙여야함.
-    public static void TrackEvent(string category, string name, string parameter1, string parameter2, string value1Name, long value1, string value2Name = null, long value2 = 0, string value3Name = null, long value3 = 0)
-    {
-#if !SBDebug && !ENABLE_SELECT_SERVER
-        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2, value1Name, value1, value2Name = null, value2 = 0, value3Name = null, value3 = 0);
-#endif
-    }
-    public static void TrackEvent(string category, string name, string parameter1, string parameter2 = null, long value = 0)
-    {
-#if !SBDebug && !ENABLE_SELECT_SERVER
-        TapjoyUnity.Tapjoy.TrackEvent(category, name, parameter1, parameter2 = null, value = 0);
-#endif
-    }
-    public static void TrackEvent(string category, string name, long value)
-    {
-#if !SBDebug && !ENABLE_SELECT_SERVER
-        TapjoyUnity.Tapjoy.TrackEvent(category, name, value);
-#endif
-    }
-    public static void TrackEvent(string name, long value = 0)
-    {
-#if !SBDebug && !ENABLE_SELECT_SERVER
-        TapjoyUnity.Tapjoy.TrackEvent(name, value = 0);
-#endif
-    }
-
 
     public static string GetModeString(StageMode mode)
     {
@@ -1763,18 +1735,18 @@ public static class CommonProcessController
                 // 아직없어서 권은비로 되어있음.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 생기면 제발 바꿔주셈.
 #if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
-        appKey = "1a62ef86d";  // [Live] AOS_STARWAY KWONEUNBI
+        appKey = "1bbd34655";  // [Live] AOS_STARWAY KWONEUNBI
 #elif UNITY_IOS
-        appKey = "1a62f31f5";  // [Live] iOS_STARWAY KWONEUNBI
+        appKey = "1bbd2d345";  // [Live] iOS_STARWAY KWONEUNBI
 #else
         appKey = "unexpected_platform";
 #endif
 
 #else   // 개발.
 #if UNITY_ANDROID
-                appKey = "1a62e855d";  // [Dev] AOS_STARWAY KWONEUNBI
+                appKey = "1bbd30ccd";  // [Dev] AOS_STARWAY KWONEUNBI
 #elif UNITY_IOS
-                appKey = "1a62ebee5";  // [Dev] iOS_STARWAY KWONEUNBI
+                appKey = "1bbd299bd";  // [Dev] iOS_STARWAY KWONEUNBI
 #else
                 appKey = "unexpected_platform";
 #endif

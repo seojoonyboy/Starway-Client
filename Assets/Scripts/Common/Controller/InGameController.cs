@@ -1088,28 +1088,6 @@ public class InGameController : BaseController
 
                     isGameOverPopupAppeared = false;
                 }
-
-                //Tapjoy Custom Event.
-                switch(stagePurchaseInfoCode)
-                {
-                    case 1:
-                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_1", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_1", priceValue);
-                        break;
-
-                    case 2:
-                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_2", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_2", priceValue);
-                        break;
-
-                    case 3:
-                        CommonProcessController.TrackEvent("StagePlay", "cnt_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), "Continue_3", 1);
-                        CommonProcessController.TrackEvent("Economy", "use_gold", "cnt_stage", "Continue_3", priceValue);
-                        break;
-                }
-
-
-
             }
             //골드 소모 처리 실패
             else
@@ -1393,10 +1371,6 @@ public class InGameController : BaseController
         }
 
         CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail);
-
-
-        // Tapjoy Custom Event.
-        CommonProcessController.TrackEvent("StagePlay", "fail_stage", CommonProcessController.GetModeString(selectedStageDto.mode), selectedStageDto.level.ToString(), 1);
 
         Popup.Load("Ingame/ResultFailPopup", p, (popup, result) =>
         {
@@ -2215,7 +2189,6 @@ public class InGameController : BaseController
                                                     GameStorage.PlayerStorage.StageClearHeartCount += heartAmount;
                                                 }
                                             }
-                                            CommonProcessController.TrackEvent("Economy", "earn_gold", "stage_clear", value: GameStorage.PlayerStorage.StageClearGoldCount);
                                         }
                                     }
             

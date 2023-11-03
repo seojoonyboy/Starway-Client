@@ -76,7 +76,7 @@ namespace Snowballs.Client.View.Puzzle
                 this.CheckArrowButton(currentInfoDataIndex);
             }
 
-            this.seasonInfoScrollView.SetData(seasonCount, 940,
+            this.seasonInfoScrollView.SetData(seasonCount, 1161,
                 (cell, dataIndex) => { return this.GetSeasonInfoParam(dataIndex); },
                 (cell, dataIndex) => { this.OnClickSeasonReward(); }, (cell, dataIndex) =>
                 {
@@ -268,8 +268,8 @@ namespace Snowballs.Client.View.Puzzle
                 newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
                 newData.tweenType = Ease.OutQuint;
-                newData.collapsedSize = 140;
-                newData.expandedSize = 500;
+                newData.collapsedSize = 180;
+                newData.expandedSize = 535;
 
                 newData.isExpanded = false;
 

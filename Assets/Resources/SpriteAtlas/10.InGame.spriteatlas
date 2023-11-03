@@ -38,15 +38,11 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - 38943e203e8439648b5310863d6e3884: 21300000
-    - 7866ee609c5034d4e97ed86109ec21bd: 21300000
-    - 4cffc380905b33e41b353d0588cc89d2: 21300000
     - d666d58009f67374eb34ca924305369e: 21300000
     - 28bf2ee020791fa4e8c4e1cefb0de17c: 21300000
     - 8967dbf0e0abde64bbc34db3ae747f15: 21300000
     - 2e2464a13b9d9764caf4a63b06bd36b4: 21300000
     - bc3025d162b5add44ab5ce6239117f9b: 21300000
-    - d00015e1c34ad094d84ebba5f0c32d03: 21300000
-    - d680eb2278d72ef4d9adbaf552ef7224: 21300000
     - 447db43252236284b9db4965786162cb: 21300000
     - b99f9962bac4022439c85203bc40bebc: 21300000
     - 00deef03dbb09b041976d12121c9568a: 21300000
@@ -79,7 +75,6 @@ SpriteAtlas:
     - bf01b90721ff06b44a3bf504618578b2: 21300000
     - eff75427a3c09f9469402bfa41b44713: 21300000
     - 98c228274f0c1ae419ca1f8d1570bb97: 21300000
-    - 29b638370d8e49741aeecd1542f75183: 21300000
     - 869745779c3f91940af7b35f5a7281ba: 21300000
     - aecf1b9753a8b2141b8657c2c36788ff: 21300000
     - cc9032a7682b1f942992fb2308fb81bc: 21300000
@@ -117,7 +112,6 @@ SpriteAtlas:
     - 0f35d06dca3166e4eb9432e1a6af2ef3: 21300000
     - 1fede1dd4223e5a41b19a16df5a1c76c: 21300000
     - 9faff8fdc6dd01042af0ca370d475bbf: 21300000
-    - 361db40e3bd876d40b0a4e738226e536: 21300000
     - c2e40b4e0b1ace3499d6dfbeeb4cfe10: 21300000
     - 46d626eef990cea49872e9456c5ca1c9: 21300000
     - e196d81f28462ad4f9c23bdb1c71e7a5: 21300000
@@ -128,15 +122,11 @@ SpriteAtlas:
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 38943e203e8439648b5310863d6e3884, type: 3}
-  - {fileID: 21300000, guid: 7866ee609c5034d4e97ed86109ec21bd, type: 3}
-  - {fileID: 21300000, guid: 4cffc380905b33e41b353d0588cc89d2, type: 3}
   - {fileID: 21300000, guid: d666d58009f67374eb34ca924305369e, type: 3}
   - {fileID: 21300000, guid: 28bf2ee020791fa4e8c4e1cefb0de17c, type: 3}
   - {fileID: 21300000, guid: 8967dbf0e0abde64bbc34db3ae747f15, type: 3}
   - {fileID: 21300000, guid: 2e2464a13b9d9764caf4a63b06bd36b4, type: 3}
   - {fileID: 21300000, guid: bc3025d162b5add44ab5ce6239117f9b, type: 3}
-  - {fileID: 21300000, guid: d00015e1c34ad094d84ebba5f0c32d03, type: 3}
-  - {fileID: 21300000, guid: d680eb2278d72ef4d9adbaf552ef7224, type: 3}
   - {fileID: 21300000, guid: 447db43252236284b9db4965786162cb, type: 3}
   - {fileID: 21300000, guid: b99f9962bac4022439c85203bc40bebc, type: 3}
   - {fileID: 21300000, guid: 00deef03dbb09b041976d12121c9568a, type: 3}
@@ -169,7 +159,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: bf01b90721ff06b44a3bf504618578b2, type: 3}
   - {fileID: 21300000, guid: eff75427a3c09f9469402bfa41b44713, type: 3}
   - {fileID: 21300000, guid: 98c228274f0c1ae419ca1f8d1570bb97, type: 3}
-  - {fileID: 21300000, guid: 29b638370d8e49741aeecd1542f75183, type: 3}
   - {fileID: 21300000, guid: 869745779c3f91940af7b35f5a7281ba, type: 3}
   - {fileID: 21300000, guid: aecf1b9753a8b2141b8657c2c36788ff, type: 3}
   - {fileID: 21300000, guid: cc9032a7682b1f942992fb2308fb81bc, type: 3}
@@ -207,7 +196,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 0f35d06dca3166e4eb9432e1a6af2ef3, type: 3}
   - {fileID: 21300000, guid: 1fede1dd4223e5a41b19a16df5a1c76c, type: 3}
   - {fileID: 21300000, guid: 9faff8fdc6dd01042af0ca370d475bbf, type: 3}
-  - {fileID: 21300000, guid: 361db40e3bd876d40b0a4e738226e536, type: 3}
   - {fileID: 21300000, guid: c2e40b4e0b1ace3499d6dfbeeb4cfe10, type: 3}
   - {fileID: 21300000, guid: 46d626eef990cea49872e9456c5ca1c9, type: 3}
   - {fileID: 21300000, guid: e196d81f28462ad4f9c23bdb1c71e7a5, type: 3}
@@ -217,15 +205,11 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 858082ffe1e595e42980969c25bad9f8, type: 3}
   m_PackedSpriteNamesToIndex:
   - bg_p 1
-  - Score mode_Lock_bg
-  - result_txt
   - icon_bg_2
   - pop_btn_Green
   - Item time_bg
   - pop_title_bg
   - btn_ocher
-  - inG_pop_GameClear
-  - inG_pop_TimeOut
   - icon_Figure
   - icon_exit - Copy
   - btn_W
@@ -258,7 +242,6 @@ SpriteAtlas:
   - lobby_gauge_1
   - icon_bg_Pink
   - pop_infor_LV_bg2
-  - inG_pop_GameStart
   - pop_rank_Profile
   - Profile_bg_normal
   - icon_Up  down
@@ -296,7 +279,6 @@ SpriteAtlas:
   - pop_main_bg1
   - btn_white
   - icon_time
-  - inG_pop_GameOver
   - bg_p
   - lobby_gauge_plus_3
   - icon_set

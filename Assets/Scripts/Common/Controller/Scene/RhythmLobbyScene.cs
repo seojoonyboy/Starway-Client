@@ -572,8 +572,6 @@ namespace Snowballs.Client.Scene
                 p.magazinePath = null;
             }
 
-            TapjoyUnity.Tapjoy.TrackEvent("UserAction", "click_to_profile", 1);
-
             // 팝업 접근 
             // 테스트용 
 

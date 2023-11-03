@@ -152,20 +152,6 @@ public class BuyDiamondListPopup : Popup
                                     {
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
-                                        // Tapjoy Custom Event.
-                                        if (result.AcquiredDto != null && result.AcquiredDto.acquiredItems != null)
-                                        {
-                                            for (int i = 0; i < result.AcquiredDto.acquiredItems.Length; i++)
-                                            {
-                                                var data = result.AcquiredDto.acquiredItems[i];
-                                                if ((PaymentItem)data.code == PaymentItem.FreeDiamond)
-                                                {
-                                                    CommonProcessController.TrackEvent("Economy", "earn_dia",
-                                                        "in_app_product", value: data.count);
-                                                }
-                                            }
-                                        }
-
                                         this.OnTriggerOk();
                                     });
                                 }
