@@ -1574,6 +1574,7 @@ public static class CommonProcessController
         TutorialVoiceSelectPopup.Params voiceSelectPopupParams = new TutorialVoiceSelectPopup.Params();
         Popup.Load("TutorialVoiceSelect/TutorialVoiceSelectPopup", voiceSelectPopupParams, (popup, result) =>
         {
+            GameScene.Instance.TutorialManager.UpdatePortraitTexture();
             cb.Invoke(true);
         });
     }
