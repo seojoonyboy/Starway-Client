@@ -446,7 +446,7 @@ namespace Snowballs.Client.Controller.Tutorial
         }
         
         string subText = string.Empty;
-        for (int i = 0; i < textTotalCount; i++)
+        for (int i = 0; i <= textTotalCount; i++)
         {
             if(!canTextTyping) return;
             
