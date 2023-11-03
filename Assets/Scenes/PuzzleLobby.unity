@@ -7015,7 +7015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scroller: {fileID: 874444650}
   cellViewPrefab: {fileID: 4030908211943277916, guid: b51f1229de00b8746977f55e6feb50ae, type: 3}
-  puzzleLobbyView: {fileID: 0}
+  puzzleLobbyView: {fileID: 500358144}
 --- !u!114 &874444646
 MonoBehaviour:
   m_ObjectHideFlags: 0
