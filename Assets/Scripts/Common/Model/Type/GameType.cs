@@ -207,8 +207,8 @@ namespace Snowballs.Client.Type
 	
 	public enum FrameSortType
 	{
-		Acquired = 1,
-		Word = 2,
+		Word = 1,
+		Acquired = 2,
 		Count = 3,
 	}
 

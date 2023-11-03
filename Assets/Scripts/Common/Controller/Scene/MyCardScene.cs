@@ -72,6 +72,8 @@ namespace Snowballs.Client.Scene
 
         // 꾸미기에 올려놓은 카드.
         MyCardStorage.CardItem selectedDecoCard;
+        
+        public List<PlayerStorage.FrameItem> selectFrame = new ();
 
 
         Dictionary<FilterType, List<int>> myCardSelectedList = new Dictionary<FilterType, List<int>>();
@@ -375,6 +377,8 @@ namespace Snowballs.Client.Scene
         public void OnDecoration(GameObject go)
         {
             GameScene.Instance.TutorialManager.PlayTutorial(7);
+            
+            GameStorage.PlayerStorage.AddMyFrame();
             
             FrameScrollerSetData();
             
@@ -2183,7 +2187,7 @@ namespace Snowballs.Client.Scene
 
                         this.SetMyCardSceneSelectedCard(card);
 
-                        if (this.selectedDecoCard.Raw.parts.Length == 0 || this.selectedDecoCard.Raw.parts[0].code == 1)
+                        if (this.selectedDecoCard.Raw.parts==null || this.selectedDecoCard.Raw.parts.Length == 0 || this.selectedDecoCard.Raw.parts[0].code == 1 )
                         {
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,this.GetDecorateParam());
                         }
@@ -4013,7 +4017,7 @@ namespace Snowballs.Client.Scene
             var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();
 
             popup.dummyContext =
-                (this.selectedDecoCard.Raw.parts.Length != 0 && this.selectedDecoCard.Raw.parts[0].code != 1)
+                (this.selectedDecoCard.Raw.parts!=null && this.selectedDecoCard.Raw.parts.Length != 0 && this.selectedDecoCard.Raw.parts[0].code != 1)
                     ? LocaleController.GetSystemLocale(15010)
                     : LocaleController.GetSystemLocale(15009);
             popup.noBtnLocaleCode = data[1].DesLocale;
@@ -4026,7 +4030,7 @@ namespace Snowballs.Client.Scene
                     // 서버 통신 후 
                     var networkManager = GameScene.Instance.NetworkManager;
 
-                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code, 0);
+                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode, 1);
 
                     RequestDto<CardPartDto> requestDto = new RequestDto<CardPartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -4039,19 +4043,23 @@ namespace Snowballs.Client.Scene
                             // 더미
                             var part = new PartDto[]
                             {
-                                new PartDto(1, this.myCardView.MyCardMainView.MyCardMainDecorationView.selectView.Data.code),
+                                new PartDto(1, this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode),
                             };
 
                             response.data.card = this.selectedDecoCard.Raw;
                             response.data.card.parts = part;
                             // 더미
+                            this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                             
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
                             
+                            GameStorage.PlayerStorage.AddMyFrame();
+                            
                             FrameScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
+                            
                         }
                     });
                 }
@@ -4091,8 +4099,12 @@ namespace Snowballs.Client.Scene
                             response.data.card.parts = null;
                             // 더미
                             
+                            this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
+                            
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
+
+                            GameStorage.PlayerStorage.AddMyFrame();
                             
                             FrameScrollerSetData();
                             
@@ -4111,9 +4123,11 @@ namespace Snowballs.Client.Scene
                     OpenResetPopup();
                     break;
                 case MyCardMainDecorationView.State.SelectCard_Base_Preview:
+                    this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,this.GetDecorateParam());
                     break;
                 case MyCardMainDecorationView.State.SelectCard_Other_Preview:
+                    this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,this.GetDecorateParam());
                     break;
             }
@@ -4123,11 +4137,11 @@ namespace Snowballs.Client.Scene
             switch (select.value)
             {
                 case 0:
-                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Word;
                     RefreshDropDown(select);
                     break;
                 case 1:
-                    GameStorage.MyFrameSortType = (int)FrameSortType.Word;
+                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
                     RefreshDropDown(select);
                     break;
                 case 2:
@@ -4141,17 +4155,18 @@ namespace Snowballs.Client.Scene
         {
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetDropDownText(select);
             
-            ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
-            this.FrameScrollerSetData();
+            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+            
+            this.FrameScrollerSetData(false);
         }
         
         public void OnMyBorderOrder(SwitchToggle go)
         {
             GameStorage.MyFrameOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
 
-            ViewController.GetFrameListSorting(GameStorage.PlayerStorage.myFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
             
-            this.FrameScrollerSetData();
+            this.FrameScrollerSetData(false);
         }
         
         public void OnBorderDrawer(GameObject go)
@@ -4170,7 +4185,6 @@ namespace Snowballs.Client.Scene
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.ButtonEnabled.SetActive(!this.clickBorder);
             
-            
             float offSet = this.clickBorder
                 ? 700.0f + this.widthOffset
                 : 70.0f + this.widthOffset;
@@ -4184,13 +4198,16 @@ namespace Snowballs.Client.Scene
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
                     () =>
                     {
-                        clickBorder = !this.clickBorder;
+                        this.clickBorder = !this.clickBorder;
                     });
         }
         
-        public void FrameScrollerSetData()
+        public void FrameScrollerSetData(bool isInit=true)
         {
-            GameStorage.PlayerStorage.AddMyFrame();
+            if (isInit)
+            {
+                selectFrame = GameStorage.PlayerStorage.myFrame;
+            }
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {
@@ -4203,21 +4220,21 @@ namespace Snowballs.Client.Scene
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
         {
-            if (dataIndex >= GameStorage.PlayerStorage.myFrame.Count) return null;
+            if (dataIndex >= selectFrame.Count) return null;
             
             MyCardBorderRowCellView.Params param = new();
 
-            param.code = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.Code;
-            param.frameShieldRatio = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.FrameShieldRatio;
-            param.name= LocaleController.GetLocale(GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameLocaleByNameLocale());
-            param.resourceAddress = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress;
+            param.code = selectFrame[dataIndex].FrameData.Code;
+            param.frameShieldRatio = selectFrame[dataIndex].FrameData.FrameShieldRatio;
+            param.name= LocaleController.GetLocale(selectFrame[dataIndex].FrameData.GetCardFrameLocaleByNameLocale());
+            param.resourceAddress = selectFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress;
             param.iconImageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, 
-                 AssetPathController.PATH_FOLDER_ASSETS + GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress);
+                 AssetPathController.PATH_FOLDER_ASSETS + selectFrame[dataIndex].FrameData.GetCardFrameResourceByResource().ImageAddress);
             
-            param.frameBounsScore = GameStorage.PlayerStorage.myFrame[dataIndex].FrameData.FrameBonusScore;
+            param.frameBounsScore = selectFrame[dataIndex].FrameData.FrameBonusScore;
             
-            param.count = GameStorage.PlayerStorage.myFrame[dataIndex].Raw.value;
-            param.updateAt = GameStorage.PlayerStorage.myFrame[dataIndex].Raw.updatedAt;
+            param.count = selectFrame[dataIndex].Raw.value;
+            param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
             
             return param;
         }

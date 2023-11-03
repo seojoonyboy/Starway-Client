@@ -1,5 +1,6 @@
 using System;
 using System.Management.Instrumentation;
+using DG.Tweening;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
@@ -119,12 +120,8 @@ namespace Snowballs.Client.View
         MyCardBorderCellView.OnEventListener onEventListener;
         
         private Params paramBuffer = null;
-
-        // 미리보기로 선택된 데이터
-        private MyCardBorderRowCellView SelectView = null;
-        public MyCardBorderRowCellView selectView => this.SelectView;
         
-        private int selectNum = -1;
+        public int selectFrameCode = -1;
 
         public enum State
         {
@@ -142,6 +139,13 @@ namespace Snowballs.Client.View
         {
             this.scroller.Delegate = this;
             this.state = State.Init;
+            
+            for (int i = 0; i < 3; i++)
+            {
+                dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
+            }
+            dropDownText.text = LocaleController.GetSystemLocale(15011 + (int)GameStorage.MyFrameSortType);
+            dropdown.value = (int)GameStorage.MyFrameSortType-1;
 
             ChangeState(state);
         }
@@ -175,27 +179,13 @@ namespace Snowballs.Client.View
 
         private void InitState()
         {
-            if (this.SelectView != null)
-            {
-                this.SelectView.IsEquip(false);
-                this.SelectView = null;
-            }
-
             if (this.paramBuffer != null)
             {
                 this.paramBuffer.selectedDecoCard = null;
             }
             
-            dropdown.options.Clear();
-
-            for (int i = 0; i < 3; i++)
-            {
-                TMP_Dropdown.OptionData optionData = new();
-                optionData.text = LocaleController.GetSystemLocale(15012 + i);
-                dropdown.options.Add(optionData);
-            }
-
-            dropDownText.text = LocaleController.GetSystemLocale(15013);
+            this.selectFrameCode = -1;
+            
             resetButtonText.text = LocaleController.GetSystemLocale(15005);
             selectButtonText.text = LocaleController.GetSystemLocale(15006);
             changeButtonText.text = LocaleController.GetSystemLocale(15007);
@@ -233,22 +223,13 @@ namespace Snowballs.Client.View
 
             this.memberText.text = param.memberText;
             this.shadowText.text = param.memberText;
-
+            
             if (this.state == State.SelectCard_Base_Preview)
                 this.paramBuffer.equipPartsCode = 0;
-            
-            if (this.paramBuffer.equipPartsCode != 0)
-            {
-                WWWFile.DownloadPath imageAddress = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty,
-                    AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance
-                        .CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource()
-                        .ImageAddress);
-                this.paramBuffer.selectedDecoCard.borderPath = imageAddress;
-            }
-            else
-            {
-                this.paramBuffer.selectedDecoCard.borderPath = null;
-            }
+
+            this.paramBuffer.selectedDecoCard.borderPath = this.paramBuffer.equipPartsCode != 0
+                ? TextureController.GetTexturePath(SBDataSheet.Instance.CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource())
+                : null;
             
             this.frameText.text = this.paramBuffer.equipPartsCode == 0 ? this.paramBuffer.frameText :LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
             
@@ -299,12 +280,10 @@ namespace Snowballs.Client.View
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
             
-            cellView.SetData(this.onEventListener, di, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, selectFrameCode, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
-                    this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
-                    
                     switch (this.state)
                     {
                         case State.SelectCard_Base:
@@ -316,12 +295,9 @@ namespace Snowballs.Client.View
                             break;
                         
                         case State.SelectCard_Base_Preview:
-                            if (rowCellView == this.SelectView)
+                            if (selectFrameCode == rowCellView.Data.code)
                             {
-                                rowCellView.Data.isSame = !rowCellView.Data.isSame;
-                            }
-                            if (rowCellView.Data.isSame)
-                            {
+                                this.selectFrameCode = -1;
                                 this.ChangeState(State.SelectCard_Base, this.paramBuffer);
                             }
                             else
@@ -330,12 +306,9 @@ namespace Snowballs.Client.View
                             }
                             break;
                         case State.SelectCard_Other_Preview:
-                            if (rowCellView == this.SelectView)
+                            if (selectFrameCode == rowCellView.Data.code)
                             {
-                                rowCellView.Data.isSame = !rowCellView.Data.isSame;
-                            }
-                            if (rowCellView.Data.isSame)
-                            {
+                                this.selectFrameCode = -1;
                                 this.ChangeState(State.SelectCard_Other, this.paramBuffer);
                             }
                             else
@@ -344,6 +317,7 @@ namespace Snowballs.Client.View
                             }
                             break;
                     }
+                    this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
                 });
             });
             return cellView;
@@ -352,9 +326,8 @@ namespace Snowballs.Client.View
         private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView)
         {
             this.paramBuffer.frameParams = rowCellView.Data;
+            this.selectFrameCode = rowCellView.Data.code;
             this.ChangeState(stateInfo,this.paramBuffer);
-            this.SelectView = rowCellView;
-            this.SelectView.IsEquip(true);
         }
 
         public void SetDropDownText(TMP_Dropdown select)

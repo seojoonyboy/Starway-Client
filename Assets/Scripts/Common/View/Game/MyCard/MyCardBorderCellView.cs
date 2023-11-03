@@ -19,6 +19,8 @@ namespace Snowballs.Client.View.MyCard
         // BindEvent 한번만 해줘야해서 해줬는지 안했는지 판별하는 변수.
         bool isBindEvent = false;
 
+        private int equipNum;
+
         public delegate MyCardBorderRowCellView.Params OnEventListener(MyCardBorderCellView cellView, MyCardBorderRowCellView view, int cellIndex, int dataIndex);
 
         OnEventListener onEventListener;
@@ -30,15 +32,16 @@ namespace Snowballs.Client.View.MyCard
                 for (var i = 0; i < myCardBorderRowCellViews.Count; i++)
                 {
                     myCardBorderRowCellViews[i].gameObject.name = (this.num + i).ToString();
-                    myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, myCardBorderRowCellViews[i], this.dataIndex, i));
+                    myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, myCardBorderRowCellViews[i], this.dataIndex, i),equipNum);
                 }
             }
         }
 
-        public void SetData(OnEventListener handler, int di, Action<MyCardBorderRowCellView> callback = null)
+        public void SetData(OnEventListener handler, int di, int equipCode, Action<MyCardBorderRowCellView> callback = null)
         {
             this.num = di;
             this.onEventListener = handler;
+            this.equipNum = equipCode;
 
             this.RefreshCellView();
 
