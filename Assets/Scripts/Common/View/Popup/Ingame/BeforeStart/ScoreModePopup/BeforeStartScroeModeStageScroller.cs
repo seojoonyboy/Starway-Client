@@ -81,9 +81,9 @@ public class BeforeStartScroeModeStageScroller : MonoBehaviour, IEnhancedScrolle
         }
     }
 
-    public void Refresh(List<Data> data, PuzzleLobbyScene puzzleLobbyView)
+    public void Refresh(List<Data> data/*, PuzzleLobbyScene puzzleLobbyView*/)
     {
-        this.puzzleLobbyView = puzzleLobbyView;
+        //this.puzzleLobbyView = puzzleLobbyView;
         
         this._data = data;
         this.scroller.Delegate = this;

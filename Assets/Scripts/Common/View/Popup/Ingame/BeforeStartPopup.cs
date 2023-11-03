@@ -838,49 +838,7 @@ public class BeforeStartPopup : Popup
                     {
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-
-                        switch (consumePayment[i])
-                        {
-                            case PaymentItem.SlotItem1:
-                                CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
-                                break;
-
-                            case PaymentItem.SlotItem2:
-                                CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
-                                break;
-
-                            case PaymentItem.SlotItem3:
-                                CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
-                                break;
-                        }
                     }
-
-
-                    if (consumePayment.Count > 0)
-                    {
-                        switch (stageStartDto.mode)
-                        {
-                            case StageMode.NORMAL:
-                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal", stageStartDto.level.ToString(), 1);
-                                break;
-
-                            case StageMode.CHALLENGE:
-                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge", stageStartDto.level.ToString(), 1);
-                                break;
-
-                            case StageMode.INFINITE:
-                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite", stageStartDto.level.ToString(), 1);
-                                break;
-                            case StageMode.HARD:
-                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard", stageStartDto.level.ToString(), 1);
-                                break;
-                            case StageMode.STARWAY:
-                                CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway", stageStartDto.level.ToString(), 1);
-                                break;
-                        }
-                    }
-
-                    CommonProcessController.TrackEvent("StagePlay", "try_stage", CommonProcessController.GetModeString(stageStartDto.mode), stageStartDto.level.ToString(), 1);
 
                     //하트 보여주기용 클라 처리...
                     if (playerStorage.Heart == ((GameStorage.PlayerStorage.IsSubscription) ? SBDataSheet.Instance.SubscribeBuff[1].GetBuffByBuff().Value + SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue : SBDataSheet.Instance.TimeChargeItemInfo[1].ChargeMaxValue))
@@ -894,9 +852,6 @@ public class BeforeStartPopup : Popup
                         playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                         GameScene.Instance.HeartAutoCharger.CheckCondition();
                     }
-
-                    CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
-
 
                     GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
                     //프로토콜 response 값으로 하트를 갱신한다.

@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using DG.Tweening;
 using UnityEngine;
 using EnhancedUI;
@@ -338,7 +339,23 @@ public class RhythmPopup : Popup
                 leader.isEquip = false;
             }
 
-            leader.rearCardMessage = GameStorage.MyCardStorage.RhythmLeaderCardLifeDecreasePercent(i).ToString() + " %";
+            
+            //TODO 로케일 적용
+            var criticalPercentage = GameStorage.MyCardStorage.RhythmLeaderCardCriticalPercent(i);
+            var shieldPercentage = GameStorage.MyCardStorage.RhythmLeaderCardLifeDecreasePercent(i);
+            var maxCardBonusScore = GameStorage.MyCardStorage.GetMaxCardLeveBonusScore();
+            var currentCardBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardLevelBonusScore(i);
+            
+            StringBuilder message = new StringBuilder();
+            message
+                .Append("실드\n")
+                .Append("+").Append(shieldPercentage).Append("%\n \n")
+                .Append("크리티컬\n")
+                .Append("+").Append(criticalPercentage).Append("%\n \n")
+                .Append("레벨점수\n")
+                .Append(currentCardBonusScore).Append("/").Append(maxCardBonusScore);
+                
+            leader.rearCardMessage = message.ToString();
             cardSmallWithSkillViews[i].Refresh(leader);
         }
     }

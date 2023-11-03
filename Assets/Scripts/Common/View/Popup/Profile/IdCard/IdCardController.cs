@@ -269,9 +269,7 @@ namespace Snowballs.Client.Controller.IdCard
             var req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
         
             networkManager.Equip(req, _ =>
-            {
-                TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_idCard", 1);
-                
+            {              
                 BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.IdCardChanged", GameStorage.PlayerStorage.PlayerDto.idCard);
             });
         }

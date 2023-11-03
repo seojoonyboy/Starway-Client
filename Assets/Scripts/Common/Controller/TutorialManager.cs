@@ -53,6 +53,8 @@ namespace Snowballs.Client.Controller.Tutorial
     private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
     private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
     private List<Dictionary<string, object>> tutorialLocaleDict;        //SWIK
+
+    [SerializeField] private RawImage selectedPortrait;
     
     public void Open(Action cb)
     {
@@ -66,7 +68,27 @@ namespace Snowballs.Client.Controller.Tutorial
         this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
         this.isOpened = true;
         
+        this.UpdatePortraitTexture();
+        
         cb?.Invoke();
+    }
+
+    public void UpdatePortraitTexture()
+    {
+        var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+        
+        if (GameStorage.SelectedTutorialVoiceCode != -1)
+        {
+            if(!GameStorage.TutorialProfileStorage.IsTargetCodeExist(selectedTutorialVoiceCode))
+            {
+                selectedTutorialVoiceCode = GameStorage.TutorialProfileStorage.DisplayList.FirstOrDefault().Value.itemResourceCode;
+                GameStorage.SelectedTutorialVoiceCode = selectedTutorialVoiceCode;
+            }
+
+            var downloadPath = GameStorage.TutorialProfileStorage
+                .GetTutorialDowloadPath(selectedTutorialVoiceCode);
+            this.selectedPortrait.SetTexture(downloadPath);
+        }
     }
 
     private CancellationTokenSource _tutorialCancellationToken;

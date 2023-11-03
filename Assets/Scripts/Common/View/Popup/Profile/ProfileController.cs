@@ -302,8 +302,6 @@ namespace Snowballs.Client.Controller.Profile
                 SBTime.Instance.ISOServerTime);
             networkManager.Equip(req, _ =>
             {
-                TapjoyUnity.Tapjoy.TrackEvent("UserAction", "change_profile", 1);
-
                 CommonProcessController.PlayVoice(AudioController.VoiceBundle.ProfileEquip);
 
                 //note. Toast Message 작성중 SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile]가 null인 경우가 있음

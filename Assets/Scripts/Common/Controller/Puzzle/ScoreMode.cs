@@ -60,7 +60,34 @@ namespace Snowballs.Client.View.Puzzle
                 }
             }
 
-            var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+            
+            var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+
+
+            if (SBTime.Instance.ServerTime >= pB.DT_StartAt && SBTime.Instance.ServerTime <= pB.DT_AdjustEndAt)
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                LoadingIndicator.Show();
+
+                CommonProcessController.SeasonRank(pB.Code, (success) =>
+                {
+
+                });
+            }
+            else
+            {
+                ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                {
+                    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    //this.CheckScoreModeButtonState();
+                });
+
+                return;
+            }
+
+
 
             int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
@@ -76,13 +103,13 @@ namespace Snowballs.Client.View.Puzzle
                 this.CheckArrowButton(currentInfoDataIndex);
             }
 
-            this.seasonInfoScrollView.SetData(seasonCount, 940,
+            this.seasonInfoScrollView.SetData(seasonCount, 1161,
                 (cell, dataIndex) => { return this.GetSeasonInfoParam(dataIndex); },
                 (cell, dataIndex) => { this.OnClickSeasonReward(); }, (cell, dataIndex) =>
                 {
                     ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
 
-                    ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB);
+                    ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB.Code);
                     OnClickSeasonDetailButton(scoreModeInfoSon);
                 }, (dataIndex) =>
                 {
@@ -91,11 +118,11 @@ namespace Snowballs.Client.View.Puzzle
                 //this.RefreshSeasonInfo(currentInfoDataIndex);
             });
 
-            var networkManager = GameScene.Instance.NetworkManager;
-            CodeDto dto = new CodeDto(pB);
+            var networkManager2 = GameScene.Instance.NetworkManager;
+            CodeDto dto = new CodeDto(pB.Code);
             RequestDto<CodeDto> requestDto =
                new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-            networkManager.GetScoreRank100(requestDto, (response) =>
+            networkManager2.GetScoreRank100(requestDto, (response) =>
             {
                 LoadingIndicator.Hide();
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
@@ -195,8 +222,8 @@ namespace Snowballs.Client.View.Puzzle
             }
 
             //this.stageViewScroller.scoreModePopup = this;
-            PuzzleLobbyView puzzleLobbyView = this.mainSceneView as PuzzleLobbyView;
-            this.stageViewScroller.Refresh(data, puzzleScene);
+            //PuzzleLobbyView puzzleLobbyView = this.mainSceneView as PuzzleLobbyView;
+            this.stageViewScroller.Refresh(data/*, puzzleScene*/);
 
             void SubTask(ScoreModeStageSon stageData, string stageFullPath, int dataIndex)
             {
@@ -268,8 +295,8 @@ namespace Snowballs.Client.View.Puzzle
                 newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
                 newData.tweenType = Ease.OutQuint;
-                newData.collapsedSize = 140;
-                newData.expandedSize = 500;
+                newData.collapsedSize = 180;
+                newData.expandedSize = 535;
 
                 newData.isExpanded = false;
 
