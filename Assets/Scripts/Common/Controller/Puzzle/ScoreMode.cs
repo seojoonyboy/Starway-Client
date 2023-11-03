@@ -155,7 +155,7 @@ namespace Snowballs.Client.View.Puzzle
                 return;
             }
 
-
+            LoadingIndicator.Hide();
 
             int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
@@ -209,7 +209,7 @@ namespace Snowballs.Client.View.Puzzle
         {
             var stageDataList = SBDataSheet.Instance.ScoreModeInfoSon[p].GetSeasonStage();
 
-            SetSeasconInit();
+            //SetSeasconInit();
 
 
             //var stageScoreData = GameStorage.ScoreModeStorage.GetSeasonScoreRankData(p);
