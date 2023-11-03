@@ -4049,7 +4049,6 @@ namespace Snowballs.Client.Scene
                             response.data.card = this.selectedDecoCard.Raw;
                             response.data.card.parts = part;
                             // 더미
-                            this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                             
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
@@ -4099,8 +4098,6 @@ namespace Snowballs.Client.Scene
                             response.data.card.parts = null;
                             // 더미
                             
-                            this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
-                            
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
 
@@ -4123,11 +4120,9 @@ namespace Snowballs.Client.Scene
                     OpenResetPopup();
                     break;
                 case MyCardMainDecorationView.State.SelectCard_Base_Preview:
-                    this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,this.GetDecorateParam());
                     break;
                 case MyCardMainDecorationView.State.SelectCard_Other_Preview:
-                    this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode = -1;
                     this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,this.GetDecorateParam());
                     break;
             }

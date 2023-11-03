@@ -215,6 +215,8 @@ namespace Snowballs.Client.View
         
         private void SelectCard(Params param)
         {
+            this.selectFrameCode = -1;
+            
             this.scroller.ReloadData(this.scroller.NormalizedScrollPosition);
             
             this.paramBuffer = param;
