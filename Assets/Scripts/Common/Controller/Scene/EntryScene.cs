@@ -23,12 +23,12 @@ namespace Snowballs.Client.Scene
     public class EntryScene : Scene
     {
         [SerializeField] private EntrySceneResolutionController resolutionController;
-        
+
         public enum STATE
         {
             None,
             SelectServer,                   //서버 선택 (Live 빌드가 아닌 경우)
-            ResizingCanvas,                 
+            ResizingCanvas,
             DeviceLanguageCheck,            //디바이스 언어 체크
             MobileAccessPermissionCheck,    //접근 권한 체크
             Done
@@ -85,7 +85,7 @@ namespace Snowballs.Client.Scene
 #endif
         }
 #if UNITY_IOS && !UNITY_EDITOR
-        IEnumerator RequestAppTrackingTransparency(()
+        IEnumerator RequestAppTrackingTransparency()
         {
             yield return new WaitForSeconds(0.5f);
 
@@ -93,7 +93,7 @@ namespace Snowballs.Client.Scene
             {
                 StartCoroutine(AddGameScene());
             });
-            }
+        }
 
         IEnumerator AddGameScene()
         {
@@ -107,7 +107,7 @@ namespace Snowballs.Client.Scene
             GameScene.Instance.AudioController.ReadAudioExcelSheetData();
         }
 #endif
-
+    
 
 #if UNITY_IOS && !UNITY_EDITOR
         public Action AppTrackingTransparencyCallback;

@@ -193,7 +193,10 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 
                 CardSmallView.Params cardViewParam = ViewController.GetSmallCardView(battleLeaderCards[i]);
                 PuzzleCard.Params cardParam = new PuzzleCard.Params();
-                this.puzzleCards[i1].OnRefresh(cardParam,true);
+
+                cardParam.cardViewParams = cardViewParam;
+
+                this.puzzleCards[i1].OnRefresh(cardParam, true);
                 
                 int cardID = battleLeaderCards[i].CardData.Code;
                 
@@ -208,6 +211,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
                 
                 var cardSkill = targetSkillSet.GetCardSkillBySkillType();
                 cardParam.cardSkillCode = cardSkill.Code;
+                cardParam.cardSkillSetSon = targetSkillSet;
+                cardParam.showCardSkillIcon = true;
                 string localeAddress = SBDataSheet.Instance
                     .CardExtraResource[cardSkill.IconImage]
                     .Address;

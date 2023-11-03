@@ -252,13 +252,20 @@ namespace Snowballs.Client.View.Puzzle
 
         public void RefreshStarBoxButton(StarBoxParam param)
         {
-            this.starBoxRedDot.SetActive(param.isOpenAvaliable);
-            this.starBoxRedCount.text = param.redDotNumber;
+            bool isOpen = SBDataSheet.Instance.GameConfig[30].booleanValue;
 
-            this.starBoxGauge.fillAmount = param.gaugeValue;
-            this.starBoxGaugeCount.text = param.gaugeText;
+            this.starBox.SetActive(isOpen);
 
-            this.starBoxEffect.SetActive(param.isEffect);
+            if (isOpen)
+            {
+                this.starBoxRedDot.SetActive(param.isOpenAvaliable);
+                this.starBoxRedCount.text = param.redDotNumber;
+
+                this.starBoxGauge.fillAmount = param.gaugeValue;
+                this.starBoxGaugeCount.text = param.gaugeText;
+
+                this.starBoxEffect.SetActive(param.isEffect);
+            }
         }
 
         //일반 모드 시작
