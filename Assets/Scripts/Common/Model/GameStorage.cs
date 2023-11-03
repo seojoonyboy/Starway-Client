@@ -3800,6 +3800,20 @@ namespace Snowballs.Client.Model
         }
 
 
+        public double RhythmLeaderCardCriticalPercent(int cardIndex)
+        {
+            if (this.RhythmLeaderCards[cardIndex] == null) return 0;
+            
+            var themeCode = this.RhythmLeaderCards[cardIndex].CardData.ThemeCode;
+            var themeBonusBundleCode = SBDataSheet.Instance.ThemeInfoSon[themeCode].ThemeBonusCount;
+            var themeBonusSon = SBDataSheet.Instance.ThemeBonusSon.Values
+                .Where(x => x.Bundle == themeBonusBundleCode)
+                .ToList()
+                .FirstOrDefault();
+
+            if (themeBonusSon == null) return 0;
+            return themeBonusSon.ThemeCriticalRatio;
+        }
 
         public int RhythmLeaderCardsAllBonusScore
         {
@@ -3820,6 +3834,20 @@ namespace Snowballs.Client.Model
 
                 return allBonusScore;
             }
+        }
+
+        public int RhythmLeaderCardLevelBonusScore(int cardIndex)
+        {
+            if (this.RhythmLeaderCards[cardIndex] == null) return 0;
+            
+            var currentCardNoteScore = this.RhythmLeaderCards[cardIndex].CardNoteScore;
+            return currentCardNoteScore;
+        }
+
+        public int GetMaxCardLeveBonusScore()
+        {
+            var maxCardNoteScore = SBDataSheet.Instance.CardExpSon.Values.Last().CardNoteScore;
+            return maxCardNoteScore;
         }
 
 

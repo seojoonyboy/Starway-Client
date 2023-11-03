@@ -102,8 +102,9 @@ namespace Snowballs.Client.Controller
             
             if (isBeforeStart)
             {
+                //카드 없는 상태
+                background.gameObject.SetActive(p.cardSkillSetSon == null);
                 this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
-                background.gameObject.SetActive(false);
             }
         }
         
