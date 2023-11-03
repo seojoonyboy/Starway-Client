@@ -202,6 +202,7 @@ namespace Snowballs.Client.Scene
             //test code
             // string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" , "NewPopupPackage" };
             // RedDotRecorder.Instance.AddRedDot(redDotArgs);
+            // CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) => { });
             //RedDot 강제 활성화
         }
 

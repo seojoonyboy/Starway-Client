@@ -347,14 +347,25 @@ public class RhythmPopup : Popup
             var currentCardBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardLevelBonusScore(i);
             
             StringBuilder message = new StringBuilder();
+
+            var shieldLocaleText = LocaleController.GetSystemLocale(40073);
+            shieldLocaleText = shieldLocaleText.Replace("{s}", shieldPercentage.ToString());
+
+            var criticalLocaleText = LocaleController.GetSystemLocale(40074);
+            criticalLocaleText = criticalLocaleText.Replace("{c}", criticalPercentage.ToString());
+
+            var levelScoreLocaleText = LocaleController.GetSystemLocale(40075);
+            levelScoreLocaleText = levelScoreLocaleText
+                .Replace("{v}", currentCardBonusScore.ToString())
+                .Replace("{vv}", maxCardBonusScore.ToString());
+            
             message
-                .Append("실드\n")
-                .Append("+").Append(shieldPercentage).Append("%\n \n")
-                .Append("크리티컬\n")
-                .Append("+").Append(criticalPercentage).Append("%\n \n")
-                .Append("레벨점수\n")
-                .Append(currentCardBonusScore).Append("/").Append(maxCardBonusScore);
-                
+                .Append(shieldLocaleText)
+                .Append("\n")
+                .Append(criticalLocaleText)
+                .Append("\n")
+                .Append(levelScoreLocaleText);
+            
             leader.rearCardMessage = message.ToString();
             cardSmallWithSkillViews[i].Refresh(leader);
         }

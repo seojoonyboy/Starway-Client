@@ -106,6 +106,10 @@ namespace Snowballs.Client.Controller
                 background.gameObject.SetActive(p.cardSkillSetSon == null);
                 this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
             }
+            else
+            {
+                background.gameObject.SetActive(false);
+            }
         }
         
         public void OnRefresh(IngameParams p)

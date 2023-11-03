@@ -94,6 +94,7 @@ namespace Snowballs.Client.View
             {
 
                 case ViewState.Normal:
+                    this.myCardRhythmDeckNormalView.gameObject.SetActive(true);
                     this.battleObj.SetActive(false);
                     
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
@@ -111,6 +112,7 @@ namespace Snowballs.Client.View
                     this.scoreText.gameObject.SetActive(true);
                     this.scoreSubText.gameObject.SetActive(false);
                     
+                    this.myCardRhythmDeckNormalView.gameObject.SetActive(false);
                     this.battleObj.SetActive(true);
                     break;
                 
