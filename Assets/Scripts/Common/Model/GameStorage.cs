@@ -206,7 +206,7 @@ namespace Snowballs.Client.Model
 
         public static int SelectedTutorialVoiceCode
         {
-            get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", 2200001); }
+            get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", -1); }
             set { PlayerPrefs.SetInt("SelectedTutorialVoiceCode", value); }
         }
 
@@ -9372,6 +9372,28 @@ namespace Snowballs.Client.Model
             }
 
             this.InitMemberProfiles();
+        }
+
+        public bool IsTargetCodeExist(int targetCode)
+        {
+            if (this.DisplayList == null || this.DisplayList.Count == 0) return false;
+            var targetItem = this.DisplayList.Values
+                .Where(x => x.itemResourceCode == targetCode)
+                .ToList()
+                .FirstOrDefault();
+            
+            return targetItem != null;
+        }
+
+        public WWWFile.DownloadPath GetTutorialDowloadPath(int targetCode)
+        {
+            var targetItem = this.DisplayList.Values
+                .Where(x => x.itemResourceCode == targetCode)
+                .ToList()
+                .FirstOrDefault();
+
+            if (targetItem == null) return null;
+            return targetItem.tutorialProfileDownloadPath;
         }
 
         private void InitMemberProfiles()

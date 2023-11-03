@@ -235,9 +235,6 @@ namespace Snowballs.Client.Scene
             }
 #endif
 
-#if SBDebug
-            TapjoyUnity.Tapjoy.SetDebugEnabled(true);
-#endif
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.UNCONFIRMED, this.AccumulateUnConfirmedInvokes);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.DAILY_EVENT, this.AccumulateUnreceivedDailyReward);
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);

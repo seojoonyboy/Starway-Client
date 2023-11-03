@@ -648,24 +648,6 @@ namespace Snowballs.Client.Scene
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        if (type == GachaType.Basic)
-                        {
-                            CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha1", value: price);
-                            }
-                        }
-                        else
-                        {
-                            CommonProcessController.TrackEvent("Gacha", "event_gatcha1", storeDataCode.ToString(), value: 1);
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "event_gatcha1", storeDataCode.ToString(), price);
-                            }
-                        }
-
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -744,18 +726,7 @@ namespace Snowballs.Client.Scene
                                             this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                             this.CheckEventState();
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
+
                                         }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
@@ -777,17 +748,7 @@ namespace Snowballs.Client.Scene
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                                 this.CheckEventState();
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
+
                                             }, true, LocaleController.GetSystemLocale(613));
                                         });
 
@@ -916,8 +877,6 @@ namespace Snowballs.Client.Scene
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        CommonProcessController.TrackEvent("Gacha", "normal_gatcha1", 1);
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -997,18 +956,7 @@ namespace Snowballs.Client.Scene
                                             this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                             this.CheckEventState();
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
+
                                         }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
@@ -1030,18 +978,7 @@ namespace Snowballs.Client.Scene
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                                 this.CheckEventState();
-                                                // Tapjoy Custom Event.
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
+
                                             }, true, LocaleController.GetSystemLocale(613));
                                         });
                                     }));
@@ -1360,25 +1297,6 @@ namespace Snowballs.Client.Scene
                         // 재화 소비.
                         GameStorage.PlayerStorage.ConsumeGoods(currencyItem, price);
 
-                        if (type == GachaType.Basic)
-                        {
-                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "normal_gatcha10", 1);
-
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "normal_gatcha10", value: price);
-                            }
-                        }
-                        else
-                        {
-                            TapjoyUnity.Tapjoy.TrackEvent("Gacha", "event_gatcha10", storeDataCode.ToString(), value: 1);
-
-                            if (currencyItem == PaymentItem.FreeDiamond)
-                            {
-                                CommonProcessController.TrackEvent("Economy", "use_dia", "event_gatcha10", storeDataCode.ToString(), price);
-                            }
-                        }
-
                         //GameHistory Ack 체크
                         HistoryDto dto = new HistoryDto("CardGachaSon", playerGachaTotalCount + 1);
                         RequestDto<HistoryDto> requestDto = new RequestDto<HistoryDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
@@ -1476,18 +1394,7 @@ namespace Snowballs.Client.Scene
                                             this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                             this.CheckEventState();
-                                            // Tapjoy Custom Event.
-                                            if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                            {
-                                                for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                {
-                                                    var data = gachaResponse.data.acquiredItems[i];
-                                                    if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                    {
-                                                        CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                    }
-                                                }
-                                            }
+
                                         }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
@@ -1509,18 +1416,7 @@ namespace Snowballs.Client.Scene
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                                 this.CheckEventState();
-                                                // Tapjoy Custom Event.
-                                                if (gachaResponse.data != null && gachaResponse.data.acquiredItems != null)
-                                                {
-                                                    for (int i = 0; i < gachaResponse.data.acquiredItems.Length; i++)
-                                                    {
-                                                        var data = gachaResponse.data.acquiredItems[i];
-                                                        if ((PaymentItem)data.code == PaymentItem.Mileage)
-                                                        {
-                                                            CommonProcessController.TrackEvent("Economy", "earn_mileage", data.count);
-                                                        }
-                                                    }
-                                                }
+
                                             }, true, "보상 획득");
                                         });
                                         //   LoadingIndicator.Hide();

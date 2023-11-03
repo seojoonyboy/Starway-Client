@@ -338,7 +338,8 @@ public class RhythmPopup : Popup
                 leader.isEquip = false;
             }
 
-            leader.rearCardMessage = GameStorage.MyCardStorage.RhythmLeaderCardLifeDecreasePercent(i).ToString() + " %";
+            //TODO 로케일 적용
+            leader.rearCardMessage = "실드 \n" + GameStorage.MyCardStorage.RhythmLeaderCardLifeDecreasePercent(i) + " %";
             cardSmallWithSkillViews[i].Refresh(leader);
         }
     }

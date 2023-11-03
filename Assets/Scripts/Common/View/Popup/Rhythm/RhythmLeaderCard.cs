@@ -31,7 +31,8 @@ namespace Snowballs.Client.View
         [SerializeField] private CardSmallView card;
         [SerializeField] private GameObject rearCardImageObj;       //카드 뒷면 이미지
         [SerializeField] private TextMeshProUGUI rearCardMessage;
-
+        [SerializeField] private RectTransform rearCardMessageBgRect;
+        
         private string _rearCardMessage;
         private bool isFliped = false;
         public void Refresh(Param param)
@@ -51,7 +52,7 @@ namespace Snowballs.Client.View
 
             _rearCardMessage = param.rearCardMessage;
             this.rearCardMessage.text = _rearCardMessage;
-            
+
             OnActivateFrontCard();
         }
 

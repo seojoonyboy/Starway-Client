@@ -491,57 +491,9 @@ namespace Snowballs.Client.View.Puzzle
                         for (int i = 0; i < consumePayment.Count; i++)
                         {
                             // ��ȭ �Һ�.
-                            GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1);
-
-                            switch (consumePayment[i])
-                            {
-                                case PaymentItem.SlotItem1:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_cross", 1);
-                                    break;
-
-                                case PaymentItem.SlotItem2:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_bomb", 1);
-                                    break;
-
-                                case PaymentItem.SlotItem3:
-                                    CommonProcessController.TrackEvent("StageItem", "ready_use_mirrorball", 1);
-                                    break;
-                            }
+                            GameStorage.PlayerStorage.ConsumeGoods(consumePayment[i], 1); 
                         }
 
-
-                        if (consumePayment.Count > 0)
-                        {
-                            switch (stageStartDto.mode)
-                            {
-                                case StageMode.NORMAL:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Normal",
-                                        stageStartDto.level.ToString(), 1);
-                                    break;
-
-                                case StageMode.CHALLENGE:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Challenge",
-                                        stageStartDto.level.ToString(), 1);
-                                    break;
-
-                                case StageMode.INFINITE:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Infinite",
-                                        stageStartDto.level.ToString(), 1);
-                                    break;
-                                case StageMode.HARD:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Hard",
-                                        stageStartDto.level.ToString(), 1);
-                                    break;
-                                case StageMode.STARWAY:
-                                    CommonProcessController.TrackEvent("StageItem", "stage_useitem", "Starway",
-                                        stageStartDto.level.ToString(), 1);
-                                    break;
-                            }
-                        }
-
-                        CommonProcessController.TrackEvent("StagePlay", "try_stage",
-                            CommonProcessController.GetModeString(stageStartDto.mode), stageStartDto.level.ToString(),
-                            1);
 
                         //��Ʈ �����ֱ�� Ŭ�� ó��...
                         if (playerStorage.Heart == ((GameStorage.PlayerStorage.IsSubscription)
@@ -559,9 +511,6 @@ namespace Snowballs.Client.View.Puzzle
                             playerStorage.HeartDto.chargeReferenceTime = SBTime.Instance.UTCServerTime.ToString("o");
                             GameScene.Instance.HeartAutoCharger.CheckCondition();
                         }
-
-                        CommonProcessController.TrackEvent("Economy", "use_heart", "StartPopup", value: 1);
-
 
                         GameStorage.PlayerStorage.UpdateItem(respDto.data.item.items);
                         //�������� response ������ ��Ʈ�� �����Ѵ�.

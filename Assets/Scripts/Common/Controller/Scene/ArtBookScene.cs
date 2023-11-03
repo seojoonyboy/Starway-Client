@@ -1245,8 +1245,6 @@ namespace Snowballs.Client.Scene
             {
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
-                    TapjoyUnity.Tapjoy.TrackEvent("UserAction", "magazine_lobby_select", 1);
-
                     LoadingIndicator.Hide();
 
                     Toast.Active(LocaleController.GetSystemLocale(14), 1.0f);
