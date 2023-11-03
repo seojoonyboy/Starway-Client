@@ -94,9 +94,9 @@ namespace Snowballs.Client.View
             if(isScoeMode)
             {
                 GameScene.Instance.TutorialManager.PlayTutorial(9);
-                
-                scoreMode.transform.localScale = Vector3.one;
-                normalMode.transform.localScale = Vector3.zero;
+
+                scoreMode.transform.localPosition = new Vector3(0, -90, 0);
+                normalMode.transform.localPosition = new Vector3(10000, 0, 0);
                 scoreOn.SetActive(true);
                 scoreOff.SetActive(false);
                 normalOff.SetActive(true);
@@ -111,8 +111,8 @@ namespace Snowballs.Client.View
             {
                 GameScene.Instance.TutorialManager.PlayTutorial(12);
                 
-                scoreMode.transform.localScale = Vector3.zero;
-                normalMode.transform.localScale = Vector3.one;
+                scoreMode.transform.localPosition = new Vector3(10000, 0, 0);
+                normalMode.transform.localPosition = new Vector3(0, -90, 0);
                 scoreOn.SetActive(false);
                 scoreOff.SetActive(true);
                 normalOff.SetActive(false);
