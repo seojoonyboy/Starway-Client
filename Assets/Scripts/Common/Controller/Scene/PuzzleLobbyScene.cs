@@ -53,7 +53,7 @@ namespace Snowballs.Client.Scene
         public static bool lobbySceneGoldEffect = false;
 
         
-        [SerializeField] private GameObject BeforeStart;
+        //[SerializeField] private GameObject BeforeStart;
 
         [Header("노멀모드")]
         public NormalMode normalMode;
@@ -217,11 +217,11 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.LockBackButton();
                     resolutionController.Open((() => { this.StateChange(STATE.ResizingCanvasFinished); }));
 
-                    if (Screen.height > 2700)
-                    {
-                        this.BeforeStart.GetComponent<RectTransform>().sizeDelta =
-                            new Vector2(this.BeforeStart.GetComponent<RectTransform>().sizeDelta.x, -1000);
-                    }
+                    //if (Screen.height > 2700)
+                    //{
+                    //    this.BeforeStart.GetComponent<RectTransform>().sizeDelta =
+                    //        new Vector2(this.BeforeStart.GetComponent<RectTransform>().sizeDelta.x, -1000);
+                    //}
 
                     this.InitStartButton(lobbyView);
                     //일반 모드                    
