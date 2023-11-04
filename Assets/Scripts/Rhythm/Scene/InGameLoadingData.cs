@@ -41,6 +41,45 @@ namespace Artistar.Rhythm.Core
 
         public Texture2D bacgroundImage;
 
+        public GamePlayVariables Variables = new GamePlayVariables();
+
+        public class GamePlayVariables
+        {
+            public int initialHP;
+
+            //노트별 점수
+            public int normalNoteHitScore = 0;
+            public int longNoteHitScore = 0;
+            public int flickNoteHitScore = 0;
+            public int boosterNoteHitScore = 0;
+
+            // 노트별 미스 차감 점수.
+            public int normalNoteMissScore = 0;
+            public int longNoteMissScore = 0;
+            public int flickNoteMissScore = 0;
+            public int boosterNoteMissScore = 0;
+
+            // 판정등급 스코어 비율
+            public double perfectSocreRatio = 1d;
+            public double greatSocreRatio = 1d;
+            public double goodSocreRatio = 1d;
+            public double badSocreRatio = 1d;
+            public double missSocreRatio = 1d;
+
+            // 판정등급 스코어 비율
+            public double perfectDecreaseHPRatio = 1d;
+            public double greatDecreaseHPRatio = 1d;
+            public double goodDecreaseHPRatio = 1d;
+            public double badDerceaseHPRatio = 1d;
+            public double missDecreaseHPRatio = 1d;
+
+            // 장착한 카드에 따른 스코어 등급 배율.
+            public double scoreGradeRatio = 1d;
+
+            // 장착된 카드의 노트 당 보너스 점수.
+            public double cardsBonusScore = 0d;
+        }
+
         // 응원봉.
         public bool IsLightStick = true;
 

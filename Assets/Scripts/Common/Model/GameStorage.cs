@@ -3801,7 +3801,6 @@ namespace Snowballs.Client.Model
             }
         }
 
-
         public double RhythmLeaderCardCriticalPercent(int cardIndex)
         {
             if (this.RhythmLeaderCards[cardIndex] == null) return 0;
@@ -10113,6 +10112,26 @@ namespace Snowballs.Client.Model
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
             RhythmGameResultData = new RhythmGameResultData(data);
+        }
+
+
+        public double GetComboBonusRatio(int combo, out int min, out int max)
+        {
+            double ratio = 0;
+            var data = SBDataSheet.Instance.RhythmComboScore.Values.FirstOrDefault(x => combo >= x.FirstCombo && combo <= x.EndCombo);
+
+            if (data != null)
+            {
+                min = data.FirstCombo;
+                max = data.EndCombo;
+                ratio = (100d + data.NoteComboPercent) * 0.01d;
+            }
+            else
+            {
+                min = max = 0;
+            }
+
+            return ratio;
         }
     }
 }

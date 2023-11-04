@@ -202,6 +202,54 @@ namespace Artistar.Rhythm.Controller
         // 살아있는 라인들. (기존 Find로 찾고있는것을 리스트나 딕셔너리로 관리하기 위해...)
         private List<LineController> activeLines = new List<LineController>(20);
 
+
+        /// <summary>
+        ///  판정변수. 미리 할당한다.
+        /// </summary>
+
+        // 초기 HP.
+        private int InitialHP = 0;
+
+        //노트별 점수
+        private int normalNoteHitScore = 0;
+        private int longNoteHitScore = 0;
+        private int flickNoteHitScore = 0;
+        private int boosterNoteHitScore = 0;
+
+        // 노트별 미스 차감 점수.
+        private int normalNoteMissScore = 0;
+        private int longNoteMissScore = 0;
+        private int flickNoteMissScore = 0;
+        private int boosterNoteMissScore = 0;
+
+        // 판정등급 스코어 비율
+        private double perfectSocreRatio = 1d;
+        private double greatSocreRatio = 1d;
+        private double goodSocreRatio = 1d;
+        private double badSocreRatio = 1d;
+        private double missSocreRatio = 1d;
+
+        // 판정등급 스코어 비율
+        private double perfectDecreaseHPRatio = 1d;
+        private double greatDecreaseHPRatio = 1d;
+        private double goodDecreaseHPRatio = 1d;
+        private double badDerceaseHPRatio = 1d;
+        private double missDecreaseHPRatio = 1d;
+
+        // 장착한 카드에 따른 스코어 등급 배율.
+        private double scoreGradeRatio = 1d;
+
+        // 콤보에 따른 배율.
+        private double comboRatio = 1d;
+
+        private int comboMinvalue = 0;
+        private int comboMaxvalue = 0;
+
+        // 장착된 카드의 노트 당 보너스 점수.
+        private double cardsBonusScore = 0d;
+
+        
+
         #endregion
 
 
@@ -253,6 +301,14 @@ namespace Artistar.Rhythm.Controller
 
         private bool isFirstMusic = true; // 처음만 음악 씽크를 맞추기위한 변수.
 
+        private Dictionary<NoteType, NoteProcessInfo> noteProcessInfo = new Dictionary<NoteType, NoteProcessInfo>();
+
+        public class NoteProcessInfo
+        {
+            public int noteBasicScore; // 노트 기본 점수.
+            public int noteBasicDisScore; // 노트 기본 차감 점수.
+        }
+
         #endregion
 
 
@@ -267,6 +323,8 @@ namespace Artistar.Rhythm.Controller
             // SoundController 초기화.
             this.InitSoundController();
 
+
+            this.InitValue();
             /// ... 추가로 초기화 필요한 부분 넣으면 된다.
         }
 
@@ -580,6 +638,45 @@ namespace Artistar.Rhythm.Controller
             this.newTick = 0.0f;
             this.noteNewTick = 0.0f;
             this.velocity = this.stage.velocity;
+        }
+
+
+        private void InitValue()
+        {
+            this.InitialHP = InGameLoadingScene.LoadDatas.Variables.initialHP;
+
+            //노트별 점수
+            this.normalNoteHitScore = InGameLoadingScene.LoadDatas.Variables.normalNoteHitScore;
+            this.longNoteHitScore = InGameLoadingScene.LoadDatas.Variables.longNoteHitScore;
+            this.flickNoteHitScore = InGameLoadingScene.LoadDatas.Variables.flickNoteHitScore;
+            this.boosterNoteHitScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteHitScore;
+
+            // 노트별 미스 차감 점수.
+            this.normalNoteMissScore = InGameLoadingScene.LoadDatas.Variables.normalNoteMissScore;
+            this.longNoteMissScore = InGameLoadingScene.LoadDatas.Variables.longNoteMissScore;
+            this.flickNoteMissScore = InGameLoadingScene.LoadDatas.Variables.flickNoteMissScore;
+            this.boosterNoteMissScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteMissScore;
+
+            // 판정등급 스코어 비율
+            this.perfectSocreRatio = InGameLoadingScene.LoadDatas.Variables.perfectSocreRatio;
+            this.greatSocreRatio = InGameLoadingScene.LoadDatas.Variables.greatSocreRatio;
+            this.goodSocreRatio = InGameLoadingScene.LoadDatas.Variables.goodSocreRatio;
+            this.badSocreRatio = InGameLoadingScene.LoadDatas.Variables.badSocreRatio;
+            this.missSocreRatio = InGameLoadingScene.LoadDatas.Variables.missSocreRatio;
+
+            // 판정등급 스코어 비율
+            this.perfectDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.perfectDecreaseHPRatio;
+            this.greatDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.greatDecreaseHPRatio;
+            this.goodDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.goodDecreaseHPRatio;
+            this.badDerceaseHPRatio = InGameLoadingScene.LoadDatas.Variables.badDerceaseHPRatio;
+            this.missDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.missDecreaseHPRatio;
+
+            // 장착한 카드에 따른 스코어 등급 배율.
+            this.scoreGradeRatio = InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio;
+
+
+            // 장착된 카드의 노트 당 보너스 점수.
+            this.cardsBonusScore = InGameLoadingScene.LoadDatas.Variables.cardsBonusScore;
         }
 
 
@@ -1049,38 +1146,45 @@ namespace Artistar.Rhythm.Controller
             switch (note.Note.type)
             {
                 case NoteType.A:
-                    noteScore = 100d;
+                    noteScore = normalNoteHitScore;
                     break;
                 case NoteType.B:
-                    noteScore = 200d;
+                    noteScore = longNoteHitScore;
                     break;
                 case NoteType.C:
-                    noteScore = 300d;
+                    noteScore = flickNoteHitScore;
                     break;
                 case NoteType.D:
-                    noteScore = 200d;
+                    noteScore = boosterNoteHitScore;
                     break;
             }
 
             switch (note.Note.jUDGMENT)
             {
                 case JUDGMENT.Perfect:
-                    judgmentValue = 1d;
+                    judgmentValue = perfectSocreRatio;
                     break;
                 case JUDGMENT.Great:
-                    judgmentValue = 0.7d;
+                    judgmentValue = greatSocreRatio;
                     break;
                 case JUDGMENT.Good:
-                    judgmentValue = 0.5d;
+                    judgmentValue = goodSocreRatio;
                     break;
                 case JUDGMENT.Bad:
-                    judgmentValue = 0d;
+                    judgmentValue = badSocreRatio;
                     break;
 
             }
 
+
+            if(TestUIController.instance.ComboScore < comboMinvalue || TestUIController.instance.ComboScore > comboMaxvalue)
+            {
+                this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
+            }
+
+
             // 임시임.
-            allScore = (uint)Math.Truncate(noteScore * judgmentValue);
+            allScore = (uint)Math.Truncate((noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
 
             this.stage.score += allScore;
 

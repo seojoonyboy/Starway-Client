@@ -174,6 +174,8 @@ namespace Artistar.Rhythm.Core
 
             this.SetSetting();
 
+            this.SetVariables();
+
             await this.LoadVideo();
 
             await this.LoadAudioTask();
@@ -880,6 +882,37 @@ namespace Artistar.Rhythm.Core
             }
         }
 
+        public void SetVariables()
+        {
+            InGameLoadingScene.LoadDatas.Variables.initialHP = SBDataSheet.Instance.RhythmHPInfo[1].RhythmHPMax;
+
+            InGameLoadingScene.LoadDatas.Variables.normalNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.A].NoteBasicScore;
+            InGameLoadingScene.LoadDatas.Variables.longNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.B].NoteBasicScore;
+            InGameLoadingScene.LoadDatas.Variables.flickNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.C].NoteBasicScore;
+            InGameLoadingScene.LoadDatas.Variables.boosterNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[7].NoteBasicScore;
+
+            InGameLoadingScene.LoadDatas.Variables.normalNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.A].NoteBasicDisScore;
+            InGameLoadingScene.LoadDatas.Variables.longNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.B].NoteBasicDisScore;
+            InGameLoadingScene.LoadDatas.Variables.flickNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.C].NoteBasicDisScore;
+            InGameLoadingScene.LoadDatas.Variables.boosterNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[7].NoteBasicDisScore;
+
+            InGameLoadingScene.LoadDatas.Variables.perfectSocreRatio = SBDataSheet.Instance.RhythmHit[5].HitRankRatio;
+            InGameLoadingScene.LoadDatas.Variables.greatSocreRatio = SBDataSheet.Instance.RhythmHit[4].HitRankRatio;
+            InGameLoadingScene.LoadDatas.Variables.goodSocreRatio = SBDataSheet.Instance.RhythmHit[3].HitRankRatio;
+            InGameLoadingScene.LoadDatas.Variables.badSocreRatio = SBDataSheet.Instance.RhythmHit[2].HitRankRatio;
+            InGameLoadingScene.LoadDatas.Variables.missSocreRatio = SBDataSheet.Instance.RhythmHit[1].HitRankRatio;
+
+            InGameLoadingScene.LoadDatas.Variables.perfectDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[5].LifeDisRatio;
+            InGameLoadingScene.LoadDatas.Variables.greatDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[4].LifeDisRatio;
+            InGameLoadingScene.LoadDatas.Variables.goodDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[3].LifeDisRatio;
+            InGameLoadingScene.LoadDatas.Variables.badDerceaseHPRatio = SBDataSheet.Instance.RhythmHit[2].LifeDisRatio;
+            InGameLoadingScene.LoadDatas.Variables.missDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[1].LifeDisRatio;
+
+            InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio = SBDataSheet.Instance.RhythmScoreRank[(int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade].ScoreRank;
+
+            InGameLoadingScene.LoadDatas.Variables.cardsBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
+
+        }
 
         public void SetBasicSetting()
         {

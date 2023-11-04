@@ -85,10 +85,10 @@ namespace Artistar.Rhythm.Core
     public enum NoteType
     {
         None = 0,
-        A = 1,
-        B = 2,
-        C = 3,
-        D = 4,
+        A = 1,  //기본 단노트 
+        B = 2,  // 롱 노트
+        C = 3,  // 플릭 노트
+        D = 4,  // 부스터 노트
         E = 5,
         F = 6,
         G = 7,
