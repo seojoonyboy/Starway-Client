@@ -700,6 +700,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -748,6 +752,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_02
       objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -778,7 +786,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &53864221
 RectTransform:
   m_ObjectHideFlags: 0
@@ -986,6 +994,10 @@ PrefabInstance:
     - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Hit_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5830034931457431938, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_RootOrder
@@ -1232,6 +1244,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -1279,6 +1295,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1552,6 +1572,10 @@ PrefabInstance:
       propertyPath: stopAction
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -1599,6 +1623,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1667,7 +1695,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &182614015
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1700,6 +1728,10 @@ PrefabInstance:
     - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Hit_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5830034931457431938, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_RootOrder
@@ -1787,7 +1819,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &185794192
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2119,7 +2151,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &271011747
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2292,6 +2324,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -2339,6 +2375,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2502,6 +2542,10 @@ PrefabInstance:
       propertyPath: stopAction
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -2549,6 +2593,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3405,6 +3453,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -3452,6 +3504,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3702,6 +3758,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -3749,6 +3809,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4138,6 +4202,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -4186,6 +4254,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_03
       objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4212,6 +4284,10 @@ PrefabInstance:
     - target: {fileID: 2168294184584433209, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: stopAction
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_RootOrder
@@ -4260,6 +4336,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10596,6 +10676,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -10643,6 +10727,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11475,7 +11563,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &692447178
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11910,6 +11998,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Hit_Test
       objectReference: {fileID: 0}
+    - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5830034931457431938, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -12338,7 +12430,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &829294569
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12411,7 +12503,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &859655530
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12579,6 +12671,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -12626,6 +12722,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12842,6 +12942,10 @@ PrefabInstance:
     - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Hit_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5830034931457431938, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_RootOrder
@@ -18980,7 +19084,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1054256825
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19064,6 +19168,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2168294184584433209, guid: f5894b6bb2d265e47a73520547b242ab, type: 3}
       propertyPath: stopAction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: f5894b6bb2d265e47a73520547b242ab, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: f5894b6bb2d265e47a73520547b242ab, type: 3}
@@ -19153,6 +19261,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 8bea588325d817a46af01683965ee291, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -19201,6 +19313,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_01
       objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 8bea588325d817a46af01683965ee291, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19231,7 +19347,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1105868217
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19268,7 +19384,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1115740730
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19962,6 +20078,10 @@ PrefabInstance:
       propertyPath: stopAction
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: f5894b6bb2d265e47a73520547b242ab, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: f5894b6bb2d265e47a73520547b242ab, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -20276,7 +20396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1217062962
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25160,7 +25280,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1227366091
 RectTransform:
   m_ObjectHideFlags: 0
@@ -26265,7 +26385,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1324823946
 RectTransform:
   m_ObjectHideFlags: 0
@@ -26545,7 +26665,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1370964796
 RectTransform:
   m_ObjectHideFlags: 0
@@ -26835,7 +26955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1386508071
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27835,6 +27955,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -27882,6 +28006,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28486,6 +28614,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -28533,6 +28665,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28762,6 +28898,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -28809,6 +28949,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29863,6 +30007,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -29910,6 +30058,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30139,7 +30291,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1680599868
 RectTransform:
   m_ObjectHideFlags: 0
@@ -30348,6 +30500,10 @@ PrefabInstance:
       propertyPath: stopAction
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -30396,6 +30552,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_04
       objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30426,7 +30586,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1724147589
 RectTransform:
   m_ObjectHideFlags: 0
@@ -41373,6 +41533,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -41421,6 +41585,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_03
       objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 5f3b578fa6bf538469e6009174730252, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41447,6 +41615,10 @@ PrefabInstance:
     - target: {fileID: 2168294184584433209, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: stopAction
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_RootOrder
@@ -41495,6 +41667,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 6c4cde2930ed5044dafd875b2b266aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41602,7 +41778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1989401372
 RectTransform:
   m_ObjectHideFlags: 0
@@ -42334,6 +42510,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2488126248340825095, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3946539221874847037, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -42381,6 +42561,10 @@ PrefabInstance:
     - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Touch_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6690390670610855751, guid: 05a58ed05da83c4408be72ea10d6ceb4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43098,7 +43282,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2104438216
 RectTransform:
   m_ObjectHideFlags: 0
@@ -43131,6 +43315,10 @@ PrefabInstance:
     - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_Name
       value: Fx_Ingame_Note_Hit_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 4756296076204589051, guid: 1671d6b3c41925846a6176093a037572, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5830034931457431938, guid: 1671d6b3c41925846a6176093a037572, type: 3}
       propertyPath: m_RootOrder
