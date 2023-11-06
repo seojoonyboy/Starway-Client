@@ -9,7 +9,7 @@ namespace Snowballs.Sheets.Data
 	public class RhythmCardDeckCnt
 	{
 		public Int32 Code;
-		public Int32 RythmDeckCnt;
+		public Int32 RhythmDeckCnt;
 		public Int32 RhythmDeckVeiw;
 	}
 }

@@ -11,15 +11,15 @@ namespace Snowballs.Sheets.Data
 		public Int32 Code;
 		public Int32 RhythmHPMin;
 		public Int32 RhythmHPMax;
-		public Int32 RhythmRetireItem;
+		public Int32 RhythmRestartItem;
 		public Int32 RhythmRestartItemCnt;
 		public Int32 RhythmContinueItem;
 		public Int32 RhythmContinueItemCnt;
 
-		public ItemProduction GetItemProductionByRhythmRetireItem()
+		public ItemProduction GetItemProductionByRhythmRestartItem()
 		{
-			if (RhythmRetireItem == default) return null;
-			return SBDataSheet.Instance.ItemProduction[RhythmRetireItem];
+			if (RhythmRestartItem == default) return null;
+			return SBDataSheet.Instance.ItemProduction[RhythmRestartItem];
 		}
 		public ItemProduction GetItemProductionByRhythmContinueItem()
 		{

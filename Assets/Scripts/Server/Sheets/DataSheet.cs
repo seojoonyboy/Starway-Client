@@ -1057,9 +1057,6 @@ namespace Snowballs.Sheets
 		private SheetData<TutorialType> _TutorialType;
 		public SheetData<TutorialType> TutorialType { get { return _TutorialType; } }
 
-		private SheetData<TutorialVideo> _TutorialVideo;
-		public SheetData<TutorialVideo> TutorialVideo { get { return _TutorialVideo; } }
-
 		private SheetData<UsableItemInfo> _UsableItemInfo;
 		public SheetData<UsableItemInfo> UsableItemInfo { get { return _UsableItemInfo; } }
 
@@ -1888,11 +1885,6 @@ namespace Snowballs.Sheets
 				case "TutorialType": {
 					var sheet = JsonUtility.FromJson<SheetInfo<TutorialType>>(json);
 					_TutorialType = new SheetData<TutorialType>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
-				case "TutorialVideo": {
-					var sheet = JsonUtility.FromJson<SheetInfo<TutorialVideo>>(json);
-					_TutorialVideo = new SheetData<TutorialVideo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "UsableItemInfo": {
