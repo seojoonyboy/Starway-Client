@@ -783,6 +783,8 @@ namespace Snowballs.Client.Scene
             LoadingIndicator.Show();
 
             TextureController.ClearTextures();
+            
+            MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;
 
             SceneController.OpenScene(SceneController.Scene.MyCard, () =>
             {
@@ -850,6 +852,8 @@ namespace Snowballs.Client.Scene
             LoadingIndicator.Show();
 
             TextureController.ClearTextures();
+            
+            PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
 
             SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () =>
             {

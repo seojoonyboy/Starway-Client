@@ -32,6 +32,14 @@ namespace Snowballs.Client.Scene
 {
     public class PuzzleLobbyScene : Scene
     {
+        public enum ViewState
+        {
+            ClickPuzzle,
+            ClickScore,
+        }
+
+        public static PuzzleLobbyScene.ViewState puzzleForcedState = ViewState.ClickPuzzle;
+        
         [SerializeField] private PuzzleLobbyResolutionController resolutionController;
 
         [SerializeField] private RoundPortraitView portraitView;
@@ -235,7 +243,7 @@ namespace Snowballs.Client.Scene
                     //scoreMode.InitLocales(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     //scoreMode.SetStageData(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);                    
                     // 스코어 모드
-                    lobbyView.OnPuzzleMode(false);
+                    lobbyView.OnPuzzleMode(puzzleForcedState==ViewState.ClickScore);
                     break;
 
                 case STATE.ResizingCanvasFinished:

@@ -87,8 +87,15 @@ namespace Snowballs.Client.Controller
             
             public GameObject blockGlowPrefab;            
         }
+
+        public enum State
+        {
+            None=0,
+            Puzzle,
+            Score,
+        }
         
-        public void OnRefresh(Params p, bool isBeforeStart=false)
+        public void OnRefresh(Params p, State isBeforeState=State.None)
         {
             this.CardIndex = p.cardIndex;
             this.cardSmallView.OnRefresh(p.cardViewParams);
@@ -99,16 +106,21 @@ namespace Snowballs.Client.Controller
             {
                 this.SetSkillIcon(p.cardSkillSetSon);
             }
-            
-            if (isBeforeStart)
+
+            switch (isBeforeState)
             {
-                //카드 없는 상태
-                background.gameObject.SetActive(p.cardSkillSetSon == null);
-                this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
-            }
-            else
-            {
-                background.gameObject.SetActive(false);
+                case State.None:
+                    background.gameObject.SetActive(false);
+                    break;
+                case State.Puzzle:
+                    background.gameObject.SetActive(p.cardSkillSetSon == null);
+                    this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
+                    break;
+                case State.Score:
+                    background.gameObject.SetActive(p.cardSkillSetSon == null);
+                    this.ButtonComp.onClick.AddListener(ClickScoreStartCard);
+                    break;
+                    
             }
         }
         
@@ -175,6 +187,14 @@ namespace Snowballs.Client.Controller
         private void ClickBeforeStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
+            
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
+            {
+            }));
+        }
+        private void ClickScoreStartCard()
+        {
+            MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickScoreCard;
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
