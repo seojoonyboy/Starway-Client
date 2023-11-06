@@ -190,6 +190,7 @@ namespace Snowballs.Client.Controller
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
+                
             }));
         }
         private void ClickScoreStartCard()
@@ -198,6 +199,12 @@ namespace Snowballs.Client.Controller
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
+                if(this.transform.parent.parent.parent.parent != null)
+                {
+                    Debug.Log("parent :" + this.transform.parent.parent.parent.parent.name);
+                    this.transform.parent.parent.parent.parent.GetComponent<Popup>().OnTriggerX();
+                    //popup.OnTriggerX();
+                }                
             }));
         }
     }

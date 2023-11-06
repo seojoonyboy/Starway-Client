@@ -272,7 +272,7 @@ namespace Snowballs.Client.View.Puzzle
         public void OnClickNormalConfirmBtn()
         {
             CommonProcessController.PlayButtonSound();
-
+            InGameController.isScoreModeSelected = false;
             GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
             Transform from = GameScene.Instance.GoodsView.HeartIconPos;
             Transform to = gameStart.transform;

@@ -38,6 +38,8 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
         this.SetData(pB.packageList);
         
         this.scroller.Delegate = this;
+        
+        this.headerText.text = LocaleController.GetSystemLocale(40080);
     }
 
     public override void Close()
