@@ -81,6 +81,7 @@ namespace Snowballs.Client.Controller
                 cardSkillViewParam.cardIndex = i;
                 cardSkillViewParam.cardSkillCode = cardSkill.Code;
                 cardSkillViewParam.cardSkillSetSon = targetSkillSet;
+                cardSkillViewParam.showCardSkillIcon = true;
                 // cardSkillViewParam.cardTransform = this.cardWorldPos[i].transform;
                 cardSkillViewParam.cardViewParams = cardViewParam;
                 cardSkillViewParam.ingameController = p.inGameController;
@@ -231,7 +232,7 @@ namespace Snowballs.Client.Controller
                     {
                         cardView.IsUsed = false;
                         
-                        targetCardObj.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
+                        targetCardObj.transform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
                         targetCardObj.transform.SetParent(this.frontArea.GetChild(0));
                         float val = targetCardObj.transform.localPosition.x;
                         DOTween
@@ -249,7 +250,7 @@ namespace Snowballs.Client.Controller
                     {
                         cardView.IsUsed = true;
                         
-                        targetCardObj.transform.localScale = new Vector3(0.9f, 0.9f, 0.9f);
+                        targetCardObj.transform.localScale = new Vector3(1.24f, 1.24f, 1.24f);
                         targetCardObj.transform.SetParent(
                             this.deckArea
                                 .Find((i - 1).ToString()
