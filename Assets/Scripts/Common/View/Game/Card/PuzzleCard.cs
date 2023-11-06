@@ -207,6 +207,7 @@ namespace Snowballs.Client.Controller
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
+                
             }));
         }
         private void ClickScoreStartCard()
@@ -215,6 +216,7 @@ namespace Snowballs.Client.Controller
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
             }));
         }
     }

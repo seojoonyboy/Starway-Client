@@ -241,8 +241,8 @@ namespace Snowballs.Client.View.Puzzle
                     break;
                 case StageMode.CHALLENGE:
                     var starwayLocaleCode = 12044;
-                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
-                    this.headerText.gameObject.SetActive(false);
+                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = subHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
+                    //this.headerText.gameObject.SetActive(false);
                     this.infiniteBox.SetActive(false);
                     break;
             }
@@ -272,7 +272,7 @@ namespace Snowballs.Client.View.Puzzle
         public void OnClickNormalConfirmBtn()
         {
             CommonProcessController.PlayButtonSound();
-
+            InGameController.isScoreModeSelected = false;
             GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
             Transform from = GameScene.Instance.GoodsView.HeartIconPos;
             Transform to = gameStart.transform;

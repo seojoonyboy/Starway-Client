@@ -930,7 +930,11 @@ public class InGameController : BaseController
                     {                    
                         if(GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                         {
-                            SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () => { popup.Close(); });
+                            SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () => {
+                                popup.Close();
+                                if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                                else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
+                            });
                         }
                         else if(GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
                         {
@@ -1052,6 +1056,9 @@ public class InGameController : BaseController
                                     GameScene.Instance.GoodsView.gameObject.SetActive(false);
                                     if (GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                                     {
+                                        if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                                        else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
+
                                         SceneController.OpenScene(SceneController.Scene.PuzzleLobby);
                                     }
                                     else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
@@ -1297,6 +1304,8 @@ public class InGameController : BaseController
                     IngameDesPopup.Params p = new IngameDesPopup.Params();
                     if(GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                     {
+                        if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                        else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
                         p.nextScene = SceneController.Scene.PuzzleLobby;
                     }
                     else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
@@ -1455,6 +1464,8 @@ public class InGameController : BaseController
                         if(GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                         {
                             SceneController.OpenScene(SceneController.Scene.PuzzleLobby);
+                            if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                            else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
                         }
                         else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
                         {
@@ -1637,6 +1648,8 @@ public class InGameController : BaseController
                                     if(GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                                     {
                                         p.nextScene = SceneController.Scene.PuzzleLobby;
+                                        if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                                        else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
                                     }
                                     else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
                                     {
@@ -1895,7 +1908,11 @@ public class InGameController : BaseController
                                 {
                                     if(GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                                     {
-                                        SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () => { popup.Close(); });
+                                        SceneController.OpenScene(SceneController.Scene.PuzzleLobby, () => { 
+                                            popup.Close();
+                                            if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                                            else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
+                                        });
                                     }
                                     else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
                                     {
@@ -1921,6 +1938,8 @@ public class InGameController : BaseController
                     if (GameScene.Instance.sceneGet == SceneController.Scene.PuzzleLobby)
                     {
                         ingameDescPopup.nextScene = SceneController.Scene.PuzzleLobby;
+                        if (isScoreModeSelected) PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+                        else PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickPuzzle;
                     }
                     else if (GameScene.Instance.sceneGet == SceneController.Scene.RhythmLobby)
                     {

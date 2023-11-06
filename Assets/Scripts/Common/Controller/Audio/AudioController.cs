@@ -748,15 +748,7 @@ namespace Snowballs.Client.Controller
 
             CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
         }
-
-        public void SetRhythmBGM(VoiceBundle voiceBundle, float volume)
-        {
-            if(voiceBundle == VoiceBundle.RhythmInGame)
-            {
-                GameStorage.RhythmBGM = volume;
-            }
-        }
-
+        
         public float GetRhythmBGM(VoiceBundle voiceBundle)
         {
             float volume = 0;

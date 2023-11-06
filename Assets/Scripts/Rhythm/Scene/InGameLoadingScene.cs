@@ -107,6 +107,10 @@ namespace Artistar.Rhythm.Core
             if (GameScene.Instance != null)
             {
                 GameScene.Instance.RefreshMenuUI(false);
+            /*    GameScene.Instance.AudioController.AllStopCourutine();
+                GameScene.Instance.AudioController.enabled = false;
+                GameScene.Instance.AudioController.gameObject.SetActive(false);*/
+                GameScene.Instance.enabled = false;
             }
 
             Application.runInBackground = true;
@@ -755,6 +759,14 @@ namespace Artistar.Rhythm.Core
                     }
                 });*/
 
+                GameScene.Instance.RhythmBackgroundVideoPlayer.enabled = false;
+
+                for (int i = 0; i < GameScene.Instance.RhythmBoardVideoPlayers.Length; i++)
+                {
+                    GameScene.Instance.RhythmBoardVideoPlayers[i].enabled = false;
+                }
+
+
                 if (rhythmGameStorage.StartStageInfo.IsTutorial())
                 {
                     await this.BackgroundPictureAsync(
@@ -770,6 +782,13 @@ namespace Artistar.Rhythm.Core
             }
             else if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.FullVideo)
             {
+                GameScene.Instance.RhythmBackgroundVideoPlayer.enabled = true;
+
+                for (int i = 0; i < GameScene.Instance.RhythmBoardVideoPlayers.Length; i++)
+                {
+                    GameScene.Instance.RhythmBoardVideoPlayers[i].enabled = false;            
+                }
+
                 //string videoFilePath = Application.streamingAssetsPath + "/background/" + "Background_2.mp4";
                 if (rhythmGameStorage.StartStageInfo.IsTutorial())
                 {

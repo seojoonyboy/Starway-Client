@@ -2952,6 +2952,7 @@ MonoBehaviour:
   lobbyBackground: {fileID: 1657839105}
   volumSlider: {fileID: 1492405723}
   volumText: {fileID: 56857377}
+  musicView: {fileID: 2074019827}
 --- !u!1 &334863755
 GameObject:
   m_ObjectHideFlags: 0
