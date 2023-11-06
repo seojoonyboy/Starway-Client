@@ -4055,7 +4055,8 @@ namespace Snowballs.Client.Scene
                     // 서버 통신 후 
                     var networkManager = GameScene.Instance.NetworkManager;
 
-                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode, 1);
+                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode, 
+                        GameStorage.PlayerStorage.GetFrameCount(this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode));
 
                     RequestDto<CardPartDto> requestDto = new RequestDto<CardPartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -4065,16 +4066,6 @@ namespace Snowballs.Client.Scene
                         LoadingIndicator.Hide();
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            // 더미
-                            var part = new PartDto[]
-                            {
-                                new PartDto(1, this.myCardView.MyCardMainView.MyCardMainDecorationView.selectFrameCode),
-                            };
-
-                            response.data.card = this.selectedDecoCard.Raw;
-                            response.data.card.parts = part;
-                            // 더미
-                            
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
                             
@@ -4240,7 +4231,7 @@ namespace Snowballs.Client.Scene
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
         {
-            if (dataIndex >= selectFrame.Count) return null;
+            if (dataIndex >= selectFrame.Count || selectFrame[dataIndex].Raw.value == 0) return null;
             
             MyCardBorderRowCellView.Params param = new();
 
