@@ -186,6 +186,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
             if (battleLeaderCards[i] == null)
             {
                 puzzleCards[i].SetEmptyCard();
+                PuzzleCard.Params cardParam = new PuzzleCard.Params();
+                puzzleCards[i].OnRefresh(cardParam, PuzzleCard.State.Score);
             }
             else
             {
@@ -196,7 +198,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
                 cardParam.cardViewParams = cardViewParam;
 
-                this.puzzleCards[i1].OnRefresh(cardParam, true);
+                this.puzzleCards[i1].OnRefresh(cardParam, PuzzleCard.State.Score);
                 
                 int cardID = battleLeaderCards[i].CardData.Code;
                 
@@ -231,7 +233,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
                         Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                     }
                     
-                    this.puzzleCards[i1].OnRefresh(cardParam,true);
+                    this.puzzleCards[i1].OnRefresh(cardParam,PuzzleCard.State.Score);
                 });
             }
         }

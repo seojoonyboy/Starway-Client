@@ -34,6 +34,7 @@ namespace Snowballs.Client.Scene
             ClickCard,
             ClickMenu,
             ClickRhythm,
+            ClickScoreCard,
         }
 
         public static MyCardScene.ViewState myCardForcedState = ViewState.ClickMenu;
@@ -91,21 +92,7 @@ namespace Snowballs.Client.Scene
 
             this.StateChange(STATE.ResizingCanvas);
 
-            // OnDeck에서 조절해주는 부분이 있기때문에
-            if (myCardForcedState == ViewState.ClickCard)
-            {
-                CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 8));
-                OnDeck(null);
-            }
-            else if (myCardForcedState == ViewState.ClickMenu)
-            {
-                CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
-                
-            }
-            else if(myCardForcedState == ViewState.ClickRhythm)
-            {
-                OnRhythmDeck(null);
-            }
+            ChangeStartView();
 
             Instance = this;
             
@@ -123,19 +110,7 @@ namespace Snowballs.Client.Scene
 
             InitFramePos();
         }
-
-        private void InitFramePos()
-        {
-            widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
-            
-            float offSet = this.clickBorder
-                ? 70.0f + widthOffset
-                : 700.0f + widthOffset;
-
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.localPosition =
-                new Vector3(offSet, 200.0f, 0.0f);
-        }
-
+        
         private void BindMainViewEvents()
         {
             this.myCardView.BindEvent(MyCardView.EVENT.Puzzle, (evt, arg) => { this.OnDeck((GameObject)arg); });
@@ -243,6 +218,38 @@ namespace Snowballs.Client.Scene
         private void RemoveMainViewEvents()
         {
 
+        }
+        
+        private void InitFramePos()
+        {
+            widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
+            
+            float offSet = this.clickBorder
+                ? 70.0f + widthOffset
+                : 700.0f + widthOffset;
+
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.localPosition =
+                new Vector3(offSet, 200.0f, 0.0f);
+        }
+
+        private void ChangeStartView()
+        {
+            switch (myCardForcedState)
+            {
+                case ViewState.ClickCard:
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 8));
+                    OnDeck(null);
+                    break;
+                case ViewState.ClickMenu:
+                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
+                    break;
+                case ViewState.ClickRhythm:
+                    OnRhythmDeck(null);
+                    break;
+                case ViewState.ClickScoreCard:
+                    OnBattle(null);
+                    break;
+            }
         }
 
         protected override void OnBack()
@@ -425,6 +432,20 @@ namespace Snowballs.Client.Scene
 
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
+
+            this.StateChange(STATE.Deck);
+        }
+
+        public void OnBattle(GameObject go)
+        {
+            this.myCardView.MyCardMainView.gameObject.SetActive(false);
+            this.myCardView.MyCardSelectView.gameObject.SetActive(false);
+            this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
+            this.myCardView.MyCardDeckView.gameObject.SetActive(true);
+            this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
+
+            this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
+            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Battle, true);
 
             this.StateChange(STATE.Deck);
         }
@@ -1353,23 +1374,26 @@ namespace Snowballs.Client.Scene
 
         public void OnDeckBack(GameObject go)
         {
-            if (myCardForcedState == ViewState.ClickCard)
+            switch (myCardForcedState)
             {
-                OpenPuzzleLobby();
-            }
-            else if(myCardForcedState == ViewState.ClickRhythm)
-            {
-                OpenRhythmLobby();
-            }
-            else
-            {
-                this.myCardView.MyCardMainView.gameObject.SetActive(true);
-                this.myCardView.MyCardSelectView.gameObject.SetActive(false);
-                this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
-                this.myCardView.MyCardDeckView.gameObject.SetActive(false);
-                this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
+                case ViewState.ClickCard:
+                    OpenPuzzleLobby();
+                    break;
+                case ViewState.ClickRhythm:
+                    OpenRhythmLobby();
+                    break;
+                case ViewState.ClickScoreCard:
+                    OpenScoreLobby();
+                    break;
+                default:
+                    this.myCardView.MyCardMainView.gameObject.SetActive(true);
+                    this.myCardView.MyCardSelectView.gameObject.SetActive(false);
+                    this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
+                    this.myCardView.MyCardDeckView.gameObject.SetActive(false);
+                    this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
             
-                this.StateChange(STATE.Main);
+                    this.StateChange(STATE.Main);
+                    break;
             }
         }
 
@@ -1388,6 +1412,17 @@ namespace Snowballs.Client.Scene
             {
                 // 초기 상태로 원복
                 MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;                
+            }));
+        }
+        
+        public void OpenScoreLobby()
+        {
+            PuzzleLobbyScene.puzzleForcedState = PuzzleLobbyScene.ViewState.ClickScore;
+            
+            SceneController.OpenScene(SceneController.Scene.PuzzleLobby,(() =>
+            {
+                // 초기 상태로 원복
+                MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickMenu;
             }));
         }
 

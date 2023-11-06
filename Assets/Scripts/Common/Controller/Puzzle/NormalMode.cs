@@ -826,7 +826,7 @@ namespace Snowballs.Client.View.Puzzle
                     {
                         cardView.SetEmptyCard();
                         PuzzleCard.Params cardParam = new PuzzleCard.Params();
-                        cardView.OnRefresh(cardParam, true);
+                        cardView.OnRefresh(cardParam, PuzzleCard.State.Puzzle);
                     }
                     else
                     {
@@ -866,7 +866,7 @@ namespace Snowballs.Client.View.Puzzle
                                 Debug.Log("Image를 찾을 수 없음. path : " + fileAddress);
                             }
 
-                            cardView.OnRefresh(cardParam, true);
+                            cardView.OnRefresh(cardParam, PuzzleCard.State.Puzzle);
                         });
                     }
                 }
