@@ -9536,12 +9536,12 @@ namespace Snowballs.Client.Model
 
         private void AddDummyPopupStoreData()
         {
-            DateTime remainTime = DateTime.Now;
+            DateTime remainTime = SBTime.Instance.ServerTime;
             
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
                 //종료시간은 임의로 1분씩 늘어나게 설정한다.
-                remainTime = remainTime.AddSeconds(30);
+                remainTime = remainTime.AddSeconds(60);
                 PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
