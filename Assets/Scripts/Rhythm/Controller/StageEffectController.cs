@@ -274,18 +274,18 @@ namespace Artistar.Rhythm.Controller
 
 
         // 프로토 타입때 사용하던 함수. 수정필요.
-        private void CheckComboColor()
+      /*  private void CheckComboColor()
         {
             int comboIndex = (int)TestUIController.instance.ComboScore / 100 % 4;
             this.SetLightStickColor(comboIndex);
-        }
+        }*/
 
 
         // 프로토 타입때 사용하던 함수. 수정필요.
         public void EndNoteParticle()
         {
-            this.isRainBowLight = false;
-            this.CheckComboColor();
+      //      this.isRainBowLight = false;
+       //     this.CheckComboColor();
         }
 
         #endregion

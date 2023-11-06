@@ -307,7 +307,9 @@ namespace Artistar.Rhythm.Controller
             //sr.sortingOrder = -(int)(note.beginTime * 100f);
         }
 
-
+        float scaleY;
+        float toNoteMidChannel;
+        float value;
         private void AllocPosition(UInt32 tickNumber, float newTick)
         {
             if (this.screenHeight == 0)
@@ -328,7 +330,7 @@ namespace Artistar.Rhythm.Controller
             this.offsetY = this.gap * (1f - tmpScale);
 
             this.scale = (this.gap - this.offsetY) / this.gap;
-            var scaleY = (this.gap - this.offsetY * (0.01f - this.scale * 0.5f)) / this.gap;
+            scaleY = (this.gap - this.offsetY * (0.01f - this.scale * 0.5f)) / this.gap;
 
             this.p.x = this.scale * (this.stage.touchWidth + 2.5f) * ((this.note.position.startChannel - 3f));
             this.p.y = -this.screenHeight / 2f + Constants.BASE_HEIGHT / 2f + this.offsetY;
@@ -346,7 +348,7 @@ namespace Artistar.Rhythm.Controller
 
                     if (this.note != null && this.note.forwardLine != null)
                     {
-                        var toNoteMidChannel = GetMidChannel(this.note.forwardLine.toNote.position);
+                        toNoteMidChannel = GetMidChannel(this.note.forwardLine.toNote.position);
                         this.toNotePos = (this.stage.touchWidth + 2.5f) * (toNoteMidChannel - 3f);
                     }
                 }
@@ -355,7 +357,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (this.forwardLine != null)
                 {
-                    float value = (newTick - firstTick) / this.fromToIntervalTime;
+                    value = (newTick - firstTick) / this.fromToIntervalTime;
                     value = value > 1 ? 1 : value;
 
                     if (this.forwardLine.FromNoteController.note.position.startChannel != this.forwardLine.ToNoteController.note.position.startChannel ||

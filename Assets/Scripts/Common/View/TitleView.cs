@@ -63,13 +63,13 @@ namespace Snowballs.Client.View
             logos[0].SetActive(true);
             logos[1].SetActive(false);
 
-            CommonProcessController.PlayEffectSound("Intro", 0);
+            //CommonProcessController.PlayEffectSound("Intro", 0);
 
             fadeController.FadeOut(1.0f, () =>
             {
                 fadeController.FadeIn(1.0f, () =>
                 {
-                    CommonProcessController.PlayEffectSound("Intro", 1);
+                    //CommonProcessController.PlayEffectSound("Intro", 1);
                     
                     logos[0].SetActive(false);
                     logos[1].SetActive(true);

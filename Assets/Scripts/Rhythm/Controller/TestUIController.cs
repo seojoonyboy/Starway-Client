@@ -150,6 +150,7 @@ namespace Artistar.Rhythm.Controller
             //튜토리얼 중간에 일시정지도 필요하다.
             if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
             {
+                GameScene.Instance.enabled = true;
                 GameScene.Instance.sceneCam.enabled = true;
                 GameScene.Instance.TutorialManager.PlayRhythmIngameTutorial(11, this, stageController);
             }
@@ -415,6 +416,7 @@ namespace Artistar.Rhythm.Controller
             {
                 if (isSuccess)
                 {
+                    GameScene.Instance.enabled = true;
                     GameScene.Instance.sceneCam.enabled = true;
 
                     BlackNormalFade.FadeOut(() =>
@@ -424,6 +426,7 @@ namespace Artistar.Rhythm.Controller
                 }
                 else
                 {
+                    GameScene.Instance.enabled = true;
                     GameScene.Instance.sceneCam.enabled = true;
                     // 에러 팝업 띄우거나 재실행.
                 }
@@ -436,6 +439,7 @@ namespace Artistar.Rhythm.Controller
             stage.Restart();
             // SceneManager.LoadScene("InGameLoading");
 
+            GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             BlackNormalFade.FadeOut(() =>
@@ -631,6 +635,7 @@ namespace Artistar.Rhythm.Controller
         {
             stage.Restart();
 
+            GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
@@ -648,6 +653,7 @@ namespace Artistar.Rhythm.Controller
         {
             stage.Restart();
 
+            GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
@@ -666,6 +672,7 @@ namespace Artistar.Rhythm.Controller
         {
             stage.Restart();
 
+            GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
@@ -683,6 +690,7 @@ namespace Artistar.Rhythm.Controller
         {
             stage.Restart();
 
+            GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
