@@ -204,20 +204,16 @@ namespace Snowballs.Client.Controller
         private void ClickBeforeStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
             
-            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
-            {
-                
-            }));
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() => { }));
         }
         private void ClickScoreStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickScoreCard;
             
-            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
-            {
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
-            }));
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() => { }));
         }
     }
 
