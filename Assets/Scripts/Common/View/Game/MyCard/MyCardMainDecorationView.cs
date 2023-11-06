@@ -90,6 +90,8 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject buttonEnabled;
         public GameObject ButtonEnabled => this.buttonEnabled;
         
+        [SerializeField] private Toggle toggle;
+        
         [Header("Bottom")]
         [SerializeField] private GameObject resetObj;
         [SerializeField] private GameObject enjoyObj;
@@ -146,6 +148,8 @@ namespace Snowballs.Client.View
             }
             dropDownText.text = LocaleController.GetSystemLocale(15011 + (int)GameStorage.MyFrameSortType);
             dropdown.value = (int)GameStorage.MyFrameSortType-1;
+            
+            toggle.isOn = (int)GameStorage.MyFrameOrderType == (int)OrderType.Asc;
 
             ChangeState(state);
         }
