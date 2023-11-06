@@ -777,6 +777,7 @@ namespace Snowballs.Client.Controller.Tutorial
     public void OpenFullScreenTutorialVideo(int code, Action onFinished)
     {
         //사용하지 않음
+        onFinished?.Invoke();
         return;
         
         if(!this.isOpened) return;
