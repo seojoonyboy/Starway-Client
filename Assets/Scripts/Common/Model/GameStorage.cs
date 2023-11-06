@@ -820,7 +820,7 @@ namespace Snowballs.Client.Model
             this.myFrame.Clear();
             foreach (var data in GameStorage.PlayerStorage.PlayerItem)
             {
-                if (data.Value.type == 14)
+                if (data.Value.type == 14 && data.Value.value != 0)
                 {
                     FrameItem newCard = new FrameItem(data.Value);
                     this.myFrame.Add(newCard);
