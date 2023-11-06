@@ -77,6 +77,28 @@ namespace Snowballs.Client.Scene
         void Start()
         {
             this.BindMainViewEvents();
+            
+            GameScene.Instance.TutorialManager.PlayTutorial(10, () =>
+            {
+                YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
+                yesNoPopupParm.headerText = "안내";
+                yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
+                yesNoPopupParm.yesBtnText = "진행하기";
+                yesNoPopupParm.noBtnText = "건너뛰기";
+                YesNoPopup popup = Popup.Load(
+                    "System/YesNoPopup", 
+                    yesNoPopupParm, 
+                    (popup, result) =>
+                    {
+                        //튜토리얼 진행
+                        if (result.isOnOk)
+                        {
+                            this.OnRhythmTutorialStart();
+                        }
+                    }
+                ) as YesNoPopup;
+                popup.RefreshUIText(yesNoPopupParm);
+            });
         }
 
         void Update()
@@ -121,46 +143,23 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectSong(GameObject arg)
         {
-            YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
-            yesNoPopupParm.headerText = "안내";
-            yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
-            yesNoPopupParm.yesBtnText = "진행하기";
-            yesNoPopupParm.noBtnText = "건너뛰기";
-            YesNoPopup popup = Popup.Load(
-                "System/YesNoPopup", 
-                yesNoPopupParm, 
-                (popup, result) =>
-                {
-                    //튜토리얼 진행
-                    if (result.isOnOk)
-                    {
-                        this.OnRhythmTutorialStart();
-                    }
-                    //기존 리듬 준비 팝업 띄우기
-                    else
-                    {
-                        var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
-                        RhythmPopup.Params param = new RhythmPopup.Params();
-                        param.Title = itemView.musicTitle.text;
-                        param.code = itemView.idCode;
-                        param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
-                        param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
-                        param.rank = null;
-                        param.score = null;
-                        param.albumCode = itemView.albumSong;
-                        param.isMV = itemView.isMv;
-                        param.isNormal = itemView.isNormal;
-                        param.isStage = itemView.isStage;
-                        Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
-                        {
-                            if(result.isOnOk) this.OnRhythmStart();
-                            else { }
-                        });
-                    } 
-                }
-            ) as YesNoPopup;
-            
-            popup.RefreshUIText(yesNoPopupParm);
+            var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
+            RhythmPopup.Params param = new RhythmPopup.Params();
+            param.Title = itemView.musicTitle.text;
+            param.code = itemView.idCode;
+            param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
+            param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
+            param.rank = null;
+            param.score = null;
+            param.albumCode = itemView.albumSong;
+            param.isMV = itemView.isMv;
+            param.isNormal = itemView.isNormal;
+            param.isStage = itemView.isStage;
+            Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+            {
+                if(result.isOnOk) this.OnRhythmStart();
+                else { }
+            });
         }
         
         private void CheckFileSize(string filePath, Action<bool, string> callback)

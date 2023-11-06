@@ -25,6 +25,7 @@ namespace Snowballs.Client.View.Lobby
         public LoopListView2 loopListView;
                         
         public Action<GameObject> clickAction;
+        public Action onTutorialAction;
 
         [SerializeField] RhythmLobbyMusicView rhythmLobbyMusic;
 
@@ -42,8 +43,7 @@ namespace Snowballs.Client.View.Lobby
 
         private void Start()
         {
-            GameScene.Instance.TutorialManager.PlayTutorial(10);
-            
+
             state = State.Idle;
 
             rhythmAlbumTheme = GameStorage.RhythmGameStorage.RhythmAlbum;
