@@ -47,6 +47,9 @@ namespace Snowballs.Client.Scene
         private void Awake()
         {
             this.SetState(STATE.None);
+
+            Application.targetFrameRate = 60;
+
             TitleView titleView = (TitleView)this.mainSceneView;
             titleView.SetCopyright(LocaleController.GetBuiltInLocale(5));
 #if ENABLE_SELECT_SERVER
@@ -137,7 +140,7 @@ namespace Snowballs.Client.Scene
 
             //Asset으로부터 Lobby, Title BGM 을 세팅한다.
             yield return GameScene.Instance.AudioController.InitTitleBGM();
-            yield return this.PlayVoiceAndBgm();
+           // yield return this.PlayVoiceAndBgm();
             
             // 문제가 생긴다면 삭제해야함. 일단 빠르게 구현하기 위해... (1)
             PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;

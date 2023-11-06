@@ -1073,7 +1073,7 @@ namespace Artistar.Rhythm.Controller
                 case JUDGMENT.Great:
 
                     TestUIController.instance.ComboScore++;
-                    this.CheckComboColor();
+                  //  this.CheckComboColor();
 
                     break;
 
@@ -1246,8 +1246,8 @@ namespace Artistar.Rhythm.Controller
 
                         controller.Explode(true);
 
-                        if (null != this.delegateUpdateDashboard)
-                            isRefreshDashboard = true;
+                        /*if (null != this.delegateUpdateDashboard)
+                            isRefreshDashboard = true;*/
                     }
                 }
                 else
@@ -1540,7 +1540,6 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-        float aaa;
 
         private void TouchPointEnded(Vector2 pos, ref bool isRefreshDashboard, TouchPhase touchPhase, int fingerId)
         {
