@@ -133,7 +133,7 @@ PlayerSettings:
   vulkanEnableLateAcquireNextImage: 0
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
-  bundleVersion: 1.1.204
+  bundleVersion: 1.2.100
   preloadedAssets:
   - {fileID: 11400000, guid: aea00e07c24ab514388edd541e55b1eb, type: 2}
   - {fileID: 11400000, guid: 80cd7f0fa0e7b0548b479fdc7c13da53, type: 2}
