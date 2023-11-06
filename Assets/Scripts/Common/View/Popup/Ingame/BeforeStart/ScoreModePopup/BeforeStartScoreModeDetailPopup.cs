@@ -275,8 +275,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         PlayerStorage playerStorage = GameStorage.PlayerStorage;
         if (playerStorage.Clover <= 0)
         {
-            this.parentPopup.Hide();
-            this.Hide();
+            //this.parentPopup.Hide();
+            //this.Hide();
             
             ViewController.OpenCloverBuyPopup((isOnOk) =>
             {
@@ -289,8 +289,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
                     
                 }
                 
-                this.parentPopup.Show();
-                this.Show();
+                //this.parentPopup.Show();
+                //this.Show();
             });
             
             return;
