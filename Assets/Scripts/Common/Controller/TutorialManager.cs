@@ -855,15 +855,7 @@ public class TutorialRecord
     public TutorialRecord()
     {
         if(SBDataSheet.Instance == null) return;
-        if(SBDataSheet.Instance.TutorialVideo == null) return;
-        
         this.recordDict = new Dictionary<int, bool>();
-        var tutorials = SBDataSheet.Instance.TutorialVideo.Values;
-
-        foreach (TutorialVideo tutorial in tutorials)
-        {
-            this.recordDict.Add(tutorial.Code, false);
-        }
 
         var ingameTutorials = SBDataSheet.Instance.StageInfo.Values.ToList()
             .FindAll(x => x.TutorialBoolean == true);

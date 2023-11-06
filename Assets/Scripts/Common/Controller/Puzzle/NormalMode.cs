@@ -618,12 +618,8 @@ namespace Snowballs.Client.View.Puzzle
                                 GameScene.Instance.MaskController.OffMask();
                                 Popup.Load("Loading/IngameLoadingPopup", p, (popup, result) =>
                                 {
-                                    //this.CheckTutorial();
+                                    this.CheckTutorial();
                                     GameScene.Instance.UnLockBackButton();
-
-                                    GameScene.Instance.sceneCam.enabled = false;
-                                    InGameController.IsInGameCameraOn = true;
-
                                     GoodsView.Instance.canChangeView = true;
                                 });
                             });
@@ -646,6 +642,53 @@ namespace Snowballs.Client.View.Puzzle
         //일반 모드 시작
 
 
+        private void CheckTutorial()
+        {
+            //노말모드가 아니면 skip
+            if (InGameController.selectedStageDto.mode != StageMode.NORMAL)
+            {
+                GameScene.Instance.sceneCam.enabled = false;
+                InGameController.IsInGameCameraOn = true;
+                return;
+            }
+
+            //SB_TUTORIAL 인게임 튜토리얼이 필요한 경우 -> 튜토리얼 재생
+            var tutorialManager = GameScene.Instance.TutorialManager;
+            bool isTutorialExist = tutorialManager.IsIngameTutorialExist(InGameController.selectedStageDto.level);
+
+            if (isTutorialExist)
+            {
+                int targetTutorialCode = tutorialManager.GetIngameTutorialCode(InGameController.selectedStageDto.level);
+                if (targetTutorialCode != -1)
+                {
+                    if (!tutorialManager.IsAlreadyWatchedTutorial(targetTutorialCode))
+                    {
+                        tutorialManager.OpenIngameTutorialVideo(InGameController.selectedStageDto.level,
+                            targetTutorialCode, () =>
+                            {
+                                GameScene.Instance.sceneCam.enabled = false;
+                                InGameController.IsInGameCameraOn = true;
+                            });
+                    }
+                    else
+                    {
+                        GameScene.Instance.sceneCam.enabled = false;
+                        InGameController.IsInGameCameraOn = true;
+                    }
+                }
+                else 
+                { 
+                    GameScene.Instance.sceneCam.enabled = false;
+                    InGameController.IsInGameCameraOn = true;
+                }
+            }
+            else 
+            { 
+                GameScene.Instance.sceneCam.enabled = false;
+                InGameController.IsInGameCameraOn = true;
+            }
+        }
+        
         //일반 모드 광고
         public void OnClickADConfirmButton()
         {
