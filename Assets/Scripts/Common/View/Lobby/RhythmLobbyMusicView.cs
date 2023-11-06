@@ -61,6 +61,8 @@ namespace Snowballs.Client.View.Lobby
 
         public string songLevelName;
 
+        RhythmLobbyMusicCellView cellView;
+
         private void Start()
         {            
             Instance = this;
@@ -309,6 +311,7 @@ namespace Snowballs.Client.View.Lobby
                         itemScript.preview.clip = priveViewMusic[itemScript.idCode];
                         itemScript.preview.Play();
                         itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+                        cellView = itemScript;
                         OnDifficulty(0);
                     }
 
@@ -478,16 +481,19 @@ namespace Snowballs.Client.View.Lobby
 
         public void PerviewVolume()
         {
-            int count = loopListView.ShownItemCount;
-            for (int i = 0; i < count; ++i)
-            {
-                LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
-                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
-                if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
-                {
-                    itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
-                }
-            }
+
+            cellView.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+
+            //int count = loopListView.ShownItemCount;
+            //for (int i = 0; i < count; ++i)
+            //{
+            //    LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+            //    RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+            //    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+            //    {
+            //        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+            //    }
+            //}
             
         }
 

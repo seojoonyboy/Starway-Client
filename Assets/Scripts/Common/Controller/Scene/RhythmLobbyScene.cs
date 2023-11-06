@@ -121,7 +121,8 @@ namespace Snowballs.Client.Scene
             {
                 vla = Mathf.Floor(volumSlider.value * 10f) / 10f;
                 GameStorage.RhythmBGM = vla;                
-                isClick = false;                
+                isClick = false;
+                musicView.PerviewVolume();
             }               
         }
 
