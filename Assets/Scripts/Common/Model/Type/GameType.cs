@@ -13,8 +13,7 @@ namespace Snowballs.Client.Type
 	// 카드 파츠 타입.
 	public enum CardPartsType
     {
-		None = 0,
-		Frame = 1,       // 테두리
+		Frame = 0,       // 테두리
 	}
 
 

@@ -268,7 +268,7 @@ namespace Snowballs.Client.Model
         
         public static int MyFrameOrderType
         {
-            get { return PlayerPrefs.GetInt("MyFrameOrderType", 1); }
+            get { return PlayerPrefs.GetInt("MyFrameOrderType", 2); }
             set { PlayerPrefs.SetInt("MyFrameOrderType", value); }
         }
         
@@ -889,14 +889,14 @@ namespace Snowballs.Client.Model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.value > r.Raw.value) ? 1 : (l.Raw.value < r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                    return (l.Raw.value < r.Raw.value) ? 1 : (l.Raw.value > r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.value < r.Raw.value) ? 1 : (l.Raw.value > r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                    return (l.Raw.value > r.Raw.value) ? 1 : (l.Raw.value < r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
                 });
             }
         }
@@ -2962,6 +2962,10 @@ namespace Snowballs.Client.Model
                         if (card.parts.Length >= Raw.parts.Length)
                         {
                             Raw.parts = card.parts;
+                        }
+                        else if(card.parts.Length!=0 || Raw.parts.Length > card.parts.Length)
+                        {
+                            Raw.parts = null;
                         }
                     }
                     else
