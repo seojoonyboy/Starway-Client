@@ -40,6 +40,8 @@ namespace Snowballs.Client.Scene
         [SerializeField] private Slider volumSlider;
         [SerializeField] private TextMeshProUGUI volumText;
 
+        [SerializeField] private RhythmLobbyMusicView musicView;
+
         float vla = 0;
 
         bool isClick = false;
@@ -118,8 +120,9 @@ namespace Snowballs.Client.Scene
             if(Input.GetMouseButtonUp(0))
             {
                 vla = Mathf.Floor(volumSlider.value * 10f) / 10f;
-                GameStorage.RhythmBGM = vla;
+                GameStorage.RhythmBGM = vla;                
                 isClick = false;
+                musicView.PerviewVolume();
             }               
         }
 

@@ -4099,7 +4099,7 @@ namespace Snowballs.Client.Scene
                     // 서버 통신 후 
                     var networkManager = GameScene.Instance.NetworkManager;
                     
-                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,this.selectedDecoCard.Raw.parts[0].code, GameStorage.PlayerStorage.GetFrameCount(this.selectedDecoCard.Raw.parts[0].code));
+                    CardPartDto dto = new CardPartDto(selectedDecoCard.cardID,0, 0);
 
                     RequestDto<CardPartDto> requestDto = new RequestDto<CardPartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -4109,11 +4109,6 @@ namespace Snowballs.Client.Scene
                         LoadingIndicator.Hide();
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
-                            // 더미
-                            response.data.card = this.selectedCard.Raw;
-                            response.data.card.parts = null;
-                            // 더미
-                            
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
 
@@ -4219,6 +4214,8 @@ namespace Snowballs.Client.Scene
             {
                 selectFrame = GameStorage.PlayerStorage.myFrame;
             }
+            
+            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {
