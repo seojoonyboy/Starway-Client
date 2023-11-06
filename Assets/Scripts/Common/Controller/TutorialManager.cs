@@ -213,14 +213,13 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        this.SetTextBoxSize();
+        this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
         int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
 
         int textBoxYPos = commonData.TextYPos;
-        this.SetTextBoxPosition(textBoxYPos);
 
         this.canTextTyping = true;
         
@@ -249,14 +248,13 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        this.SetTextBoxSize();
+        this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
         int portraitYPos = commonData.PortraitYPos;
         this.SetPortraitPosition(portraitXPos, portraitYPos);
 
         int textBoxYPos = commonData.TextYPos;
-        this.SetTextBoxPosition(textBoxYPos);
 
         this.canTextTyping = true;
         
@@ -337,11 +335,6 @@ namespace Snowballs.Client.Controller.Tutorial
         return targetInArr.Length > 0;
     }
 
-    private void SetTextBoxPosition(int yPos)
-    {
-        //yPos 0 : 하단, 1 : 중간, 2 : 상단
-    }
-
     private void SetPortraitPosition(int xPos, int yPos)
     {
         RectTransform portraitRect = this.portraitImage.GetComponent<RectTransform>();
@@ -389,8 +382,9 @@ namespace Snowballs.Client.Controller.Tutorial
         }
     }
 
-    private void SetTextBoxSize()
+    private void SetTextBoxRect(TutorialCommon tutorialCommon)
     {
+        //yPos 0 : 하단, 1 : 중간, 2 : 상단
         bool isPortrait = Screen.width < Screen.height;
 
         float imageWidth = 1066f;
@@ -400,6 +394,26 @@ namespace Snowballs.Client.Controller.Tutorial
         if (isPortrait)
         {
             this.textUIRect.sizeDelta = new Vector2(1066f, 633f);
+            
+            if (tutorialCommon.TextYPos == 0)
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 0.0f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 0.0f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 540f);
+            }
+            else if (tutorialCommon.TextYPos == 1)
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 0f);
+            }
+            else
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 1.0f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 1.0f);
+                this.textUIRect.anchoredPosition = new Vector2(0, -440f);
+            }
+            
             this.textUICanvasText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -280f);
             this.textUICanvasText.fontSizeMax = 55f;
         }
@@ -409,6 +423,26 @@ namespace Snowballs.Client.Controller.Tutorial
         {
             //가로, 세로 해상도 영역 내에서 비율을 유지하면서 적당한 크기까지 늘려준다.
             this.textUIRect.sizeDelta = new Vector2(1920f, imageHeight * 1920f / imageWidth);
+            
+            if (tutorialCommon.TextYPos == 0)
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 0.0f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 0.0f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 780f);
+            }
+            else if (tutorialCommon.TextYPos == 1)
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 0.5f);
+                this.textUIRect.anchoredPosition = new Vector2(0, 0f);
+            }
+            else
+            {
+                this.textUIRect.anchorMin = new Vector2(0.5f, 1.0f);
+                this.textUIRect.anchorMax = new Vector2(0.5f, 1.0f);
+                this.textUIRect.anchoredPosition = new Vector2(0, -780f);
+            }
+            
             this.textUICanvasText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -400f);
             this.textUICanvasText.fontSizeMax = 85f;
         }
