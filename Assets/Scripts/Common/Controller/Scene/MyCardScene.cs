@@ -2947,12 +2947,9 @@ namespace Snowballs.Client.Scene
 
                     if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(54))
                     {
-                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(54, () =>
-                        {
-                            Debug.Log("53 Video Finished");
-                            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
-                            this.StateChange(STATE.Main);
-                        });
+                        Debug.Log("53 Video Finished");
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
+                        this.StateChange(STATE.Main);
                     }
                     else
                     {
