@@ -19,6 +19,7 @@ using Snowballs.Network.API;
 using Snowballs.Network.Dto;
 using Snowballs.Util;
 using UnityEngine.UI;
+using Snowballs.Client.Ext.Event;
 
 public class BeforeStartScoreModeDetailPopup : Popup
 {
@@ -103,8 +104,15 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.InitBattleLeaderCards();
         
         this.GetSlotItems();
+
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", this.TriggerX);
     }
-    
+
+    private void TriggerX(int obj)
+    {
+        this.OnTriggerX();
+    }
+
     private void InitDashBoard(Params p)
     {
         JObject obj = JObject.Parse(p.stageJsonData);

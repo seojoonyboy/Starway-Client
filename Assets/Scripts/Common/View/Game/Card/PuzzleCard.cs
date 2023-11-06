@@ -199,12 +199,7 @@ namespace Snowballs.Client.Controller
             
             SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
             {
-                if(this.transform.parent.parent.parent.parent != null)
-                {
-                    Debug.Log("parent :" + this.transform.parent.parent.parent.parent.name);
-                    this.transform.parent.parent.parent.parent.GetComponent<Popup>().OnTriggerX();
-                    //popup.OnTriggerX();
-                }                
+                BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
             }));
         }
     }
