@@ -74,10 +74,10 @@ public static class PostBuildTrigger
         SetUpPlayerSettingIosSdkVersion(target, projectTarget, path);
 #endif
 #endif
-
-
-
+        proj.AddFileToBuild(projectTarget, proj.AddFile("Unity-iPhone/Images.xcassets", "Images.xcassets"));
+        proj.WriteToFile(projPath);
     }
+
 
     public static void AddAppGuardFile(BuildTarget target, string path)
     {
