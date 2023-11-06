@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Snowballs.Client.Controller;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
@@ -43,7 +44,8 @@ namespace Snowballs.Client.View.Lobby
         public AnimationType mAnimaionType = AnimationType.Clip;
 
         //List<RhythmSongList> rhythmSongList = new List<RhythmSongList>();
-        List<RhythmSongList> rhythmSongList;        
+        List<RhythmSongList> rhythmSongList;
+        List<RhythmPlayPreviewMusic> previewMusics;
 
         public Dictionary<int, int> musicFavorite = new Dictionary<int, int>();
 
@@ -60,11 +62,15 @@ namespace Snowballs.Client.View.Lobby
         public string songLevelName;
 
         private void Start()
-        {
-            priveViewMusic.Clear();
+        {            
             Instance = this;
             rhythmSongList = GameStorage.RhythmGameStorage.songLists;
-            priveViewMusic = GameStorage.RhythmGameStorage.rhythmSong.musicPreview;            
+            previewMusics = GameStorage.RhythmGameStorage.rhythmSong.previewMusics;
+
+            for(int i = 0; i < GameStorage.RhythmGameStorage.songLists.Count; i++)
+            {
+                PreviewPlay(rhythmSongList[i].Code);
+            }            
 
             //if (musicFavorite.Count == 0)
             //{
@@ -169,8 +175,7 @@ namespace Snowballs.Client.View.Lobby
             RhythmLobbyMusicCellView.Params data = new();            
             if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];                      
             //LoadAudioPriveTask().Forget();
-            data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;
-            PreviewPlay(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code);
+            data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;            
             data.data = "비버";
             data.image = this.initImage;
             data.title = GameStorage.RhythmGameStorage.rhythmSong.TitleSongLocale;
@@ -178,8 +183,7 @@ namespace Snowballs.Client.View.Lobby
             //if(priveViewMusic.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
             //{
             //    data.previewMusic = priveViewMusic[GameStorage.RhythmGameStorage.rhythmSong.SongList.Code];
-            //}                                   
-            data.previewMusic = musicAudio[index - 1];
+            //}                 
             int level = 0;
             if(GameStorage.RhythmGameStorage.rhythmSong.SongList.APattenAddress != null)
             {
@@ -212,40 +216,43 @@ namespace Snowballs.Client.View.Lobby
             data.Normal = noraml != null;
             data.Stage = stage != null;
 
-
+            //if (priveViewMusic != null)
+            //{
+            //    data.previewMusic = priveViewMusic[data.code];
+            //}
             return data;
         }
 
-        public async UniTask LoadAudioPriveTask()
-        {            
-            await LoadAudioAsync(GameStorage.RhythmGameStorage.rhythmSong.PreviePath);
-        }
-        async UniTask LoadAudioAsync(string path)
-        {
-            bool isResult = false;
+        //public async UniTask LoadAudioPriveTask()
+        //{            
+        //    await LoadAudioAsync(GameStorage.RhythmGameStorage.rhythmSong.PreviePath);
+        //}
+        //async UniTask LoadAudioAsync(string path)
+        //{
+        //    bool isResult = false;
 
-            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
-            {
-                await www.SendWebRequest();
+        //    using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
+        //    {
+        //        await www.SendWebRequest();
 
-                if (www.result == UnityWebRequest.Result.ConnectionError)
-                {
-                    SBDebug.Log(www.error);
-                }
-                else
-                {
-                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
-                    if(!priveViewMusic.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
-                    {
-                        priveViewMusic.Add(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code, audioClip);
-                    }                    
-                }
+        //        if (www.result == UnityWebRequest.Result.ConnectionError)
+        //        {
+        //            SBDebug.Log(www.error);
+        //        }
+        //        else
+        //        {
+        //            AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+        //            if(!priveViewMusic.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
+        //            {
+        //                priveViewMusic.Add(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code, audioClip);
+        //            }                    
+        //        }
 
-                isResult = true;
-            }
+        //        isResult = true;
+        //    }
 
-            await UniTask.WaitUntil(() => isResult);
-        }
+        //    await UniTask.WaitUntil(() => isResult);
+        //}
 
         async UniTask StartSettingMusic()
         {            
@@ -298,7 +305,10 @@ namespace Snowballs.Client.View.Lobby
                         difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
-                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));                       
+                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
+                        itemScript.preview.clip = priveViewMusic[itemScript.idCode];
+                        itemScript.preview.Play();
+                        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
                         OnDifficulty(0);
                     }
 
@@ -308,8 +318,7 @@ namespace Snowballs.Client.View.Lobby
                             itemScript.preview.PlayDelayed(1.0f);
                             state = State.Stop;
                             break;
-                        case State.Move :                            
-                            itemScript.preview.Play();                            
+                        case State.Move :                                                        
                             break;
                     }                    
                 }
@@ -318,49 +327,47 @@ namespace Snowballs.Client.View.Lobby
 
         public void PreviewPlay(int musicCode)
         {
-            List<string> paths = new List<string>();
+            string paths = String.Empty;
 
-            for(int i = 0; i < GameStorage.RhythmGameStorage.rhythmSong.previewMusics.Count; i++)
+            for(int i = 0; i < previewMusics.Count; i++)
             {
-                if (GameStorage.RhythmGameStorage.rhythmSong.previewMusics[i].Code == musicCode)
+                if (previewMusics[i].Code == musicCode)
                 {
                     if (GameStorage.PlayerStorage.Locale == "ko")
                     {
                         var path = AssetPathController.PATH_FOLDER_ASSETS +
                                             GameStorage.RhythmGameStorage.rhythmSong.previewMusics[i].KoKRAddress;
-                        paths.Add(string.Format("file://{0}", path));
+                        paths = (string.Format("file://{0}", path));
+                        StartCoroutine(InitPreView(paths, musicCode));
                         break;
                     }
                     else if (GameStorage.PlayerStorage.Locale == "en")
                     {
                         var  path = AssetPathController.PATH_FOLDER_ASSETS +
                                             GameStorage.RhythmGameStorage.rhythmSong.previewMusics[i].EnUSAddress;
-                        paths.Add(string.Format("file://{0}", path));
+                        paths = (string.Format("file://{0}", path));
+                        StartCoroutine(InitPreView(paths, musicCode));
                         break;
                     }
                 }                
-            }
-
-            StartCoroutine(InitPreView(paths));
+            }            
         }
 
-        public IEnumerator InitPreView(List<string> paths)
+        public IEnumerator InitPreView(string paths, int musicCode)
         {
-            for(int i = 0; i < paths.Count; i ++)
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(paths, AudioType.OGGVORBIS))
             {
-                using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(paths[i], AudioType.OGGVORBIS))
+                yield return www.SendWebRequest();
+
+                // SBDebug.Log("InitLobbyBGM res : " + www.result);
+                if (www.result == UnityWebRequest.Result.Success)
                 {
-                    yield return www.SendWebRequest();
+                    AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
 
-                    // SBDebug.Log("InitLobbyBGM res : " + www.result);
-                    if (www.result == UnityWebRequest.Result.Success)
-                    {
-                        AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-
-                        musicAudio.Add(myClip);
-                    }
+                    musicAudio.Add(myClip);
+                    priveViewMusic.Add(musicCode, myClip);
                 }
-            }            
+            }
         }
 
 
@@ -467,6 +474,21 @@ namespace Snowballs.Client.View.Lobby
             }
 
             OnDifficulty(0);
+        }
+
+        public void PerviewVolume()
+        {
+            int count = loopListView.ShownItemCount;
+            for (int i = 0; i < count; ++i)
+            {
+                LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                {
+                    itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+                }
+            }
+            
         }
 
         //즐겨찾기 Off
