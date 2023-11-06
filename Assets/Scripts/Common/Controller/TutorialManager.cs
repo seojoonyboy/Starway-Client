@@ -105,7 +105,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
     private TestUIController _testUIController;
     private Artistar.Rhythm.Controller.StageController _stageController;
-    public void PlayTutorial(int tutorialType)
+    public void PlayTutorial(int tutorialType, Action onFinished = null)
     {
 #if DISABLE_TUTORIAL
         return;
@@ -118,7 +118,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
-        this.Run(tutorialType, tutorialSet, false).Forget();
+        this.Run(tutorialType, tutorialSet, false, onFinished).Forget();
     }
 
     public void PlayRhythmIngameTutorial(
@@ -144,7 +144,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.Run(tutorialType, tutorialSet, true).Forget();
     }
 
-    private async UniTask Run(int tutorialType, List<TutorialCommon> set, bool isRhythmIngame)
+    private async UniTask Run(int tutorialType, List<TutorialCommon> set, bool isRhythmIngame, Action onFinished = null)
     {
         this.isPlayingTutorial = true;
 
@@ -196,11 +196,15 @@ namespace Snowballs.Client.Controller.Tutorial
             {
                 SBDebug.Log("튜토리얼 취소됨");
                 this.CloseTutorial();
+                
+                onFinished?.Invoke();
+                return;
             }
         }
         
         if(isRhythmIngame) _testUIController.OnClickPlayOrPause();
         
+        onFinished?.Invoke();
         GameScene.Instance.UnLockBackButton();
         this.CloseTutorial();
     }
