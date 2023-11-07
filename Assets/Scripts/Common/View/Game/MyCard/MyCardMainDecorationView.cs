@@ -146,10 +146,10 @@ namespace Snowballs.Client.View
             {
                 dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
             }
-            dropDownText.text = LocaleController.GetSystemLocale(15011 + (int)GameStorage.MyFrameSortType);
-            dropdown.value = (int)GameStorage.MyFrameSortType-1;
+            dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
+            dropdown.value = GameStorage.MyFrameSortType - 1;
             
-            toggle.isOn = (int)GameStorage.MyFrameOrderType == (int)OrderType.Asc;
+            toggle.isOn = GameStorage.MyFrameOrderType == (int)OrderType.Asc;
 
             ChangeState(state);
         }

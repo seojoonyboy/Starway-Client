@@ -35,13 +35,10 @@ namespace Snowballs.Client.View.MyCard
             public int frameBounsScore;
 
             public long count;
-            public string updateAt;
-
-            public bool isEquip;
-            public bool isSame;
+            public string activatedAt;
         }
 
-        public void Refresh(MyCardBorderRowCellView.Params param,int equipCode)
+        public void Refresh(Params param,int equipCode)
         {
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
@@ -61,11 +58,6 @@ namespace Snowballs.Client.View.MyCard
             this.equipIcon.SetActive(data.code == equipCode);
             
             this.count.text = param.count.ToString();
-        }
-
-        public void IsEquip(bool isEquip)
-        {
-            this.equipIcon.SetActive(isEquip);
         }
         
         public void OnClick(GameObject go)
