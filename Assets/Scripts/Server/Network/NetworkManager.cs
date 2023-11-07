@@ -1270,6 +1270,14 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void ExchangeReward(RequestDto<PopUpStoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		{
+			GameStage.ExchangeReward(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
+
 
 
 		public void Ack(RequestDto<HistoryDto> requestDto, Action<ResponseDto<String>> callback)

@@ -1042,7 +1042,7 @@ namespace Snowballs.Client.Scene
         {
             StarBoxOpenPopup.Params popupParam = new StarBoxOpenPopup.Params();
 
-            popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
+            popupParam.dummyHeaderText = "STARBOX";
 
             int keyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)data.TradeStarToItem));
 
@@ -1053,6 +1053,35 @@ namespace Snowballs.Client.Scene
             popupParam.onOneOpenDelegate = () =>
             {
                 SBDebug.Log("onOneOpenDelegate !");
+
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                // 플레어의 마일리지 바이 토탈 카운트.
+                int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetPuzzleStatCollectRewardCounting(data.Code).total + 1;
+
+                PopUpStoreBuyDto dto = new PopUpStoreBuyDto(data.Code, buyNo, GameStorage.PlayerStorage.GetCurrencyItemValue(PaymentItem.Star));
+
+                RequestDto<PopUpStoreBuyDto> requestDto = new RequestDto<PopUpStoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.ExchangeReward(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        //this.Hide();
+                        ViewController.OpenRewardPopup(response.data, () =>
+                        {
+                            //this.Show();
+                            GameStorage.ItemStorage.GetReward(response.data);
+                        });
+                        GameStorage.PlayerStorage.UpdatePuzzleStartCollectRewardCount(data.Code);
+                     //   callback(true);
+                    }
+                    else
+                    {
+                      //  callback(false);
+                    }
+                });
+
             };
 
             popupParam.onTenOpenDelegate = () =>
@@ -1073,7 +1102,7 @@ namespace Snowballs.Client.Scene
         private void OnOpenStarBoxNotEnoughPopup(PuzzleStarCollectRewardInfo data)
         {
             StarBoxNotEnoughPopup.Params popupParam = new StarBoxNotEnoughPopup.Params();
-            popupParam.dummyHeaderText = "스타박스 (스타벅스아님주의)";
+            popupParam.dummyHeaderText = "STARBOX";
             popupParam.dummyContext = string.Format("스타를 {0}개 더 모으면 개봉이 가능합니다.", data.TradeStarToItem - GameStorage.PlayerStorage.Star);
             popupParam.dummyYesBtnContext = "확인";
             popupParam.countText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star, data.TradeStarToItem);
