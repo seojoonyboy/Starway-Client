@@ -2818,7 +2818,7 @@ MonoBehaviour:
   normalOff: {fileID: 28342616}
   normal: {fileID: 500246533}
   score: {fileID: 1151660896}
-  infiniteModeButtonView: {fileID: 0}
+  infiniteModeButtonView: {fileID: 917088892}
 --- !u!114 &243933713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5085,7 +5085,6 @@ MonoBehaviour:
   infiniteBoxKey: {fileID: 158976087}
   box: {fileID: 917088886}
   lobbyView: {fileID: 243933712}
-  BeforeStart: {fileID: 0}
   normalMode: {fileID: 1471387841}
   scoreMode: {fileID: 168772936}
   rankImage:

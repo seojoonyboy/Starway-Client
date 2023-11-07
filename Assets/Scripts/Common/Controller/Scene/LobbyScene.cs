@@ -2393,29 +2393,12 @@ namespace Snowballs.Client.Scene
             buttonParam.stageLevel = this._nextPlayInfo.stageLevel;
             buttonParam.stageMode = this._nextPlayInfo.stageMode;
 
-           
-            if (this._nextPlayInfo.stageMode == StageMode.INFINITE)
-            {
-                playerStorage.OpenInfiniteModeOpenPopup();
-            }
-            else if (this._nextPlayInfo.stageMode == StageMode.CHALLENGE)
-            {
-                playerStorage.OpenChallengeModeOpenPopup();
-            }
-            
-
             if (this._nextPlayInfo.stageMode == StageMode.NORMAL)
             {
                 buttonParam.stageDifficult = SBDataSheet.Instance.StageInfo[this._nextPlayInfo.stageLevel].StageDifficult;
             }
 
             this.lobbyStageButtonView.OnRefresh(buttonParam);
-
-            if (nextPlayInfo.stageMode == StageMode.INFINITE)
-            {
-                lobbyView.infiniteModeButtonView
-                    .UpdateGauge(playerStorage.InfiniteModeTicket);
-            }
 
             playerStorage.prevIngameResult = null;
             playerStorage.newStageInfo = null;

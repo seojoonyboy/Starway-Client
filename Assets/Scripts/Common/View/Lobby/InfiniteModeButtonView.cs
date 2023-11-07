@@ -22,7 +22,6 @@ namespace Snowballs.Client.View
 
         [SerializeField] private TextMeshProUGUI numberText;
         [SerializeField] private TextMeshProUGUI gaugeText;
-        [SerializeField] private TextMeshProUGUI levelText;
         
         [SerializeField] private GameObject multipleRewardAlarmObj;
         [SerializeField] private GameObject glowParticleObj;
@@ -33,14 +32,6 @@ namespace Snowballs.Client.View
         public void UpdateGauge(int haveAmount)
         {
             this.gaugeMaxValue = SBDataSheet.Instance.StagePurchaseInfo[8].PriceValue;
-            
-            int localeCode = 12000;
-
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-            this.levelText.text = LocaleController.GetSystemLocale(localeCode);
-            this.levelText.text = this.levelText.text.Replace("{0}", "").Trim();
-            
             if (haveAmount > this.gaugeMaxValue)
             {
                 gaugeValueImage.fillAmount = 1;
