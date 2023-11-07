@@ -264,7 +264,7 @@ public class PopupStorePopup : Popup
     private void OnBannerAreaClicked(PopupStorePackageView.OnClickParams arg)
     {
         var selectedStoreData = arg.selectedPopupStoreData;
-        SBDebug.Log("!!!");
+        this.OnClickPurchaseButton();
     }
     
     //구매 버튼 클릭
@@ -289,6 +289,11 @@ public class PopupStorePopup : Popup
                 
                 if (selectedStoreData.IsInApp)
                 {
+#if UNITY_EDITOR
+                    SBDebug.LogWarning("UNITY_EDITOR 에서는 인앱상품을 지원하지 않습니다.");
+                    this.Show();
+                    return;
+#endif
                     string sku = selectedStoreData.Sku;
                     var (requestDto,_) = CommonProcessController.GetPopupStoreRequestDto(
                         selectedStoreData, 
