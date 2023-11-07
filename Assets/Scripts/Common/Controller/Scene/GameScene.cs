@@ -728,6 +728,21 @@ namespace Snowballs.Client.Scene
 
         IEnumerator OnReStart()
         {
+#if UNITY_EDITOR
+            Wappen.Editor.GameViewUtils.ChangeGameViewPortrait();
+#endif
+
+            if (Screen.orientation != ScreenOrientation.Portrait)
+            {
+                Screen.autorotateToLandscapeLeft = false;
+                Screen.autorotateToLandscapeRight = false;
+                Screen.autorotateToPortrait = true;
+                Screen.autorotateToPortraitUpsideDown = false;
+
+                Screen.orientation = ScreenOrientation.Portrait;
+                UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
+            }
+
             yield return new WaitForSeconds(0.5f);
 
             PopupRoot.Instance.CloseForcedAllPopup();
@@ -1412,10 +1427,14 @@ namespace Snowballs.Client.Scene
                 );
 
                 int.TryParse(invokeDto.resource, out var popupStoreCode);
-                EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
-                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode);
-                GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
                 
+                //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
+                ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
+                DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
+                EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
+                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime);
+                
+                GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
                 GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
             }
         }

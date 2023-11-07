@@ -11,6 +11,7 @@ using Snowballs.Client.Model;
 using StageMode = Artistar.Rhythm.Core.StageMode;
 using Snowballs.Util;
 using Snowballs.Client.Controller;
+using System.Collections;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -339,10 +340,10 @@ namespace Artistar.Rhythm.Controller
             this.InitTouchInfos();
 
             // 비디오 이벤트 핸들러 등록.
-            this.SetLoopReachedEventHandler();
+         //   this.SetLoopReachedEventHandler();
 
             // 프로토 타입. 응원봉 색상 초기화.
-            this.SetLightStickColor(0);
+        //    this.SetLightStickColor(0);
         }
 
 
@@ -456,7 +457,7 @@ namespace Artistar.Rhythm.Controller
             this.SetBackgroundSetting();
 
             // 조명 이펙트 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
-            this.SetBackgroundLight();
+           // this.SetBackgroundLight();
 
             // 상단 좌우측 UI 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
             this.SetStatusUI();
@@ -495,9 +496,16 @@ namespace Artistar.Rhythm.Controller
                 }
             }
 
+            StartCoroutine(this.GameStart());
+
+        }
+
+        private IEnumerator GameStart()
+        {
+            yield return new WaitForSeconds(2f);
+
             // 스테이지 상태를 Play 상태로 전환.
             this.UpdateStageState(StageState.Play);
-
         }
 
 

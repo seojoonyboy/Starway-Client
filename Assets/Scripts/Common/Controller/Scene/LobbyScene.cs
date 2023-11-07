@@ -1717,13 +1717,14 @@ namespace Snowballs.Client.Scene
                     if(popupStoreOpenEventInfo == null) continue;
                     
                     var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[popupStoreOpenEventInfo.popupStoreCode];
-                    DateTime remainTime = SBTime.Instance.ServerTime;
                     
                     PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(
                         popupStoreSheetData,
-                        remainTime.AddSeconds(60)
+                        popupStoreOpenEventInfo.endAt
                     );
-                    packageDisplayList.Add(popupStoreData);
+                    
+                    if(!packageDisplayList.Exists(x => x.Code == popupStoreData.Code))
+                        packageDisplayList.Add(popupStoreData);
                 }
                 
                 PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
