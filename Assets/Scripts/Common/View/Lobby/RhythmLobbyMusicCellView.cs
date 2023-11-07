@@ -189,20 +189,21 @@ namespace Snowballs.Client.View.Lobby
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
                     Debug.Log("코드 : " + response.code);
+                    Debug.Log(GameStorage.RhythmFavorate);
                 }
             });
-            if(musicView.musicFavorite[idCode] == 0)
-            {
-                musicView.musicFavorite.Remove(idCode);
-                musicView.musicFavorite.Add(idCode, 1);
+            //if(musicView.musicFavorite[idCode] == 0)
+            //{
+            //    musicView.musicFavorite.Remove(idCode);
+            //    musicView.musicFavorite.Add(idCode, 1);
                 PlayerPrefs.SetInt(idCode.ToString() + "value", 1);
-            }
-            else
-            {
-                musicView.musicFavorite.Remove(idCode);
-                musicView.musicFavorite.Add(idCode, 0);
-                PlayerPrefs.SetInt(idCode.ToString() + "value", 0);
-            }            
+            //}
+            //else
+            //{
+            //    musicView.musicFavorite.Remove(idCode);
+            //    musicView.musicFavorite.Add(idCode, 0);
+            //    PlayerPrefs.SetInt(idCode.ToString() + "value", 0);
+            //}            
 
         }
 

@@ -202,6 +202,24 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetFloat("RhythmNoteSpeed", value); }
         }
 
+        public static int RhythmCode
+        {
+            get { return PlayerPrefs.GetInt("RhtymCode", 0); }
+            set { PlayerPrefs.SetInt("RhtymCode", value); }
+        }
+
+        public static string RhythmFavorate
+        {
+            get { return PlayerPrefs.GetString("" + RhythmGameStorage.rhythmSong.SongList.Code, RhythmGameStorage.rhythmSong.SongList.Code.ToString()); }
+            set { PlayerPrefs.SetString("" + RhythmGameStorage.rhythmSong.SongList.Code, value); }
+        }
+
+        public static int RhythmDifficulty
+        {
+            get { return PlayerPrefs.GetInt(string.Format("RhtymDifficulty_{0}", RhythmCode), 0); }
+            set { PlayerPrefs.SetInt(string.Format("RhtymDifficulty_{0}", RhythmCode), value); }
+        }
+
         public static float RhythmNoteTiming
         {
             get { return PlayerPrefs.GetFloat("RhythmNoteTiming", 0.0f); }
@@ -10079,93 +10097,7 @@ namespace Snowballs.Client.Model
 
                     return fav;
                 }
-            }
-
-            public string PreviePath
-            {
-                get
-                {
-                    string path = String.Empty;
-
-                    if (SBDataSheet.Instance.RhythmPlayPreviewMusic == null)
-                    {
-                        path = String.Empty;
-                    }
-                    else
-                    {
-                        if (!SBDataSheet.Instance.RhythmPlayPreviewMusic.ContainsCode(SongList.Code)) return null;
-
-                        if (GameStorage.PlayerStorage.Locale == "ko")
-                        {
-                            path = AssetPathController.PATH_FOLDER_ASSETS +
-                                                SBDataSheet.Instance.RhythmPlayPreviewMusic[SongList.Code].KoKRAddress;
-                            path = string.Format("file://{0}", path);
-                        }
-                        else if (GameStorage.PlayerStorage.Locale == "en")
-                        {
-                            path = AssetPathController.PATH_FOLDER_ASSETS +
-                                                SBDataSheet.Instance.RhythmPlayPreviewMusic[SongList.Code].EnUSAddress;
-                            path = string.Format("file://{0}", path);
-                        }
-                    }
-
-                    return path;
-                }
-            }                        
-        }
-
-
-        public void PreViewInit()
-        {
-            string path = String.Empty;
-            for(int i = 0; i < rhythmSong.previewMusics.Count; i++)
-            {
-                if(rhythmSong.previewMusics[i].Code == songLists[i].Code)
-                {
-                    if (GameStorage.PlayerStorage.Locale == "ko")
-                    {
-                        path = rhythmSong.previewMusics[i].KoKRAddress;
-                    }
-                    else if (GameStorage.PlayerStorage.Locale == "en")
-                    {
-                        path = rhythmSong.previewMusics[i].EnUSAddress;
-                    }
-
-                    LoadAudioPriveTask(path).Forget();
-                }                
-            }                        
-        }
-
-        public async UniTask LoadAudioPriveTask(string path)
-        {
-            //await LoadAudioAsync(GameStorage.RhythmGameStorage.rhythmSong.PreviePath);
-            await LoadAudioAsync(path);
-        }
-        async UniTask LoadAudioAsync(string path)
-        {
-            bool isResult = false;
-
-            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
-            {
-                await www.SendWebRequest();
-
-                if (www.result == UnityWebRequest.Result.ConnectionError)
-                {
-                    SBDebug.Log(www.error);
-                }
-                else
-                {
-                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
-                    if (!rhythmSong.musicPreview.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
-                    {
-                        rhythmSong.musicPreview.Add(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code, audioClip);
-                    }
-                }
-
-                isResult = true;
-            }
-
-            await UniTask.WaitUntil(() => isResult);
+            }                                   
         }
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)

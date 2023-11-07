@@ -19,8 +19,6 @@ using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
 using Snowballs.Client.View.MyCard;
 using TMPro;
-using UnityEditor;
-using UnityEngine.UI;
 
 namespace Snowballs.Client.Scene
 {
@@ -74,8 +72,7 @@ namespace Snowballs.Client.Scene
         // 꾸미기에 올려놓은 카드.
         MyCardStorage.CardItem selectedDecoCard;
         
-        public List<PlayerStorage.FrameItem> selectFrame = new ();
-
+        List<PlayerStorage.FrameItem> selectFrame = new ();
 
         Dictionary<FilterType, List<int>> myCardSelectedList = new Dictionary<FilterType, List<int>>();
         Dictionary<FilterType, List<int>> cardBookSelectedList = new Dictionary<FilterType, List<int>>();
@@ -277,21 +274,7 @@ namespace Snowballs.Client.Scene
 
         public bool IsTopGoodsViewOn()
         {
-            if((STATE)this.State == STATE.SelectCard)
-            {
-                return true;
-            }
-            
-            // if((STATE)this.State == STATE.Main && this.myCardView.MyCardMainView.State == MyCardMainView.ViewState.Decoration)
-            // {
-            //     return true;
-            // }
-            // else if((STATE)this.State == STATE.SelectCard)
-            // {
-            //     return true;
-            // }
-
-            return false;
+            return (STATE)this.State == STATE.SelectCard;
         }
 
         public void OnMainBack(GameObject go)
@@ -584,7 +567,7 @@ namespace Snowballs.Client.Scene
 
             int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
 
-            param.isAvaliable = itemCount > this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade);
+            param.isAvaliable = itemCount >= this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade);
             
             param.leftGrade = (int)this.selectedCard.grade;
             param.rightGrade = param.leftGrade + 1;
@@ -3133,10 +3116,6 @@ namespace Snowballs.Client.Scene
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
 
                     this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.Refresh(GetRhythmLeaderCardParam());
-                    //this.myCardView.MyCardRhythmDeckView.MyCardDeckBattleView.Refresh(GetBattleLeaderCardParam());
-
-                    //   this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
-                    
 
                     this.myCardView.RefreshTop((STATE)this.State);
 
@@ -3412,7 +3391,9 @@ namespace Snowballs.Client.Scene
                 param.levelSection = this.selectedCard.LevelSection;
                 param.levelUplevelSection = this.selectedCard.LevelUpLevelSection(level);
 
-                param.isAvaliableGradeUp = (GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem) == 0) ? false : true;
+                int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(this.selectedCard.CardData.StarUpItem);
+                param.isAvaliableGradeUp = (int)this.selectedCard.grade < GameStorage.MyCardStorage.GradeMaxValue && 
+                                           (itemCount >= this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade));
 
                 param.artistNamePath = TextureController.GetTexturePath(this.selectedCard.CardData.GetArtistInfoSonByArtistCode().GetArtistResourceSonByNameImage());
 
@@ -3593,7 +3574,11 @@ namespace Snowballs.Client.Scene
 
                 param.isNew = Cards[dataIndex].IsRedDot;
 
-                param.isRed = (int)Cards[dataIndex].grade < GameStorage.MyCardStorage.GradeMaxValue && GameStorage.PlayerStorage.GetPlayerItemCount(Cards[dataIndex].CardData.StarUpItem) > 0;
+                int itemCount = GameStorage.PlayerStorage.GetPlayerItemCount(Cards[dataIndex].CardData.StarUpItem);
+
+                param.isRed = (int)Cards[dataIndex].grade < GameStorage.MyCardStorage.GradeMaxValue && 
+                              (itemCount >= Cards[dataIndex].GetGradeStarUpItemCnt(Cards[dataIndex].grade));
+                
                 /*param.expParam = new ExpGaugeView.Params();
 
                 int currentExp = Cards[dataIndex].Exp;
@@ -4242,7 +4227,7 @@ namespace Snowballs.Client.Scene
             param.frameBounsScore = selectFrame[dataIndex].FrameData.FrameBonusScore;
             
             param.count = selectFrame[dataIndex].Raw.value;
-            param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
+            param.activatedAt = selectFrame[dataIndex].Raw.activatedAt;
             
             return param;
         }
