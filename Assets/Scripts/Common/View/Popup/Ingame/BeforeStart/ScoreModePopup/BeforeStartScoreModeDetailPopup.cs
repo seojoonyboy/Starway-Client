@@ -113,6 +113,11 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.OnTriggerX();
     }
 
+    private void OnDestroy()
+    {
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", this.TriggerX);
+    }
+
     private void InitDashBoard(Params p)
     {
         JObject obj = JObject.Parse(p.stageJsonData);

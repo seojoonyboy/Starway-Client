@@ -812,6 +812,8 @@ namespace Artistar.Rhythm.Core
             }
             else if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.BackgroundStage)
             {
+                GameScene.Instance.RhythmBackgroundVideoPlayer.enabled = false;
+
                 List<string> videoFilePaths = new List<string>();
 
                 string resourcePath = rhythmGameStorage.StartStageInfo.IsTutorial() ? 

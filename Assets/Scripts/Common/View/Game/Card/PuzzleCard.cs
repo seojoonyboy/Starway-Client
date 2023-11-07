@@ -33,6 +33,7 @@ namespace Snowballs.Client.Controller
         
         [Tooltip("우측 하단에 표시되는 카드 스킬 패턴 이미지")]
         [SerializeField] private RawImage skillIconImage;
+        [SerializeField] private RectTransform skillParentRect;
         
         [Tooltip("인게임 카드 사용 가능 상태가 된 경우 사용되는 Glow Particle Effect")]
         [SerializeField] private GameObject skillCardParticleObj;
@@ -107,6 +108,10 @@ namespace Snowballs.Client.Controller
                 this.SetSkillIcon(p.cardSkillSetSon);
             }
 
+            var cardSmallViewRect = this.cardSmallView.GetComponent<RectTransform>();
+            var emptySlotRect = this.background.GetComponent<RectTransform>();
+            var skillIconRect = this.skillIconImage.GetComponent<RectTransform>();
+            
             switch (isBeforeState)
             {
                 case State.None:
@@ -115,10 +120,22 @@ namespace Snowballs.Client.Controller
                 case State.Puzzle:
                     background.gameObject.SetActive(p.cardSkillSetSon == null);
                     this.ButtonComp.onClick.AddListener(ClickBeforeStartCard);
+                    
+                    cardSmallViewRect.localScale = Vector3.one;
+                    emptySlotRect.localScale = Vector3.one;
+                    this.skillParentRect.localScale = Vector3.one;
+                    skillIconRect.sizeDelta = new Vector2(80f, 80f);
+                    
                     break;
                 case State.Score:
                     background.gameObject.SetActive(p.cardSkillSetSon == null);
                     this.ButtonComp.onClick.AddListener(ClickScoreStartCard);
+
+                    cardSmallViewRect.localScale = Vector3.one * 1.2f;
+                    emptySlotRect.localScale = Vector3.one * 1.2f;
+                    this.skillParentRect.localScale = Vector3.one * 1.2f;
+                    skillIconRect.sizeDelta = new Vector2(100f, 100f);
+                    
                     break;
                     
             }
@@ -187,20 +204,16 @@ namespace Snowballs.Client.Controller
         private void ClickBeforeStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickCard;
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
             
-            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
-            {
-                
-            }));
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() => { }));
         }
         private void ClickScoreStartCard()
         {
             MyCardScene.myCardForcedState = MyCardScene.ViewState.ClickScoreCard;
             
-            SceneController.OpenScene(SceneController.Scene.MyCard,(() =>
-            {
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
-            }));
+            BroadcastTunnel<string, int>.Notify("com.snowballs.SWAT.BeforeStartScoreModeDetailPopup", 0);
+            SceneController.OpenScene(SceneController.Scene.MyCard,(() => { }));
         }
     }
 

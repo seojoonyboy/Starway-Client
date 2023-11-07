@@ -85,6 +85,8 @@ namespace Snowballs.Client.View
         [SerializeField] private List<Button> topButtonList;
         public List<Button> TopButtonList => this.topButtonList;
         
+        [SerializeField] private List<TMP_Text> topButtonTexts;
+        
         
         public void RefreshTop(MyCardScene.STATE state)
         {
@@ -122,6 +124,8 @@ namespace Snowballs.Client.View
                     
                     this.rhythmOff.SetActive(true);
                     this.rhythmOn.SetActive(false);
+
+                    SetTopText();
                     break;
                 
                 case MyCardScene.STATE.RhythmDeck:
@@ -135,14 +139,19 @@ namespace Snowballs.Client.View
                     
                     this.rhythmOff.SetActive(false);
                     this.rhythmOn.SetActive(true);
+
+                    SetTopText();
                     break;
             }
         }
-
-        public void SetTopText(string mainText, string leaderText)
+        
+        public void SetTopText()
         {
-            this.mainTopText.text = mainText;
-            this.selectLeaderTopText.text = leaderText;
+            topButtonTexts[0].text = LocaleController.GetSystemLocale(40058);
+            topButtonTexts[1].text = LocaleController.GetSystemLocale(40058);
+                    
+            topButtonTexts[2].text = LocaleController.GetSystemLocale(40059);
+            topButtonTexts[3].text = LocaleController.GetSystemLocale(40059);
         }
 
         public void OnPuzzle(GameObject go)
