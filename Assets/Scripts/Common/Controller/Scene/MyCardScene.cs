@@ -4132,11 +4132,11 @@ namespace Snowballs.Client.Scene
                     RefreshDropDown(select);
                     break;
                 case 1:
-                    //GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Acquired;
                     RefreshDropDown(select);
                     break;
                 case 2:
-                    //GameStorage.MyFrameSortType = (int)FrameSortType.Count;
+                    GameStorage.MyFrameSortType = (int)FrameSortType.Count;
                     RefreshDropDown(select);
                     break;
             }
@@ -4227,7 +4227,7 @@ namespace Snowballs.Client.Scene
             param.frameBounsScore = selectFrame[dataIndex].FrameData.FrameBonusScore;
             
             param.count = selectFrame[dataIndex].Raw.value;
-            param.activatedAt = selectFrame[dataIndex].Raw.activatedAt;
+            param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
             
             return param;
         }

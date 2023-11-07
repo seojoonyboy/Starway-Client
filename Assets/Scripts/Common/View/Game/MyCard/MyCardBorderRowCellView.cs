@@ -35,7 +35,7 @@ namespace Snowballs.Client.View.MyCard
             public int frameBounsScore;
 
             public long count;
-            public string activatedAt;
+            public string updateAt;
         }
 
         public void Refresh(Params param,int equipCode)
