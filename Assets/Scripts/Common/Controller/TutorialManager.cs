@@ -36,7 +36,8 @@ namespace Snowballs.Client.Controller.Tutorial
     private Coroutine prepareVideoCoroutine = null;
 
     private TutorialRecord _tutorialRecord;
-
+    private NewTutorialRecord _newTutorialRecord;
+    
     [Header("Tutorial")]
     [SerializeField] private GameObject maskCanvas;                     //SWIK : 튜토리얼용 마스크 캔버스
     [SerializeField] private GameObject textUICanvas;                   //SWIK : 튜토리얼용 텍스트 캔버스
@@ -59,6 +60,13 @@ namespace Snowballs.Client.Controller.Tutorial
     public void Open(Action cb)
     {
         bool res = this.LoadTutorialRecordFile();
+        if (!res)
+        {
+            cb?.Invoke();
+            return;
+        }
+
+        res = this.LoadNewTutorialRecordFile();
         if (!res)
         {
             cb?.Invoke();
@@ -112,6 +120,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
+        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -119,6 +128,16 @@ namespace Snowballs.Client.Controller.Tutorial
         this.skipButtonObj.SetActive(false);
         var tutorialSet = this.GetTutorialCommonDict(tutorialType);
         this.Run(tutorialType, tutorialSet, false, onFinished).Forget();
+        
+        if (_newTutorialRecord.recordDict.ContainsKey(tutorialType))
+        {
+            _newTutorialRecord.recordDict[tutorialType] = true;
+        }
+        else
+        {
+            _newTutorialRecord.recordDict.Add(tutorialType, true);
+        }
+        this.WriteNewTutorialRecord();
     }
 
     public void PlayRhythmIngameTutorial(
@@ -662,6 +681,57 @@ namespace Snowballs.Client.Controller.Tutorial
         }
     }
 
+    private bool LoadNewTutorialRecordFile()
+    {
+        //파일이 없는 상태인 경우 파일을 새로 만든다.
+        try
+        {
+            string tutorialFilePath = AssetPathController.PATH_NEW_TUTORIAL_RECORD_FILE_PATH.ToString();
+
+            string jsonStr = String.Empty;
+            if (File.Exists(tutorialFilePath))
+            {
+                //파일은 있지만 읽지 못한 경우
+                jsonStr = File.ReadAllText(tutorialFilePath);
+                if (string.IsNullOrEmpty(jsonStr)) jsonStr = this.WriteNewTutorialRecord();
+            }
+            //파일이 존재하지 않는 경우
+            else jsonStr = this.WriteNewTutorialRecord();
+            
+            this._newTutorialRecord = JsonConvert.DeserializeObject<NewTutorialRecord>(jsonStr);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[Tutorial] LoadNewTutorialRecordFile error!!!");
+            Debug.LogWarning(ex.Message);
+            return false;
+        }
+    }
+    
+    public string WriteNewTutorialRecord()
+    {
+        try
+        {
+            if(!this.isOpened) return String.Empty;
+            
+            if (this._newTutorialRecord == null) this._newTutorialRecord = new NewTutorialRecord();
+        
+            string json = JsonConvert.SerializeObject(this._newTutorialRecord);
+        
+            string filePath = AssetPathController.PATH_NEW_TUTORIAL_RECORD_FILE_PATH.ToString();
+            File.WriteAllText(filePath, json);
+            
+            return File.ReadAllText(filePath);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[Tutorial] WriteNewTutorialRecordFile error!!!");
+            Debug.LogWarning(ex.Message);
+            return null;
+        }
+    }
+
     //튜토리얼 파일 Write
     private string WriteTutorialRecordFile()
     {
@@ -687,6 +757,30 @@ namespace Snowballs.Client.Controller.Tutorial
         }
     }
 
+    public bool IsAlreadyWatchedNewTutorial(int code)
+    {
+        if (!this.isOpened) return true;
+        
+        try
+        {
+            if (this._newTutorialRecord == null) this._newTutorialRecord = new NewTutorialRecord();
+
+            var recordDict = this._newTutorialRecord.recordDict;
+            if (recordDict.ContainsKey(code))
+            {
+                return recordDict[code];
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[Tutorial] IsAlreadyWatchedNewTutorial error!!!");
+            Debug.LogWarning(ex.Message);
+
+            return true;
+        }
+    }
+    
     public bool IsAlreadyWatchedTutorial(int code)
     {
         if (!this.isOpened) return true;
@@ -847,24 +941,40 @@ namespace Snowballs.Client.Controller.Tutorial
     }
 }
 
-[System.Serializable]
-public class TutorialRecord
-{
-    //code값, 시청여부
-    public Dictionary<int, bool> recordDict;
-
-    public TutorialRecord()
+    [System.Serializable]
+    public class TutorialRecord
     {
-        if(SBDataSheet.Instance == null) return;
-        this.recordDict = new Dictionary<int, bool>();
+        //code값, 시청여부
+        public Dictionary<int, bool> recordDict;
 
-        var ingameTutorials = SBDataSheet.Instance.StageInfo.Values.ToList()
-            .FindAll(x => x.TutorialBoolean == true);
-        
-        foreach (StageInfo stageInfo in ingameTutorials)
+        public TutorialRecord()
         {
-            this.recordDict.Add(stageInfo.TutorialPopupRes, false);
+            if(SBDataSheet.Instance == null) return;
+            this.recordDict = new Dictionary<int, bool>();
+
+            var ingameTutorials = SBDataSheet.Instance.StageInfo.Values.ToList()
+                .FindAll(x => x.TutorialBoolean == true);
+            
+            foreach (StageInfo stageInfo in ingameTutorials)
+            {
+                this.recordDict.Add(stageInfo.TutorialPopupRes, false);
+            }
         }
     }
-}
+
+    /// <summary>
+    /// 신규 튜토리얼 레코드 관리 [추후 통합 예정]
+    /// </summary>
+    public class NewTutorialRecord
+    {
+        public Dictionary<int, bool> recordDict;
+
+        public NewTutorialRecord()
+        {
+            if(SBDataSheet.Instance == null) return;
+            this.recordDict = new Dictionary<int, bool>();
+            
+            
+        }
+    }
 }
