@@ -27,7 +27,7 @@ namespace Snowballs.Client.Controller
         [SerializeField] private AudioClip[] audioVoiceClips;
 
         List<VoiceResource> voiceList;
-        const string TitleDefaultBGM = "Sounds/download_eunbi_master";
+        const string TitleDefaultBGM = "Sounds/download_ikon_master";
 
         [SerializedDictionary("Sheet Name", "Sheet List")]
         public SerializedDictionary<string, List<AudioSheetData>> audioDict;

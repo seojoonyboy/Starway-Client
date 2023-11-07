@@ -6467,7 +6467,7 @@ MonoBehaviour:
   magazineOff: {fileID: 1317274968418147352}
   magazineImage: {fileID: 2654798006262856745}
   SceneAppearEffectImage: {fileID: 0}
-  nameCardBasicSprite: {fileID: 21300000, guid: 606fb231897df2546a8e66ec5b871883, type: 3}
+  nameCardBasicSprite: {fileID: 21300000, guid: 531ba499c224d6d469c861e949adc7c1, type: 3}
 --- !u!1 &6323364954590976973
 GameObject:
   m_ObjectHideFlags: 0
@@ -9360,10 +9360,10 @@ RectTransform:
   m_Father: {fileID: 9204773158370979220}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1012, y: 504}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7880299220712169041
 CanvasRenderer:
