@@ -72,6 +72,9 @@ namespace Snowballs.Client.View.Lobby
             for(int i = 0; i < GameStorage.RhythmGameStorage.songLists.Count; i++)
             {
                 PreviewPlay(rhythmSongList[i].Code);
+                GameStorage.RhythmCode = rhythmSongList[i].Code;
+                if(GameStorage.RhythmDifficulty == 0)
+                GameStorage.RhythmDifficulty = 1;
             }            
 
             //if (musicFavorite.Count == 0)
@@ -216,46 +219,10 @@ namespace Snowballs.Client.View.Lobby
             var stage = GameStorage.RhythmGameStorage.rhythmSong.SongList.GetRhythmBackground().Find(x => x.PlayBackgroundType == 3);            
             data.MV = mv != null;
             data.Normal = noraml != null;
-            data.Stage = stage != null;
-
-            //if (priveViewMusic != null)
-            //{
-            //    data.previewMusic = priveViewMusic[data.code];
-            //}
+            data.Stage = stage != null;           
             return data;
         }
-
-        //public async UniTask LoadAudioPriveTask()
-        //{            
-        //    await LoadAudioAsync(GameStorage.RhythmGameStorage.rhythmSong.PreviePath);
-        //}
-        //async UniTask LoadAudioAsync(string path)
-        //{
-        //    bool isResult = false;
-
-        //    using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
-        //    {
-        //        await www.SendWebRequest();
-
-        //        if (www.result == UnityWebRequest.Result.ConnectionError)
-        //        {
-        //            SBDebug.Log(www.error);
-        //        }
-        //        else
-        //        {
-        //            AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
-        //            if(!priveViewMusic.ContainsKey(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code))
-        //            {
-        //                priveViewMusic.Add(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code, audioClip);
-        //            }                    
-        //        }
-
-        //        isResult = true;
-        //    }
-
-        //    await UniTask.WaitUntil(() => isResult);
-        //}
-
+        
         async UniTask StartSettingMusic()
         {            
             while (true)
@@ -275,13 +242,7 @@ namespace Snowballs.Client.View.Lobby
                 
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
-                {
-                    //float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    
-                    //scale = Mathf.Clamp(scale, 0.4f, 1);
-
-                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
-                    //itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);                    
+                {                                    
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
@@ -293,9 +254,7 @@ namespace Snowballs.Client.View.Lobby
                         itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(870f, 145f);
                     }
                     
-                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    //PreviewPlay(itemScript.idCode);
-                    //itemScript.preview.clip = musicAudio;
+                    itemScript.preview.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);                   
                     itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.ranking.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
@@ -303,16 +262,20 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.difficultyName = songLevelName;
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
-                    {                        
+                    {
+                        cellView = itemScript;
+                        GameStorage.RhythmCode = itemScript.idCode;
+
                         difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
                         difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
                         itemScript.preview.clip = priveViewMusic[itemScript.idCode];
                         itemScript.preview.Play();
-                        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
-                        cellView = itemScript;
-                        OnDifficulty(0);
+                        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);                        
+                        Debug.Log(GameStorage.RhythmCode);
+                        Debug.Log(GameStorage.RhythmDifficulty);
+                        OnDifficulty(GameStorage.RhythmDifficulty - 1);
                     }
 
                     switch (state)
@@ -360,9 +323,7 @@ namespace Snowballs.Client.View.Lobby
         {
             using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(paths, AudioType.OGGVORBIS))
             {
-                yield return www.SendWebRequest();
-
-                // SBDebug.Log("InitLobbyBGM res : " + www.result);
+                yield return www.SendWebRequest();                
                 if (www.result == UnityWebRequest.Result.Success)
                 {
                     AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
@@ -378,15 +339,7 @@ namespace Snowballs.Client.View.Lobby
         {
             albumcode = index;
             
-            rhythmSongList.Clear();
-            //musicAudio.Clear();
-            //for(int i = 0; i < GameStorage.RhythmGameStorage.songLists.Count; i++)
-            //{
-            //    if(albumcode == GameStorage.RhythmGameStorage.songLists[i].RhythmAlbumSong)
-            //    {
-            //        rhythmSongList.Add(GameStorage.RhythmGameStorage.songLists[i]);
-            //    }
-            //}
+            rhythmSongList.Clear();            
 
             foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
             {
@@ -400,14 +353,7 @@ namespace Snowballs.Client.View.Lobby
             if (on.activeSelf)
             {
                 for(int i = rhythmSongList.Count - 1; i >= 0; i--)
-                {
-                    //if (musicFavorite.Count != 0)
-                    //{
-                    //    if (musicFavorite[rhythmSongList[i].Code] == 0)
-                    //    {
-                    //        rhythmSongList.RemoveAt(i);
-                    //    }
-                    //}
+                {                    
                     GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
                     if(!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
                     {
@@ -439,13 +385,7 @@ namespace Snowballs.Client.View.Lobby
 
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
-                {
-                    //float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-
-                    //scale = Mathf.Clamp(scale, 0.4f, 1);
-
-                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
-                    //itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
+                {                    
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
@@ -461,40 +401,26 @@ namespace Snowballs.Client.View.Lobby
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging) itemScript.preview.Play();
                     itemScript.difficultyName = songLevelName;
                     itemScript.mvImage.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging && itemScript.isMv);
-                    //if (musicFavorite[itemScript.idCode] == 0) itemScript.action = false;
-                    //else itemScript.action = true;
-
+                    
                     itemScript.musicView = this;
 
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
+                        cellView = itemScript;
+                        GameStorage.RhythmCode = itemScript.idCode;
                         difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
-                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
+                        difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));                        
+                        OnDifficulty(GameStorage.RhythmDifficulty - 1);
                     }                    
                 }
-            }
-
-            OnDifficulty(0);
+            }            
         }
 
         public void PerviewVolume()
         {
-
-            cellView.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
-
-            //int count = loopListView.ShownItemCount;
-            //for (int i = 0; i < count; ++i)
-            //{
-            //    LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
-            //    RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
-            //    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
-            //    {
-            //        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
-            //    }
-            //}
-            
+            cellView.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);                        
         }
 
         //즐겨찾기 Off
@@ -533,6 +459,8 @@ namespace Snowballs.Client.View.Lobby
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[1];
                     songLevelName = difficultyLock[0].gameObject.name;
+                    GameStorage.RhythmCode = cellView.idCode;
+                    GameStorage.RhythmDifficulty = 1;
                     break;
                 case 1:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -540,6 +468,8 @@ namespace Snowballs.Client.View.Lobby
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[1];
                     songLevelName = difficultyLock[1].gameObject.name;
+                    GameStorage.RhythmCode = cellView.idCode;
+                    GameStorage.RhythmDifficulty = 2;
                     break;
                 case 2:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -547,6 +477,8 @@ namespace Snowballs.Client.View.Lobby
                     difficultyLock[2].sprite = difficultyBG[0];
                     difficultyLock[3].sprite = difficultyBG[1];
                     songLevelName = difficultyLock[2].gameObject.name;
+                    GameStorage.RhythmCode = cellView.idCode;
+                    GameStorage.RhythmDifficulty = 3;
                     break;
                 case 3:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -554,6 +486,8 @@ namespace Snowballs.Client.View.Lobby
                     difficultyLock[2].sprite = difficultyBG[1];
                     difficultyLock[3].sprite = difficultyBG[0];
                     songLevelName = difficultyLock[3].gameObject.name;
+                    GameStorage.RhythmCode = cellView.idCode;
+                    GameStorage.RhythmDifficulty = 4;
                     break;
             }
         }
