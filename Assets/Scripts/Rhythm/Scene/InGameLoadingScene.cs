@@ -15,6 +15,11 @@ using UnityEngine.UI;
 using UnityEngine.Video;
 using Snowballs.Client.Foundation;
 using Snowballs.Sheets;
+using System.Text;
+#if UNITY_ANDROID
+using UnityEngine.AdaptivePerformance;
+using UnityEngine.AdaptivePerformance.Samsung.Android;
+#endif
 
 namespace Artistar.Rhythm.Core
 {
@@ -100,6 +105,9 @@ namespace Artistar.Rhythm.Core
 
         public static InGameLoadingData LoadDatas = new InGameLoadingData();
 
+        // For LYC.
+        public static bool IsTestPlay = false;
+
 
         void Start()
         {
@@ -151,21 +159,59 @@ namespace Artistar.Rhythm.Core
                 this.title.text = LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale()) ;
             }
 
+            this.SetTargetFrameRate();
+
             BlackNormalFade.FadeIn(() =>
             {
                 OnCliCkStart();
             });
         }
 
+        private void SetTargetFrameRate()
+        {
+#if UNITY_ANDROID
+            // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
+            // https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.samsung.android@5.0/manual/vrr.html
+            if (Holder.Instance != null && Holder.Instance.Active)
+            {
+                if (VariableRefreshRate.Instance != null)
+                {
+                    int[] SupportedRefreshRates = VariableRefreshRate.Instance.SupportedRefreshRates;
+
+                    int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
+
+                    if (frameRate > 60)
+                    {
+                        VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
+
+                        Debug.Log("[SDJ] frameRate : " + frameRate);
+
+                        Application.targetFrameRate = frameRate;
+                        return;
+                    }
+                }
+            }
+#elif !UNITY_EDITOR && UNITY_IOS
+
+            // iOS도 필요에따라 높일지 정해야함.
+            // iOS 는 그냥 최대 60으로 감.
+
+#endif
+            Application.targetFrameRate = 60;
+
+        }
 
         async UniTask Initialize()
         {
-            InGameLoadingScene.LoadDatas.Clear();
-
+ 
 #if !LOAD_WEB
             this.LoadKnotSprite();
 
-            this.LoadStageFile();
+            if (!IsTestPlay)
+            {
+                this.LoadStageFile();
+            }
+
 
             this.LoadTempo();
 
@@ -182,7 +228,10 @@ namespace Artistar.Rhythm.Core
 
             await this.LoadVideo();
 
-            await this.LoadAudioTask();
+            if (!IsTestPlay)
+            {
+                await this.LoadAudioTask();
+            }
 
             // SceneManager.LoadScene("RhythmInGame", LoadSceneMode.Single);
 
@@ -354,7 +403,22 @@ namespace Artistar.Rhythm.Core
 
         public void OnCliCkStart()
         {
-            Initialize().Forget();
+            InGameLoadingScene.LoadDatas.Clear();
+
+            if (InGameLoadingScene.IsTestPlay)
+            {
+                StartCoroutine(GetJsonData(() =>
+                {
+                    StartCoroutine(GetMusicData(() =>
+                    {
+                        Initialize().Forget();
+                    }));
+                }));
+            }
+            else
+            {
+                Initialize().Forget();
+            }
         }
 
         void LoadStageFile()
@@ -380,6 +444,48 @@ namespace Artistar.Rhythm.Core
             JObject obj = JObject.Parse(json);
             this.LoadFromJObject(obj);
         }
+
+
+        IEnumerator GetJsonData(Action callback)
+        {
+            using (UnityWebRequest webRequest = UnityWebRequest.Get(this.jsonInput.text))
+            {
+                yield return webRequest.SendWebRequest();
+
+                if (webRequest.result == UnityWebRequest.Result.Success)
+                {
+                    var json = webRequest.downloadHandler.text;
+
+                    JObject obj = JObject.Parse(json);
+                    this.LoadFromJObject(obj);
+                }
+
+                callback();
+            }
+        }
+
+
+        IEnumerator GetMusicData(Action callback)
+        {
+            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(musicInput.text, AudioType.MPEG))
+            {
+                yield return www.SendWebRequest();
+
+                if (www.result == UnityWebRequest.Result.ConnectionError)
+                {
+                    Debug.Log(www.error);
+                }
+                else
+                {
+                    AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+
+                    InGameLoadingScene.LoadDatas.AudioClips.Add(audioClip);
+                }
+
+                callback();
+            }
+        }
+
 
         void SetBoosterNote()
         {
@@ -679,7 +785,7 @@ namespace Artistar.Rhythm.Core
                     return knot0.position.startChannel.CompareTo(knot1.position.startChannel);
             });
 
-            ((Note)(InGameLoadingScene.LoadDatas.SortedKnots[InGameLoadingScene.LoadDatas.SortedKnots.Count - 1])).isLastNote = true;
+         //   ((Note)(InGameLoadingScene.LoadDatas.SortedKnots[InGameLoadingScene.LoadDatas.SortedKnots.Count - 1])).isLastNote = true;
         }
 
         public async UniTask LoadAudioTask()
@@ -692,13 +798,22 @@ namespace Artistar.Rhythm.Core
             }
             else
             {
-                await LoadAudioAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetPlaySongMusicPath);   
+                if (IsTestPlay)
+                {
+                   
+                }
+                else
+                {
+                    await LoadAudioAsync(GameStorage.RhythmGameStorage.StartStageInfo.GetPlaySongMusicPath);
+                }
             }
 
         }
         async UniTask LoadAudioAsync(string path)
         {
             bool isResult = false;
+
+            Debug.Log(path);
 
             using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
             {
@@ -845,9 +960,9 @@ namespace Artistar.Rhythm.Core
                                 InGameLoadingScene.LoadDatas.BoardVideoDic.Add(note.effect.videoName, GameScene.Instance.RhythmBoardVideoPlayers[videoFilePaths.Count]);
                             }
 
-                            string boardVideoFilePath = Application.streamingAssetsPath + "/video/" + note.effect.videoName;
+                            //string boardVideoFilePath = Application.streamingAssetsPath + "/video/" + note.effect.videoName;
                             // 추후에 아래걸로 바꿔야함.
-                            //string boardVideoFilePath = AssetPathController.PATH_FOLDER_ASSETS + "video/" + note.effect.videoName;
+                            string boardVideoFilePath = AssetPathController.PATH_FOLDER_ASSET_EFFECT_VIDEO + note.effect.videoName;
                             videoFilePaths.Add(boardVideoFilePath);
                         }
                     }

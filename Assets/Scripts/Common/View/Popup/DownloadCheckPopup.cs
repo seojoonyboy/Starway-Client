@@ -202,6 +202,8 @@ public class DownloadCheckPopup : Popup
                     SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
                     SBDebug.Log("------------------------------------------------------------------");
 
+                    Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = false;
+
                     SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                     SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                     {

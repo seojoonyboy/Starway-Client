@@ -110,10 +110,10 @@ namespace Artistar.Rhythm.Controller
          
 
         // 초기 노트 프리팹 생성 개수.
-        int noteCreateCount = 50;
+        int noteCreateCount = 40;
 
         // 초기 라인 프리팹 생성 개수.
-        int lineCreateCount = 20;
+        int lineCreateCount = 10;
 
         // 초기 터치 효과 프리팹 생성 개수.
         int touchEffectCreateCount = 6;
@@ -195,13 +195,13 @@ namespace Artistar.Rhythm.Controller
         }
 
         // 현재 생성되어있는 Knot들.
-        private List<Knot> knots = new List<Knot>(50);
+        private List<Knot> knots = new List<Knot>(40);
 
         // 현재 생성되어있는 NoteController들.
-        private List<NoteController> activeNotes = new List<NoteController>(50);
+        private List<NoteController> activeNotes = new List<NoteController>(40);
 
         // 살아있는 라인들. (기존 Find로 찾고있는것을 리스트나 딕셔너리로 관리하기 위해...)
-        private List<LineController> activeLines = new List<LineController>(20);
+        private List<LineController> activeLines = new List<LineController>(10);
 
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Artistar.Rhythm.Controller
         void Awake()
         {
             // 기기에 따른 프레임 설정.
-            this.SetTargetFrameRate();
+            //this.SetTargetFrameRate();
 
             // SoundController 초기화.
             this.InitSoundController();
@@ -602,7 +602,7 @@ namespace Artistar.Rhythm.Controller
         #region Private Methods
 
         // 리듬 인게임 Framerate 설정.
-        private void SetTargetFrameRate()
+       /* private void SetTargetFrameRate()
         {
 #if UNITY_ANDROID
             // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
@@ -635,7 +635,7 @@ namespace Artistar.Rhythm.Controller
             Application.targetFrameRate = 60;
 
         }
-
+       */
        
         private void InitStageVariables()
         {
@@ -1869,19 +1869,26 @@ namespace Artistar.Rhythm.Controller
             dto.miss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
             dto.maxCombo = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount;
 
-            RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-            networkManager.RhythmSubmit(requestDto, (response) =>
+            if (InGameLoadingScene.IsTestPlay)
             {
-                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                callback(true);
+            }
+            else
+            {
+                RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.RhythmSubmit(requestDto, (response) =>
                 {
-                    callback(true);
-                }
-                else
-                {
-                    callback(false);
-                }
-            });
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        callback(true);
+                    }
+                    else
+                    {
+                        callback(false);
+                    }
+                });
+            }
         }
 
         #endregion

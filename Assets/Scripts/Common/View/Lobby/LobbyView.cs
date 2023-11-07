@@ -33,7 +33,8 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject testStageBtn;
         [SerializeField] private GameObject testRewardBtn;
         [SerializeField] private GameObject testMagazineRewardBtn;
-        
+        [SerializeField] private GameObject testRhythmBtn;
+
         public LobbySubMenu leftSubMenu;
         public LobbySubMenu rightSubMenu;
 
@@ -254,7 +255,17 @@ namespace Snowballs.Client.View
             this.testRewardBtn.SetActive(false);
 #endif
         }
-        
+
+        public void InitTestRhythmBtn()
+        {
+#if ENABLE_SELECT_SERVER
+            var isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
+            this.testRhythmBtn.SetActive(!isLiveServer);
+#else
+            this.testRhythmBtn.SetActive(false);
+#endif
+        }
+
         public void InitTestMagazineRewardBtn()
         {
 #if ENABLE_SELECT_SERVER

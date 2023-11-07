@@ -196,6 +196,7 @@ namespace Snowballs.Client.Scene
             
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
+            if (lobbyView != null) lobbyView.InitTestRhythmBtn();
 
             var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
             SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
@@ -2523,6 +2524,41 @@ namespace Snowballs.Client.Scene
             Popup.Load("Ingame/TestStage/BeforeStartTestStagePopup", p, (popup, result) =>
             {
                 
+            });
+        }
+
+        public void OnRhythmTestBtnClick()
+        {
+            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
+
+            GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
+            GameStorage.RhythmGameStorage.StartStageInfo.musicCode = GameStorage.RhythmGameStorage.songLists[0].Code;
+
+            Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = true;
+            LoadingIndicator.Show();
+            BlackNormalFade.FadeOut(() =>
+            {
+                // 이거때문에 안됨. 공용으로 호출하게 수정필요.
+                GoodsView.Instance.canChangeView = true;
+
+                TextureController.ClearTextures();
+                Resources.UnloadUnusedAssets();
+                GC.Collect();
+
+                GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = 0;
+
+                SBDebug.Log("------------------------------------------------------------------");
+                SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+                SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
+                SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
+                SBDebug.Log("------------------------------------------------------------------");
+
+                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                {
+                    LoadingIndicator.Hide();
+                });
             });
         }
 
