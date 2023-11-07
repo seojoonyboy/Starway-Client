@@ -58,59 +58,92 @@ namespace Artistar.Rhythm.Controller
         // 해당 채널의 터치 이펙트를 플레이 한다.
         public void PlayChannelTouchEffect(int channel, NoteType type)
         {
+         //   return; 
+
             if(this.touchNoteEffects != null)
             {
                 ParticleSystem particle = this.touchNoteEffects[channel - 1];
 
-
-
                 switch(type)
                 {
                     case NoteType.A:
-                        particle.Play();
+                   //     if(particle.isPlaying)
+                   //     {
+                            particle.gameObject.SetActive(false);
+                   //     }
+                        particle.gameObject.SetActive(true);
 
-                        normalNoteEffectsObjs[channel - 1].SetActive(true);
-                        longNoteEffectsObjs[channel - 1].SetActive(false);
-                        flickNoteEffectsObjs[channel - 1].SetActive(false);
-                        boosterNoteEffectsObjs[channel - 1].SetActive(false);
+                      //  if(normalNoteEffects[channel - 1].isPlaying)
+                     //   {
+                            normalNoteEffects[channel - 1].gameObject.SetActive(false);
+                      //  }
+                        normalNoteEffects[channel - 1].gameObject.SetActive(true);
+                     //   longNoteEffectsObjs[channel - 1].SetActive(false);
+                    //    flickNoteEffectsObjs[channel - 1].SetActive(false);
+                     //   boosterNoteEffectsObjs[channel - 1].SetActive(false);
 
-                        this.normalNoteEffects[channel - 1].Play();
+                     //   this.normalNoteEffects[channel - 1].Play();
 
                         break;
 
                     case NoteType.B:
 
-                        normalNoteEffectsObjs[channel - 1].SetActive(false);
-                        longNoteEffectsObjs[channel - 1].SetActive(true);
-                        flickNoteEffectsObjs[channel - 1].SetActive(false);
-                        boosterNoteEffectsObjs[channel - 1].SetActive(false);
+                   //     normalNoteEffectsObjs[channel - 1].SetActive(false);
+                      //  if (longNoteEffects[channel - 1].isPlaying)
+                   //     {
+                            longNoteEffects[channel - 1].gameObject.SetActive(false);
+                    //    }
+                        longNoteEffects[channel - 1].gameObject.SetActive(true);
+                  //      flickNoteEffectsObjs[channel - 1].SetActive(false);
+                   //     boosterNoteEffectsObjs[channel - 1].SetActive(false);
 
-                        this.longNoteEffects[channel - 1].Play();
+                   //     this.longNoteEffects[channel - 1].Play();
 
                         break;
 
                     case NoteType.C:
-                        particle.Play();
 
-                        normalNoteEffectsObjs[channel - 1].SetActive(false);
-                        longNoteEffectsObjs[channel - 1].SetActive(false);
-                        flickNoteEffectsObjs[channel - 1].SetActive(true);
-                        boosterNoteEffectsObjs[channel - 1].SetActive(false);
+                   //     if (particle.isPlaying)
+                  //      {
+                            particle.gameObject.SetActive(false);
+                   //     }
+                        particle.gameObject.SetActive(true);
 
-                        this.flickNoteEffects[channel - 1].Play();
+                //        normalNoteEffectsObjs[channel - 1].SetActive(false);
+                //        longNoteEffectsObjs[channel - 1].SetActive(false);
+
+                   //     if (flickNoteEffects[channel - 1].isPlaying)
+                   //     {
+                            flickNoteEffects[channel - 1].gameObject.SetActive(false);
+                     //   }
+                        flickNoteEffects[channel - 1].gameObject.SetActive(true);
+
+                   //     boosterNoteEffectsObjs[channel - 1].SetActive(false);
+
+                    //    this.flickNoteEffects[channel - 1].Play();
 
                         break;
 
 
                     case NoteType.D:
-                        particle.Play();
 
-                        normalNoteEffectsObjs[channel - 1].SetActive(false);
-                        longNoteEffectsObjs[channel - 1].SetActive(false);
-                        flickNoteEffectsObjs[channel - 1].SetActive(false);
-                        boosterNoteEffectsObjs[channel - 1].SetActive(true);
+                   //     if (particle.isPlaying)
+                  //      {
+                            particle.gameObject.SetActive(false);
+                   //     }
+                        particle.gameObject.SetActive(true);
 
-                        this.boosterNoteEffects[channel - 1].Play();
+                    //    normalNoteEffectsObjs[channel - 1].SetActive(false);
+                     //   longNoteEffectsObjs[channel - 1].SetActive(false);
+                      //  flickNoteEffectsObjs[channel - 1].SetActive(false);
+
+                     //   if (flickNoteEffects[channel - 1].isPlaying)
+                    //    {
+                            boosterNoteEffects[channel - 1].gameObject.SetActive(false);
+                    //    }
+                        boosterNoteEffects[channel - 1].gameObject.SetActive(true);
+
+                  //      this.boosterNoteEffects[channel - 1].Play();
 
                         this.leftSideEffect.Play();
                         this.rightSideEffect.Play();

@@ -42,6 +42,7 @@ namespace Artistar.Rhythm.Controller
 
         public void PlayEffectPlarticle(float x)
         {
+         //   return;
             /*if (effectParticle.isPlaying)
             {
                 if (effectParticle.time >= RePlayTime)
