@@ -711,10 +711,12 @@ namespace Snowballs.Client.Model
 
         public class OpenPopupStoreEventInfo : EventInfo
         {
+            public DateTime endAt;
             public int popupStoreCode;
-            public OpenPopupStoreEventInfo(int popupStoreCode)
+            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt)
             {
                 this.popupStoreCode = popupStoreCode;
+                this.endAt = endAt;
             }
         }
 
@@ -9539,6 +9541,9 @@ namespace Snowballs.Client.Model
                 var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
                 var endAt = storePopUpDto.expiredAt;
                 var endAtDt = DateTime.Parse(endAt);
+                
+                SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
+                
                 PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
                 this.availablePopupStoreList.Add(storeData);
             }
@@ -9560,6 +9565,8 @@ namespace Snowballs.Client.Model
         public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)
         {
             if(this.availablePopupStoreList.Exists(x => x.Code == popupStoreCode)) return;
+            
+            SBDebug.Log("PopupStore 새롭게 추가됨 code : " + popupStoreCode);
             
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
