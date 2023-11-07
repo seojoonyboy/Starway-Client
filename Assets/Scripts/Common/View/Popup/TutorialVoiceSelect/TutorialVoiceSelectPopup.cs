@@ -44,6 +44,7 @@ public class TutorialVoiceSelectPopup : Popup
         this.OnSelected(this.voiceSelectItemViews[0].ItemResourceCode);
 
         this.headerText.text = LocaleController.GetSystemLocale(20000);
+        this.yesBtnText.text = LocaleController.GetSystemLocale(40079);
     }
 
     private void OnSelected(int selectedVoiceCode)

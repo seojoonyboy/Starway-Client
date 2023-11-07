@@ -640,7 +640,7 @@ MonoBehaviour:
   headerText: {fileID: 2631424614429225486}
   context: {fileID: 0}
   sideContext: {fileID: 0}
-  yesBtnText: {fileID: 0}
+  yesBtnText: {fileID: 870584246703800528}
   noBtnText: {fileID: 0}
   voiceSelectItemPrefab: {fileID: 4921916186933932730, guid: e1904d5acc3a8ea41adf7a2ae8e66133, type: 3}
   voiceItemScrollTf: {fileID: 4857644074420398560}

@@ -75,7 +75,7 @@ public class LocaleController : MonoBehaviour
                 {
                     result = locale.ThTH;
                 }
-            }         
+            }
         }
 
         return result;
@@ -83,34 +83,8 @@ public class LocaleController : MonoBehaviour
 
     public static string GetSystemLocale(int code)
     {
-        string result = string.Empty;
-
-        if (SBDataSheet.Instance != null)
-        {
-            if (GameStorage.PlayerStorage != null)
-            {
-                if (SBDataSheet.Instance.SystemLocale.ContainsCode(code))
-                {
-                    switch (GameStorage.PlayerStorage.Locale)
-                    {
-                        case "ko":
-                            result = SBDataSheet.Instance.SystemLocale[code].KoKR;
-                            break;
-                        case "en":
-                            result = SBDataSheet.Instance.SystemLocale[code].EnUS;
-                            break;
-                        case "jp":
-                            result = SBDataSheet.Instance.SystemLocale[code].JaJP;
-                            break;
-                        case "th":
-                            result = SBDataSheet.Instance.SystemLocale[code].ThTH;
-                            break;
-                    }
-                }
-            }
-        }
-
-        return result;
+        var systemLocale = SBDataSheet.Instance.SystemLocale[code];
+        return GetSystemLocale(systemLocale);
     }
 
     public static string GetCardProfileLocale(int code)
