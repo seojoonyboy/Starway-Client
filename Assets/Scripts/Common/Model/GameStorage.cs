@@ -2894,9 +2894,35 @@ namespace Snowballs.Client.Model
                 }
 
                 return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).StarUpItemCnt;
-
             }
             
+            public int GetGradeStarUpItemAllCnt(CardGradeType grade)
+            {
+                int sum = 0;
+
+                if (grade == CardGradeType.Rank4)
+                {
+                    sum = GetAllStarUpItemCnt();
+                }
+                else
+                {
+                    for (int i = 1; i < (int)grade; i++)
+                    {
+                        sum += SBDataSheet.Instance.CardGradeSon[i].StarUpItemCnt;
+                    }
+                }
+                return sum;
+            }
+
+            public int GetAllStarUpItemCnt()
+            {
+                int num = 0;
+                for (int i = 1; i <= 3; i++)
+                {
+                    num += SBDataSheet.Instance.CardGradeSon[i].StarUpItemCnt;
+                }
+                return num;
+            }
 
             public double GradeRatio
             {
