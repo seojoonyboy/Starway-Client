@@ -2303,7 +2303,7 @@ MonoBehaviour:
   message: {fileID: 5880187633958053221}
   lockObj: {fileID: 5003020567513293356}
   lockDesc: {fileID: 305262479457606147}
-  eventColor: {r: 0.30588236, g: 0.9921569, b: 0.7058824, a: 1}
+  eventColor: {r: 1, g: 0.52156866, b: 0.23529413, a: 1}
 --- !u!222 &8066811730201472244
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2583,7 +2583,7 @@ MonoBehaviour:
   message: {fileID: 2629819445576893090}
   lockObj: {fileID: 6054354746734495426}
   lockDesc: {fileID: 1727137007398772919}
-  eventColor: {r: 0.30588236, g: 0.9921569, b: 0.7058824, a: 1}
+  eventColor: {r: 1, g: 0.52156866, b: 0.23529412, a: 1}
 --- !u!222 &194286578483572617
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2922,7 +2922,7 @@ MonoBehaviour:
   message: {fileID: 1684335696622193689}
   lockObj: {fileID: 6269364944834811436}
   lockDesc: {fileID: 7816986952040607998}
-  eventColor: {r: 0.30588236, g: 0.9921569, b: 0.7058824, a: 1}
+  eventColor: {r: 1, g: 0.52156866, b: 0.23529412, a: 1}
 --- !u!222 &9115399187628221778
 CanvasRenderer:
   m_ObjectHideFlags: 0
