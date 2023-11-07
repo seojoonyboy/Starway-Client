@@ -146,6 +146,9 @@ public static class AssetPathController
     public static readonly StringBuilder PATH_FOLDER_ASSET_TEST =
         new StringBuilder(UnityPath.DocumentPath + "/43dcdc02334d5ec5f6b707f704c96bcf");
 
+    public static readonly StringBuilder PATH_FOLDER_ASSET_EFFECT_VIDEO =
+    new StringBuilder(Control.PATH_FOLDER_ASSETS + "Assets/RHYTHMMODE/DISPLAYEFFECT/");
+
     //Resource 폴더 경로들...Resources.Load 에 활용
     public static readonly string PATH_RESOURCE_ICON_HEART = "UI/Lobby/Ver3/icon_heart";
     public static readonly string PATH_RESOURCE_ICON_DIAMOND = "UI/Lobby/Ver3/icon_diamond";
