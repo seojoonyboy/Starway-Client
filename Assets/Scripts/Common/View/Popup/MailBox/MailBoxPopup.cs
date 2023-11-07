@@ -50,6 +50,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI adViewText;
     [SerializeField] private GameObject mailBox;
     [SerializeField] private GameObject blur;
+    [SerializeField] private GameObject contents;
 
     public float value;
 
@@ -108,14 +109,16 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
 
             this.adContext.text = string.Format(LocaleController.GetSystemLocale(10002), LocaleController.GetLocale(data.GetItemProductionByItem().GetItemLocaleByNameLocale()), data.Quantity.ConvertCommaString());
             this.adViewText.text = LocaleController.GetSystemLocale(10003);
-            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 0f);
+            //    this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 0f);
             //this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, value);
             //this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
+            this.contents.GetComponent<RectTransform>().offsetMax = new Vector2(this.contents.GetComponent<RectTransform>().offsetMax.x, 240);
         }
         else
         {
             this.adItem.gameObject.SetActive(false);
-            this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 520f);
+            this.contents.GetComponent<RectTransform>().offsetMax = new Vector2(this.contents.GetComponent<RectTransform>().offsetMax.x, 0);
+            //  this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 520f);
             //this.scroller.transform.localPosition = new Vector3(0, 660f, 0);
         }
 
