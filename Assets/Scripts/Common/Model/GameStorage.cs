@@ -816,11 +816,11 @@ namespace Snowballs.Client.Model
             
             public CardFramePartsSon FrameData { get; private set; }
             
-            public DateTime AcquiredAtDateTime
+            public DateTime UpdatedAtDateTime
             {
                 get
                 {
-                    var acquiredAt = SBTime.Instance.dtoTimeToServerTime(this.Raw.activatedAt);
+                    var acquiredAt = SBTime.Instance.dtoTimeToServerTime(this.Raw.updatedAt);
                     return acquiredAt;
                 }
             }
@@ -911,14 +911,14 @@ namespace Snowballs.Client.Model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                    return DateTime.Compare(l.UpdatedAtDateTime, r.UpdatedAtDateTime);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return DateTime.Compare(r.AcquiredAtDateTime, l.AcquiredAtDateTime);
+                    return DateTime.Compare(r.UpdatedAtDateTime, l.UpdatedAtDateTime);
                 });
             }
         }
@@ -946,14 +946,14 @@ namespace Snowballs.Client.Model
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.value < r.Raw.value) ? 1 : (l.Raw.value > r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                    return (l.Raw.value < r.Raw.value) ? 1 : (l.Raw.value > r.Raw.value) ? -1 : DateTime.Compare(l.UpdatedAtDateTime, r.UpdatedAtDateTime);
                 });
             }
             else
             {
                 cardList.Sort((l, r) =>
                 {
-                    return (l.Raw.value > r.Raw.value) ? 1 : (l.Raw.value < r.Raw.value) ? -1 : DateTime.Compare(l.AcquiredAtDateTime, r.AcquiredAtDateTime);
+                    return (l.Raw.value > r.Raw.value) ? 1 : (l.Raw.value < r.Raw.value) ? -1 : DateTime.Compare(r.UpdatedAtDateTime, l.UpdatedAtDateTime);
                 });
             }
         }

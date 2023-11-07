@@ -728,6 +728,21 @@ namespace Snowballs.Client.Scene
 
         IEnumerator OnReStart()
         {
+#if UNITY_EDITOR
+            Wappen.Editor.GameViewUtils.ChangeGameViewPortrait();
+#endif
+
+            if (Screen.orientation != ScreenOrientation.Portrait)
+            {
+                Screen.autorotateToLandscapeLeft = false;
+                Screen.autorotateToLandscapeRight = false;
+                Screen.autorotateToPortrait = true;
+                Screen.autorotateToPortraitUpsideDown = false;
+
+                Screen.orientation = ScreenOrientation.Portrait;
+                UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
+            }
+
             yield return new WaitForSeconds(0.5f);
 
             PopupRoot.Instance.CloseForcedAllPopup();

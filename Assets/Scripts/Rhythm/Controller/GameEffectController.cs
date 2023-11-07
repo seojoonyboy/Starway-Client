@@ -143,10 +143,13 @@ namespace Artistar.Rhythm.Controller
                     //    }
                         boosterNoteEffects[channel - 1].gameObject.SetActive(true);
 
-                  //      this.boosterNoteEffects[channel - 1].Play();
+                        //      this.boosterNoteEffects[channel - 1].Play();
 
-                        this.leftSideEffect.Play();
-                        this.rightSideEffect.Play();
+                        this.leftSideEffect.gameObject.SetActive(false);
+                        this.rightSideEffect.gameObject.SetActive(false);
+
+                        this.leftSideEffect.gameObject.SetActive(true);
+                        this.rightSideEffect.gameObject.SetActive(true);
 
                         break;
                 }
