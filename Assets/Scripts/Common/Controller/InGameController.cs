@@ -2046,7 +2046,9 @@ public class InGameController : BaseController
             GameStage.Submit(requestDto, responseDto =>
             {
                 PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            
+                EventStackStorage eventStackStorage =
+                    GameStorage.Instance.GetStorage<EventStackStorage>();
+                
                 //최종 Submit 성공
                 if (responseDto.code == (int)ResponseCode.OK)
                 {
@@ -2070,10 +2072,8 @@ public class InGameController : BaseController
                                     {
                                         //클리어한 경우에만 다음 스테이지 정보 갱신 및
                                         //레벨 업 이벤트 추가
-                                        IngameEventStackStorage eventStackStorage =
-                                            GameStorage.Instance.GetStorage<IngameEventStackStorage>();
                                         eventStackStorage.AddEvent(
-                                            new IngameEventStackStorage.StageClearEventInfo(
+                                            new EventStackStorage.StageClearEventInfo(
                                                 selectedStageDto.level,
                                                 selectedStageDto.mode)
                                         );
@@ -2102,7 +2102,7 @@ public class InGameController : BaseController
             
                                             //도전모드 오픈 이벤트 예정
                                             eventStackStorage.AddEvent(
-                                                new IngameEventStackStorage.OpenNewStageModeEventInfo(StageMode.CHALLENGE)
+                                                new EventStackStorage.OpenNewStageModeEventInfo(StageMode.CHALLENGE)
                                             );
                                         }
                                         //다음 스테이지가 존재하는 경우
@@ -2121,10 +2121,8 @@ public class InGameController : BaseController
                                     }
                                     else if (selectedStageDto.mode == StageMode.CHALLENGE)
                                     {
-                                        IngameEventStackStorage eventStackStorage =
-                                            GameStorage.Instance.GetStorage<IngameEventStackStorage>();
                                         eventStackStorage.AddEvent(
-                                            new IngameEventStackStorage.StageClearEventInfo(
+                                            new EventStackStorage.StageClearEventInfo(
                                                 selectedStageDto.level,
                                                 selectedStageDto.mode)
                                         );
@@ -2154,7 +2152,7 @@ public class InGameController : BaseController
             
                                             //무한모드 오픈 이벤트 예정
                                             eventStackStorage.AddEvent(
-                                                new IngameEventStackStorage.OpenNewStageModeEventInfo(StageMode.INFINITE)
+                                                new EventStackStorage.OpenNewStageModeEventInfo(StageMode.INFINITE)
                                             );
                                         }
                                         else
@@ -2210,13 +2208,10 @@ public class InGameController : BaseController
                                             }
                                         }
                                     }
-            
-                                    IngameEventStackStorage ingameEventStackStorage =
-                                        GameStorage.Instance.GetStorage<IngameEventStackStorage>();
-            
-                                    IngameEventStackStorage.PassStateChangeEventInfo newPassInfo =
-                                        new IngameEventStackStorage.PassStateChangeEventInfo(responseDto.data.pass);
-                                    ingameEventStackStorage.AddEvent(newPassInfo);
+
+                                    EventStackStorage.PassStateChangeEventInfo newPassInfo =
+                                        new EventStackStorage.PassStateChangeEventInfo(responseDto.data.pass);
+                                    eventStackStorage.AddEvent(newPassInfo);
             
                                     SBDebug.Log(
                                         "<color=green>" +

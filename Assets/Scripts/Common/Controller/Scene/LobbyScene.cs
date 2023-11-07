@@ -681,6 +681,10 @@ namespace Snowballs.Client.Scene
         private void OnPopupStoreBtnClicked(int arg, object selfObj)
         {
             PopupStorePopup.Params p = new PopupStorePopup.Params();
+            List<PopupStoreStorage.PopupStoreData> availablePopupStore = GameStorage.PopupStoreStorage
+                .GetAvailablePopupStore();
+            p.packageDisplayList = availablePopupStore;
+            
             Popup.Load("Store/PopupStore/PopupStorePopup", p, (popup, result) =>
             {
                 if(popup == null || result == null) return;
@@ -1132,7 +1136,7 @@ namespace Snowballs.Client.Scene
                 case STATE.MagazineReceiveEvent:
                     LoadingIndicator.Hide();
                     this.InitBanner();
-                    this.PeekEvents();
+                    this.PeekStageClearEvents();
 
                     this.OpenMagaZineRewardPopup();
                     break;
@@ -1677,29 +1681,67 @@ namespace Snowballs.Client.Scene
             }
         }
 
-        private void PeekEvents()
+        private void PeekStageClearEvents()
         {
-            IngameEventStackStorage eventStackStorage = GameStorage.Instance.GetStorage<IngameEventStackStorage>();
-            var peekEvent = eventStackStorage.GetEvent(IngameEventStackStorage.EventType.StageClear);
-            if (peekEvent == null)
+            EventStackStorage eventStackStorage = GameStorage.Instance.GetStorage<EventStackStorage>();
+            var stageClearEvent = eventStackStorage.GetEvent(EventStackStorage.EventType.StageClear);
+            if (stageClearEvent == null)
             {
                 Debug.Log("쌓인 이벤트가 없음");
             }
             else
             {
-                if (peekEvent is IngameEventStackStorage.StageClearEventInfo)
-                {
-                    var clearInfo = peekEvent as IngameEventStackStorage.StageClearEventInfo;
+                var clearInfo = stageClearEvent as EventStackStorage.StageClearEventInfo;
 
+                if (clearInfo != null)
+                {
                     if (clearInfo.stageMode == StageMode.NORMAL)
                     {
                         GameStorage.MagazineStorage.CheckMagazineReward(clearInfo.stageNum + 1);
                         GameStorage.MagazineStorage.CheckPictureReward(clearInfo.stageNum + 1);
                     }
-                }
 
-                eventStackStorage.RemoveEvent(peekEvent);
-                Debug.Log("이벤트 Dequeue");
+                    eventStackStorage.RemoveEvent(stageClearEvent);
+                }
+            }
+
+            var popupStoreOpenEvents = eventStackStorage.GetEvents(EventStackStorage.EventType.OpenPopupStore);
+            if (popupStoreOpenEvents != null && popupStoreOpenEvents.Count > 0)
+            {
+                List<PopupStoreStorage.PopupStoreData>
+                    packageDisplayList = new List<PopupStoreStorage.PopupStoreData>();
+                
+                for (int i = 0; i < popupStoreOpenEvents.Count; i++)
+                {
+                    var popupStoreOpenEventInfo = popupStoreOpenEvents[i] as EventStackStorage.OpenPopupStoreEventInfo;
+                    if(popupStoreOpenEventInfo == null) continue;
+                    
+                    var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[popupStoreOpenEventInfo.popupStoreCode];
+                    DateTime remainTime = SBTime.Instance.ServerTime;
+                    
+                    PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(
+                        popupStoreSheetData,
+                        remainTime.AddSeconds(60)
+                    );
+                    packageDisplayList.Add(popupStoreData);
+                }
+                
+                PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+                popupParams.packageDisplayList = packageDisplayList;
+            
+                Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+                {
+                    if(popup == null || result == null) return;
+                
+                    if (result.args != null)
+                    {
+                        bool isReOpen = (bool)result.args;
+                        if (isReOpen)
+                        {
+                            
+                        }
+                    }
+                });
             }
         }
 
@@ -1925,11 +1967,11 @@ namespace Snowballs.Client.Scene
             
             yield return new WaitForSeconds(1.0f);
             
-            IngameEventStackStorage ingameEventStackStorage =
-                GameStorage.Instance.GetStorage<IngameEventStackStorage>();
+            EventStackStorage eventStackStorage =
+                GameStorage.Instance.GetStorage<EventStackStorage>();
 
-            var peekEvent = ingameEventStackStorage.GetEvent(IngameEventStackStorage.EventType.PassChange) 
-                as IngameEventStackStorage.PassStateChangeEventInfo;
+            var peekEvent = eventStackStorage.GetEvent(EventStackStorage.EventType.PassChange) 
+                as EventStackStorage.PassStateChangeEventInfo;
             if (peekEvent != null)
             {
                 if(GameStorage.PlayerStorage.PlayerSubDto.pass == null) yield break;
@@ -1949,7 +1991,7 @@ namespace Snowballs.Client.Scene
                 //2. 로비 아이콘 게이지 상승
                 //3. 레벨업 표시
                 //4. 획득 가능한 보상 수량 갱신
-                ingameEventStackStorage.ClearAllPassInfoEvents();
+                eventStackStorage.ClearAllPassInfoEvents();
                 
                 LobbyView lobbyView = this.mainSceneView as LobbyView;
                 
@@ -2013,7 +2055,7 @@ namespace Snowballs.Client.Scene
         private void DoDummyKeyIconEffect(int amount)
         {
             PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-            var peekEvent = new IngameEventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerSubDto.pass);
+            var peekEvent = new EventStackStorage.PassStateChangeEventInfo(playerStorage.PlayerSubDto.pass);
             peekEvent.prevPassDto = new PassDto(
                 peekEvent.prevPassDto.code, 
                 peekEvent.prevPassDto.isPremium, 

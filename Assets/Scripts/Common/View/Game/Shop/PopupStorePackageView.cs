@@ -46,8 +46,7 @@ namespace Snowballs.Client.View.PopupStorePopup
             
             var popupStoreType = p.popupStoreData.StoreData.GetPopUpStoreTypeByPopUpType();
             this.popUpStoreTypeData = popupStoreType;
-
-            //TODO BannerImage Code에 해당하는 시트 문제 없으면, 변경해야함
+            
             this.RefreshBannerImage(this.popUpStoreData.StoreData.BannerImage);
 
             this.onClickParams = new OnClickParams(this.popUpStoreData.StoreData);

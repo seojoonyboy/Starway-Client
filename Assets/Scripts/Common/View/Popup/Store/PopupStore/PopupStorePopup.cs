@@ -61,8 +61,7 @@ public class PopupStorePopup : Popup
 
     public new class Params : Popup.Params
     {
-        public WWWFile.DownloadPath bannerImageDownloadPath;
-        public PopUpStore storeData;
+        public List<PopupStoreStorage.PopupStoreData> packageDisplayList;
     }
     
     public Func<DateTime> timeFunc = () =>
@@ -76,7 +75,7 @@ public class PopupStorePopup : Popup
 
         Params pB = this.paramBuffer as Params;
 
-        this.availablePopupStoreList = this.GetAvailablePopupStoreList();
+        this.availablePopupStoreList = pB.packageDisplayList;
 
         this.InitPagination();
         
@@ -128,10 +127,14 @@ public class PopupStorePopup : Popup
         
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
 
-        var targetStoreLocale =
+        var targetHeaderLocale = 
             SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpName];
-        this.packageNameText.text = LocaleController.GetStoreLocale(targetStoreLocale);
+        this.headerText.text = LocaleController.GetStoreLocale(targetHeaderLocale);
         
+        var targetSubHeaderLocale =
+            SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpDescription];
+        this.packageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale);
+
         this.paginationDotController.OnIndexChanged(dataIndex);
 
         {
@@ -162,14 +165,6 @@ public class PopupStorePopup : Popup
         itemData.OnRefresh(itemParm);
         
         return item;
-    }
-
-    private List<PopupStoreStorage.PopupStoreData> GetAvailablePopupStoreList()
-    {
-        List<PopupStoreStorage.PopupStoreData> availablePopupStore = GameStorage.PopupStoreStorage
-            .GetAvailablePopupStore();
-
-        return availablePopupStore;
     }
 
     IEnumerator RemainingTimeTask(int dataIndex, CancellableSignal signal, DateTime endTime)

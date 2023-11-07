@@ -23,14 +23,14 @@ public class PassEffect : MonoBehaviour
     [SerializeField] Ease easeType;
     [SerializeField] float spread;
 
-    private IngameEventStackStorage.PassStateChangeEventInfo eventInfo;
+    private EventStackStorage.PassStateChangeEventInfo eventInfo;
     private GameObject toObj;
     private GameObject fromObj;
     private int amount;
 
     public class EffectParam
     {
-        public IngameEventStackStorage.PassStateChangeEventInfo eventInfo;
+        public EventStackStorage.PassStateChangeEventInfo eventInfo;
 
         public Action callback = null;
     }

@@ -183,7 +183,7 @@ namespace Snowballs.Client.Scene
                 GameStorage.Instance.OpenSubStorage(new StageStorage());
                 GameStorage.Instance.OpenSubStorage(new MailBoxStorage());
 
-                GameStorage.Instance.OpenSubStorage(new IngameEventStackStorage());
+                GameStorage.Instance.OpenSubStorage(new EventStackStorage());
                 // GameStorage.Instance.OpenSubStorage(new ScoreModeStorage());
                 GameStorage.Instance.OpenSubStorage(new SeasonBuffStorage());
                 GameStorage.Instance.OpenSubStorage(new ArtistStorage());

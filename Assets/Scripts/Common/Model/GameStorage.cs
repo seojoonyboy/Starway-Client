@@ -82,6 +82,14 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static EventStackStorage EventStackStorage
+        {
+            get
+            {
+                return GameStorage.Instance.GetStorage<EventStackStorage>();
+            }
+        }
+
         public static EventStorage EventStorage
         {
             get
@@ -635,11 +643,11 @@ namespace Snowballs.Client.Model
         }
     }
 
-    public class IngameEventStackStorage : Storage
+    public class EventStackStorage : Storage
     {
         private List<EventInfo> eventList;
 
-        public IngameEventStackStorage()
+        public EventStackStorage()
         {
             this.eventList = new List<EventInfo>();
         }
@@ -669,6 +677,25 @@ namespace Snowballs.Client.Model
                     return this.eventList.Find(x => x.GetType() == typeof(OpenNewStageModeEventInfo));
                 case EventType.PassChange:
                     return this.eventList.Find(x => x.GetType() == typeof(PassStateChangeEventInfo));
+                case EventType.OpenPopupStore:
+                    return this.eventList.Find(x => x.GetType() == typeof(OpenPopupStoreEventInfo));
+            }
+
+            return null;
+        }
+
+        public List<EventInfo> GetEvents(EventType eventType)
+        {
+            switch (eventType)
+            {
+                case EventType.StageClear:
+                    return this.eventList.FindAll(x => x.GetType() == typeof(StageClearEventInfo));
+                case EventType.StageModeChange:
+                    return this.eventList.FindAll(x => x.GetType() == typeof(OpenNewStageModeEventInfo));
+                case EventType.PassChange:
+                    return this.eventList.FindAll(x => x.GetType() == typeof(PassStateChangeEventInfo));
+                case EventType.OpenPopupStore:
+                    return this.eventList.FindAll(x => x.GetType() == typeof(OpenPopupStoreEventInfo));
             }
 
             return null;
@@ -679,6 +706,16 @@ namespace Snowballs.Client.Model
             StageClear,
             StageModeChange,
             PassChange,
+            OpenPopupStore,
+        }
+
+        public class OpenPopupStoreEventInfo : EventInfo
+        {
+            public int popupStoreCode;
+            public OpenPopupStoreEventInfo(int popupStoreCode)
+            {
+                this.popupStoreCode = popupStoreCode;
+            }
         }
 
         public class StageClearEventInfo : EventInfo
@@ -9495,17 +9532,26 @@ namespace Snowballs.Client.Model
         public void UpdateAvailablePopupStoreList()
         {
             if(this.availablePopupStoreList == null) this.availablePopupStoreList = new List<PopupStoreData>();
-            
-            //TODO 플레이어 정보에 기반한 구매가능 팝업 리스트 세팅
-            this.AddDummyPopupStoreData();
+
+            var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
+            foreach (StorePopUpDto storePopUpDto in storePopUps)
+            {
+                var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
+                var endAt = storePopUpDto.expiredAt;
+                var endAtDt = DateTime.Parse(endAt);
+                PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
+                this.availablePopupStoreList.Add(storeData);
+            }
         }
         
+        //Invoke에 의해 팝업 상점 추가시 호출되는 함수
         public void AddAvailablePopupStore(InvokeDto invokeDto)
         {
             string resourceStr = invokeDto.resource;
             Int32.TryParse(resourceStr, out var popupStoreCode);
             
-            ulong invokeValue = (ulong)invokeDto.value;     //ecma262 format
+            //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
+            ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
             DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
             
             this.AddAvailablePopupStore(popupStoreCode, serverTime);
@@ -9513,6 +9559,8 @@ namespace Snowballs.Client.Model
 
         public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)
         {
+            if(this.availablePopupStoreList.Exists(x => x.Code == popupStoreCode)) return;
+            
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
             this.availablePopupStoreList.Add(popupStoreData);
