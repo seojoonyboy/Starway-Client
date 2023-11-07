@@ -96,7 +96,11 @@ public class PopupStorePopup : Popup
         {
             CancellableSignal signal = new CancellableSignal(() => { return this == null; });
             Coroutine task = StartCoroutine(RemainingTimeTask(i, signal, this.availablePopupStoreList[i].EndTime));
-            this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);
+
+            if (!this.availablePopupStoreList.Exists(x => x.Code == this.availablePopupStoreList[i].Code))
+            {
+                this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);   
+            }
         }
     }
 
