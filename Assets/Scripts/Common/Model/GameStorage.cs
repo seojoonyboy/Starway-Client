@@ -10006,6 +10006,8 @@ namespace Snowballs.Client.Model
         // 리듬게임 결과 정보.
         public RhythmGameResultData RhythmGameResultData = new RhythmGameResultData(new RhythmGameResultData.Result());
 
+        public RhythmGameClearData RhythmGameClearData = new RhythmGameClearData(new RhythmGameClearData.Clear());
+
         public StartStage StartStageInfo = new StartStage();
 
         //노래 리스트
@@ -10178,6 +10180,11 @@ namespace Snowballs.Client.Model
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
             RhythmGameResultData = new RhythmGameResultData(data);
+        }
+
+        public void SetRhythmGameClearData(RhythmGameClearData.Clear data)
+        {
+            RhythmGameClearData = new RhythmGameClearData(data);
         }
 
 
