@@ -361,9 +361,9 @@ public class RhythmPopup : Popup
             
             message
                 .Append(shieldLocaleText)
-                .Append("\n")
+                .Append("\n \n")
                 .Append(criticalLocaleText)
-                .Append("\n")
+                .Append("\n \n")
                 .Append(levelScoreLocaleText);
             
             leader.rearCardMessage = message.ToString();
