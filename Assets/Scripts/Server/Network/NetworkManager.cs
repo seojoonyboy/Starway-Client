@@ -678,10 +678,10 @@ namespace Snowballs.Network
 				queueSrc.TrySetResult(response);
 			});
 			QueueDto queue = await queueSrc.Task;
-			if (queue.remainedNo > 0)
-			{
-				// 반복 시켜야 하지만 테스트 코드이니 패스
-			}
+			// if (queue.remainedNo > 0)
+			// {
+			// 	// 반복 시켜야 하지만 테스트 코드이니 패스
+			// }
 
 			// 서버 정보(타임존, 오프셋 등) 동기화
 			var infoSrc = new TaskCompletionSource<bool>();

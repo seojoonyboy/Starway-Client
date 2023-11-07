@@ -103,6 +103,7 @@ namespace Snowballs.Client.Scene
             if(!GameScene.Instance.isEffect)
             {
                 particle.Stop();
+                particle.gameObject.SetActive(false);
             }
 
             SceneController.SetSceneInstance(this);
