@@ -110,11 +110,11 @@ namespace Snowballs.Client.View
 
                             buttonViewParams.maxGaugeValue = maxExp;
 
-                            IngameEventStackStorage ingameEventStackStorage =
-                                GameStorage.Instance.GetStorage<IngameEventStackStorage>();
+                            EventStackStorage eventStackStorage =
+                                GameStorage.Instance.GetStorage<EventStackStorage>();
 
-                            var peekEvent = ingameEventStackStorage.GetEvent(IngameEventStackStorage.EventType.PassChange)
-                                as IngameEventStackStorage.PassStateChangeEventInfo;
+                            var peekEvent = eventStackStorage.GetEvent(EventStackStorage.EventType.PassChange)
+                                as EventStackStorage.PassStateChangeEventInfo;
 
                             if (peekEvent != null)
                             {

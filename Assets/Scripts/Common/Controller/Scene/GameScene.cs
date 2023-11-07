@@ -1410,6 +1410,11 @@ namespace Snowballs.Client.Scene
                     "<color=red>PopupStore 발생! invokeDto.resource : {0}</color>", 
                     invokeDto.resource)
                 );
+
+                int.TryParse(invokeDto.resource, out var popupStoreCode);
+                EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
+                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode);
+                GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
                 
                 GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
             }
