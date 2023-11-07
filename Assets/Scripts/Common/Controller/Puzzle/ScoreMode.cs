@@ -90,119 +90,129 @@ namespace Snowballs.Client.View.Puzzle
                 }
             }
 
-            
-            var pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
-
-
-            if (SBTime.Instance.ServerTime >= pB.DT_StartAt && SBTime.Instance.ServerTime <= pB.DT_AdjustEndAt)
+            ScoreModeInfoSon pB = null;
+            if (GameStorage.ScoreModeStorage.NotExpiredSeasons.Count >0)
             {
-                var networkManager = GameScene.Instance.NetworkManager;
-
-                LoadingIndicator.Show();
-
-                CommonProcessController.SeasonRank(pB.Code, (success) =>
+                pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
+                if (SBTime.Instance.ServerTime >= pB.DT_StartAt && SBTime.Instance.ServerTime <= pB.DT_AdjustEndAt)
                 {
-                    if(success)
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    LoadingIndicator.Show();
+
+                    CommonProcessController.SeasonRank(pB.Code, (success) =>
                     {
-                        if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
+                        if (success)
                         {
-                            LoadingIndicator.Hide();
-
-                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
-                            GameScene.Instance.GoodsView.gameObject.SetActive(true);
-
-                            this.SetStageData(pB.Code);
-                            this.SetRewardButton(pB.Code);
-                            this.InitLocales(pB.Code);
-                        }
-                        else
-                        {
-                            CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
+                            if (GameStorage.ScoreModeStorage.LastExpiredSeason == null)
                             {
                                 LoadingIndicator.Hide();
 
-                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
-                                if (success)
+                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                                GameScene.Instance.GoodsView.gameObject.SetActive(true);
+
+                                this.SetStageData(pB.Code);
+                                this.SetRewardButton(pB.Code);
+                                this.InitLocales(pB.Code);
+                            }
+                            else
+                            {
+                                CommonProcessController.SeasonRank(GameStorage.ScoreModeStorage.LastExpiredSeason.Code, (success) =>
                                 {
-                                    this.SetStageData(pB.Code);
-                                    this.SetRewardButton(pB.Code);
-                                    this.InitLocales(pB.Code);
-                                    GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                                }
-                                else
-                                {
-                                    SBDebug.Log("실패.");
-                                }
-                            });
-                        }                        
-                    }
-                    else
-                    {
-                        LoadingIndicator.Hide();
-                        SBDebug.Log("실패.");
-                    }                   
-                });
-            }
-            else
-            {
-                ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
-                {
-                    //진행중인 스코어모드 다시 계산하고 View Refresh.
-                    GameStorage.ScoreModeStorage.UpdateDisplayList();
-                    //this.CheckScoreModeButtonState();
-                });
+                                    LoadingIndicator.Hide();
 
-                return;
-            }
-
-            LoadingIndicator.Hide();
-
-            int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
-
-            this.isFirstSeason = (seasonCount == 1) ? true : false;
-
-            if (seasonCount == 1)
-            {
-                this.arrowObj.gameObject.SetActive(false);
-            }
-            else
-            {
-                this.arrowObj.gameObject.SetActive(true);
-                this.CheckArrowButton(currentInfoDataIndex);
-            }
-
-            this.seasonInfoScrollView.SetData(seasonCount, 1161,
-                (cell, dataIndex) => { return this.GetSeasonInfoParam(dataIndex); },
-                (cell, dataIndex) => { this.OnClickSeasonReward(); }, (cell, dataIndex) =>
-                {
-                    ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
-
-                    ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB.Code);
-                    OnClickSeasonDetailButton(scoreModeInfoSon);
-                }, (dataIndex) =>
-                {
-                    currentInfoDataIndex = dataIndex;
-                    this.CheckArrowButton(currentInfoDataIndex);
-                //this.RefreshSeasonInfo(currentInfoDataIndex);
-            });
-
-            var networkManager2 = GameScene.Instance.NetworkManager;
-            CodeDto dto = new CodeDto(pB.Code);
-            RequestDto<CodeDto> requestDto =
-               new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-            networkManager2.GetScoreRank100(requestDto, (response) =>
-            {
-                LoadingIndicator.Hide();
-                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
-                {
-                    GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
+                                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
+                                    if (success)
+                                    {
+                                        this.SetStageData(pB.Code);
+                                        this.SetRewardButton(pB.Code);
+                                        this.InitLocales(pB.Code);
+                                        GameScene.Instance.GoodsView.gameObject.SetActive(true);
+                                    }
+                                    else
+                                    {
+                                        SBDebug.Log("실패.");
+                                    }
+                                });
+                            }
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            SBDebug.Log("실패.");
+                        }
+                    });
                 }
-            });
+                else
+                {
+                    ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                    {
+                        //진행중인 스코어모드 다시 계산하고 View Refresh.
+                        GameStorage.ScoreModeStorage.UpdateDisplayList();
+                        //this.CheckScoreModeButtonState();
+                    });
 
-            this.CheckArrowButton(currentInfoDataIndex);
+                    return;
+                }
+
+                LoadingIndicator.Hide();
+
+                int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
+
+                this.isFirstSeason = (seasonCount == 1) ? true : false;
+
+                if (seasonCount == 1)
+                {
+                    this.arrowObj.gameObject.SetActive(false);
+                }
+                else
+                {
+                    this.arrowObj.gameObject.SetActive(true);
+                    this.CheckArrowButton(currentInfoDataIndex);
+                }
+
+                this.seasonInfoScrollView.SetData(seasonCount, 1161,
+                    (cell, dataIndex) => { return this.GetSeasonInfoParam(dataIndex); },
+                    (cell, dataIndex) => { this.OnClickSeasonReward(); }, (cell, dataIndex) =>
+                    {
+                        ScoreModeStorage scoreModeStorage = GameStorage.Instance.GetStorage<ScoreModeStorage>();
+
+                        ScoreModeInfoSon scoreModeInfoSon = scoreModeStorage.NotExpiredSeasons.Find(x => x.Code == pB.Code);
+                        OnClickSeasonDetailButton(scoreModeInfoSon);
+                    }, (dataIndex) =>
+                    {
+                        currentInfoDataIndex = dataIndex;
+                        this.CheckArrowButton(currentInfoDataIndex);
+                    //this.RefreshSeasonInfo(currentInfoDataIndex);
+                });
+
+                var networkManager2 = GameScene.Instance.NetworkManager;
+                CodeDto dto = new CodeDto(pB.Code);
+                RequestDto<CodeDto> requestDto =
+                   new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                networkManager2.GetScoreRank100(requestDto, (response) =>
+                {
+                    LoadingIndicator.Hide();
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
+                    }
+                });
+
+                this.CheckArrowButton(currentInfoDataIndex);
 
 
-            StartCoroutine(JumpIndex());
+                StartCoroutine(JumpIndex());
+            }
+            else
+            {
+                //ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                //{
+                //    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                //    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                //    //this.CheckScoreModeButtonState();
+                //});
+            }                                              
         }
 
         public void SetRewardButton(int p)
@@ -469,75 +479,84 @@ namespace Snowballs.Client.View.Puzzle
 
             SeasonInfoCellView.Params param = new SeasonInfoCellView.Params();
 
-            int code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-            var data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
-
-            if (GameStorage.ScoreModeStorage.LastExpiredSeason != null)
+            int code = 0;
+            ScoreModeInfoSon data = null;
+            if (GameStorage.ScoreModeStorage.NotExpiredSeasons.Count > 0)
             {
-                if (dataIndex == 0)
+                code = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+
+                if (GameStorage.ScoreModeStorage.LastExpiredSeason != null)
                 {
-                    param.viewState = SeasonInfoCellView.ViewState.Finish;
-                    code = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
-                    data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+                    if (dataIndex == 0)
+                    {
+                        param.viewState = SeasonInfoCellView.ViewState.Finish;
+                        code = GameStorage.ScoreModeStorage.LastExpiredSeason.Code;
+                        data = GameStorage.ScoreModeStorage.GetScoreModeInfo(code);
+                    }
+                    else
+                    {
+                        if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
+                        {
+                            param.viewState = SeasonInfoCellView.ViewState.Playing;
+
+                            // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
+                            // 3시즌부터 시작한사람은 어떻게 처리 되지?
+
+                            var lastRankingData =
+                                GameStorage.ScoreModeStorage.GetSeasonScoreRankData(GameStorage.ScoreModeStorage
+                                    .LastExpiredSeason.Code);
+
+                            if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage
+                                    .LastExpiredSeason.Code) && (lastRankingData != null && lastRankingData.rank != -1))
+                            {
+                                param.viewState = SeasonInfoCellView.ViewState.Reward;
+                            }
+                        }
+                        else if (SBTime.Instance.ServerTime > data.DT_StartAt &&
+                                 SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
+                        {
+                            param.viewState = SeasonInfoCellView.ViewState.Adjust;
+                        }
+                    }
                 }
                 else
                 {
                     if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
                     {
                         param.viewState = SeasonInfoCellView.ViewState.Playing;
-
-                        // 이전시즌 보상 받았는지 체크해서 Reward 상태로 추가 구현 필요.
-                        // 3시즌부터 시작한사람은 어떻게 처리 되지?
-
-                        var lastRankingData =
-                            GameStorage.ScoreModeStorage.GetSeasonScoreRankData(GameStorage.ScoreModeStorage
-                                .LastExpiredSeason.Code);
-
-                        if (!GameStorage.ScoreModeStorage.CheckSeasonReward(GameStorage.ScoreModeStorage
-                                .LastExpiredSeason.Code) && (lastRankingData != null && lastRankingData.rank != -1))
-                        {
-                            param.viewState = SeasonInfoCellView.ViewState.Reward;
-                        }
                     }
                     else if (SBTime.Instance.ServerTime > data.DT_StartAt &&
                              SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
                     {
                         param.viewState = SeasonInfoCellView.ViewState.Adjust;
                     }
+                    else
+                    {
+                        param.viewState = SeasonInfoCellView.ViewState.Finish;
+                    }
                 }
+
+                param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
+
+                param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
+
+                param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") +
+                                   " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
+                param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") +
+                                     " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
+
+                param.adjustText = LocaleController.GetSystemLocale(407);
+                param.receiveText = LocaleController.GetSystemLocale(404);
+                param.finishText = LocaleController.GetSystemLocale(406);
+                param.infoText = LocaleController.GetSystemLocale(403);
+
             }
             else
             {
-                if (SBTime.Instance.ServerTime > data.DT_StartAt && SBTime.Instance.ServerTime < data.DT_EndAt)
-                {
-                    param.viewState = SeasonInfoCellView.ViewState.Playing;
-                }
-                else if (SBTime.Instance.ServerTime > data.DT_StartAt &&
-                         SBTime.Instance.ServerTime < data.DT_AdjustEndAt)
-                {
-                    param.viewState = SeasonInfoCellView.ViewState.Adjust;
-                }
-                else
-                {
-                    param.viewState = SeasonInfoCellView.ViewState.Finish;
-                }
+                param = null;
             }
-
-
-            param.background = TextureController.GetTexturePath(data.GetEventResourceByTitleImage());
-
-            param.seasonTitle = LocaleController.GetLocale(data.GetEventLocaleByNameLocale());
-
-            param.playPeriod = LocaleController.GetSystemLocale(401) + data.DT_StartAt.ToString("yyyy.MM.dd HH:mm") +
-                               " ~ " + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm");
-            param.adjustPeriod = LocaleController.GetSystemLocale(402) + data.DT_EndAt.ToString("yyyy.MM.dd HH:mm") +
-                                 " ~ " + data.DT_AdjustEndAt.ToString("yyyy.MM.dd HH:mm");
-
-            param.adjustText = LocaleController.GetSystemLocale(407);
-            param.receiveText = LocaleController.GetSystemLocale(404);
-            param.finishText = LocaleController.GetSystemLocale(406);
-            param.infoText = LocaleController.GetSystemLocale(403);
-
+            
             return param;
         }
 

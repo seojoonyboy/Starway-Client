@@ -71,55 +71,59 @@ namespace Snowballs.Client.View
 
         public void Refresh(Params p)
         {
-            this.background.SetTexture(p.background, true);
-
-            this.seasonTitle.text = p.seasonTitle;
-            this.playPeriod.text = p.playPeriod;
-            this.adjustPeriod.text = p.adjustPeriod;
-
-            this.adjustText.text = p.adjustText;
-            this.receiveText.text = p.receiveText;
-            this.finishText.text = p.finishText;
-            this.infoText.text = p.infoText;
-
-            switch (p.viewState)
+            if(p != null)
             {
-                case ViewState.Playing:
+                this.background.SetTexture(p.background, true);
 
-                    this.adjustObj.SetActive(false);
-                    this.rewardObj.SetActive(false);
-                    this.finishObj.SetActive(false);
-                    this.infoObj.SetActive(true);
+                this.seasonTitle.text = p.seasonTitle;
+                this.playPeriod.text = p.playPeriod;
+                this.adjustPeriod.text = p.adjustPeriod;
 
-                    break;
+                this.adjustText.text = p.adjustText;
+                this.receiveText.text = p.receiveText;
+                this.finishText.text = p.finishText;
+                this.infoText.text = p.infoText;
 
-                case ViewState.Adjust:
+                switch (p.viewState)
+                {
+                    case ViewState.Playing:
 
-                    this.adjustObj.SetActive(true);
-                    this.rewardObj.SetActive(false);
-                    this.finishObj.SetActive(false);
-                    this.infoObj.SetActive(true);
+                        this.adjustObj.SetActive(false);
+                        this.rewardObj.SetActive(false);
+                        this.finishObj.SetActive(false);
+                        this.infoObj.SetActive(true);
 
-                    break;
+                        break;
 
-                case ViewState.Finish:
+                    case ViewState.Adjust:
 
-                    this.adjustObj.SetActive(false);
-                    this.rewardObj.SetActive(false);
-                    this.finishObj.SetActive(true);
-                    this.infoObj.SetActive(false);
+                        this.adjustObj.SetActive(true);
+                        this.rewardObj.SetActive(false);
+                        this.finishObj.SetActive(false);
+                        this.infoObj.SetActive(true);
 
-                    break;
+                        break;
 
-                case ViewState.Reward:
+                    case ViewState.Finish:
 
-                    this.adjustObj.SetActive(false);
-                    this.rewardObj.SetActive(true);
-                    this.finishObj.SetActive(false);
-                    this.infoObj.SetActive(true);
+                        this.adjustObj.SetActive(false);
+                        this.rewardObj.SetActive(false);
+                        this.finishObj.SetActive(true);
+                        this.infoObj.SetActive(false);
 
-                    break;
+                        break;
+
+                    case ViewState.Reward:
+
+                        this.adjustObj.SetActive(false);
+                        this.rewardObj.SetActive(true);
+                        this.finishObj.SetActive(false);
+                        this.infoObj.SetActive(true);
+
+                        break;
+                }
             }
+            
         }
 
         public override void RefreshCellView()
