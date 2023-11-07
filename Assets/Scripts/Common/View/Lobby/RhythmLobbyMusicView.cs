@@ -174,7 +174,12 @@ namespace Snowballs.Client.View.Lobby
             data.data = "비버";
             data.image = this.initImage;
             data.title = GameStorage.RhythmGameStorage.rhythmSong.TitleSongLocale;
-                       
+            
+            //if(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code == GameStorage.RhythmGameStorage.RhythmGameClearData.rhythmClear.musicCode)
+            //{
+
+            //}
+
             int level = 0;
             if(GameStorage.RhythmGameStorage.rhythmSong.SongList.APattenAddress != null)
             {
@@ -263,7 +268,7 @@ namespace Snowballs.Client.View.Lobby
                             itemScript.preview.clip = priveViewMusic[itemScript.idCode];
                         }
                         itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);                        
-                        itemScript.preview.Play();
+                        itemScript.preview.PlayDelayed(0.2f);
                         itemScript.preview.mute = false;
                         Debug.Log(GameStorage.RhythmCode);
                         Debug.Log(GameStorage.RhythmDifficulty);
