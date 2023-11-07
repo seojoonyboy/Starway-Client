@@ -1003,6 +1003,7 @@ namespace Snowballs.Client.Model
         private Dictionary<int, CountingDto> passInfo;          //패스 관련 구매
         private Dictionary<int, CountingDto> adInfo;          //광고 관련 정보.
         private Dictionary<int, CountingDto> popupStore;        //팝업 상점 정보
+        private Dictionary<int, CountingDto> puzzleStarCollectInfo;          //퍼즐 스타 관련 구매.
 
 
         private DateTime mileageInfoSetTime;
@@ -1407,6 +1408,19 @@ namespace Snowballs.Client.Model
 
             return this.adInfo[code];
         }
+
+        public CountingDto GetPuzzleStatCollectRewardCounting(int code)
+        {
+            if (!this.puzzleStarCollectInfo.ContainsKey(code))
+            {
+                CountingDto dto = new CountingDto("PuzzleStarCollectRewardInfo", code, 0, 0, 0);
+
+                this.puzzleStarCollectInfo.Add(code, dto);
+            }
+
+            return this.puzzleStarCollectInfo[code];
+        }
+
 
         public bool IsReNewSubscript
         {
@@ -2010,6 +2024,7 @@ namespace Snowballs.Client.Model
             this.passInfo = new Dictionary<int, CountingDto>();
             this.adInfo = new Dictionary<int, CountingDto>();
             this.popupStore = new Dictionary<int, CountingDto>();
+            this.puzzleStarCollectInfo = new Dictionary<int, CountingDto>();
 
             foreach (var itemDto in countingDto)
             {
@@ -2056,6 +2071,10 @@ namespace Snowballs.Client.Model
                     
                     case "PopupStore":
                         this.popupStore.Add(itemDto.code, itemDto);
+                        break;
+
+                    case "":
+                        this.puzzleStarCollectInfo.Add(itemDto.code, itemDto);
                         break;
                 }
             }
@@ -2124,6 +2143,12 @@ namespace Snowballs.Client.Model
             this.adInfo[code].daily += 1;
         }
 
+        public void UpdatePuzzleStartCollectRewardCount(int code)
+        {
+            this.puzzleStarCollectInfo[code].total += 1;
+        }
+
+
         public int GetCurrencyItemValue(PaymentItem item)
         {
             switch(item)
@@ -2142,6 +2167,9 @@ namespace Snowballs.Client.Model
                 
                 case PaymentItem.InfiniteModeTicket:
                     return (int)this.infiniteModeTicket.value;
+
+                case PaymentItem.Star:
+                    return (int)this.star.value;
 
                 default:
                     return 0;
@@ -10006,6 +10034,8 @@ namespace Snowballs.Client.Model
         // 리듬게임 결과 정보.
         public RhythmGameResultData RhythmGameResultData = new RhythmGameResultData(new RhythmGameResultData.Result());
 
+        public RhythmGameClearData RhythmGameClearData = new RhythmGameClearData(new RhythmGameClearData.Clear());
+
         public StartStage StartStageInfo = new StartStage();
 
         //노래 리스트
@@ -10178,6 +10208,11 @@ namespace Snowballs.Client.Model
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
         {
             RhythmGameResultData = new RhythmGameResultData(data);
+        }
+
+        public void SetRhythmGameClearData(RhythmGameClearData.Clear data)
+        {
+            RhythmGameClearData = new RhythmGameClearData(data);
         }
 
 
