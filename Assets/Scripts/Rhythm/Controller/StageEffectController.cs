@@ -121,7 +121,7 @@ namespace Artistar.Rhythm.Controller
 
 
         // 프로토 타입때 사용하던 함수. 수정필요.
-        private void SetLightStickColor(int colorIndex)
+        /*private void SetLightStickColor(int colorIndex)
         {
             // 일단 실행 안되게 막아둠.
             return;
@@ -271,7 +271,7 @@ namespace Artistar.Rhythm.Controller
                     break;
             }
         }
-
+        */
 
         // 프로토 타입때 사용하던 함수. 수정필요.
       /*  private void CheckComboColor()

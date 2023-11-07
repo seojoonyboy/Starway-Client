@@ -67,7 +67,7 @@ namespace Artistar.Rhythm.Controller
                     if (controller.Note.jUDGMENT == JUDGMENT.None && check == JUDGMENT.Perfect)
                     {
                         controller.Explode(true);
-                        GameEffectController.PlayChannelTouchEffect(controller.Note.NoteChannel, controller.Note.type);
+                        //GameEffectController.PlayChannelTouchEffect(controller.Note.NoteChannel, controller.Note.type);
 
                         controller.Note.jUDGMENT = check;
 
