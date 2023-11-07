@@ -87,7 +87,7 @@ namespace Snowballs.Client.View.Lobby
         public bool isNormal;
         public bool isStage;
 
-        bool isFavorite;
+        public bool isFavorite;
 
         public void SetData(Params data, int itemIndex)
         {
@@ -171,7 +171,7 @@ namespace Snowballs.Client.View.Lobby
 
         public void OnPlayList()
         {
-            action = !action;
+            action = !isFavorite;
             playListOff.SetActive(!action);
             playListOn.SetActive(action);            
             
@@ -189,22 +189,15 @@ namespace Snowballs.Client.View.Lobby
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
                     Debug.Log("코드 : " + response.code);
-                    Debug.Log(GameStorage.RhythmFavorate);
+                    Debug.Log(GameStorage.RhythmFavorate);                    
                 }
             });
-            //if(musicView.musicFavorite[idCode] == 0)
-            //{
-            //    musicView.musicFavorite.Remove(idCode);
-            //    musicView.musicFavorite.Add(idCode, 1);
-                PlayerPrefs.SetInt(idCode.ToString() + "value", 1);
-            //}
-            //else
-            //{
-            //    musicView.musicFavorite.Remove(idCode);
-            //    musicView.musicFavorite.Add(idCode, 0);
-            //    PlayerPrefs.SetInt(idCode.ToString() + "value", 0);
-            //}            
 
+            if (playListOn.activeSelf) GameStorage.RhythmGameStorage.rhythmSong.favorite.Add(idCode);
+            else
+            {
+                GameStorage.RhythmGameStorage.rhythmSong.favorite.Remove((long)idCode);                
+            }
         }
 
         public void Refresh(Params data, int itemIndex)

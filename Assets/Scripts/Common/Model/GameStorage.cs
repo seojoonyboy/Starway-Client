@@ -9693,7 +9693,17 @@ namespace Snowballs.Client.Model
         private const string stageDummyFilePath = "STAGEs/0003";
         private const string stageTutorialFilePath = "STAGEs/tutorial_pattern";
         private const string stageTutorialOGGFilePath = "STAGEs/tutorial_pattern.ogg";
-        
+
+
+        public class ClearData
+        {
+            public int musicCode;
+            public int grade;
+            public int highRecord;
+            public int tryCount;
+            public int totalCount;
+        }
+
         public class StartStage
         {
             public int rhythmStartNo;
@@ -10006,7 +10016,7 @@ namespace Snowballs.Client.Model
 
         public RhythmSong rhythmSong = new RhythmSong();        
 
-        public RhythmGameStorage(RhythmDto[] dtos)
+        public RhythmGameStorage(RhythmDto[] dtos, long[] rhythmfavorite = null)
         {
             foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
             {
@@ -10033,8 +10043,21 @@ namespace Snowballs.Client.Model
                 rhythmSong.previewMusics.Add(privew);
             }
 
-            //PreViewInit();
+            foreach (long val in rhythmfavorite)
+            {
+                rhythmSong.favorite.Add(val);
+            }
         }
+
+
+
+        //public RhythmGameStorage(long[] rhythmFavorite)
+        //{
+        //   foreach(long val in rhythmFavorite)
+        //    {
+        //        rhythmSong.favorite.Add(val);
+        //    }
+        //}
 
         public class RhythmSong
         {
@@ -10049,6 +10072,8 @@ namespace Snowballs.Client.Model
             public List<RhythmPlayPreviewMusic> previewMusics = new List<RhythmPlayPreviewMusic>();
 
             public Dictionary<int, AudioClip> musicPreview = new Dictionary<int, AudioClip>();
+
+            public List<long> favorite = new List<long>();
 
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
@@ -10081,19 +10106,69 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public bool isClaer
+            {
+                get
+                {
+                    bool isclear = false;
+                    bool isCode = false;
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (SongList.Code == rhythmDtos[i].code)
+                        {
+                            isCode = true;
+                            break;
+                        }
+                        else
+                        {
+                            isCode = false;
+                            break;
+                        }
+
+                    }
+
+                    if(isCode)
+                    {
+                        isclear = true;
+                    }
+                    else
+                    {
+                        isclear = false;
+                    }
+
+
+                    return isclear;
+                }
+            }
+
             public bool Favorate
             {
                 get
                 {
-                    bool fav = false;
-                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    bool fav = false;                    
+                    bool isfavorite = false;                                        
+                    if(favorite.Count > 0)
                     {
-                        if(SongList.Code == rhythmDtos[i].code)
+                        for (int i = 0; i < favorite.Count; i++)
                         {
-                            fav = rhythmDtos[i].favorate;
-                            break;
+                            if (SongList.Code == favorite[i])
+                            {
+                                isfavorite = true;
+                                break;
+                            }                          
                         }
                     }
+                    
+
+                    if(isfavorite)
+                    {
+                        fav = true;
+                    }
+                    else
+                    {
+                        fav = false;
+                    }
+
 
                     return fav;
                 }
