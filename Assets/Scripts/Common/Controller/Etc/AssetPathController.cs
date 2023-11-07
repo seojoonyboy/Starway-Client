@@ -113,6 +113,9 @@ public static class AssetPathController
     public static readonly StringBuilder PATH_TUTORIAL_RECORD_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/tutorialRecord.json");
 
+    public static readonly StringBuilder PATH_NEW_TUTORIAL_RECORD_FILE_PATH = 
+        new StringBuilder(Application.persistentDataPath + "/newTutorialRecord.json");
+
     public static readonly StringBuilder PATH_INGAME_BLOCK_REMOVE_LOG_FILE_PATH =
         new StringBuilder(Application.persistentDataPath + "/BlockRemoveLog.json");
     
