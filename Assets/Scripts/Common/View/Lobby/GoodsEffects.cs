@@ -101,7 +101,6 @@ public class GoodsEffects : MonoBehaviour
                 Transform prevParent = targetObj.transform.parent;
                 
                 targetObj.transform.SetParent(GoodsEffects.instance.transform);
-                targetObj.SetActive(true);
                 targetObj.transform.localScale = new Vector3(0.6f, 0.6f);
 
                 GameObject obj = new ();
@@ -188,7 +187,7 @@ public class GoodsEffects : MonoBehaviour
                 middleRect.transform.localPosition = rowResult;
                 
                 //시작 지점으로 위치
-                targetObj.transform.position = Vector3.zero;
+                targetObj.transform.position = dummyRectStart.transform.position;
                 var localPosition = dummyRectStart.transform.localPosition;
                 targetObj.transform.localPosition = new Vector3(
                     localPosition.x + Random.Range(-15.0f, 15.0f), 
@@ -222,6 +221,7 @@ public class GoodsEffects : MonoBehaviour
                     .SetDelay(0.1f * i)
                     .OnUpdate(() =>
                     {
+                        if (!targetObj.activeSelf) { targetObj.SetActive(true); }
                         if (!canEffect)
                         {
                             sequence.Complete();
