@@ -1025,26 +1025,26 @@ namespace Snowballs.Client.Scene
                 mode = PuzzleModeType.Starway;
             }
 
-            var data = SBDataSheet.Instance.PuzzleStarCollectRewardInfo.Values.FirstOrDefault(x => x.PuzzleModeType == (int)mode);
+            var data = SBDataSheet.Instance.StagePurchaseInfo[12];
 
             // 20 은 나중에 테이블에서 가져와야함.
-            if (GameStorage.PlayerStorage.Star >= data.TradeStarToItem)
+            if (GameStorage.PlayerStorage.Star >= data.PriceValue)
             {
-                this.OnOpenStarBoxPopup(data);
+                this.OnOpenStarBoxPopup(data.PriceValue);
             }
             else
             {
-                this.OnOpenStarBoxNotEnoughPopup(data);
+                this.OnOpenStarBoxNotEnoughPopup(data.PriceValue);
             }
         }
 
-        private void OnOpenStarBoxPopup(PuzzleStarCollectRewardInfo data)
+        private void OnOpenStarBoxPopup(int priceValue)
         {
             StarBoxOpenPopup.Params popupParam = new StarBoxOpenPopup.Params();
 
             popupParam.dummyHeaderText = "STARBOX";
 
-            int keyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)data.TradeStarToItem));
+            int keyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)priceValue));
 
             popupParam.dummyContext = string.Format("현재 스타열쇠가 {0}개 있습니다.\n스타 박스를 오픈하시겠습니까 ?", keyCount);
 
@@ -1054,7 +1054,7 @@ namespace Snowballs.Client.Scene
             {
                 SBDebug.Log("onOneOpenDelegate !");
 
-                var networkManager = GameScene.Instance.NetworkManager;
+                /*var networkManager = GameScene.Instance.NetworkManager;
 
                 // 플레어의 마일리지 바이 토탈 카운트.
                 int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetPuzzleStatCollectRewardCounting(data.Code).total + 1;
@@ -1080,7 +1080,7 @@ namespace Snowballs.Client.Scene
                     {
                       //  callback(false);
                     }
-                });
+                });*/
 
             };
 
@@ -1099,14 +1099,14 @@ namespace Snowballs.Client.Scene
         }
 
 
-        private void OnOpenStarBoxNotEnoughPopup(PuzzleStarCollectRewardInfo data)
+        private void OnOpenStarBoxNotEnoughPopup(int priceValue)
         {
             StarBoxNotEnoughPopup.Params popupParam = new StarBoxNotEnoughPopup.Params();
             popupParam.dummyHeaderText = "STARBOX";
-            popupParam.dummyContext = string.Format("스타를 {0}개 더 모으면 개봉이 가능합니다.", data.TradeStarToItem - GameStorage.PlayerStorage.Star);
+            popupParam.dummyContext = string.Format("스타를 {0}개 더 모으면 개봉이 가능합니다.", priceValue - GameStorage.PlayerStorage.Star);
             popupParam.dummyYesBtnContext = "확인";
-            popupParam.countText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star, data.TradeStarToItem);
-            popupParam.gaugeValue = ((float)GameStorage.PlayerStorage.Star) / ((float)data.TradeStarToItem);
+            popupParam.countText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star, priceValue);
+            popupParam.gaugeValue = ((float)GameStorage.PlayerStorage.Star) / ((float)priceValue);
 
             Popup.Load("StarBoxNotEnoughPopup", popupParam, (popup, result) =>
             {
@@ -1333,12 +1333,14 @@ namespace Snowballs.Client.Scene
                 mode = PuzzleModeType.Starway;
             }
 
-            var data = SBDataSheet.Instance.PuzzleStarCollectRewardInfo.Values.FirstOrDefault(x => x.PuzzleModeType == (int)mode);
+            //   var data = SBDataSheet.Instance.PuzzleStarCollectRewardInfo.Values.FirstOrDefault(x => x.PuzzleModeType == (int)mode);
 
-            param.isOpenAvaliable = GameStorage.PlayerStorage.Star >= data.TradeStarToItem;
-            param.redDotNumber = ((int)Math.Truncate(((float)GameStorage.PlayerStorage.Star / (float)data.TradeStarToItem))).ToString();
-            param.gaugeText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star % data.TradeStarToItem, data.TradeStarToItem);
-            param.gaugeValue = ((float)(GameStorage.PlayerStorage.Star % data.TradeStarToItem)) / (float)data.TradeStarToItem;
+            var data = SBDataSheet.Instance.StagePurchaseInfo[12];
+
+            param.isOpenAvaliable = GameStorage.PlayerStorage.Star >= data.PriceValue;
+            param.redDotNumber = ((int)Math.Truncate(((float)GameStorage.PlayerStorage.Star / (float)data.PriceValue))).ToString();
+            param.gaugeText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star % data.PriceValue, data.PriceValue);
+            param.gaugeValue = ((float)(GameStorage.PlayerStorage.Star % data.PriceValue)) / (float)data.PriceValue;
             param.isEffect = param.isOpenAvaliable;
 
             return param;
