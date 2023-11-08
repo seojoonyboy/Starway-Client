@@ -216,7 +216,6 @@ namespace Artistar.Rhythm.Controller
             if (note.Location == NoteLocationType.Single)
             {
                 stageController.GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
-                //TestUIController.instance.ComboScore++;
                 this.DestroyNote();
             }
             // 라인 노트 일때.
@@ -224,10 +223,6 @@ namespace Artistar.Rhythm.Controller
             {
                 if (note.Location == NoteLocationType.EndNote)
                 {
-                    // this.DestroyNote();
-                    // this.DestroyNote();
-                    // this.line.fromNoteController.DestroyNote();
-                    //this.line.DestroyLine();
                     this.fastStageController.RemoveAllLine(this);
                     this.fastStageController.delegateNoteCheck?.Invoke();
                 }
@@ -235,34 +230,6 @@ namespace Artistar.Rhythm.Controller
 
             return true;
         }
-
-
-        /*public void CheckMissAndDestory()
-        {
-            if (note.jUDGMENT == JUDGMENT.None && !note.isCount)
-            {
-                note.jUDGMENT = JUDGMENT.Miss;
-
-                    this.fastStageController.EndNoteParticle();
-                
-                TestUIController.instance.CheckMiss();
-
-                note.isCount = true;
-                this.fastStageController.delegateNoteCheck?.Invoke();
-            }
-
-            if (note.Location == NoteLocationType.CenterNote)
-            {
-                //   DestroyNote();
-                this.forwardLine.fromNoteController.DestroyNote();
-            }
-            else if (note.Location == NoteLocationType.EndNote)
-            {
-                this.DestroyNote();
-            }
-            //DestroyNote();
-        }*/
-
 
         public void InitNotePostition()
         {
@@ -377,7 +344,6 @@ namespace Artistar.Rhythm.Controller
             if ((this.note.Location == NoteLocationType.CenterNote) && newTick >= this.note.beginTime)
             {
                 this.fastStageController.FindNoteController(this.note.backwardLine.fromNote).gameObject.transform.localScale = Vector3.zero;
-           //     this.p.y = -547.2987f;
             }
 
 
@@ -637,7 +603,7 @@ namespace Artistar.Rhythm.Controller
 
                             this.fastStageController.EndNoteParticle();
 
-                            TestUIController.instance.CheckMiss();
+                            TestUIController.instance.CheckMiss(this);
                             this.note.isCount = true;
                             this.fastStageController.delegateNoteCheck?.Invoke();
                         }
@@ -661,7 +627,7 @@ namespace Artistar.Rhythm.Controller
 
                             this.fastStageController.EndNoteParticle();
 
-                            TestUIController.instance.CheckMiss();
+                            TestUIController.instance.CheckMiss(this);
                             this.note.isCount = true;
                             this.fastStageController.delegateNoteCheck?.Invoke();
                         }
@@ -679,7 +645,6 @@ namespace Artistar.Rhythm.Controller
 
             if (this.note != null)
             {
-                //TestUIController.instance.CheckMiss();
                 this.fastStageController.delegateNoteCheck?.Invoke();
                 this.DestroyNote();
             }

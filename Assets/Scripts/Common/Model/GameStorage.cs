@@ -3832,7 +3832,7 @@ namespace Snowballs.Client.Model
                 {
                     if (this.RhythmLeaderCards[i] != null)
                     {                        
-                        int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)1);
+                        int frameCode = this.RhythmLeaderCards[i].GetPartPackageId((CardPartsType)0);
 
                         if (frameCode < 0) continue;
                         double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
@@ -3854,7 +3854,7 @@ namespace Snowballs.Client.Model
         {
             try
             {
-                int frameCode = this.RhythmLeaderCards[cardIndex].GetPartPackageId((CardPartsType)1);
+                int frameCode = this.RhythmLeaderCards[cardIndex].GetPartPackageId((CardPartsType)0);
                 if (frameCode < 0) return 0;
                 
                 double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;

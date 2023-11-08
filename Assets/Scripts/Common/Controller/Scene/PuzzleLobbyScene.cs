@@ -1016,15 +1016,6 @@ namespace Snowballs.Client.Scene
         {
             SBDebug.Log("OnStarBoxBtnClicked !");
 
-            var nextPlayInfo = GameStorage.PlayerStorage.LoadNextPlayInfo();
-
-            PuzzleModeType mode = PuzzleModeType.Normal;
-
-            if (nextPlayInfo.stageMode == StageMode.STARWAY)
-            {
-                mode = PuzzleModeType.Starway;
-            }
-
             var data = SBDataSheet.Instance.StagePurchaseInfo[12];
 
             // 20 은 나중에 테이블에서 가져와야함.
@@ -1054,39 +1045,79 @@ namespace Snowballs.Client.Scene
             {
                 SBDebug.Log("onOneOpenDelegate !");
 
-                /*var networkManager = GameScene.Instance.NetworkManager;
+                LoadingIndicator.Show();
 
-                // 플레어의 마일리지 바이 토탈 카운트.
-                int buyNo = (int)GameStorage.Instance.GetStorage<PlayerStorage>().GetPuzzleStatCollectRewardCounting(data.Code).total + 1;
+                var data = SBDataSheet.Instance.StagePurchaseInfo[12];
 
-                PopUpStoreBuyDto dto = new PopUpStoreBuyDto(data.Code, buyNo, GameStorage.PlayerStorage.GetCurrencyItemValue(PaymentItem.Star));
-
-                RequestDto<PopUpStoreBuyDto> requestDto = new RequestDto<PopUpStoreBuyDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-                networkManager.ExchangeReward(requestDto, (response) =>
+                CommonProcessController.BuyChance(data, (PaymentItem)data.PriceItem, (response, buyNo, dataCode) =>
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
-                        //this.Hide();
-                        ViewController.OpenRewardPopup(response.data, () =>
+                        CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
                         {
-                            //this.Show();
-                            GameStorage.ItemStorage.GetReward(response.data);
+                            // Ack 성공.
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                LoadingIndicator.Hide();
+
+                                ViewController.OpenRewardPopup(response.data, () =>
+                                {
+                                    // 얻은 상품을 셋팅한다.
+                                    GameStorage.ItemStorage.GetReward(response.data);
+                                });
+                            }
+                            // Ack 실패.
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                            }
                         });
-                        GameStorage.PlayerStorage.UpdatePuzzleStartCollectRewardCount(data.Code);
-                     //   callback(true);
                     }
                     else
                     {
-                      //  callback(false);
+                        LoadingIndicator.Hide();
                     }
-                });*/
+                });
 
             };
 
             popupParam.onTenOpenDelegate = () =>
             {
                 SBDebug.Log("onTenOpenDelegate !");
+
+                LoadingIndicator.Show();
+
+                var data = SBDataSheet.Instance.StagePurchaseInfo[13];
+
+                CommonProcessController.BuyChance(data, (PaymentItem)data.PriceItem, (response, buyNo, dataCode) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
+                        {
+                            // Ack 성공.
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                LoadingIndicator.Hide();
+
+                                ViewController.OpenRewardPopup(response.data, () =>
+                                {
+                                    // 얻은 상품을 셋팅한다.
+                                    GameStorage.ItemStorage.GetReward(response.data);
+                                });
+                            }
+                            // Ack 실패.
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                            }
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                    }
+                });
             };
 
             Popup.Load("StarBoxOpenPopup", popupParam, (popup, result) =>
