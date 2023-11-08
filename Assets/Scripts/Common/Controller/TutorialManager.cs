@@ -9,6 +9,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Client.Scene;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Newtonsoft.Json;
 
 using Snowballs.Client.Foundation.Tutorial;
@@ -32,6 +33,8 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private GameObject skipButtonObj;
     [SerializeField] private TextMeshProUGUI skipButtonText;
     [SerializeField] private TextMeshProUGUI newTutorialSkipButtonText;
+    [SerializeField] private GameObject toNextTextObj;
+    [SerializeField] private TextMeshProUGUI toNextText;
     
     private bool isOpened = false;
     private Coroutine prepareVideoCoroutine = null;
@@ -82,6 +85,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.UpdatePortraitTexture();
 
         this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(40077);
+        this.toNextText.text = LocaleController.GetSystemLocale(40112);
         
         cb?.Invoke();
     }
@@ -187,6 +191,8 @@ namespace Snowballs.Client.Controller.Tutorial
         {
             try
             {
+                this.toNextTextObj.SetActive(false);
+                
                 if (!isRhythmIngame)
                 {
                     this.ingameDimmedObj.SetActive(false);
@@ -327,6 +333,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
             await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
             this.SetContextImmediately(tutorialText);
+            this.toNextTextObj.SetActive(true);
+            
             SBDebug.Log("화면 터치 1차 발생 !");
             
             //한번 더 화면을 터치하면 다음 단계로 넘어간다
@@ -338,7 +346,6 @@ namespace Snowballs.Client.Controller.Tutorial
                 _tutorialCancellationToken.Token
             );
         }
-
         this.textUICanvas.gameObject.SetActive(false);
         this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");
@@ -556,6 +563,7 @@ namespace Snowballs.Client.Controller.Tutorial
             subText = string.Empty;
         }
         this.IsTypingText = false;
+        this.toNextTextObj.SetActive(true);
     }
 
     private void CloseTutorial()
