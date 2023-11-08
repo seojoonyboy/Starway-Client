@@ -1729,22 +1729,22 @@ namespace Snowballs.Client.Scene
                         packageDisplayList.Add(popupStoreData);
                 }
                 
-                PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
-                popupParams.packageDisplayList = packageDisplayList;
-            
-                Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
-                {
-                    if(popup == null || result == null) return;
-                
-                    if (result.args != null)
-                    {
-                        bool isReOpen = (bool)result.args;
-                        if (isReOpen)
-                        {
-                            
-                        }
-                    }
-                });
+                // PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+                // popupParams.packageDisplayList = packageDisplayList;
+                //
+                // Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+                // {
+                //     if(popup == null || result == null) return;
+                //
+                //     if (result.args != null)
+                //     {
+                //         bool isReOpen = (bool)result.args;
+                //         if (isReOpen)
+                //         {
+                //             
+                //         }
+                //     }
+                // });
             }
         }
 

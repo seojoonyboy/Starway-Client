@@ -240,7 +240,7 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MISSION, this.RefreshMissionData);
-            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.POPUP_STORE, this.RefreshPopupStoreData);
+            // Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.POPUP_STORE, this.RefreshPopupStoreData);
         }
         
         public static List<InvokeDto> unreceivedStageReward;
