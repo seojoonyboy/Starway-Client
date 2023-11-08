@@ -417,6 +417,12 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
 
             this.StateChange(STATE.Deck);
+
+            if (GameStorage.MyCardForcedView == MyCardMainView.ViewState.Deck)
+            {
+                GameStorage.MyCardForcedView = MyCardMainView.ViewState.MyCard;
+            }
+            
         }
 
         public void OnBattle(GameObject go)
