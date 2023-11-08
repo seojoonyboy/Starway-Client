@@ -10164,6 +10164,41 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public RhythmDto GetRhythmData(int code, int grade)
+            {
+                RhythmDto dto = null;
+                for (int i = 0; i < rhythmDtos.Count; i++)
+                {
+                    if(code == rhythmDtos[i].code && grade == rhythmDtos[i].grade)
+                    {
+                        dto = rhythmDtos[i];
+                        break;
+                    }
+                }
+                return dto;
+            }
+
+            public void SetRhythmData(int cod, RhythmDto dto)
+            {
+                var valueDto = rhythmDtos.Find(x => x.code == cod);                
+
+                if(valueDto == null)
+                {
+                    rhythmDtos.Add(dto);
+                }
+                else
+                {
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == cod)
+                        {
+                            rhythmDtos[i] = dto;
+                            break;
+                        }
+                    }
+                }                                
+            }
+
             public bool isClaer
             {
                 get

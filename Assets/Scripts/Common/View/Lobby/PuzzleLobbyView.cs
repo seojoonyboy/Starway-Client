@@ -124,10 +124,13 @@ namespace Snowballs.Client.View
                 {                    
                     scoreMode.transform.localPosition = new Vector3(0, -90, 0);
                     normalMode.transform.localPosition = new Vector3(10000, 0, 0);
+                    scoreOn.gameObject.SetActive(true);
+                    scoreOff.gameObject.SetActive(false);
+                    normalOff.gameObject.SetActive(true);
+                    normalOn.gameObject.SetActive(false);
                     scoreModeImage.SetActive(true);
                     scoreModeUI.SetActive(false);
-                    scoreModeText.gameObject.SetActive(true);
-                    scoreModeImage.GetComponent<Image>().color = new Color(0f, 0f, 0f, 240f);                    
+                    scoreModeText.gameObject.SetActive(true);                    
                 }
                               
             }
