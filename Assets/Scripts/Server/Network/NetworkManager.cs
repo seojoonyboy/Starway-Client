@@ -1254,7 +1254,7 @@ namespace Snowballs.Network
 		//리듬 게임 시작. 오타인듯? RhythmStart 가 맞지 않나?
 		public void RhythmStart(RequestDto<RhythmStartDto> requestDto, Action<ResponseDto<RhythmResponseDto>> callback)
 		{
-			GameRhythm.ScoreStart(requestDto, (response) =>
+			GameRhythm.RhythmStart(requestDto, (response) =>
 			{
 				callback(response);
 			});
@@ -1264,7 +1264,7 @@ namespace Snowballs.Network
 		//리듬 게임 Submit. 오타인듯? RhythmSubmit 가 맞지 않나?
 		public void RhythmSubmit(RequestDto<RhythmResultDto> requestDto, Action<ResponseDto<RhythmResponseDto>> callback)
 		{
-			GameRhythm.ScoreSubmit(requestDto, (response) =>
+			GameRhythm.RhythmSubmit(requestDto, (response) =>
 			{
 				callback(response);
 			});

@@ -313,12 +313,12 @@ namespace Snowballs.Client.View
             return cellView;
         }
 
-        private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView,bool isBase=false)
+        private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView)
         {
             if (selectFrameCode == rowCellView.Data.code)
             {
                 this.selectFrameCode = -1;
-                this.ChangeState(isBase ? State.SelectCard_Base : State.SelectCard_Other, this.paramBuffer);
+                this.ChangeState(stateInfo == State.SelectCard_Base_Preview ? State.SelectCard_Base : State.SelectCard_Other, this.paramBuffer);
             }
             else
             {

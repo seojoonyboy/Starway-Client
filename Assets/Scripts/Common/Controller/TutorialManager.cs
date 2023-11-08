@@ -52,6 +52,8 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private Camera gameSceneCam;                       //SWIK : GameScene 카메라
     [SerializeField] private Sprite defaultMaskImage;                   //SWIK : 튜토리얼용 기본 SoftMask 이미지
     
+    [SerializeField] private CanvasScaler gameSceneRootCanvasScaler;
+    
     private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
     private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
     private List<Dictionary<string, object>> tutorialLocaleDict;        //SWIK
@@ -154,8 +156,6 @@ namespace Snowballs.Client.Controller.Tutorial
         this._testUIController = controller;
         this._stageController = stageController;
         
-        this._testUIController.OnClickPlayOrPause();
-        
         if(this.isPlayingTutorial) return;
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -193,24 +193,34 @@ namespace Snowballs.Client.Controller.Tutorial
                     this.softMask.SetActive(true);
                     await WaitClick(row);
                 }
+                //리듬 인게임에 대한 처리
                 else
                 {
                     if (row.TargetObject != -1)
                     {
-                        this._testUIController.OnClickPlayOrPause();
-                        this.gameSceneCam.enabled = false;
+                        //튜토리얼 등장까지 대기
+                        if (this._stageController.state == StageState.Pause)
+                        {
+                            //일시정지 상태이면 게임은 재계시킨다.
+                            _testUIController.OnClickPlayOrPause();
+                            this.gameSceneCam.enabled = false;
+                        }
 
-                        await UniTask.WaitUntil(
-                            () => this._stageController.newTick >= row.TargetObject
-                        );
+                        await UniTask.Delay(TimeSpan.FromSeconds(row.TargetObject));
                         
-                        this._testUIController.OnClickPlayOrPause();
-                        this.gameSceneCam.enabled = true;
+                        if (this._stageController.state == StageState.Play)
+                        {
+                            //게임을 일시정지 시킨다.
+                            _testUIController.OnClickPlayOrPause();
+                            this.gameSceneCam.enabled = true;
+                        }
                     }
                     
                     this.ingameDimmedObj.SetActive(true);
                     this.softMask.SetActive(false);
                     this.skipButtonObj.SetActive(false);
+                    
+                    //텍스트 유지 시간동안 대기
                     await WaitSeconds(row);
                 }
             }
@@ -223,8 +233,16 @@ namespace Snowballs.Client.Controller.Tutorial
                 return;
             }
         }
-        
-        if(isRhythmIngame) _testUIController.OnClickPlayOrPause();
+
+        if (isRhythmIngame)
+        {
+            //게임을 다시 재계시킨다.
+            if (this._stageController.state == StageState.Pause)
+            {
+                this.gameSceneCam.enabled = false;
+                _testUIController.OnClickPlayOrPause();
+            }
+        }
         
         onFinished?.Invoke();
         GameScene.Instance.UnLockBackButton();
@@ -239,6 +257,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
+        this.SetTutorialCanvasScaler();
         this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
@@ -274,6 +293,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
+        this.SetTutorialCanvasScaler();
         this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
@@ -405,6 +425,20 @@ namespace Snowballs.Client.Controller.Tutorial
 
                 portraitRect.anchoredPosition = new Vector3(0.0f, 100.0f);
             }
+        }
+    }
+
+    private void SetTutorialCanvasScaler()
+    {
+        bool isPortrait = Screen.width < Screen.height;
+
+        if (isPortrait)
+        {
+            gameSceneRootCanvasScaler.matchWidthOrHeight = 0;
+        }
+        else
+        {
+            gameSceneRootCanvasScaler.matchWidthOrHeight = 1;
         }
     }
 

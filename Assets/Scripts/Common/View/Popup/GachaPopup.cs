@@ -421,7 +421,7 @@ public class GachaPopup : Popup
 
                         this.duplicationItemImage.SetTexture(itemParam.itemPath);
                         this.duplicationItemCount.text = itemParam.count;
-                        //this.duplicationItemTitle.text = LocaleController.GetSystemLocale()
+                        this.duplicationItemTitle.text = LocaleController.GetSystemLocale(40101);
                         break;
 
                     case CardGachaOpenType.Max:
