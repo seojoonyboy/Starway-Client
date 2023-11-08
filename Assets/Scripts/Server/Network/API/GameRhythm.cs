@@ -34,7 +34,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ScoreStart(RequestDto<RhythmStartDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
+		public static void RhythmStart(RequestDto<RhythmStartDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/start]</color> " + JsonUtility.ToJson(data));
@@ -51,7 +51,7 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void ScoreSubmit(RequestDto<RhythmResultDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
+		public static void RhythmSubmit(RequestDto<RhythmResultDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/submit]</color> " + JsonUtility.ToJson(data));
