@@ -105,6 +105,7 @@ namespace Snowballs.Client.View
         [SerializeField] private Button changeButton;
         
         [SerializeField] private SpriteMulti changeSpriteMulti;
+        [SerializeField] private SpriteMulti resetSpriteMulti;
         
         [SerializeField] private TextMeshProUGUI frameText;
         
@@ -198,6 +199,7 @@ namespace Snowballs.Client.View
             this.enjoyButton.gameObject.SetActive(false);
             
             this.resetButton.enabled = false;
+            this.resetButton.GetComponent<Image>().sprite = this.resetSpriteMulti.GetSprite(0);
             
             this.changeButton.enabled = false;
             this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
@@ -246,8 +248,13 @@ namespace Snowballs.Client.View
         {
             this.enjoyButton.enabled = true;
             this.enjoyButton.gameObject.SetActive(true);
+
+            var activeReset = isPreview || this.state == State.SelectCard_Other;
             
-            this.resetButton.enabled = true;
+            this.resetButton.enabled = activeReset;
+            this.resetButton.GetComponent<Image>().sprite = activeReset?
+                this.resetSpriteMulti.GetSprite(1):this.resetSpriteMulti.GetSprite(0);
+            this.resetButtonText.color = activeReset ?  Color.black : Color.white;
             
             this.changeButton.enabled = isPreview;
             this.changeButton.GetComponent<Image>().sprite =

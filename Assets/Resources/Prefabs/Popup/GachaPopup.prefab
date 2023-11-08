@@ -5850,6 +5850,7 @@ MonoBehaviour:
   cardDuplication: {fileID: 5784573826501520546}
   duplicationItemImage: {fileID: 4874982893336496783}
   duplicationItemCount: {fileID: 4993309298268272602}
+  duplicationItemTitle: {fileID: 4533760590091439737}
   cardMileage: {fileID: 942645929761331031}
   cardMileageCount: {fileID: 5767265719310205352}
   firstFrame: {fileID: 2800000, guid: a862026fb2fd47045a3259e125f374ec, type: 3}
