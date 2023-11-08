@@ -205,9 +205,9 @@ namespace Snowballs.Client.Controller.Tutorial
                             _testUIController.OnClickPlayOrPause();
                             this.gameSceneCam.enabled = false;
                         }
-
-                        await UniTask.Delay(TimeSpan.FromSeconds(row.TargetObject));
                         
+                        await UniTask.WaitUntil(() => this._stageController.newTick >= row.TargetObject);
+
                         if (this._stageController.state == StageState.Play)
                         {
                             //게임을 일시정지 시킨다.
