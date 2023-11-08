@@ -79,7 +79,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         this.UpdatePortraitTexture();
 
-        this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(103);
+        this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(40077);
         
         cb?.Invoke();
     }
