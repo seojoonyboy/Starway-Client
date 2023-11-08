@@ -203,13 +203,15 @@ namespace Artistar.Rhythm.Controller
         // 살아있는 라인들. (기존 Find로 찾고있는것을 리스트나 딕셔너리로 관리하기 위해...)
         private List<LineController> activeLines = new List<LineController>(10);
 
+        private System.Random criticalRandom = new System.Random();
 
+        private int criticalCheckValue = 0;
         /// <summary>
         ///  판정변수. 미리 할당한다.
         /// </summary>
 
         // 초기 HP.
-        private int InitialHP = 0;
+        public double InitialHP = 0;
 
         //노트별 점수
         private int normalNoteHitScore = 0;
@@ -218,10 +220,10 @@ namespace Artistar.Rhythm.Controller
         private int boosterNoteHitScore = 0;
 
         // 노트별 미스 차감 점수.
-        private int normalNoteMissScore = 0;
-        private int longNoteMissScore = 0;
-        private int flickNoteMissScore = 0;
-        private int boosterNoteMissScore = 0;
+        public double normalNoteMissScore = 0;
+        public double longNoteMissScore = 0;
+        public double flickNoteMissScore = 0;
+        public double boosterNoteMissScore = 0;
 
         // 판정등급 스코어 비율
         private double perfectSocreRatio = 1d;
@@ -230,12 +232,12 @@ namespace Artistar.Rhythm.Controller
         private double badSocreRatio = 1d;
         private double missSocreRatio = 1d;
 
-        // 판정등급 스코어 비율
-        private double perfectDecreaseHPRatio = 1d;
-        private double greatDecreaseHPRatio = 1d;
-        private double goodDecreaseHPRatio = 1d;
-        private double badDerceaseHPRatio = 1d;
-        private double missDecreaseHPRatio = 1d;
+        // 판정등급 라이프 소실율
+        public double perfectDecreaseHPRatio = 1d;
+        public double greatDecreaseHPRatio = 1d;
+        public double goodDecreaseHPRatio = 1d;
+        public double badDerceaseHPRatio = 1d;
+        public double missDecreaseHPRatio = 1d;
 
         // 장착한 카드에 따른 스코어 등급 배율.
         private double scoreGradeRatio = 1d;
@@ -249,7 +251,11 @@ namespace Artistar.Rhythm.Controller
         // 장착된 카드의 노트 당 보너스 점수.
         private double cardsBonusScore = 0d;
 
-        
+        // 크리티컬 확률.
+        private double criticalRatio = 0d;
+
+        // HP 감소 %.
+        public double lifeDecreaseRatio = 0d;
 
         #endregion
 
@@ -685,6 +691,9 @@ namespace Artistar.Rhythm.Controller
 
             // 장착된 카드의 노트 당 보너스 점수.
             this.cardsBonusScore = InGameLoadingScene.LoadDatas.Variables.cardsBonusScore;
+
+            this.criticalRatio = InGameLoadingScene.LoadDatas.Variables.cardsBonusScore;
+            this.lifeDecreaseRatio = InGameLoadingScene.LoadDatas.Variables.lifeDecreaseRatio;
         }
 
 
@@ -1073,15 +1082,14 @@ namespace Artistar.Rhythm.Controller
 
 
         // 콤보 수 +1
-        private void ComboPlus(JUDGMENT judgment)
+        private void ComboPlus(NoteController note)
         {
-            switch(judgment)
+            switch(note.Note.jUDGMENT)
             {
                 case JUDGMENT.Perfect:
                 case JUDGMENT.Great:
 
                     TestUIController.instance.ComboScore++;
-                  //  this.CheckComboColor();
 
                     break;
 
@@ -1091,7 +1099,7 @@ namespace Artistar.Rhythm.Controller
 
                 case JUDGMENT.Bad:
                     TestUIController.instance.ComboReset();
-                    TestUIController.instance.DecreaseHealth();
+                    TestUIController.instance.BadDamage(note);
 
                     break;
             }     
@@ -1105,7 +1113,7 @@ namespace Artistar.Rhythm.Controller
 
             controller.Note.SetNoteCheckBy(judgment);
             controller.Note.isCount = true;
-            this.ComboPlus(controller.Note.jUDGMENT);
+            this.ComboPlus(controller);
 
             this.ScoreCalculator(controller);
         }
@@ -1184,15 +1192,23 @@ namespace Artistar.Rhythm.Controller
 
             }
 
-
+            // 콤보 배율 셋팅
             if(TestUIController.instance.ComboScore < comboMinvalue || TestUIController.instance.ComboScore > comboMaxvalue)
             {
                 this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
             }
 
-
-            // 임시임.
+    
             allScore = (uint)Math.Truncate((noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
+
+
+            // 크리티컬 체크
+            criticalCheckValue = criticalRandom.Next(100);
+
+            if(criticalRatio >= criticalCheckValue)
+            {
+                allScore = allScore * 2;
+            }
 
             this.stage.score += allScore;
 
@@ -1618,7 +1634,7 @@ namespace Artistar.Rhythm.Controller
                     {
                         if (note != null)
                         {
-                            TestUIController.instance.CheckMiss();
+                            TestUIController.instance.CheckMiss(controller);
                             note.jUDGMENT = JUDGMENT.Miss;
                             if (GetTouchInfos(fingerId).ToNote.Note.forwardLine == null)
                             {
@@ -1644,7 +1660,7 @@ namespace Artistar.Rhythm.Controller
                         {
                             if (note.Note.jUDGMENT == JUDGMENT.None || note.Note.jUDGMENT == JUDGMENT.Miss)
                             {
-                                TestUIController.instance.CheckMiss();
+                                TestUIController.instance.CheckMiss(note);
                                 GetTouchInfos(fingerId).FromNote.Note.jUDGMENT = JUDGMENT.Miss;
 
                                 if (GetTouchInfos(fingerId).ToNote.Note.forwardLine == null)

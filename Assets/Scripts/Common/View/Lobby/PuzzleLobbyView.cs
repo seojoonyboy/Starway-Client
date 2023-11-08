@@ -40,7 +40,7 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
         [SerializeField] private GameObject scoreModeUI;
-        [SerializeField] private GameObject scoreModeText;
+        [SerializeField] private TextMeshProUGUI scoreModeText;
         [SerializeField] private GameObject scoreModeImage;
         [SerializeField] Sprite[] tabsLeft;
         [SerializeField] Sprite[] tabsRight;
@@ -130,7 +130,8 @@ namespace Snowballs.Client.View
                     normalOn.gameObject.SetActive(false);
                     scoreModeImage.SetActive(true);
                     scoreModeUI.SetActive(false);
-                    scoreModeText.gameObject.SetActive(true);                    
+                    scoreModeText.gameObject.SetActive(true);
+                    scoreModeText.text = LocaleController.GetSystemLocale(40081);
                 }
                               
             }
