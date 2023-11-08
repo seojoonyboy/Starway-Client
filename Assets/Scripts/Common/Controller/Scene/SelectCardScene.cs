@@ -1568,22 +1568,20 @@ namespace Snowballs.Client.Scene
                         cardItem.itemName = card.Name;
                         cardItem.themeName = card.Theme;
 
-                        ///////////////
+                        /////////////// 카드 뽑기 화면처리
                         int plusValue = (cardGetList.ContainsKey(cardData.Code)) ? cardGetList[cardData.Code] : 0;
-                        int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(cardData.StarUpItem);
+                        int playerItemCount = GameStorage.PlayerStorage.GetPlayerItemCount(cardData.StarUpItem);
 
-                        var grade = GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade == CardGradeType.None
-                            ? CardGradeType.None
-                            : (CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade);
+                        var grade = (CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade);
 
-                        var gradeItemCount = GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetGradeStarUpItemAllCnt(grade);
+                        var toReachGradeCnt = GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetTotalRankUpItemToReachGrade(grade);
                         
-                        if (gradeItemCount + gradeUpItemValue + plusValue >= GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetAllStarUpItemCnt())
+                        if (toReachGradeCnt + playerItemCount + plusValue >= GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetTotalRankUpItemCnt())
                         {
                             cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                             cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
                         }
-                        else if (gradeItemCount + gradeUpItemValue + plusValue > 0)
+                        else if (toReachGradeCnt + playerItemCount + plusValue > 0)
                         {
                             cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
                             cardItem.itemPath = TextureController.GetTexturePath(cardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
@@ -1595,30 +1593,7 @@ namespace Snowballs.Client.Scene
                             cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
                             cardItem.isNew = true;
                         }
-                            
-                        
-                        // if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Rank4)
-                        // {
-                        //     cardItem.openType = GachaPopup.CardGachaOpenType.Max;
-                        //     cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
-                        //     // 추가 필요.
-                        // }
-                        // else if ((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].grade + plusValue + gradeUpItemValue) > CardGradeType.None)
-                        // {
-                        //     cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
-                        //     cardItem.itemPath = TextureController.GetTexturePath(cardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
-                        //     cardItem.count = string.Format("x{0}", resultData.acquiredItems[i].count);
-                        //     cardItem.isNew = false;
-                        // }
-                        // else
-                        // {
-                        //     cardItem.openType = GachaPopup.CardGachaOpenType.Normal;
-                        //     cardItem.isNew = true;
-                        // }
-                        //////////////
-                        
-                        
-                        
+                        /////////////// 카드 뽑기 화면처리
                         
                         param.itemParams.Add(cardItem);
 
