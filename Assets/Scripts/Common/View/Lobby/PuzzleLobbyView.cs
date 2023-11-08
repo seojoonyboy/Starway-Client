@@ -5,6 +5,7 @@ using Snowballs.Network.Dto;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using TMPro;
+using Snowballs.Client.Model;
 
 namespace Snowballs.Client.View
 {
@@ -38,6 +39,9 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject normalMode;
         [SerializeField] private GameObject scoreMode;
+        [SerializeField] private GameObject scoreModeUI;
+        [SerializeField] private GameObject scoreModeText;
+        [SerializeField] private GameObject scoreModeImage;
         [SerializeField] Sprite[] tabsLeft;
         [SerializeField] Sprite[] tabsRight;
 
@@ -99,19 +103,35 @@ namespace Snowballs.Client.View
             isScoeMode = isMode;
             if(isScoeMode)
             {
-                GameScene.Instance.TutorialManager.PlayTutorial(9);
+                if(GameStorage.ScoreModeStorage.NotExpiredSeasons.Count > 0)
+                {
+                    GameScene.Instance.TutorialManager.PlayTutorial(9);
 
-                scoreMode.transform.localPosition = new Vector3(0, -90, 0);
-                normalMode.transform.localPosition = new Vector3(10000, 0, 0);
-                scoreOn.gameObject.SetActive(true);
-                scoreOff.gameObject.SetActive(false);
-                normalOff.gameObject.SetActive(true);
-                normalOn.gameObject.SetActive(false);
-                score.sprite = tabsRight[0];
-                normal.sprite = tabsLeft[1];
+                    scoreMode.transform.localPosition = new Vector3(0, -90, 0);
+                    normalMode.transform.localPosition = new Vector3(10000, 0, 0);
+                    scoreOn.gameObject.SetActive(true);
+                    scoreOff.gameObject.SetActive(false);
+                    normalOff.gameObject.SetActive(true);
+                    normalOn.gameObject.SetActive(false);
+                    scoreModeText.gameObject.SetActive(false);
+                    scoreModeUI.gameObject.SetActive(true);
+                    scoreModeImage.SetActive(false);
+                    score.sprite = tabsRight[0];
+                    normal.sprite = tabsLeft[1];
 
-                score.transform.SetSiblingIndex(-1);
-                normal.transform.SetSiblingIndex(0);                
+                    score.transform.SetSiblingIndex(-1);
+                    normal.transform.SetSiblingIndex(0);
+                }
+                else
+                {                    
+                    scoreMode.transform.localPosition = new Vector3(0, -90, 0);
+                    normalMode.transform.localPosition = new Vector3(10000, 0, 0);
+                    scoreModeImage.SetActive(true);
+                    scoreModeUI.SetActive(false);
+                    scoreModeText.gameObject.SetActive(true);
+                    scoreModeImage.GetComponent<Image>().color = new Color(0f, 0f, 0f, 240f);                    
+                }
+                              
             }
             else
             {
@@ -125,6 +145,8 @@ namespace Snowballs.Client.View
                 normalOn.gameObject.SetActive(true);
                 score.sprite = tabsRight[1];
                 normal.sprite = tabsLeft[0];
+
+
 
                 score.transform.SetSiblingIndex(0);
                 normal.transform.SetSiblingIndex(-1);
