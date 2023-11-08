@@ -47,9 +47,9 @@ namespace Artistar.Rhythm.Controller
 
         public Image Gauge;
         public TextMeshProUGUI LifeGauge;
-        float health = 100f;
-        float damage = 10f;
-
+        double health = 0f;
+        double damage = 0f;
+        double badDamage = 0f;
 
         [SerializeField]
         private Animation noteComboAnim;
@@ -128,12 +128,14 @@ namespace Artistar.Rhythm.Controller
             BaseController.stageController.delegatePlayOrPause = this.PlayOrPause;
             BaseController.stageController.delegateCompleted = this.Completed;
             BaseController.stageController.delegateNoteCheck = this.NoteComboCheck;
-
+            
             this.textComboAnimator = this.textComboScore.GetComponent<TextAnimator>();
             //this.baseColor = this.check.color;
             this.check.gameObject.SetActive(true);
             this.noteCombo.gameObject.SetActive(false);
-            LifeGauge.text = string.Format("{0} / 100", health);
+
+            health = BaseController.stageController.InitialHP;
+            LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
 
             //for (int i = 0; i < 4; i++)
             //{
@@ -297,7 +299,7 @@ namespace Artistar.Rhythm.Controller
             
         }
 
-        public void CheckMiss()
+        public void CheckMiss(NoteController note)
         {
             if(this.beforeMaxCombo < this.comboScore)
             {
@@ -308,8 +310,30 @@ namespace Artistar.Rhythm.Controller
             //this.comboScore = 0;
             //this.lifeCount--;
             this.noteCheck = Constants.MISS;
+
+            switch(note.Note.type)
+            {
+                case NoteType.A:
+                    damage = BaseController.stageController.normalNoteMissScore;
+                    break;
+
+                case NoteType.B:
+                    damage = BaseController.stageController.longNoteMissScore;
+                    break;
+
+                case NoteType.C:
+                    damage = BaseController.stageController.flickNoteMissScore;
+                    break;
+
+                case NoteType.D:
+                    damage = BaseController.stageController.boosterNoteMissScore;
+                    break;
+            }
+
+            damage = damage - (damage * (BaseController.stageController.lifeDecreaseRatio * 0.01d));
+
             health -= damage;
-            Gauge.fillAmount = health / 100;            
+            Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);            
 
             if (health <= 0)
             {
@@ -322,13 +346,34 @@ namespace Artistar.Rhythm.Controller
                     this.OpenFailPopup();
                 }                
             }
-            LifeGauge.text = string.Format("{0} / 100", health);
+            LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
         }
 
-        public void DecreaseHealth()
+        public void BadDamage(NoteController note)
         {
-            health -= damage * 0.5f;
-            Gauge.fillAmount = health / 100;
+            switch (note.Note.type)
+            {
+                case NoteType.A:
+                    badDamage = BaseController.stageController.normalNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    break;
+
+                case NoteType.B:
+                    badDamage = BaseController.stageController.longNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    break;
+
+                case NoteType.C:
+                    badDamage = BaseController.stageController.flickNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    break;
+
+                case NoteType.D:
+                    badDamage = BaseController.stageController.boosterNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    break;
+            }
+
+            badDamage = badDamage - (badDamage * (BaseController.stageController.lifeDecreaseRatio * 0.01d));
+
+            health -= badDamage;
+            Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);
 
             if (health <= 0)
             {
@@ -337,11 +382,10 @@ namespace Artistar.Rhythm.Controller
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
                     this.OpenFailPopup();
-                    //OnClickPlayOrPause();
-                    //  StartCoroutine(loadScene());
                 }
             }
-            LifeGauge.text = string.Format("{0} / 100", health);
+
+            LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
         }
 
         public void ComboReset()
@@ -709,10 +753,10 @@ namespace Artistar.Rhythm.Controller
             this.failPopup.SetActive(false);
             this.countPoup.SetActive(true);
 
-            health = 100f;
+            health = InGameLoadingScene.LoadDatas.Variables.initialHP;
             Gauge.fillAmount = 1f;
 
-            LifeGauge.text = string.Format("{0} / 100", health);
+            LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
 
             StartCoroutine(ResumeCount());
         }

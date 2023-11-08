@@ -40,6 +40,7 @@ namespace Snowballs.Client.View.Lobby
             public RhythmLeaderCardsGrade songRrade;
             public bool favorite;
             public int highScore;
+            public int clearCount;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -91,6 +92,8 @@ namespace Snowballs.Client.View.Lobby
 
         public bool isFavorite;
 
+        public int clear;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
@@ -126,10 +129,37 @@ namespace Snowballs.Client.View.Lobby
             isFavorite = data.favorite;
             rankText.text = data.songRrade.ToString();
 
+            clear = data.clearCount;
+
+            if (data.clearCount > 0)
+            {
+                if (data.clearCount == 1) claerDiffculty[0].sprite = isClaer[0];
+                else claerDiffculty[0].sprite = isClaer[1];
+
+                if (data.clearCount == 2) claerDiffculty[1].sprite = isClaer[0];
+                else claerDiffculty[1].sprite = isClaer[1];
+
+                if (data.clearCount == 3) claerDiffculty[2].sprite = isClaer[0];
+                else claerDiffculty[2].sprite = isClaer[1];
+
+                if (data.clearCount == 4) claerDiffculty[3].sprite = isClaer[0];
+                else claerDiffculty[3].sprite = isClaer[1];
+            }
+            else
+            {
+                claerDiffculty[0].sprite = isClaer[1];
+                claerDiffculty[1].sprite = isClaer[1];
+                claerDiffculty[2].sprite = isClaer[1];
+                claerDiffculty[3].sprite = isClaer[1];
+            }
+
             claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
             claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
             claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
             claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);
+
+           
+            
 
         }
               

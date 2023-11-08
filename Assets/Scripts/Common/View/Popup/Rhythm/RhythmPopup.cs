@@ -46,6 +46,14 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI CritsText;
     [SerializeField] private TextMeshProUGUI averageText;
 
+    [SerializeField] private TextMeshProUGUI headerShieldText;
+    [SerializeField] private TextMeshProUGUI headerCritsText;
+    [SerializeField] private TextMeshProUGUI headerAverageText;
+
+    [SerializeField] private TextMeshProUGUI headerMVText;
+    [SerializeField] private TextMeshProUGUI headerNormalText;
+    [SerializeField] private TextMeshProUGUI headerStageText;
+
     [SerializeField] private Sprite[] album;
     [SerializeField] private Image albumBG;
 
@@ -120,7 +128,7 @@ public class RhythmPopup : Popup
             backgroundType[1].GetComponent<Image>().sprite = backgroundTypeImage[1];
             backgroundType[2].GetComponent<Image>().sprite = backgroundTypeImage[0];
         }
-
+        initLocale();
         InitLeaderCardsBuff();
         InitLeaderCards();
         
@@ -133,9 +141,20 @@ public class RhythmPopup : Popup
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
         leaderCardsRank.fillAmount = (vla / 5f);
-        shieldText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent.ToString() + " %";
-        CritsText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent.ToString() + " %";
-        averageText.text = "+ " + GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore.ToString();
+        
+        shieldText.text = string.Format(LocaleController.GetSystemLocale(40104), GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent);        
+        CritsText.text = string.Format(LocaleController.GetSystemLocale(40106), GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent);        
+        averageText.text = string.Format(LocaleController.GetSystemLocale(40108), GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore);
+    }
+
+    void initLocale()
+    {
+        headerShieldText.text = LocaleController.GetSystemLocale(40103);
+        headerCritsText.text = LocaleController.GetSystemLocale(40105);
+        headerAverageText.text = LocaleController.GetSystemLocale(40107);
+        headerMVText.text = LocaleController.GetSystemLocale(40109);
+        headerNormalText.text = LocaleController.GetSystemLocale(40110);
+        headerStageText.text = LocaleController.GetSystemLocale(40111);
     }
 
     // Update is called once per frame

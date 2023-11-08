@@ -78,6 +78,10 @@ namespace Artistar.Rhythm.Core
 
             // 장착된 카드의 노트 당 보너스 점수.
             public double cardsBonusScore = 0d;
+
+            public double criticalRatio = 0d;
+
+            public double lifeDecreaseRatio = 0d;
         }
 
         // 응원봉.

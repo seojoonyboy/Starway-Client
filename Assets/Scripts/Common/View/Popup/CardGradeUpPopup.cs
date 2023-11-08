@@ -42,10 +42,6 @@ public class CardGradeUpPopup : Popup
     [SerializeField] private RawImage itemImage;
     [SerializeField] private TMP_Text countTitle;
     [SerializeField] private TMP_Text countMaxValue;
-    [SerializeField] private TMP_Text countValue;
-
-    [SerializeField] private Color redColor;
-    [SerializeField] private Color blueColor;
     
     public new class Params : Popup.Params
     {
@@ -104,15 +100,15 @@ public class CardGradeUpPopup : Popup
 
         this.gradeUpButton.interactable = param.isAvaliable;
 
-        this.countValue.color = (param.isAvaliable) ? this.blueColor : this.redColor;
-
         this.ratioDesc.text = param.ratioDesc;
         this.rewardDesc.text = param.rewardDesc;
-
-
+        
+        
         this.itemImage.SetTexture(param.itemPath, true);
         this.countTitle.text = param.countTitle;
-        this.countMaxValue.text = param.countMaxValue;
-        this.countValue.text = param.countValue;
+
+        this.countMaxValue.text = (param.isAvaliable)
+            ? $"<color=#BEAA88>{param.countValue}</color>{param.countMaxValue}"
+            : $"<color=#C93C3C>{param.countValue}</color>{param.countMaxValue}";
     }
 }

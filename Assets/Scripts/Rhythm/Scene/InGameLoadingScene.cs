@@ -1048,6 +1048,8 @@ namespace Artistar.Rhythm.Core
 
             InGameLoadingScene.LoadDatas.Variables.cardsBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
 
+            InGameLoadingScene.LoadDatas.Variables.criticalRatio = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
+            InGameLoadingScene.LoadDatas.Variables.lifeDecreaseRatio = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
         }
 
         public void SetBasicSetting()
