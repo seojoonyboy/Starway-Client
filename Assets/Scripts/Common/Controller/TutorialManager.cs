@@ -31,6 +31,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
     [SerializeField] private GameObject skipButtonObj;
     [SerializeField] private TextMeshProUGUI skipButtonText;
+    [SerializeField] private TextMeshProUGUI newTutorialSkipButtonText;
     
     private bool isOpened = false;
     private Coroutine prepareVideoCoroutine = null;
@@ -77,6 +78,8 @@ namespace Snowballs.Client.Controller.Tutorial
         this.isOpened = true;
         
         this.UpdatePortraitTexture();
+
+        this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(40077);
         
         cb?.Invoke();
     }

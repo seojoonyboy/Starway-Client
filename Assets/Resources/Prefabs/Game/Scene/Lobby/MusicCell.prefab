@@ -1190,7 +1190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2749863092259431493
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1294,6 +1294,7 @@ MonoBehaviour:
   ranking: {fileID: 3773158630136984472}
   rankText: {fileID: 865886576892818059}
   musicTitle: {fileID: 4023980300060105132}
+  highScorText: {fileID: 2604312791349476940}
   playListOff: {fileID: 4808206687239635288}
   playListOn: {fileID: 7887199919872689749}
   claerDiffculty:
@@ -1316,6 +1317,7 @@ MonoBehaviour:
   isMv: 0
   isNormal: 0
   isStage: 0
+  isFavorite: 0
 --- !u!114 &6098666392496377503
 MonoBehaviour:
   m_ObjectHideFlags: 0

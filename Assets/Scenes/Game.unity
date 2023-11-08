@@ -12773,6 +12773,7 @@ MonoBehaviour:
   fullSizeTutorial: {fileID: 1235043120}
   skipButtonObj: {fileID: 301178581}
   skipButtonText: {fileID: 482473395}
+  newTutorialSkipButtonText: {fileID: 1819467294}
   maskCanvas: {fileID: 38033066}
   textUICanvas: {fileID: 2029255296}
   textUICanvasText: {fileID: 2123795572}

@@ -39,6 +39,7 @@ namespace Snowballs.Client.View.Lobby
             public RhythmLobbyMusicView view;
             public RhythmLeaderCardsGrade songRrade;
             public bool favorite;
+            public int highScore;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -51,6 +52,7 @@ namespace Snowballs.Client.View.Lobby
 
         public TextMeshProUGUI rankText;
         public TextMeshProUGUI musicTitle;
+        public TextMeshProUGUI highScorText;
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
@@ -107,7 +109,15 @@ namespace Snowballs.Client.View.Lobby
             {
                 initFavorite();
             }
-
+            if(data.highScore == 0)
+            {
+                highScorText.text = "-";
+            }
+            else
+            {
+                highScorText.text  = data.highScore.ToString();
+            }
+             
             mvImage.SetActive(isMv);
             isMv = data.MV;
             isNormal = data.Normal;
@@ -196,7 +206,15 @@ namespace Snowballs.Client.View.Lobby
             if (playListOn.activeSelf) GameStorage.RhythmGameStorage.rhythmSong.favorite.Add(idCode);
             else
             {
-                GameStorage.RhythmGameStorage.rhythmSong.favorite.Remove((long)idCode);                
+                for(int i = GameStorage.RhythmGameStorage.rhythmSong.favorite.Count; i >= 0; i--)
+                {
+                    if(idCode == (int)GameStorage.RhythmGameStorage.rhythmSong.favorite[i])
+                    {
+                        GameStorage.RhythmGameStorage.rhythmSong.favorite.RemoveAt(i);
+                        break;
+                    }
+                    
+                }                          
             }
         }
 
