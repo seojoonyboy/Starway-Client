@@ -125,7 +125,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        // if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -205,9 +205,9 @@ namespace Snowballs.Client.Controller.Tutorial
                             _testUIController.OnClickPlayOrPause();
                             this.gameSceneCam.enabled = false;
                         }
-
-                        await UniTask.Delay(TimeSpan.FromSeconds(row.TargetObject));
                         
+                        await UniTask.WaitUntil(() => this._stageController.newTick >= row.TargetObject);
+
                         if (this._stageController.state == StageState.Play)
                         {
                             //게임을 일시정지 시킨다.
