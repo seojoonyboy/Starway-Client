@@ -2825,7 +2825,7 @@ MonoBehaviour:
   normalMode: {fileID: 1471387836}
   scoreMode: {fileID: 168772931}
   scoreModeUI: {fileID: 1034766417}
-  scoreModeText: {fileID: 1980256368}
+  scoreModeText: {fileID: 1980256370}
   scoreModeImage: {fileID: 1905022570}
   tabsLeft:
   - {fileID: 21300000, guid: e6b34c9f4defe014ba360380858f9860, type: 3}
