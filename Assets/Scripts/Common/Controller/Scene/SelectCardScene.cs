@@ -1576,7 +1576,7 @@ namespace Snowballs.Client.Scene
 
                         var toReachGradeCnt = GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetTotalRankUpItemToReachGrade(grade);
                         
-                        if (toReachGradeCnt + playerItemCount + plusValue >= GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetTotalRankUpItemCnt())
+                        if (toReachGradeCnt + playerItemCount + plusValue > GameStorage.MyCardStorage.MyCardDictionary[cardData.Code].GetTotalRankUpItemCnt())
                         {
                             cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                             cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
