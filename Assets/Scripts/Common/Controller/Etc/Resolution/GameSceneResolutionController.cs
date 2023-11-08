@@ -29,23 +29,6 @@ public class GameSceneResolutionController : ResolutionControllerBase
 
         RawImage image = this.fixedRatioBackgroundObj.GetComponent<RawImage>();
         image.texture = texture;
-        image.SetNativeSize();
-        
-        //일단 기준 크기까지 늘린다. [비율을 유지하면서 1920까지..]
-        float _targetWidth = 1920f;
-        float _targetHeight = (float)(image.texture.height * _targetWidth) / image.texture.width;
-        image.GetComponent<RectTransform>().sizeDelta = new Vector2(_targetWidth, _targetHeight);
-
-        if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
-        {
-            float wideStretchedCanvasHeight = this._rearCanvas.GetComponent<RectTransform>().sizeDelta.y;
-            //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
-            float targetWidth = (float)(image.mainTexture.width * wideStretchedCanvasHeight) / image.mainTexture.height;
-            float targetHeight = wideStretchedCanvasHeight;
-            image.GetComponent<RectTransform>().sizeDelta = 
-                new Vector2(targetWidth, targetHeight);
-        }
-        this.fixedRatioTitleRect.sizeDelta = new Vector2(0, _rearCanvas.GetComponent<RectTransform>().rect.height);
     }
 
     public void SetBackground(Texture2D texture, Vector2 sizeDelta)
