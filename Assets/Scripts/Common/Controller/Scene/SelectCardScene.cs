@@ -1581,7 +1581,8 @@ namespace Snowballs.Client.Scene
                             cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                             cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
                         }
-                        else if (toReachGradeCnt + playerItemCount + plusValue > 0)
+                        
+                        else if (grade + toReachGradeCnt + playerItemCount + plusValue > 0)
                         {
                             cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
                             cardItem.itemPath = TextureController.GetTexturePath(cardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());
