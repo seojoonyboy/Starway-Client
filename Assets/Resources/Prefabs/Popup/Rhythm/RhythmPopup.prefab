@@ -1437,6 +1437,12 @@ MonoBehaviour:
   shieldText: {fileID: 3615099237914956298}
   CritsText: {fileID: 4312488256714535255}
   averageText: {fileID: 6866662628816835586}
+  headerShieldText: {fileID: 5692892270985525557}
+  headerCritsText: {fileID: 3129942338361910863}
+  headerAverageText: {fileID: 592407108973594155}
+  headerMVText: {fileID: 7367780841484214726}
+  headerNormalText: {fileID: 223385660812287133}
+  headerStageText: {fileID: 274884923143215654}
   album:
   - {fileID: 21300000, guid: 215e66931999f804a82a19b28df0f841, type: 3}
   - {fileID: 21300000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}

@@ -213,7 +213,8 @@ namespace Snowballs.Client.View.Lobby
             var stage = GameStorage.RhythmGameStorage.rhythmSong.SongList.GetRhythmBackground().Find(x => x.PlayBackgroundType == 3);            
             data.MV = mv != null;
             data.Normal = noraml != null;
-            data.Stage = stage != null;           
+            data.Stage = stage != null;
+            data.clearCount = GameStorage.RhythmGameStorage.rhythmSong.CleraCount;
             return data;
         }
         
@@ -304,11 +305,13 @@ namespace Snowballs.Client.View.Lobby
         public void Difficulty()
         {
             //GameStorage.RhythmGameStorage.rhythmSong.SongList.Code = cellView.idCode;
-            GameStorage.RhythmGameStorage.rhythmSong.musicCode = cellView.idCode;
+            GameStorage.RhythmGameStorage.rhythmSong.musicCode = cellView.idCode;            
             if (GameStorage.RhythmDifficulty == 1)
             {                
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal != 0)
+                {
                     cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal.ToString();
+                }                    
                 else cellView.highScorText.text = "-";
             }
             else if (GameStorage.RhythmDifficulty == 2)
