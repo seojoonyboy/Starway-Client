@@ -54,6 +54,8 @@ namespace Snowballs.Client.View
         [SerializeField] private Image normal;
         [SerializeField] private Image score;
 
+        [SerializeField] public GameObject rankButtonObj;
+
         public class MissionData
         {
             public Texture2D missionIconTexture;
@@ -101,6 +103,11 @@ namespace Snowballs.Client.View
         public void OnPuzzleMode(bool isMode)
         {
             isScoeMode = isMode;
+            
+            //기획팀 긴급 요청 사항 [임시]
+            //스코어 모드에서는 랭킹버튼 보이지 않게 처리
+            this.rankButtonObj.SetActive(!isScoeMode);
+            
             if(isScoeMode)
             {
                 if(GameStorage.ScoreModeStorage.NotExpiredSeasons.Count > 0)
