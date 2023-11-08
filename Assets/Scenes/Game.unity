@@ -12785,6 +12785,7 @@ MonoBehaviour:
   softMaskRect: {fileID: 1217229775}
   gameSceneCam: {fileID: 686846290}
   defaultMaskImage: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
+  gameSceneRootCanvasScaler: {fileID: 2323013472972908510}
   selectedPortrait: {fileID: 2109209200}
 --- !u!328 &1524058689
 VideoPlayer:
