@@ -10342,6 +10342,23 @@ namespace Snowballs.Client.Model
                     return vale;
                 }
             }
+
+            public int CleraCount
+            {
+                get
+                {
+                    int conut = 0;
+                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if(musicCode == rhythmDtos[i].code)
+                        {
+                            conut = rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return conut;
+                }
+            }
         }
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
