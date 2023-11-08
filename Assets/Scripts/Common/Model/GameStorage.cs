@@ -2932,10 +2932,6 @@ namespace Snowballs.Client.Model
                 {
                     sum = GetTotalRankUpItemCnt();
                 }
-                else if (grade == CardGradeType.Rank1)
-                {
-                    sum = 1;
-                }
                 else
                 {
                     for (int i = 1; i < (int)grade; i++)
