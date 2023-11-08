@@ -19982,11 +19982,11 @@ RectTransform:
   m_Father: {fileID: 951653841}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -48.319946}
-  m_SizeDelta: {x: 988.84, y: 2028.22}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 81.57999, y: 86.7901}
+  m_SizeDelta: {x: -163.15997, y: 2028.22}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &701975984
 MonoBehaviour:
   m_ObjectHideFlags: 0
