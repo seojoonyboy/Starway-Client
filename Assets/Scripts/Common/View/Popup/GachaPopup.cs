@@ -68,6 +68,7 @@ public class GachaPopup : Popup
     [SerializeField] private GameObject cardDuplication;
     [SerializeField] private RawImage duplicationItemImage;
     [SerializeField] private TMP_Text duplicationItemCount;
+    [SerializeField] private TMP_Text duplicationItemTitle;
 
     [SerializeField] private GameObject cardMileage;
     [SerializeField] private TMP_Text cardMileageCount;
@@ -420,6 +421,7 @@ public class GachaPopup : Popup
 
                         this.duplicationItemImage.SetTexture(itemParam.itemPath);
                         this.duplicationItemCount.text = itemParam.count;
+                        //this.duplicationItemTitle.text = LocaleController.GetSystemLocale()
                         break;
 
                     case CardGachaOpenType.Max:
