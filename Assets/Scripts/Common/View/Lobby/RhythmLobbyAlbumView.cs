@@ -41,6 +41,8 @@ namespace Snowballs.Client.View.Lobby
 
         int musicIndex = 1;
 
+        bool ismove = true;
+
         private void Start()
         {
 
@@ -144,7 +146,7 @@ namespace Snowballs.Client.View.Lobby
             {
                 await UniTask.WaitUntil(() => state != State.Stop);
                 SetMusicGraphics();
-            }
+            }            
         }
 
 
@@ -152,6 +154,7 @@ namespace Snowballs.Client.View.Lobby
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
+
             
             for (int i = 0; i < count; ++i)
             {
@@ -181,18 +184,32 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
 
-                    if(loopListView.CurSnapNearestItemIndex == itemScript.di)
+
+
+                    
+                    if (loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
                         musicIndex = itemScript.code;
+                        state = State.Idle;
                     }                   
                     switch (state)
                     {
                         case State.Start:                            
                             state = State.Stop;
                             break;
-                        case State.Stop:
+                        case State.Move:                            
+                            if(ismove)
+                            {
+                                CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
+                                ismove = false;
+                            }
+                            break;
+                        case State.Stop:                            
                             var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
                             loopMusic.RefreshAllShownItem();                            
+                            break;
+                        case State.Idle:
+                            ismove = true;
                             break;
                     }                                        
                 }
