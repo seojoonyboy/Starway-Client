@@ -2924,13 +2924,13 @@ namespace Snowballs.Client.Model
                 return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).StarUpItemCnt;
             }
             
-            public int GetGradeStarUpItemAllCnt(CardGradeType grade)
+            public int GetTotalRankUpItemToReachGrade(CardGradeType grade)
             {
                 int sum = 0;
 
                 if (grade == CardGradeType.Rank4)
                 {
-                    sum = GetAllStarUpItemCnt();
+                    sum = GetTotalRankUpItemCnt();
                 }
                 else
                 {
@@ -2942,7 +2942,7 @@ namespace Snowballs.Client.Model
                 return sum;
             }
 
-            public int GetAllStarUpItemCnt()
+            public int GetTotalRankUpItemCnt()
             {
                 int num = 0;
                 for (int i = 1; i <= 3; i++)
@@ -10131,6 +10131,8 @@ namespace Snowballs.Client.Model
 
             public List<long> favorite = new List<long>();
 
+            public int musicCode;
+
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
             public string RhythmAlbumSongLocale 
@@ -10170,7 +10172,7 @@ namespace Snowballs.Client.Model
                     bool isCode = false;
                     for (int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if (SongList.Code == rhythmDtos[i].code)
+                        if (musicCode == rhythmDtos[i].code)
                         {
                             isCode = true;
                             break;
@@ -10207,7 +10209,7 @@ namespace Snowballs.Client.Model
                     {
                         for (int i = 0; i < favorite.Count; i++)
                         {
-                            if (SongList.Code == favorite[i])
+                            if (musicCode == favorite[i])
                             {
                                 isfavorite = true;
                                 break;
@@ -10229,6 +10231,82 @@ namespace Snowballs.Client.Model
                     return fav;
                 }
             }                                   
+
+            public int highScoreNormal
+            {
+                get
+                {
+                    int vale = 0;
+
+                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if(musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 1)
+                        {
+                            vale = rhythmDtos[i].highRecord;
+                            break;
+                        }
+                    }
+
+                    return vale;
+                }
+            }
+
+            public int highScoreHard
+            {
+                get
+                {
+                    int vale = 0;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 2)
+                        {
+                            vale = rhythmDtos[i].highRecord;
+                            break;
+                        }
+                    }
+
+                    return vale;
+                }
+            }
+
+            public int highScoreVerHard
+            {
+                get
+                {
+                    int vale = 0;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 3)
+                        {
+                            vale = rhythmDtos[i].highRecord;
+                            break;
+                        }                        
+                    }
+
+                    return vale;
+                }
+            }
+
+            public int highScoreExtreme
+            {
+                get
+                {
+                    int vale = 0;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 4)
+                        {
+                            vale = rhythmDtos[i].highRecord;
+                            break;
+                        }                        
+                    }
+
+                    return vale;
+                }
+            }
         }
 
         public void SetRhythmGameResultData(RhythmGameResultData.Result data)
