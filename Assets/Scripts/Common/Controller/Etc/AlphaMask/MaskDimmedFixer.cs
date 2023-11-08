@@ -24,6 +24,8 @@ public class MaskDimmedFixer : MonoBehaviour
         for (;;)
         {
             await UniTask.Delay(TimeSpan.FromSeconds(0.02f));
+            if(this == null) return;
+            
             this.rect.position = transform.parent.parent.position;
         }
     }
