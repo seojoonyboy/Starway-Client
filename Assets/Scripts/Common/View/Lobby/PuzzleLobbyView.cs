@@ -105,8 +105,6 @@ namespace Snowballs.Client.View
             {
                 if(GameStorage.ScoreModeStorage.NotExpiredSeasons.Count > 0)
                 {
-                    GameScene.Instance.TutorialManager.PlayTutorial(9);
-
                     scoreMode.transform.localPosition = new Vector3(0, -90, 0);
                     normalMode.transform.localPosition = new Vector3(10000, 0, 0);
                     scoreOn.gameObject.SetActive(true);
