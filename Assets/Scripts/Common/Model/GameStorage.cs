@@ -2924,13 +2924,13 @@ namespace Snowballs.Client.Model
                 return this.CardData.GetGradeRatio().Find(x => x.Grade == (int)grade).StarUpItemCnt;
             }
             
-            public int GetGradeStarUpItemAllCnt(CardGradeType grade)
+            public int GetTotalRankUpItemToReachGrade(CardGradeType grade)
             {
                 int sum = 0;
 
                 if (grade == CardGradeType.Rank4)
                 {
-                    sum = GetAllStarUpItemCnt();
+                    sum = GetTotalRankUpItemCnt();
                 }
                 else
                 {
@@ -2942,7 +2942,7 @@ namespace Snowballs.Client.Model
                 return sum;
             }
 
-            public int GetAllStarUpItemCnt()
+            public int GetTotalRankUpItemCnt()
             {
                 int num = 0;
                 for (int i = 1; i <= 3; i++)
