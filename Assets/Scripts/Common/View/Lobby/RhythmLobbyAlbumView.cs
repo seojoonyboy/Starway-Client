@@ -189,27 +189,27 @@ namespace Snowballs.Client.View.Lobby
                     
                     if (loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
-                        musicIndex = itemScript.code;
-                        state = State.Idle;
+                        //state = State.Stop;
+                        musicIndex = itemScript.code;                        
                     }                   
                     switch (state)
                     {
                         case State.Start:                            
-                            state = State.Stop;
+                            state = State.Stop;                                                                                    
                             break;
-                        case State.Move:                            
-                            if(ismove)
+                        case State.Move:
+                            if (ismove)
                             {
-                                CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
                                 ismove = false;
+                                CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
                             }
                             break;
-                        case State.Stop:                            
+                        case State.Stop:
                             var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
-                            loopMusic.RefreshAllShownItem();                            
-                            break;
-                        case State.Idle:
+                            loopMusic.RefreshAllShownItem();
                             ismove = true;
+                            break;
+                        case State.Idle:                            
                             break;
                     }                                        
                 }
