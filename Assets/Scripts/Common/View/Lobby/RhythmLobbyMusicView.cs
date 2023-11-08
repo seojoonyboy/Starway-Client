@@ -61,6 +61,8 @@ namespace Snowballs.Client.View.Lobby
         public string songLevelName;
 
         RhythmLobbyMusicCellView cellView;
+        
+        bool ismove = true;
 
         private void Start()
         {            
@@ -108,7 +110,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnBeginDragAction += () => { state = State.Move; };
             
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
-            loopListView.mOnSnapItemFinished += (arg,_) => { state = state == State.Idle ? State.Start : State.Stop; };
+            loopListView.mOnSnapItemFinished += (arg,_) => { state = state == State.Idle ? State.Start : State.Stop; ismove = true; };
             
             StartSettingMusic().Forget();            
         }
@@ -173,11 +175,13 @@ namespace Snowballs.Client.View.Lobby
             data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;            
             data.data = "비버";
             data.image = this.initImage;
-            data.title = GameStorage.RhythmGameStorage.rhythmSong.TitleSongLocale;            
+            data.title = GameStorage.RhythmGameStorage.rhythmSong.TitleSongLocale;
             //if(GameStorage.RhythmGameStorage.rhythmSong.SongList.Code == GameStorage.RhythmGameStorage.RhythmGameClearData.rhythmClear.musicCode)
             //{
 
             //}
+
+            GameStorage.RhythmGameStorage.rhythmSong.musicCode = data.code;
 
             int level = 0;
             if(GameStorage.RhythmGameStorage.rhythmSong.SongList.APattenAddress != null)
@@ -268,8 +272,13 @@ namespace Snowballs.Client.View.Lobby
                             itemScript.preview.clip = priveViewMusic[itemScript.idCode];
                         }
 
-                        Difficulty();
-                        
+                        if (ismove)
+                        {
+                            ismove = false;
+                            CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
+                        }                        
+
+                        Difficulty();                        
                         itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);                        
                         itemScript.preview.PlayDelayed(0.1f);
                         itemScript.preview.mute = false;
@@ -284,7 +293,8 @@ namespace Snowballs.Client.View.Lobby
                             itemScript.preview.PlayDelayed(1.0f);
                             state = State.Stop;
                             break;
-                        case State.Move :                                                        
+                        case State.Stop :
+                            ismove = true;
                             break;
                     }                    
                 }
