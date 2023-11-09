@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
-using EnhancedUI.EnhancedScroller;
 using UnityEngine;
+
+using EnhancedUI.EnhancedScroller;
 
 namespace Snowballs.Client.View.MyCard
 {

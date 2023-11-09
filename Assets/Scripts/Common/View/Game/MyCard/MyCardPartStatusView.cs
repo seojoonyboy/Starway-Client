@@ -1,11 +1,8 @@
-using Snowballs.Client.Foundation;
-using Snowballs.Client.Type;
-using EnhancedUI.EnhancedScroller;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+
+using Snowballs.Client.Type;
+
+using TMPro;
 
 namespace Snowballs.Client.View
 {

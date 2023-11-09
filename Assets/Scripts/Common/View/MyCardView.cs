@@ -1,13 +1,11 @@
-using Snowballs.Client.Scene;
-using EnhancedScrollerDemos.GridSelection;
-using EnhancedUI;
-using EnhancedUI.EnhancedScroller;
-using System.Collections;
-using System.Collections.Generic;
-using Snowballs.Client.Foundation.Tutorial;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
+
+using Snowballs.Client.Scene;
+using Snowballs.Client.Foundation.Tutorial;
+
+using TMPro;
 
 namespace Snowballs.Client.View
 {

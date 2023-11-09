@@ -1,9 +1,10 @@
 using System.Collections;
-using BestHTTP.Extensions;
-using Snowballs.Client.Scene;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+using Snowballs.Client.Scene;
+
+using TMPro;
 
 namespace Snowballs.Client.View.MyCard
 {

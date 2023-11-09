@@ -1,13 +1,14 @@
-﻿using Snowballs.Client.Foundation;
-using Snowballs.Client.Type;
-using DG.Tweening;
+﻿using UnityEngine;
+using UnityEngine.UI;
 using System;
 using System.Collections.Generic;
+
+using Snowballs.Client.Foundation;
+using Snowballs.Client.Type;
 using Snowballs.Client.Model;
-using Snowballs.Client.View;
+
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
+using DG.Tweening;
 
 namespace Snowballs.Client.View
 {

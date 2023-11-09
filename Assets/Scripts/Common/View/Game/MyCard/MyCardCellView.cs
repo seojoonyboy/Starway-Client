@@ -1,6 +1,7 @@
-using EnhancedUI.EnhancedScroller;
-using System;
 using UnityEngine;
+using System;
+
+using EnhancedUI.EnhancedScroller;
 
 namespace Snowballs.Client.View
 {

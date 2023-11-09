@@ -1,9 +1,8 @@
-using EnhancedUI.EnhancedScroller;
-using System.Collections;
-using System.Collections.Generic;
-using Snowballs.Client.Model;
-using TMPro;
 using UnityEngine;
+
+using Snowballs.Client.Model;
+
+using TMPro;
 using DG.Tweening;
 
 namespace Snowballs.Client.View

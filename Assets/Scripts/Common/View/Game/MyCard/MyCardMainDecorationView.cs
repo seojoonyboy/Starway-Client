@@ -1,14 +1,14 @@
-using System;
-using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
+
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
-using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using Snowballs.Sheets;
+
+using EnhancedUI.EnhancedScroller;
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
 namespace Snowballs.Client.View
 {
