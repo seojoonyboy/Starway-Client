@@ -41,20 +41,17 @@ SpriteAtlas:
     - c43f2518d1afe6548bcfcd3535409fab: 21300000
     - 33e3c81d0a0bbaa4cb00fcdbc19c0864: 21300000
     - c247d08d48121f94198d4b2bf611b038: 21300000
-    - a7ba3d9dfccfd6c49b0d4ffd61c2fea5: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: eef75095fc2f4c04fb0aba646a008508, type: 3}
   - {fileID: 21300000, guid: c43f2518d1afe6548bcfcd3535409fab, type: 3}
   - {fileID: 21300000, guid: 33e3c81d0a0bbaa4cb00fcdbc19c0864, type: 3}
   - {fileID: 21300000, guid: c247d08d48121f94198d4b2bf611b038, type: 3}
-  - {fileID: 21300000, guid: a7ba3d9dfccfd6c49b0d4ffd61c2fea5, type: 3}
   m_PackedSpriteNamesToIndex:
   - check_img_3
   - icon_AD
   - icon_Help
   - icon_back
-  - pop_Title_Pink
   m_RenderDataMap: {}
   m_Tag: 13.Shop
   m_IsVariant: 0
