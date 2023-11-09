@@ -37,24 +37,15 @@ SpriteAtlas:
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
-    - e9433d6109a0d804087fd1bdce792f26: 21300000
     - 3377a9440ba3d79478dfb1438dfffaaa: 21300000
     - a2fcdb36fc210d148889c2a364ef606e: 21300000
-    - 73021617b29f9154d96cec974825abe7: 21300000
-    - d505feafe27cff64fba8ed64da5a40a1: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
-  - {fileID: 21300000, guid: e9433d6109a0d804087fd1bdce792f26, type: 3}
   - {fileID: 21300000, guid: 3377a9440ba3d79478dfb1438dfffaaa, type: 3}
   - {fileID: 21300000, guid: a2fcdb36fc210d148889c2a364ef606e, type: 3}
-  - {fileID: 21300000, guid: 73021617b29f9154d96cec974825abe7, type: 3}
-  - {fileID: 21300000, guid: d505feafe27cff64fba8ed64da5a40a1, type: 3}
   m_PackedSpriteNamesToIndex:
-  - icon_Right Left
   - icon_list
   - icon_sign
-  - pop_btn_Exit
-  - btn_Card_G
   m_RenderDataMap: {}
   m_Tag: 15.Magazine
   m_IsVariant: 0
