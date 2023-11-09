@@ -30,6 +30,8 @@ namespace Snowballs.Network.Dto
 		public Int32[] stageScoreSeasonRewards;
 		/// <summary>리듬 곡 기록 정보 리스트</summary>
 		public RhythmDto[] rhythms;
+		/// <summary>리듬 곡 즐겨찾기 정보 리스트</summary>
+		public Int64[] rhythmFavorite;
 		/// <summary>리소스 카운팅 내역</summary>
 		public CountingDto[] countings;
 		/// <summary>소원(천장) 획득 내역</summary>
@@ -59,6 +61,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="stageScoreAllClearRewards">스코어 모드 스테이지 올 클리어 리워드 리스트</param>
 		/// <param name="stageScoreSeasonRewards">스코어 모드 시즌 리워드 리스트</param>
 		/// <param name="rhythms">리듬 곡 기록 정보 리스트</param>
+		/// <param name="rhythmFavorite">리듬 곡 즐겨찾기 정보 리스트</param>
 		/// <param name="countings">리소스 카운팅 내역</param>
 		/// <param name="ceilings">소원(천장) 획득 내역</param>
 		/// <param name="dailyEvents">일일 보상 이벤트 리스트</param>
@@ -66,7 +69,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="subscription">구독 정보</param>
 		/// <param name="buffs">활성화된 버프 리스트</param>
 		/// <param name="storePopUps">팝업 스토어</param>
-		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, RhythmDto[] rhythms, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs, StorePopUpDto[] storePopUps)
+		public SonPlayerSubDto(Int32 totalPage, Int32 currentPage, ItemDto[] items, MagazineDto[] magazineMessages, CardDto[] cards, SonCardDto[] sonCards, Int32[] sonThemeRewards, Int32[] stageScoreAllClearRewards, Int32[] stageScoreSeasonRewards, RhythmDto[] rhythms, Int64[] rhythmFavorite, CountingDto[] countings, CodeValueDto[] ceilings, DailyDto[] dailyEvents, MissionDto[] missions, SubscriptionDto subscription, BuffDto[] buffs, StorePopUpDto[] storePopUps)
 		{
 			this.totalPage = totalPage;
 			this.currentPage = currentPage;
@@ -78,6 +81,7 @@ namespace Snowballs.Network.Dto
 			this.stageScoreAllClearRewards = stageScoreAllClearRewards;
 			this.stageScoreSeasonRewards = stageScoreSeasonRewards;
 			this.rhythms = rhythms;
+			this.rhythmFavorite = rhythmFavorite;
 			this.countings = countings;
 			this.ceilings = ceilings;
 			this.dailyEvents = dailyEvents;
