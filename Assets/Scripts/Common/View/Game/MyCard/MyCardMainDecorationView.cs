@@ -117,6 +117,8 @@ namespace Snowballs.Client.View
         
         [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
+
+        public EnhancedScroller Scroller => this.scroller;
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
         
         MyCardBorderCellView.OnEventListener onEventListener;
@@ -274,7 +276,7 @@ namespace Snowballs.Client.View
         
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
-            return GameStorage.PlayerStorage.myFrame.Count < 3 ? 1 : GameStorage.PlayerStorage.myFrame.Count / 3;
+            return GameStorage.PlayerStorage.myFrame.Count < 3 ? 1 : GameStorage.PlayerStorage.myFrame.Count / 3 + 1;
         }
         public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
         {

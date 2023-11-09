@@ -1,3 +1,4 @@
+using System.Collections;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -5,17 +6,20 @@ using UnityEngine;
 public class FlowTitleDotween : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI mainText;
+
+    private Sequence loopSequence;
+    private Sequence initSequence;
     
     private bool isInit = false;
-    private void Start()
+    public void StartFlow()
     {
         var pos = this.gameObject.transform.localPosition;
         
-        Sequence initSequence = DOTween.Sequence();
-        
         if (!isInit)
         {
-            initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 200.0f, pos.y, 0), 5.0f)
+            initSequence = DOTween.Sequence();
+            
+            initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f)
                 .SetEase(Ease.Linear)).OnComplete(() =>
             {
                 isInit = true;
@@ -26,15 +30,38 @@ public class FlowTitleDotween : MonoBehaviour
                 
             });
         }
+        else
+        {
+            initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f)
+                .SetEase(Ease.Linear)).OnComplete(() =>
+                {
+                    isInit = true;
+                    if (isInit)
+                    {
+                        Restart();
+                    }
+                
+                });
+        }
     }
 
     private void LoopStart(Vector3 pos)
     {
-        Sequence loopSequence = DOTween.Sequence();
+        loopSequence = DOTween.Sequence();
         
-        mainText.transform.localPosition = new Vector3(pos.x + 200.0f, pos.y, 0);
+        mainText.transform.localPosition = new Vector3(pos.x + 150.0f, pos.y, 0);
+        
+        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f).SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
+    }
 
-        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 200.0f, pos.y, 0), 5.0f)
-            .SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
+    public void ReSet()
+    {
+        initSequence.Rewind();
+        loopSequence.Rewind();
+    }
+    public void Restart()
+    {
+        initSequence.Restart();
+        loopSequence.Restart();
     }
 }

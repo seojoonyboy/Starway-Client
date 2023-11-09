@@ -1,4 +1,6 @@
+using System.Collections;
 using BestHTTP.Extensions;
+using Snowballs.Client.Scene;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +23,7 @@ namespace Snowballs.Client.View.MyCard
         [SerializeField] private TextMeshProUGUI name;
         
         [SerializeField] private RawImage icon;
+        [SerializeField] private FlowTitleDotween flowTitle;
         
         private Params data;
         public Params Data => data;
@@ -40,6 +43,16 @@ namespace Snowballs.Client.View.MyCard
 
         public void Refresh(Params param,int equipCode)
         {
+            if (MyCardScene.isOpen)
+            {
+                StartCoroutine(WaitSecond());
+            }
+            else
+            {
+                flowTitle.ReSet();
+                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
+            }
+
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
             this.button.enabled = (param != null);
@@ -58,6 +71,12 @@ namespace Snowballs.Client.View.MyCard
             this.equipIcon.SetActive(data.code == equipCode);
             
             this.count.text = param.count.ToString();
+        }
+        
+        private IEnumerator WaitSecond()
+        {
+            yield return new WaitForSeconds(3.0f);
+            flowTitle.StartFlow();
         }
         
         public void OnClick(GameObject go)

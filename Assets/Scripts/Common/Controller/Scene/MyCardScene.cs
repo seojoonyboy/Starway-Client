@@ -38,6 +38,8 @@ namespace Snowballs.Client.Scene
         public static MyCardScene.ViewState myCardForcedState = ViewState.ClickMenu;
         public static MyCardScene Instance = null;
 
+        public static bool isOpen;
+
         STATE previousState;
         public enum STATE
         {
@@ -4179,6 +4181,10 @@ namespace Snowballs.Client.Scene
             {
                 button.enabled = this.clickBorder;
             }
+
+            isOpen = !this.clickBorder;
+            
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.Scroller.ReloadData();
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.ButtonEnabled.SetActive(!this.clickBorder);
             
