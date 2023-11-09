@@ -513,9 +513,6 @@ namespace Snowballs.Sheets
 		private SheetData<GameConfig> _GameConfig;
 		public SheetData<GameConfig> GameConfig { get { return _GameConfig; } }
 
-		private SheetData<GameModeType> _GameModeType;
-		public SheetData<GameModeType> GameModeType { get { return _GameModeType; } }
-
 		private SheetData<GoldStore> _GoldStore;
 		public SheetData<GoldStore> GoldStore { get { return _GoldStore; } }
 
@@ -779,9 +776,6 @@ namespace Snowballs.Sheets
 		private SheetData<ProfileSon> _ProfileSon;
 		public SheetData<ProfileSon> ProfileSon { get { return _ProfileSon; } }
 
-		private SheetData<PuzzleStarCollectRewardInfo> _PuzzleStarCollectRewardInfo;
-		public SheetData<PuzzleStarCollectRewardInfo> PuzzleStarCollectRewardInfo { get { return _PuzzleStarCollectRewardInfo; } }
-
 		private SheetData<RecommendStore> _RecommendStore;
 		public SheetData<RecommendStore> RecommendStore { get { return _RecommendStore; } }
 
@@ -845,9 +839,6 @@ namespace Snowballs.Sheets
 
 		private SheetData<RhythmRankingInfo> _RhythmRankingInfo;
 		public SheetData<RhythmRankingInfo> RhythmRankingInfo { get { return _RhythmRankingInfo; } }
-
-		private SheetData<RhythmRewardInfo> _RhythmRewardInfo;
-		public SheetData<RhythmRewardInfo> RhythmRewardInfo { get { return _RhythmRewardInfo; } }
 
 		private SheetData<RhythmScoreRank> _RhythmScoreRank;
 		public SheetData<RhythmScoreRank> RhythmScoreRank { get { return _RhythmScoreRank; } }
@@ -1381,11 +1372,6 @@ namespace Snowballs.Sheets
 					_GameConfig = new SheetData<GameConfig>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "GameModeType": {
-					var sheet = JsonUtility.FromJson<SheetInfo<GameModeType>>(json);
-					_GameModeType = new SheetData<GameModeType>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "GoldStore": {
 					var sheet = JsonUtility.FromJson<SheetInfo<GoldStore>>(json);
 					_GoldStore = new SheetData<GoldStore>(sheet.rows.ToDictionary(m => m.Code));
@@ -1586,11 +1572,6 @@ namespace Snowballs.Sheets
 					_ProfileSon = new SheetData<ProfileSon>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
-				case "PuzzleStarCollectRewardInfo": {
-					var sheet = JsonUtility.FromJson<SheetInfo<PuzzleStarCollectRewardInfo>>(json);
-					_PuzzleStarCollectRewardInfo = new SheetData<PuzzleStarCollectRewardInfo>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
 				case "RecommendStore": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RecommendStore>>(json);
 					_RecommendStore = new SheetData<RecommendStore>(sheet.rows.ToDictionary(m => m.Code));
@@ -1674,11 +1655,6 @@ namespace Snowballs.Sheets
 				case "RhythmRankingInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmRankingInfo>>(json);
 					_RhythmRankingInfo = new SheetData<RhythmRankingInfo>(sheet.rows.ToDictionary(m => m.Code));
-					break;
-				}
-				case "RhythmRewardInfo": {
-					var sheet = JsonUtility.FromJson<SheetInfo<RhythmRewardInfo>>(json);
-					_RhythmRewardInfo = new SheetData<RhythmRewardInfo>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmScoreRank": {
