@@ -139,6 +139,12 @@ namespace Snowballs.Client.View
                     scoreModeUI.SetActive(false);
                     scoreModeText.gameObject.SetActive(true);
                     scoreModeText.text = LocaleController.GetSystemLocale(40081);
+
+                    score.sprite = tabsRight[0];
+                    normal.sprite = tabsLeft[1];
+
+                    score.transform.SetSiblingIndex(-1);
+                    normal.transform.SetSiblingIndex(0);
                 }
                               
             }
