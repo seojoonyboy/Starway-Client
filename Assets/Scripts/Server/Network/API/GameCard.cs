@@ -180,9 +180,9 @@ namespace Snowballs.Network.API
 			});
 		}
 
-		/// 카드 꾸미기 테두리 선택
+		/// 카드 꾸미기 테두리 선택 또는 초기화
 		/// <summary>
-		/// <para>플레이어가 소지한 카드 테두리 중 선택한 테두리로 카드를 꾸민다.</para>
+		/// <para>플레이어가 소지한 카드 테두리 중 선택한 테두리로 카드를 꾸민다. 0으로 보낼 경우 장착한 테두리를 초기화한다.</para>
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>

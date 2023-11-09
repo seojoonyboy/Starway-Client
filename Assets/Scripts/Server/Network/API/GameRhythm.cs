@@ -45,6 +45,23 @@ namespace Snowballs.Network.API
 			});
 		}
 
+		/// 리듬 모드 이어하기
+		/// <summary>
+		/// <para>리듬 모드 이어하기 요청을 서버에 보낸다.</para>
+		/// </summary>
+		/// <param name="data">요청 데이터</param>
+		/// <param name="cb">응답 결과</param>
+		public static void RhythmContinue(RequestDto<RhythmContinueDto> data, Action<ResponseDto<RhythmResponseDto>> cb)
+		{
+#if UNITY_EDITOR
+			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/continue]</color> " + JsonUtility.ToJson(data));
+#endif
+			SBHttp.RequestAPI<RhythmContinueDto, RhythmResponseDto>(BestHTTP.HTTPMethods.Post, "/api/rhythm/continue", data, (response) =>
+			{
+				cb(response);
+			});
+		}
+
 		/// 리듬 모드 결과
 		/// <summary>
 		/// <para>리듬 모드 결과를 서버에 보낸다.</para>

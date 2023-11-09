@@ -34,8 +34,6 @@ namespace Snowballs.Network.Dto
 		public Int32 tryCount;
 		/// <summary>전체 스테이지 플레이 수</summary>
 		public Int32 totalCount;
-		/// <summary>즐겨찾기 여부</summary>
-		public Boolean favorate;
 		/// <summary>
 		/// RhythmDto
 		/// </summary>
