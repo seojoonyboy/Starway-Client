@@ -28,8 +28,6 @@ namespace Snowballs.Network.Dto
 		public Int32 highRecordMiss;
 		/// <summary>최고 스테이지 달성 시간(IOS 8601)</summary>
 		public String highRecordedAt;
-		/// <summary>현재 스테이지 시도 수</summary>
-		public Int32 tryCount;
 		/// <summary>전체 스테이지 플레이 수</summary>
 		public Int32 totalCount;
 		/// <summary>

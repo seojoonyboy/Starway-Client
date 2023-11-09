@@ -642,12 +642,12 @@ namespace Snowballs.Network.Dto
 		GameMessageNotAvailableWord = 1331,
 
 		/// <summary>
-		/// <para>GameAlreadyStageStart</para>
+		/// <para>GameAlreadyStart</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameAlreadyStageStart = 1400,
+		GameAlreadyStart = 1400,
 
 		/// <summary>
 		/// <para>GameNotPlayablePeriod</para>
@@ -666,12 +666,20 @@ namespace Snowballs.Network.Dto
 		GameAlreadyReceivedStageScoreReward = 1402,
 
 		/// <summary>
+		/// <para>GameNoActiveRhythm</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNoActiveRhythm = 1410,
+
+		/// <summary>
 		/// <para>GameNoActiveRhythmMode</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameNoActiveRhythmMode = 1410,
+		GameNoActiveRhythmMode = 1411,
 
 		/// <summary>
 		/// <para>GameCanNotFoundMission</para>
@@ -1098,13 +1106,13 @@ namespace Snowballs.Network.Dto
 		GameCanNotBuyAtBeforeStart = 5030,
 
 		/// <summary>
-		/// <para>GameCanNotUseItemForStageStart</para>
+		/// <para>GameCanNotUseItemForStart</para>
 		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
-		GameCanNotUseItemForStageStart = 5031,
+		GameCanNotUseItemForStart = 5031,
 
 		/// <summary>
 		/// <para>GameCanNotFoundStage</para>
