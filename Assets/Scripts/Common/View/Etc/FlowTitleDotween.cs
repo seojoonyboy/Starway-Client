@@ -32,16 +32,17 @@ public class FlowTitleDotween : MonoBehaviour
         }
         else
         {
+            initSequence = DOTween.Sequence();
+            
             initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f)
                 .SetEase(Ease.Linear)).OnComplete(() =>
+            {
+                isInit = true;
+                if (isInit)
                 {
-                    isInit = true;
-                    if (isInit)
-                    {
-                        Restart();
-                    }
-                
-                });
+                    LoopStart(pos);
+                }
+            });
         }
     }
 
@@ -58,10 +59,5 @@ public class FlowTitleDotween : MonoBehaviour
     {
         initSequence.Rewind();
         loopSequence.Rewind();
-    }
-    public void Restart()
-    {
-        initSequence.Restart();
-        loopSequence.Restart();
     }
 }
