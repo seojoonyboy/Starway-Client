@@ -50131,13 +50131,13 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 215, y: 330}
-  m_Spacing: {x: 30, y: 160}
+  m_Spacing: {x: 110, y: 200}
   m_Constraint: 1
-  m_ConstraintCount: 4
+  m_ConstraintCount: 3
 --- !u!1 &1366509080
 GameObject:
   m_ObjectHideFlags: 0
@@ -79241,12 +79241,7 @@ MonoBehaviour:
   dropdown: {fileID: 567191791}
   buttonEnabled: {fileID: 606977065}
   toggle: {fileID: 385725935}
-  resetObj: {fileID: 1838416338}
-  enjoyObj: {fileID: 1547800953}
-  selectObj: {fileID: 1580753503}
-  changeObj: {fileID: 607652672}
   borderNameBg: {fileID: 272591533}
-  dropDownCheck: {fileID: 1187436170}
   resetButton: {fileID: 1838416340}
   enjoyButton: {fileID: 1547800955}
   changeButton: {fileID: 607652674}
