@@ -1,14 +1,14 @@
-using System;
-using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
+
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Type;
-using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Model;
 using Snowballs.Client.View.MyCard;
 using Snowballs.Sheets;
+
+using EnhancedUI.EnhancedScroller;
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
 namespace Snowballs.Client.View
 {
@@ -92,12 +92,7 @@ namespace Snowballs.Client.View
         [SerializeField] private Toggle toggle;
         
         [Header("Bottom")]
-        [SerializeField] private GameObject resetObj;
-        [SerializeField] private GameObject enjoyObj;
-        [SerializeField] private GameObject selectObj;
-        [SerializeField] private GameObject changeObj;
         [SerializeField] private GameObject borderNameBg;
-        [SerializeField] private GameObject dropDownCheck;
         
         [SerializeField] private Button resetButton;
         [SerializeField] private Button enjoyButton;
@@ -146,12 +141,12 @@ namespace Snowballs.Client.View
             
             for (int i = 0; i < 3; i++)
             {
-                dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
+                this.dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
             }
-            dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
-            dropdown.value = GameStorage.MyFrameSortType - 1;
+            this.dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
+            this.dropdown.value = GameStorage.MyFrameSortType - 1;
             
-            toggle.isOn = GameStorage.MyFrameOrderType == (int)OrderType.Asc;
+            this.toggle.isOn = GameStorage.MyFrameOrderType == (int)OrderType.Asc;
 
             ChangeState(state);
         }
@@ -192,9 +187,9 @@ namespace Snowballs.Client.View
             
             this.selectFrameCode = -1;
             
-            resetButtonText.text = LocaleController.GetSystemLocale(15005);
-            selectButtonText.text = LocaleController.GetSystemLocale(15006);
-            changeButtonText.text = LocaleController.GetSystemLocale(15007);
+            this.resetButtonText.text = LocaleController.GetSystemLocale(15005);
+            this.selectButtonText.text = LocaleController.GetSystemLocale(15006);
+            this.changeButtonText.text = LocaleController.GetSystemLocale(15007);
 
             this.enjoyButton.enabled = false;
             this.enjoyButton.gameObject.SetActive(false);
@@ -269,7 +264,6 @@ namespace Snowballs.Client.View
         
         public void SetData(MyCardBorderCellView.OnEventListener eventListener)
         {
-            // 임시
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
@@ -294,7 +288,7 @@ namespace Snowballs.Client.View
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
             
-            cellView.SetData(this.onEventListener, di, selectFrameCode, (rowCellView) =>
+            cellView.SetData(this.onEventListener, di, this.selectFrameCode, (rowCellView) =>
             {
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
@@ -317,7 +311,7 @@ namespace Snowballs.Client.View
 
         private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView)
         {
-            if (selectFrameCode == rowCellView.Data.code)
+            if (this.selectFrameCode == rowCellView.Data.code)
             {
                 this.selectFrameCode = -1;
                 this.ChangeState(stateInfo == State.SelectCard_Base_Preview ? State.SelectCard_Base : State.SelectCard_Other, this.paramBuffer);

@@ -1,16 +1,10 @@
-using Snowballs.Client.View;
-using Snowballs.Client.Foundation;
-using Snowballs.Client.Type;
-using DG.Tweening;
-using System.Drawing;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+
+using Snowballs.Client.Type;
+
 using DG.Tweening;
+using TMPro;
 using Sequence = DG.Tweening.Sequence;
-using Image = UnityEngine.UI.Image;
-using System.Runtime.InteropServices;
-using Assets.Scripts.Particle;
 
 namespace Snowballs.Client.View
 {

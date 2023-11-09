@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
-using EnhancedUI.EnhancedScroller;
 using UnityEngine;
+
+using EnhancedUI.EnhancedScroller;
 
 namespace Snowballs.Client.View.MyCard
 {
@@ -11,13 +12,10 @@ namespace Snowballs.Client.View.MyCard
 
         int num;
 
-        public int Num
-        {
-            get { return this.num; }
-        }
+        public int Num => this.num;
 
         // BindEvent 한번만 해줘야해서 해줬는지 안했는지 판별하는 변수.
-        bool isBindEvent = false;
+        bool isBindEvent;
 
         private int equipNum;
 
@@ -29,10 +27,10 @@ namespace Snowballs.Client.View.MyCard
         {
             if (this.onEventListener != null)
             {
-                for (var i = 0; i < myCardBorderRowCellViews.Count; i++)
+                for (var i = 0; i < this.myCardBorderRowCellViews.Count; i++)
                 {
-                    myCardBorderRowCellViews[i].gameObject.name = (this.num + i).ToString();
-                    myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, myCardBorderRowCellViews[i], this.dataIndex, i),equipNum);
+                    this.myCardBorderRowCellViews[i].gameObject.name = (this.num + i).ToString();
+                    this.myCardBorderRowCellViews[i].Refresh(this.onEventListener(this, this.myCardBorderRowCellViews[i], this.dataIndex, i),this.equipNum);
                 }
             }
         }
@@ -47,10 +45,10 @@ namespace Snowballs.Client.View.MyCard
 
             if (!this.isBindEvent)
             {
-                for (var i = 0; i < myCardBorderRowCellViews.Count; i++)
+                for (var i = 0; i < this.myCardBorderRowCellViews.Count; i++)
                 {
                     if (callback != null)
-                        callback(myCardBorderRowCellViews[i]);
+                        callback(this.myCardBorderRowCellViews[i]);
                 }
 
                 this.isBindEvent = true;

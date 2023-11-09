@@ -1,9 +1,8 @@
-using DG.Tweening;
-using EnhancedUI.EnhancedScroller;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
+using System.Collections.Generic;
+
+using DG.Tweening;
+using TMPro;
 namespace Snowballs.Client.View
 {
     public class MyCardDeckBattleView : View

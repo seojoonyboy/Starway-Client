@@ -1,8 +1,8 @@
-using EnhancedUI.EnhancedScroller;
-using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
+
+using TMPro;
+
 namespace Snowballs.Client.View
 {
     public class MyCardRhythmDeckNormalView : View
