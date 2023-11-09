@@ -38,40 +38,28 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - dd9d4c115b752a54cae3aaeb90ec75f9: 21300000
-    - 038b6b93b155147419874edc23625986: 21300000
     - 1111c5a3e73cac740af4f2d86f1fe503: 21300000
     - ef77f65486a796e489f65e4d934f5e67: 21300000
     - 4e3463179fa683044802a59c0675754f: 21300000
-    - b2f03be996e82274aa1c8f07f0ff4120: 21300000
     - 2bcf396aa6fff754bbd6261dcb823ec2: 21300000
-    - 2728dbeb393ad32438b2723272ba77c2: 21300000
     - cdb579bdc459e44c4b558352f39c421a: 21300000
-    - cae65ddd7cd012f419735a382b9a1385: 21300000
     - c5a8a3bfded991a45974038b36ab94e9: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: dd9d4c115b752a54cae3aaeb90ec75f9, type: 3}
-  - {fileID: 21300000, guid: 038b6b93b155147419874edc23625986, type: 3}
   - {fileID: 21300000, guid: 1111c5a3e73cac740af4f2d86f1fe503, type: 3}
   - {fileID: 21300000, guid: ef77f65486a796e489f65e4d934f5e67, type: 3}
   - {fileID: 21300000, guid: 4e3463179fa683044802a59c0675754f, type: 3}
-  - {fileID: 21300000, guid: b2f03be996e82274aa1c8f07f0ff4120, type: 3}
   - {fileID: 21300000, guid: 2bcf396aa6fff754bbd6261dcb823ec2, type: 3}
-  - {fileID: 21300000, guid: 2728dbeb393ad32438b2723272ba77c2, type: 3}
   - {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
-  - {fileID: 21300000, guid: cae65ddd7cd012f419735a382b9a1385, type: 3}
   - {fileID: 21300000, guid: c5a8a3bfded991a45974038b36ab94e9, type: 3}
   m_PackedSpriteNamesToIndex:
   - img_top_bg
-  - test_banner
   - toast_msg_bg
   - pop_bg
   - transparentSquare
-  - loading_spin
   - time_bg
-  - rogo_img
   - Img_Qurd_2px
-  - btn_white
   - pop_btn_close
   m_RenderDataMap: {}
   m_Tag: 00.Common
