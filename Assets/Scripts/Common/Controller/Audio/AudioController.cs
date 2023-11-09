@@ -359,6 +359,20 @@ namespace Snowballs.Client.Controller
             }
         }
 
+        public void MuteSoundEffectOboeAudio(string sheetName, int id, float duration = 0.3f)
+        {
+            var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+            if (targetClip == null) return;
+
+            var SE_Type = this.GetTargetChannel(sheetName, id);
+
+
+            OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController.GetAvailableAudioPlayer(SE_Type, id);
+
+            if (oboeAudioClipPlayer != null)
+                oboeAudioClipPlayer.Stop();
+        }
+
         public void ResetSoundEffect()
         {
             // foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
@@ -405,7 +419,7 @@ namespace Snowballs.Client.Controller
             }
         }
 
-        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
+        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f, bool notInvoke = false)
         {
             if (SoundEffectAvailable)
             {
@@ -448,6 +462,8 @@ namespace Snowballs.Client.Controller
                     audioSource.volume = volume;
                     audioSource.Play();
 #endif
+                    if (notInvoke)
+                        return;
 
                     //Sound 중첩에 따른 증폭음 밸런싱...
 #if !UNITY_EDITOR && UNITY_ANDROID
@@ -532,6 +548,59 @@ namespace Snowballs.Client.Controller
                         if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
                     }
                     cb?.Invoke();
+                }
+            }
+            else
+            {
+                onFinished?.Invoke();
+            }
+        }
+
+
+        public void PlayOneShotSoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
+        {
+            if (SoundEffectAvailable)
+            {
+                try
+                {
+                    AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                    if (muteAudioClip.Contains(targetClip)) { return; }
+
+                    var SE_Type = this.GetTargetChannel(sheetName, id);
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
+                        .GetAvailableAudioPlayer(SE_Type, id);
+                    
+                    SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
+
+                    if (oboeAudioClipPlayer == null)
+                    {
+                        SBDebug.Log("OboeAudioClipPlayer is null");
+                    }
+
+                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(targetClip);
+                    
+                    androidAudioController.AudioSource.PlayOneShot(oboeAudioClipPlayer.OboeAudioClip);
+#else
+                    AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
+                    if (audioSource == null) return;
+
+                    //Note. Android Oboe Asset 연동 예정
+                    audioSource.clip = targetClip;
+                    audioSource.volume = volume;
+                    audioSource.PlayOneShot(targetClip);
+#endif
+                }
+                catch (Exception ex)
+                {
+                    SBDebug.Log(
+                        string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
+                    );
+
+                    SBDebug.Log("PlaySoundEffect Exception : " + ex.Message);
+
+                    onFinished?.Invoke();
                 }
             }
             else
@@ -715,9 +784,9 @@ namespace Snowballs.Client.Controller
 
             string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
 
-    #if (UNITY_ANDROID || UNITY_IOS)
+#if (UNITY_ANDROID || UNITY_IOS)
             path = string.Format("file://{0}", path);
-    #endif
+#endif
 
             int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
 

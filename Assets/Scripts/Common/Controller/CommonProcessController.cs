@@ -657,6 +657,16 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
     }
 
+    public static void PlayEffectSoundNotInvoke(string sheetName, int id, float volume = 1.0f)
+    {
+        GameScene.Instance.PlaySoundEffectNotInvoke(sheetName, id, volume);
+    }
+
+    public static void PlayOneShotEffectSound(string sheetName, int id, float volume = 1.0f)
+    {
+        GameScene.Instance.PlayOneShotSoundEffect(sheetName, id, volume);
+    }
+
     public static void FadeInOutBGM(float duration, float startVolume, float minVolume)
     {
         GameScene.Instance.FadeInOutBGM(duration, startVolume, minVolume);

@@ -26,8 +26,8 @@ public class StarBoxOpenPopup : Popup
         public string oneOpenText;
         public string tenOpenText;
 
-        public Action onOneOpenDelegate;
-        public Action onTenOpenDelegate;
+        public Action<Popup> onOneOpenDelegate;
+        public Action<Popup> onTenOpenDelegate;
 
         public bool isTenOpenAvaliable;
     }
@@ -48,7 +48,7 @@ public class StarBoxOpenPopup : Popup
 
         Params param = (Params)this.paramBuffer;
 
-        param.onOneOpenDelegate();
+        param.onOneOpenDelegate(this);
     }
 
     public void OnClickOpenTen()
@@ -57,7 +57,7 @@ public class StarBoxOpenPopup : Popup
 
         Params param = (Params)this.paramBuffer;
 
-        param.onTenOpenDelegate();
+        param.onTenOpenDelegate(this);
     }
 
 }

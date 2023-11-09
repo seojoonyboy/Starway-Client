@@ -113,6 +113,7 @@ namespace Snowballs.Client.Scene
             this.BindMainViewEvents();
 
             BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
 
             //test code
             // ShowStarGainEffect(3);
@@ -125,11 +126,18 @@ namespace Snowballs.Client.Scene
             puzzleLobbyView.OnPuzzleMode(true);
         }
 
+        private void RefreshStarBox(int obj)
+        {
+            normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
+        }
+
+
         private void OnDisable()
         {
             this.RemoveMainViewEvents();
             
             BroadcastTunnel<string, int>.Remove("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
         }
 
         private void BindMainViewEvents()
@@ -1080,7 +1088,7 @@ namespace Snowballs.Client.Scene
 
             popupParam.isTenOpenAvaliable = (keyCount >= 10);
 
-            popupParam.onOneOpenDelegate = () =>
+            popupParam.onOneOpenDelegate = (popup) =>
             {
                 SBDebug.Log("onOneOpenDelegate !");
 
@@ -1088,7 +1096,9 @@ namespace Snowballs.Client.Scene
 
                 var data = SBDataSheet.Instance.StagePurchaseInfo[12];
 
-                CommonProcessController.BuyChance(data, (PaymentItem)data.PriceItem, (response, buyNo, dataCode) =>
+                PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.PriceItem].ConnectCode;
+
+                CommonProcessController.BuyChance(data, item, (response, buyNo, dataCode) =>
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
@@ -1103,6 +1113,10 @@ namespace Snowballs.Client.Scene
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(response.data);
+
+                                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshStarBox", 0);
+                                    popup.Close();
+
                                 });
                             }
                             // Ack 실패.
@@ -1120,7 +1134,7 @@ namespace Snowballs.Client.Scene
 
             };
 
-            popupParam.onTenOpenDelegate = () =>
+            popupParam.onTenOpenDelegate = (popup) =>
             {
                 SBDebug.Log("onTenOpenDelegate !");
 
@@ -1143,6 +1157,10 @@ namespace Snowballs.Client.Scene
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(response.data);
+
+                                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshStarBox", 0);
+                                    popup.Close();
+
                                 });
                             }
                             // Ack 실패.

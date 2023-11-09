@@ -64,6 +64,9 @@ namespace Artistar.Rhythm.Controller
                 IsTouch = false;
                 IsSetController = false;
 
+                IsTouchEffect = false;
+                TouchBeginTime = 0;
+
                 FromNote = default(NoteController);
                 ToNote = default(NoteController);
                 Line = default(LineController);
@@ -118,13 +121,12 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-
+        TouchInfo info2;
         private TouchInfo GetTouchInfos(int key)
         {
-            TouchInfo info;
-            if (touchInfos.TryGetValue(key, out info))
+            if (touchInfos.TryGetValue(key, out info2))
             {
-                return info;
+                return info2;
             }
             else
             {
@@ -133,6 +135,39 @@ namespace Artistar.Rhythm.Controller
 
                 return newInfo;
             }
+        }
+
+        private bool IsTouchingLong()
+        {
+            for(int i = 0; i < 10; i++)
+            {
+                var info = GetTouchInfos(i);
+
+                if(info.IsTouchEffect)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsTouchingLongEndMiss()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                var info = GetTouchInfos(i);
+
+                if (info.IsTouchEffect)
+                {
+                    if (info.ToNote.Note.jUDGMENT != Core.JUDGMENT.Miss)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
 
@@ -149,7 +184,10 @@ namespace Artistar.Rhythm.Controller
             {
                 info.LongTouchEffect.PlayEffectPlarticle(info.FromNote.EffectPosX);
 
-                info.IsTouchEffect = true;
+                if (!info.IsTouchEffect)
+                {
+                    info.IsTouchEffect = true;
+                }
             }
         }
 
@@ -164,10 +202,10 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-
+        TouchInfo info;
         private bool IsTouch(int key)
         {
-            TouchInfo info;
+           
             if (touchInfos.TryGetValue(key, out info))
             {
                 return info.IsTouch;

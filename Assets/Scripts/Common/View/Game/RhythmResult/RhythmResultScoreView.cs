@@ -45,6 +45,8 @@ namespace Snowballs.Client.View
         {
             yield return new WaitForSeconds(1f);
 
+            CommonProcessController.PlayEffectSound("Ingame", 26);
+
             DOVirtual.Int(0, score, 2, value => 
             { 
                 this.score.text = value.ConvertCommaString(); 

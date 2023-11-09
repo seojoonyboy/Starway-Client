@@ -419,6 +419,24 @@ namespace Artistar.Rhythm.Controller
                 // 스테이지의 종료를 체크.
                 this.CheckStageComplete();
             }
+
+#if UNITY_EDITOR
+            if (Input.GetKeyDown(KeyCode.F1))
+            {
+                this.musicAudioSource.Stop();
+
+                this.stage.score += 34500;
+                this.stage.perfectCount = 100;
+                this.stage.goodCount = 50;
+                this.stage.badCount = 3;
+                this.stage.missCount = 3;
+                this.stage.maxCombo = 84;
+
+                this.UpdateStageState(StageState.Completed);
+                if (null != this.delegateCompleted)
+                    this.delegateCompleted();
+            }
+#endif
         }
 
 #endregion
@@ -608,41 +626,41 @@ namespace Artistar.Rhythm.Controller
         #region Private Methods
 
         // 리듬 인게임 Framerate 설정.
-       /* private void SetTargetFrameRate()
-        {
-#if UNITY_ANDROID
-            // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
-            // https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.samsung.android@5.0/manual/vrr.html
-            if (Holder.Instance != null && Holder.Instance.Active)
-            {
-                if (VariableRefreshRate.Instance != null)
-                {
-                    int[] SupportedRefreshRates = VariableRefreshRate.Instance.SupportedRefreshRates;
+        /* private void SetTargetFrameRate()
+         {
+ #if UNITY_ANDROID
+             // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
+             // https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.samsung.android@5.0/manual/vrr.html
+             if (Holder.Instance != null && Holder.Instance.Active)
+             {
+                 if (VariableRefreshRate.Instance != null)
+                 {
+                     int[] SupportedRefreshRates = VariableRefreshRate.Instance.SupportedRefreshRates;
 
-                    int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
+                     int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
 
-                    if (frameRate > 60)
-                    {
-                        VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
+                     if (frameRate > 60)
+                     {
+                         VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
 
-                        Debug.Log("[SDJ] frameRate : " + frameRate);
+                         Debug.Log("[SDJ] frameRate : " + frameRate);
 
-                        Application.targetFrameRate = frameRate;
-                        return;
-                    }
-                }
-            }
-#elif !UNITY_EDITOR && UNITY_IOS
+                         Application.targetFrameRate = frameRate;
+                         return;
+                     }
+                 }
+             }
+ #elif !UNITY_EDITOR && UNITY_IOS
 
-            // iOS도 필요에따라 높일지 정해야함.
-            // iOS 는 그냥 최대 60으로 감.
+             // iOS도 필요에따라 높일지 정해야함.
+             // iOS 는 그냥 최대 60으로 감.
 
-#endif
-            Application.targetFrameRate = 60;
+ #endif
+             Application.targetFrameRate = 60;
 
-        }
-       */
-       
+         }
+        */
+
         private void InitStageVariables()
         {
             // 변수 초기화.
@@ -1260,11 +1278,20 @@ namespace Artistar.Rhythm.Controller
                             controller.Note.jUDGMENT = check;
 
                             this.NoteResultProcessing(controller, check);
-                            /*controller.Note.SetNoteCheckBy(check);
-                            controller.Note.isCount = true;
-                            this.ComboPlus(controller.Note.jUDGMENT);
 
-                            this.ScoreCalculator(controller);*/
+                            if (note.type == NoteType.A)
+                            {
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 24);
+                            }
+                            else if (note.type == NoteType.B)
+                            {
+                                if (!IsTouchingLong())
+                                    CommonProcessController.PlayEffectSoundNotInvoke("Ingame", 23);
+                            }
+                            else if(note.type == NoteType.D)
+                            {
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 21);
+                            }
 
                             this.delegateNoteCheck?.Invoke();
                         }
@@ -1376,12 +1403,8 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
+                                        CommonProcessController.PlayOneShotEffectSound("Ingame", 22);
                                         this.NoteResultProcessing(controller, check);
-                                        /*controller.Note.SetNoteCheckBy(check);
-                                        controller.Note.isCount = true;
-                                        this.ComboPlus(check);
-
-                                        this.ScoreCalculator(controller);*/
                                     }
 
                                     controller.Explode(true);
@@ -1531,10 +1554,15 @@ namespace Artistar.Rhythm.Controller
                                         // GetTouchInfos(touchIndex).IsTouchEffect = false;
                                         StopTouchEffect(touchIndex);
 
+                                        if (!IsTouchingLong())
+                                        {
+                                            CommonProcessController.MuteEffectSound("Ingame", 23);
+                                        }
+
                                     }
 
-                                    TouchInfo newInfo = new TouchInfo();
-                                    touchInfos[touchIndex] = newInfo;
+                                    // TouchInfo newInfo = new TouchInfo();
+                                    touchInfos[touchIndex].Clear();
                                     return;
                                 }
                             }
@@ -1591,10 +1619,11 @@ namespace Artistar.Rhythm.Controller
                             float sqrLen = offset.sqrMagnitude;
 
                             if (sqrLen >= 4f)
-                            {              
+                            {
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
 
+                                CommonProcessController.PlayEffectSound("Ingame", 22);
                                 this.NoteResultProcessing(controller, check);
                                 /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
@@ -1617,13 +1646,7 @@ namespace Artistar.Rhythm.Controller
                             controller.Note.jUDGMENT = check;
 
                             this.NoteResultProcessing(controller, check);
-                            /*
-                            controller.Note.SetNoteCheckBy(check);
-                            controller.Note.isCount = true;
-                            this.ComboPlus(controller.Note.jUDGMENT);
-
-                            this.ScoreCalculator(controller);*/
-
+                         
                             controller.Explode(true);
 
                             this.delegateNoteCheck?.Invoke();
@@ -1640,10 +1663,11 @@ namespace Artistar.Rhythm.Controller
                             note.jUDGMENT = JUDGMENT.Miss;
                             if (GetTouchInfos(fingerId).ToNote.Note.forwardLine == null)
                             {
+
                                 GetTouchInfos(fingerId).ToNote.Note.jUDGMENT = JUDGMENT.Miss;
                             }
 
-                            this.delegateNoteCheck?.Invoke();                            
+                            this.delegateNoteCheck?.Invoke();
                         }
                     }
                 }
@@ -1652,16 +1676,17 @@ namespace Artistar.Rhythm.Controller
             {
                 if (RectTransformUtility.RectangleContainsScreenPoint(touchArea, pos, cam))
                 {
-           
+
                     if (GetTouchInfos(fingerId).IsSetController)
                     {
-                     
+
                         var note = FindNoteController(GetTouchInfos(fingerId).ToNote.Note.uniq);
 
                         if (note != null)
                         {
                             if (note.Note.jUDGMENT == JUDGMENT.None || note.Note.jUDGMENT == JUDGMENT.Miss)
                             {
+
                                 TestUIController.instance.CheckMiss(note);
                                 GetTouchInfos(fingerId).FromNote.Note.jUDGMENT = JUDGMENT.Miss;
 
@@ -1679,7 +1704,7 @@ namespace Artistar.Rhythm.Controller
                                     GetTouchInfos(fingerId).Line.SetDisabled();
                                 }
 
-                                this.delegateNoteCheck?.Invoke();                                
+                                this.delegateNoteCheck?.Invoke();
                             }
                         }
                         //else
@@ -1690,12 +1715,19 @@ namespace Artistar.Rhythm.Controller
                 }
             }
 
-           // if(GetTouchInfos(fingerId).Line != null && GetTouchInfos(fingerId).IsTouchEffect)
+            // if(GetTouchInfos(fingerId).Line != null && GetTouchInfos(fingerId).IsTouchEffect)
             if (GetTouchInfos(fingerId).IsTouchEffect)
             {
                 //   GetTouchInfos(fingerId).LongTouchEffect.StopTouchEffect(fingerId);
+
                 StopTouchEffect(fingerId);
-             // GetTouchInfos(fingerId).IsTouchEffect = false;
+
+                if (!IsTouchingLong())
+                {
+                    CommonProcessController.MuteEffectSound("Ingame", 23);
+                }
+                
+                // GetTouchInfos(fingerId).IsTouchEffect = false;
             }
 
             TouchInfo newInfo = new TouchInfo();

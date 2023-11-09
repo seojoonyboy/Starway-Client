@@ -13,6 +13,14 @@ namespace Snowballs.Client.Controller
         private Dictionary<AudioController.Channel, Dictionary<string, OboeAudioClipPlayer>> audioPlayers;
         private OboeAudioSource audioSource;
 
+        public OboeAudioSource AudioSource
+        { 
+            get
+            {
+                return audioSource;
+            }
+        }
+
         public void InitAudioSource()
         {
             this.audioSource = new OboeAudioSource(

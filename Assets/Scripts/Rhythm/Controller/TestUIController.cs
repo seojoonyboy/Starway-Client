@@ -442,7 +442,7 @@ namespace Artistar.Rhythm.Controller
 
         IEnumerator PlayCompleteEffect()
         {
-
+         
             if (CheckAllPerfectClear())
             {
                 this.allPerfectClearPoup.gameObject.SetActive(true);
@@ -451,6 +451,8 @@ namespace Artistar.Rhythm.Controller
             {
                 this.clearPoup.gameObject.SetActive(true);
             }
+
+            CommonProcessController.PlayOneShotEffectSound("Ingame", 27);
 
             stage.Restart();
 
@@ -655,18 +657,21 @@ namespace Artistar.Rhythm.Controller
         IEnumerator ResumeCount()
         {
             countText.text = "3";
+            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
             countAnim.Rewind();
             countAnim.Play();
             yield return new WaitForSeconds(1.0f);
 
 
             countText.text = "2";
+            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
             countAnim.Rewind();
             countAnim.Play();
             yield return new WaitForSeconds(1.0f);
 
 
             countText.text = "1";
+            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
             countAnim.Rewind();
             countAnim.Play();
             yield return new WaitForSeconds(1.0f);

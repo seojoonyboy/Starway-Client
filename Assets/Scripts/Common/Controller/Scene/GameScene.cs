@@ -1317,6 +1317,16 @@ namespace Snowballs.Client.Scene
             this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
+        public void PlaySoundEffectNotInvoke(string sheetName, int id, float volume = 1.0f)
+        {
+            this.audioController.PlaySoundEffect(sheetName, id, null, volume, true);
+        }
+
+        public void PlayOneShotSoundEffect(string sheetName, int id, float volume = 1.0f)
+        {
+            this.audioController.PlayOneShotSoundEffect(sheetName, id, null, volume);
+        }
+
         public void FadeInOutBGM(float duration, float startVolume, float minVolume)
         {
             this.audioController.FadeInOutBGM(duration, startVolume, minVolume);
@@ -1330,7 +1340,7 @@ namespace Snowballs.Client.Scene
         public void MuteSoundEffect(string sheetName, int id)
         {
 #if !UNITY_EDITOR && UNITY_ANDROID
-            
+            this.audioController.MuteSoundEffectOboeAudio(sheetName, id);
 #else
             this.audioController.MuteSoundEffect(sheetName, id);
 #endif
