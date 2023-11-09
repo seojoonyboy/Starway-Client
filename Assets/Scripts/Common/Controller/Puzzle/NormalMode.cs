@@ -881,7 +881,7 @@ namespace Snowballs.Client.View.Puzzle
                             .CardInfoSon[cardID].GetCardSkillSet();
 
                         CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                            x => x.GradeType == 1
+                            x => x.GradeType == (int)leaderCards[i].grade
                         );
 
                         Snowballs.Sheets.Data.CardSkill cardSkill = targetSkillSet.GetCardSkillBySkillType();
