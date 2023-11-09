@@ -79,7 +79,7 @@ namespace Snowballs.Client.Controller.Tutorial
             return;
         }
         
-        this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
+        //this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
         this.isOpened = true;
         
         this.UpdatePortraitTexture();
@@ -129,7 +129,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        // if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -197,6 +197,9 @@ namespace Snowballs.Client.Controller.Tutorial
                 {
                     this.ingameDimmedObj.SetActive(false);
                     this.softMask.SetActive(true);
+                    
+                    SBDebug.Log("Tutorial TargetObject : " + row.TargetObject);
+                    
                     await WaitClick(row);
                 }
                 //리듬 인게임에 대한 처리
@@ -758,9 +761,7 @@ namespace Snowballs.Client.Controller.Tutorial
     {
         try
         {
-            if(!this.isOpened) return String.Empty;
-            
-            if (this._newTutorialRecord == null) this._newTutorialRecord = new NewTutorialRecord();
+            if (this._newTutorialRecord == null) { this._newTutorialRecord = new NewTutorialRecord(); }
         
             string json = JsonConvert.SerializeObject(this._newTutorialRecord);
         
