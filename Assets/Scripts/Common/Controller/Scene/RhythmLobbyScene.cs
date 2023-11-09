@@ -104,26 +104,55 @@ namespace Snowballs.Client.Scene
         }
 
         void Update()
-        {            
+        {
 
-            if(Input.GetMouseButtonDown(0))
+#if UNITY_EDITOR
+            if (Input.GetMouseButtonDown(0))
             {
                 isClick = true;
             }
 
-            if(isClick)
+            if (isClick)
             {
                 vla = volumSlider.value;
                 volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
             }
 
-            if(Input.GetMouseButtonUp(0))
+            if (Input.GetMouseButtonUp(0))
             {
-                vla = Mathf.Floor(volumSlider.value * 10f) / 10f;
-                GameStorage.RhythmBGM = vla;                
+                vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
+                GameStorage.RhythmBGM = vla;
                 isClick = false;
                 musicView.PerviewVolume();
-            }               
+            }
+#endif
+
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+            if(Input.touchCount > 0)
+            {
+                Touch touch = Input.GetTouch(0);
+
+                switch (touch.phase)
+                {
+                    case TouchPhase.Began:
+                        isClick = true;
+                        break;
+                    case TouchPhase.Ended:
+                        vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
+                        GameStorage.RhythmBGM = vla;
+                        isClick = false;
+                        musicView.PerviewVolume();
+                        break;
+                }
+
+
+                if (isClick)
+                {
+                    vla = volumSlider.value;
+                    volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
+                }
+            }
+#endif
         }
 
         private void BindMainViewEvents()
