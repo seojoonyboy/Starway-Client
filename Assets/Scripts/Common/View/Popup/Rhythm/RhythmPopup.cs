@@ -141,10 +141,19 @@ public class RhythmPopup : Popup
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
         leaderCardsRank.fillAmount = (vla / 5f);
-        
-        shieldText.text = string.Format(LocaleController.GetSystemLocale(40104), GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent);        
-        CritsText.text = string.Format(LocaleController.GetSystemLocale(40106), GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent);        
-        averageText.text = string.Format(LocaleController.GetSystemLocale(40108), GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore);
+
+       
+        var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
+        var shield = LocaleController.GetSystemLocale(40104);
+        shieldText.text = shield.Replace("{s}", lifeDecrease.ToString());
+
+        var cardCritical = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
+        var crits = LocaleController.GetSystemLocale(40106);
+        CritsText.text = crits.Replace("{c}", cardCritical.ToString());
+
+        var cardBonus = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
+        var average = LocaleController.GetSystemLocale(40108);
+        averageText.text = average.Replace("{v}", cardBonus.ToString());
     }
 
     void initLocale()

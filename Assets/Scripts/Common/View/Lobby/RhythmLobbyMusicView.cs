@@ -443,7 +443,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging) itemScript.preview.Play();
                     itemScript.difficultyName = songLevelName;
-                    itemScript.mvImage.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging && itemScript.isMv);                    
+                    itemScript.mvImage.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging && itemScript.isMv);                             
                     itemScript.musicView = this;
                     itemScript.preview.Stop();
                     itemScript.preview.clip = null;

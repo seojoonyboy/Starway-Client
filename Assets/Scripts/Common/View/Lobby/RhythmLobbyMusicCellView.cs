@@ -61,6 +61,9 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] private Image[] claerDiffculty;
         [SerializeField] private Sprite[] isClaer;
 
+        [SerializeField] private GameObject songSelect;
+        
+
 
         public RhythmLobbyMusicView musicView;
 
@@ -119,6 +122,15 @@ namespace Snowballs.Client.View.Lobby
             else
             {
                 highScorText.text  = data.highScore.ToString();
+            }
+
+            if(selectSong.activeSelf)
+            {
+                songSelect.SetActive(true);
+            }
+            else
+            {
+                songSelect.SetActive(false);
             }
              
             mvImage.SetActive(isMv);
