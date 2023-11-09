@@ -362,6 +362,14 @@ namespace Snowballs.Network.Dto
 		GameNotPremiumPass = 1212,
 
 		/// <summary>
+		/// <para>GameDisabledPopUpStore</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameDisabledPopUpStore = 1213,
+
+		/// <summary>
 		/// <para>GameNotSubscription</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
@@ -578,6 +586,14 @@ namespace Snowballs.Network.Dto
 		GameCanNotReceivePassBonus = 1314,
 
 		/// <summary>
+		/// <para>GameCurrentCardRankIsMaximum</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCurrentCardRankIsMaximum = 1315,
+
+		/// <summary>
 		/// <para>GameDailyTryOverADReward</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
@@ -648,6 +664,14 @@ namespace Snowballs.Network.Dto
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		GameAlreadyReceivedStageScoreReward = 1402,
+
+		/// <summary>
+		/// <para>GameNoActiveRhythmMode</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: false</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameNoActiveRhythmMode = 1410,
 
 		/// <summary>
 		/// <para>GameCanNotFoundMission</para>
