@@ -91,7 +91,7 @@ namespace Snowballs.Client.Scene
 
             this.StateChange(STATE.ResizingCanvas);
 
-            ChangeStartView();
+            this.ChangeStartView();
 
             Instance = this;
             
@@ -107,7 +107,7 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
 
-            InitFramePos();
+            this.InitFramePos();
         }
         
         private void BindMainViewEvents()
@@ -221,11 +221,11 @@ namespace Snowballs.Client.Scene
         
         private void InitFramePos()
         {
-            widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
+            this.widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
             
             float offSet = this.clickBorder
-                ? 70.0f + widthOffset
-                : 700.0f + widthOffset;
+                ? 70.0f + this.widthOffset
+                : 700.0f + this.widthOffset;
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.localPosition =
                 new Vector3(offSet, 200.0f, 0.0f);
@@ -237,16 +237,16 @@ namespace Snowballs.Client.Scene
             {
                 case ViewState.ClickCard:
                     CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 8));
-                    OnDeck(null);
+                    this.OnDeck(null);
                     break;
                 case ViewState.ClickMenu:
                     CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 5));
                     break;
                 case ViewState.ClickRhythm:
-                    OnRhythmDeck(null);
+                    this.OnRhythmDeck(null);
                     break;
                 case ViewState.ClickScoreCard:
-                    OnBattle(null);
+                    this.OnBattle(null);
                     break;
             }
         }
@@ -347,28 +347,28 @@ namespace Snowballs.Client.Scene
                     {
                         if (result1.isOnOk)
                         {
-                            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
-                            GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
-                            ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
-
-                            this.MyCardMainSrollerSetData();
-            
-                            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                            this.ChangeMyCardView();
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.state = MyCardMainDecorationView.State.Init;
                         }
                     });
                     break;
                 default:
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
-                    GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
-                    ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
-
-                    this.MyCardMainSrollerSetData();
-            
-                    this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+                    this.ChangeMyCardView();
                     break;
             }
         }
+
+        private void ChangeMyCardView()
+        {
+            GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
+            GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
+            ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
+
+            this.MyCardMainSrollerSetData();
+            
+            this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard);
+        }
+        
 
         DG.Tweening.Sequence goodsView;
 
@@ -378,11 +378,11 @@ namespace Snowballs.Client.Scene
             
             GameStorage.PlayerStorage.AddMyFrame();
             
-            FrameScrollerSetData();
+            this.FrameScrollerSetData();
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.Init);
             this.SetMyCardSceneSelectedCard(null);
-            selectedDecoCard = null;
+            this.selectedDecoCard = null;
             
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
             
@@ -392,9 +392,6 @@ namespace Snowballs.Client.Scene
                 {
                     Debug.Log("56 Video Finished");
                 });
-            }
-            else
-            {
             }
         }
 
@@ -409,13 +406,7 @@ namespace Snowballs.Client.Scene
 
         public void OnDeck(GameObject go)
         {
-            this.myCardView.MyCardMainView.gameObject.SetActive(false);
-            this.myCardView.MyCardSelectView.gameObject.SetActive(false);
-            this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
-            this.myCardView.MyCardDeckView.gameObject.SetActive(true);
-            this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
-
-            this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
+            this.ChangeDeckView();
             this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Normal, true);
 
             this.StateChange(STATE.Deck);
@@ -429,6 +420,14 @@ namespace Snowballs.Client.Scene
 
         public void OnBattle(GameObject go)
         {
+            this.ChangeDeckView();
+            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Battle, true);
+
+            this.StateChange(STATE.Deck);
+        }
+
+        private void ChangeDeckView()
+        {
             this.myCardView.MyCardMainView.gameObject.SetActive(false);
             this.myCardView.MyCardSelectView.gameObject.SetActive(false);
             this.myCardView.MyCardCardBookView.gameObject.SetActive(false);
@@ -436,9 +435,6 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
 
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BonusScore, true);
-            this.myCardView.MyCardDeckView.ChangeView(MyCardDeckView.ViewState.Battle, true);
-
-            this.StateChange(STATE.Deck);
         }
         
         public void OnRhythmDeck(GameObject go)
@@ -1368,13 +1364,13 @@ namespace Snowballs.Client.Scene
             switch (myCardForcedState)
             {
                 case ViewState.ClickCard:
-                    OpenPuzzleLobby();
+                    this.OpenPuzzleLobby();
                     break;
                 case ViewState.ClickRhythm:
-                    OpenRhythmLobby();
+                    this.OpenRhythmLobby();
                     break;
                 case ViewState.ClickScoreCard:
-                    OpenScoreLobby();
+                    this.OpenScoreLobby();
                     break;
                 default:
                     this.myCardView.MyCardMainView.gameObject.SetActive(true);
@@ -2219,7 +2215,7 @@ namespace Snowballs.Client.Scene
 
                         this.SetMyCardSceneSelectedCard(card);
 
-                        if (this.selectedDecoCard.Raw.parts==null || this.selectedDecoCard.Raw.parts.Length == 0 || this.selectedDecoCard.Raw.parts[0].code == 1 )
+                        if (this.selectedDecoCard.Raw.parts==null || this.selectedDecoCard.Raw.parts.Length == 0 )
                         {
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,this.GetDecorateParam());
                         }
@@ -4209,10 +4205,10 @@ namespace Snowballs.Client.Scene
         {
             if (isInit)
             {
-                selectFrame = GameStorage.PlayerStorage.myFrame;
+                this.selectFrame = GameStorage.PlayerStorage.myFrame;
             }
             
-            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
+            ViewController.GetFrameListSorting(this.selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
             {

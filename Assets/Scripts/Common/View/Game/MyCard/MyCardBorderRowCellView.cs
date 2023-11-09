@@ -50,7 +50,7 @@ namespace Snowballs.Client.View.MyCard
             }
             else
             {
-                flowTitle.ReSet();
+                this.flowTitle.ReSet();
                 this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
             }
 
@@ -63,13 +63,13 @@ namespace Snowballs.Client.View.MyCard
                 return;
             }
 
-            data = param;
+            this.data = param;
 
-            name.text = data.name;
+            this.name.text = this.data.name;
             
             TextureController.SetTexture(this.icon,param.iconImageAddress);
             
-            this.equipIcon.SetActive(data.code == equipCode);
+            this.equipIcon.SetActive(this.data.code == equipCode);
             
             this.count.text = param.count.ToString();
         }
@@ -77,7 +77,7 @@ namespace Snowballs.Client.View.MyCard
         private IEnumerator WaitSecond()
         {
             yield return new WaitForSeconds(3.0f);
-            flowTitle.StartFlow();
+            this.flowTitle.StartFlow();
         }
         
         public void OnClick(GameObject go)
