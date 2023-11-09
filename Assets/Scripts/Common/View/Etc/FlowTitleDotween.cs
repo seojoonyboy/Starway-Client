@@ -17,42 +17,36 @@ public class FlowTitleDotween : MonoBehaviour
         
         if (!isInit)
         {
-            initSequence = DOTween.Sequence();
-            
-            initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f)
-                .SetEase(Ease.Linear)).OnComplete(() =>
-            {
-                isInit = true;
-                if (isInit)
-                {
-                    LoopStart(pos);
-                }
-                
-            });
+            SetFlow(pos);
         }
         else
         {
-            initSequence = DOTween.Sequence();
-            
-            initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f)
-                .SetEase(Ease.Linear)).OnComplete(() =>
-            {
-                isInit = true;
-                if (isInit)
-                {
-                    LoopStart(pos);
-                }
-            });
+            SetFlow(pos);
         }
     }
 
+    private void SetFlow(Vector3 pos)
+    {
+        initSequence = DOTween.Sequence();
+            
+        initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 100.0f, pos.y, 0), 3.0f)
+            .SetEase(Ease.Linear)).OnComplete(() =>
+        {
+            isInit = true;
+            if (isInit)
+            {
+                LoopStart(pos);
+            }
+        });
+    }
+    
     private void LoopStart(Vector3 pos)
     {
         loopSequence = DOTween.Sequence();
         
-        mainText.transform.localPosition = new Vector3(pos.x + 150.0f, pos.y, 0);
+        mainText.transform.localPosition = new Vector3(pos.x + 100.0f, pos.y, 0);
         
-        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 150.0f, pos.y, 0), 5.0f).SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
+        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 100.0f, pos.y, 0), 5.0f).SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
     }
 
     public void ReSet()
