@@ -10,8 +10,6 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public String CollectionAddress;
-		public Int32 ClearStarCode;
-		public Int32 ClearStarCnt;
 		public Int32 StageDifficult;
 		public Int32 BGImage;
 		public Int32 BGMusic;
@@ -20,11 +18,6 @@ namespace Snowballs.Sheets.Data
 		public Int32 TutorialPopupTitleLocale;
 		public Int32 TutorialPopupDesLocale;
 
-		public ItemProduction GetItemProductionByClearStarCode()
-		{
-			if (ClearStarCode == default) return null;
-			return SBDataSheet.Instance.ItemProduction[ClearStarCode];
-		}
 		public StageResource GetStageResourceByBGImage()
 		{
 			if (BGImage == default) return null;
