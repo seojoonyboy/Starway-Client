@@ -52,7 +52,7 @@ namespace Snowballs.Client.Controller
                     
                     //SkillSet에서 내 등급에 해당하는 Skill 정보를 찾는다.
                     CardSkillSetSon targetSkillSet = cardSkillSet.Find(
-                        x => x.GradeType == 1
+                        x => x.GradeType == (int)leaderCards[i].grade
                     );
 
                     if(targetSkillSet == null) continue;
