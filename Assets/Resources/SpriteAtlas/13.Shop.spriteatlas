@@ -37,87 +37,24 @@ SpriteAtlas:
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
-    - 09097170065fb5c49a1a0791b7979f48: 21300000
-    - 5208b4d02f11bc9469172588dd92239f: 21300000
-    - 80ffa9d368208634b8bfdbd5b25bf757: 21300000
-    - ddc68235755d84741adc4e96c818ac78: 21300000
-    - 487e5935ae0c0a3429dd5e1b0fc44ab7: 21300000
-    - 1905af4512d95a4428a513f62a9dfc8d: 21300000
-    - 4f19ca757670388489683005a3448ca0: 21300000
     - eef75095fc2f4c04fb0aba646a008508: 21300000
-    - cfd15106c3469e248a82c4a55da89c7b: 21300000
-    - 1f6f9b269da874f4fbcfc805b1124ece: 21300000
-    - ab5c3797a5746eb46af23a079a615b0f: 21300000
     - c43f2518d1afe6548bcfcd3535409fab: 21300000
-    - 1dcc42e899873844190f6754e236fdb8: 21300000
-    - 216a9979b1bf0164ab3d532ea33d50df: 21300000
-    - 895534b9617c24b4bb4010ee570e22e4: 21300000
-    - b8f3ddb9bb009614f8c070027eb7b789: 21300000
-    - 0694aeda84fc3794b8fa6cf6aa0c9054: 21300000
-    - 2a22603b6b3ddb747b0788a40f23be6b: 21300000
-    - 76c9d06c2edd9784f857c7eab37e597f: 21300000
     - 33e3c81d0a0bbaa4cb00fcdbc19c0864: 21300000
-    - 44c0065de50eaec429953745df373b25: 21300000
     - c247d08d48121f94198d4b2bf611b038: 21300000
     - a7ba3d9dfccfd6c49b0d4ffd61c2fea5: 21300000
-    - b58a1ccd75c744e4f9004f5f17e0f29b: 21300000
-    - 7a2351fd7d60a3e4b99f1b7c1ce8af6f: 21300000
-    - 6031a19ed82f22d4da21f9510bb10266: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
-  - {fileID: 21300000, guid: 09097170065fb5c49a1a0791b7979f48, type: 3}
-  - {fileID: 21300000, guid: 5208b4d02f11bc9469172588dd92239f, type: 3}
-  - {fileID: 21300000, guid: 80ffa9d368208634b8bfdbd5b25bf757, type: 3}
-  - {fileID: 21300000, guid: ddc68235755d84741adc4e96c818ac78, type: 3}
-  - {fileID: 21300000, guid: 487e5935ae0c0a3429dd5e1b0fc44ab7, type: 3}
-  - {fileID: 21300000, guid: 1905af4512d95a4428a513f62a9dfc8d, type: 3}
-  - {fileID: 21300000, guid: 4f19ca757670388489683005a3448ca0, type: 3}
   - {fileID: 21300000, guid: eef75095fc2f4c04fb0aba646a008508, type: 3}
-  - {fileID: 21300000, guid: cfd15106c3469e248a82c4a55da89c7b, type: 3}
-  - {fileID: 21300000, guid: 1f6f9b269da874f4fbcfc805b1124ece, type: 3}
-  - {fileID: 21300000, guid: ab5c3797a5746eb46af23a079a615b0f, type: 3}
   - {fileID: 21300000, guid: c43f2518d1afe6548bcfcd3535409fab, type: 3}
-  - {fileID: 21300000, guid: 1dcc42e899873844190f6754e236fdb8, type: 3}
-  - {fileID: 21300000, guid: 216a9979b1bf0164ab3d532ea33d50df, type: 3}
-  - {fileID: 21300000, guid: 895534b9617c24b4bb4010ee570e22e4, type: 3}
-  - {fileID: 21300000, guid: b8f3ddb9bb009614f8c070027eb7b789, type: 3}
-  - {fileID: 21300000, guid: 0694aeda84fc3794b8fa6cf6aa0c9054, type: 3}
-  - {fileID: 21300000, guid: 2a22603b6b3ddb747b0788a40f23be6b, type: 3}
-  - {fileID: 21300000, guid: 76c9d06c2edd9784f857c7eab37e597f, type: 3}
   - {fileID: 21300000, guid: 33e3c81d0a0bbaa4cb00fcdbc19c0864, type: 3}
-  - {fileID: 21300000, guid: 44c0065de50eaec429953745df373b25, type: 3}
   - {fileID: 21300000, guid: c247d08d48121f94198d4b2bf611b038, type: 3}
   - {fileID: 21300000, guid: a7ba3d9dfccfd6c49b0d4ffd61c2fea5, type: 3}
-  - {fileID: 21300000, guid: b58a1ccd75c744e4f9004f5f17e0f29b, type: 3}
-  - {fileID: 21300000, guid: 7a2351fd7d60a3e4b99f1b7c1ce8af6f, type: 3}
-  - {fileID: 21300000, guid: 6031a19ed82f22d4da21f9510bb10266, type: 3}
   m_PackedSpriteNamesToIndex:
-  - pop_color chip_White
-  - pop_poing_bg
-  - img_line
-  - pop_main_bg2
-  - lobby_gauge_2
-  - lobby_gauge_1
-  - bg_title_1
   - check_img_3
-  - pop_btn_G2
-  - lobby_gauge_plus_1
-  - icon bg_1
   - icon_AD
-  - pop_color chip_Green4
-  - bg_title_2
-  - pop_btn_Pink2
-  - lobby_gauge_plus_2
-  - pop_rank_bg2
-  - pop_rank_bg3
-  - icon bg_2
   - icon_Help
-  - pop_btn_W2
   - icon_back
   - pop_Title_Pink
-  - lobby_gauge_3
-  - lobby_gauge_plus_3
-  - pop_TitleMark
   m_RenderDataMap: {}
   m_Tag: 13.Shop
   m_IsVariant: 0

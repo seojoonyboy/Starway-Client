@@ -38,67 +38,34 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - a38299a188860da4ea89faad25db14bd: 21300000
-    - ec0b9ae162728ec4a967949183ffb279: 21300000
     - 414fc953e47c70149ac19655cbe4e366: 21300000
-    - 154d8024f06dc3341a7158a0cff9fbc9: 21300000
     - 9937af352cc651d42bc1007d4a227201: 21300000
-    - 8efd19b5ed5d6de448c79d081dd4aaf8: 21300000
     - 0b8ce476570d069409827ac70d389344: 21300000
-    - 334054a6321416645b7b139fdd2c90de: 21300000
-    - e5f465b6ca161424692307b1e400d5cf: 21300000
-    - e963e0684bbce8840a0493576e2206b3: 21300000
-    - f02a14f815006f54f8cce6f096d7d30d: 21300000
-    - 9dc97c69a5433854d8ea54a146df5059: 21300000
     - 4147d90abacdb994689bc04b89d82cd2: 21300000
     - b28cdb0b841be2a4fa2b06d1a877942d: 21300000
-    - df8a202ba9d93b04296404ee18131538: 21300000
     - 537f6d9ba94fea247bc7094b28929f80: 21300000
     - 72a57b5ccebbdcc4fa687eadabfe1339: 21300000
-    - b31ccbac0a7f0f04f9cd434f7cdf91f1: 21300000
-    - 520d391e06d0fa4419aad51f85f1e3b8: 21300000
     - cfafee6e6bfe01a4dbf6bb04326dc83d: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: a38299a188860da4ea89faad25db14bd, type: 3}
-  - {fileID: 21300000, guid: ec0b9ae162728ec4a967949183ffb279, type: 3}
   - {fileID: 21300000, guid: 414fc953e47c70149ac19655cbe4e366, type: 3}
-  - {fileID: 21300000, guid: 154d8024f06dc3341a7158a0cff9fbc9, type: 3}
   - {fileID: 21300000, guid: 9937af352cc651d42bc1007d4a227201, type: 3}
-  - {fileID: 21300000, guid: 8efd19b5ed5d6de448c79d081dd4aaf8, type: 3}
   - {fileID: 21300000, guid: 0b8ce476570d069409827ac70d389344, type: 3}
-  - {fileID: 21300000, guid: 334054a6321416645b7b139fdd2c90de, type: 3}
-  - {fileID: 21300000, guid: e5f465b6ca161424692307b1e400d5cf, type: 3}
-  - {fileID: 21300000, guid: e963e0684bbce8840a0493576e2206b3, type: 3}
-  - {fileID: 21300000, guid: f02a14f815006f54f8cce6f096d7d30d, type: 3}
-  - {fileID: 21300000, guid: 9dc97c69a5433854d8ea54a146df5059, type: 3}
   - {fileID: 21300000, guid: 4147d90abacdb994689bc04b89d82cd2, type: 3}
   - {fileID: 21300000, guid: b28cdb0b841be2a4fa2b06d1a877942d, type: 3}
-  - {fileID: 21300000, guid: df8a202ba9d93b04296404ee18131538, type: 3}
   - {fileID: 21300000, guid: 537f6d9ba94fea247bc7094b28929f80, type: 3}
   - {fileID: 21300000, guid: 72a57b5ccebbdcc4fa687eadabfe1339, type: 3}
-  - {fileID: 21300000, guid: b31ccbac0a7f0f04f9cd434f7cdf91f1, type: 3}
-  - {fileID: 21300000, guid: 520d391e06d0fa4419aad51f85f1e3b8, type: 3}
   - {fileID: 21300000, guid: cfafee6e6bfe01a4dbf6bb04326dc83d, type: 3}
   m_PackedSpriteNamesToIndex:
   - img_co_icon_ticket_event
-  - icon_life_5
   - Concert ticket
-  - icon_life_p5
   - img_co_icon_ticket_common
-  - co_card_small
   - icon_coin
-  - icon_unlimited
-  - icon_gift_B
-  - 302
-  - 304
-  - icon_clover_p5
   - img_co_icon_mileage
   - icon_diamond
-  - icon_gift_W
   - icon_heart
   - img_co_icon_ticket_deco
-  - 303
-  - icon_heart_crack
   - icon_clover
   m_RenderDataMap: {}
   m_Tag: 88.Item
