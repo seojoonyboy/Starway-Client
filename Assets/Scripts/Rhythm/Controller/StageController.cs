@@ -1111,6 +1111,7 @@ namespace Artistar.Rhythm.Controller
         {
             PlayNoteResultEffect(controller);
 
+            controller.Note.jUDGMENT = judgment;
             controller.Note.SetNoteCheckBy(judgment);
             controller.Note.isCount = true;
             this.ComboPlus(controller);
@@ -1310,6 +1311,7 @@ namespace Artistar.Rhythm.Controller
                         this.PlayTouchEffect(touchIndex);                                                
                         if(!controller.Note.isCount && controller.Note.jUDGMENT != JUDGMENT.None)
                         {
+
                             this.NoteResultProcessing(controller, controller.Note.jUDGMENT);
                             /*this.ComboPlus(controller.Note.jUDGMENT);
                             controller.Note.SetNoteCheckBy(controller.Note.jUDGMENT);
