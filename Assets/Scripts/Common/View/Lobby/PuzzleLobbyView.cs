@@ -55,6 +55,8 @@ namespace Snowballs.Client.View
         [SerializeField] private Image score;
 
         [SerializeField] public GameObject rankButtonObj;
+        [SerializeField] public GameObject starBoxObj;
+        [SerializeField] public GameObject starBoxTailTargetObj;
 
         public class MissionData
         {

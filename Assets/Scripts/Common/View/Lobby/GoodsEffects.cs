@@ -21,6 +21,7 @@ public class GoodsEffects : MonoBehaviour
     [SerializeField] private GameObject[] passEffectPrefab;
     [SerializeField] private GameObject[] cloverEffectPrefab;
     [SerializeField] private GameObject[] rhythmTicketEffectPrefab;
+    [SerializeField] private GameObject[] starEffectPrefab;
 
     private Queue<GameObject> goldsQueue = new ();
     private Queue<GameObject> heartQueue = new ();
@@ -28,7 +29,8 @@ public class GoodsEffects : MonoBehaviour
     private Queue<GameObject> cloverEffectQueue = new ();
     private Queue<GameObject> passEffectQueue = new ();
     private Queue<GameObject> rhythmTicketEffectQueue = new ();
-    
+    private Queue<GameObject> starEffectQueue = new ();
+
     private void Awake()
     {
         if(GoodsEffects.instance != null) return;
@@ -45,7 +47,8 @@ public class GoodsEffects : MonoBehaviour
             new (diamondPrefab,diamondQueue),
             new (cloverEffectPrefab,cloverEffectQueue),
             new(passEffectPrefab,passEffectQueue),
-            new(rhythmTicketEffectPrefab,rhythmTicketEffectQueue)
+            new(rhythmTicketEffectPrefab,rhythmTicketEffectQueue),
+            new(starEffectPrefab, starEffectQueue)
         };
 
         foreach (var goods in goodsList)
@@ -58,6 +61,7 @@ public class GoodsEffects : MonoBehaviour
             }
         }
     }
+    
     /// <param name="amount"></param>
     /// <param name="goods"></param>
     /// <param name="duration"></param>
@@ -79,14 +83,16 @@ public class GoodsEffects : MonoBehaviour
         
         for (var i = 0; i < amount; i++)
         {
+            //순서 중요함
             List<Tuple<GameObject,Queue<GameObject>>> goodsList = new ()
             {
-                new (GameScene.Instance._goldHitEffect,goldsQueue),
-                new (GameScene.Instance._heartHitEffect,heartQueue),
-                new (GameScene.Instance._diaHitEffect,diamondQueue),
-                new (null,cloverEffectQueue),
-                new(null,passEffectQueue),
-                new(null,rhythmTicketEffectQueue)
+                new (GameScene.Instance._goldHitEffect, goldsQueue),
+                new (GameScene.Instance._heartHitEffect, heartQueue),
+                new (GameScene.Instance._diaHitEffect, diamondQueue),
+                new (null, cloverEffectQueue),
+                new(null, passEffectQueue),
+                new(null, rhythmTicketEffectQueue),
+                new (GameScene.Instance._starTailEffect, starEffectQueue)
             };
             
             // boxing..

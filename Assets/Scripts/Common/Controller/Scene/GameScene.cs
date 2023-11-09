@@ -174,6 +174,9 @@ namespace Snowballs.Client.Scene
         [SerializeField] private GameObject goodsTailEffect;
         public GameObject _goodsTailEffect => this.goodsTailEffect;
 
+        [SerializeField] private GameObject starTailEffect;
+        public GameObject _starTailEffect => this.starTailEffect;
+
         [SerializeField] private GameObject point;
         public GameObject _point => this.point;
 

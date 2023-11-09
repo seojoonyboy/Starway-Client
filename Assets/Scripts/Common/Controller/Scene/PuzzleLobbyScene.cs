@@ -113,6 +113,10 @@ namespace Snowballs.Client.Scene
             this.BindMainViewEvents();
 
             BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
+
+            //test code
+            // ShowStarGainEffect(3);
+            //end test code
         }
 
         private void OpenScoreModeEvent(int obj)
@@ -400,6 +404,41 @@ namespace Snowballs.Client.Scene
                 from,
                 to,
                 () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
+        }
+
+        /// <param name="waitBeforeStart">시작 전 대기 시간</param>
+        /// <param name="amount">Effect 갯수</param>
+        /// <param name="onFinished">Effect 완료 콜백</param>
+        /// <returns></returns>
+        public void ShowStarGainEffect(float waitBeforeStart, int amount = 3, Action onFinished = null)
+        {
+            if(!SBDataSheet.Instance.GameConfig[30].booleanValue) return;
+            
+            CoroutineTaskManager.AddTask(ShowStarGainEffect(waitBeforeStart, amount, onFinished));
+            
+            IEnumerator ShowStarGainEffect(float waitBeforeStart, int amount = 3, Action onFinished = null)
+            {
+                yield return new WaitForSeconds(waitBeforeStart);
+            
+                PuzzleLobbyView puzzleLobbyView = this.mainSceneView as PuzzleLobbyView;
+
+                if (puzzleLobbyView == null)
+                {
+                    onFinished?.Invoke();
+                    yield break;
+                }
+                var startPos = normalMode.gameStart.transform;
+                var endPos = puzzleLobbyView.starBoxTailTargetObj.transform;
+            
+                GoodsEffects.instance.GoodsAnimate(
+                    amount, 
+                    TailEffectType.StarGet, 
+                    1.0f, 
+                    startPos, 
+                    endPos, 
+                    onFinished
+                );
+            }
         }
 
         // ��� ȹ�� ����Ʈ

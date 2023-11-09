@@ -74,6 +74,7 @@ namespace Snowballs.Client.Type
 	    Clover = 4,
 	    PassKey = 5,
 	    RhythmTicket=6,
+	    StarGet = 7,
     }
 
     public enum ActiveItemType
