@@ -10172,12 +10172,12 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public RhythmDto GetRhythmData(int code, int grade)
+            public RhythmDto GetRhythmData(int code, int mode)
             {
                 RhythmDto dto = null;
                 for (int i = 0; i < rhythmDtos.Count; i++)
                 {
-                    if(code == rhythmDtos[i].code && grade == rhythmDtos[i].grade)
+                    if(code == rhythmDtos[i].code && mode == rhythmDtos[i].mode)
                     {
                         dto = rhythmDtos[i];
                         break;
@@ -10188,7 +10188,7 @@ namespace Snowballs.Client.Model
 
             public void SetRhythmData(int cod, int mode,  RhythmDto dto)
             {
-                var valueDto = rhythmDtos.Find(x => x.code == cod && x.grade == mode);                        
+                var valueDto = rhythmDtos.Find(x => x.code == cod && x.mode == mode);                        
 
                 if(valueDto == null)
                 {
@@ -10283,7 +10283,7 @@ namespace Snowballs.Client.Model
 
                     for(int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if(musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 1)
+                        if(musicCode == rhythmDtos[i].code && rhythmDtos[i].mode == 1)
                         {
                             vale = rhythmDtos[i].highRecord;
                             break;
@@ -10302,7 +10302,7 @@ namespace Snowballs.Client.Model
 
                     for (int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 2)
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].mode == 2)
                         {
                             vale = rhythmDtos[i].highRecord;
                             break;
@@ -10321,7 +10321,7 @@ namespace Snowballs.Client.Model
 
                     for (int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 3)
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].mode == 3)
                         {
                             vale = rhythmDtos[i].highRecord;
                             break;
@@ -10340,7 +10340,7 @@ namespace Snowballs.Client.Model
 
                     for (int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].grade == 4)
+                        if (musicCode == rhythmDtos[i].code && rhythmDtos[i].mode == 4)
                         {
                             vale = rhythmDtos[i].highRecord;
                             break;
@@ -10360,7 +10360,7 @@ namespace Snowballs.Client.Model
                     {
                         if(musicCode == rhythmDtos[i].code)
                         {
-                            conut = rhythmDtos[i].grade;
+                            conut = rhythmDtos[i].mode;
                         }
                     }
 
