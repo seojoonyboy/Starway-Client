@@ -12,6 +12,8 @@ namespace Snowballs.Network.Dto
 	{
 		/// <summary>곡 코드</summary>
 		public Int32 code;
+		/// <summary>곡 난이도(RhythmLevelType 시트)</summary>
+		public Int32 mode;
 		/// <summary>클리어 등급</summary>
 		public Int32 grade;
 		/// <summary>최고 점수</summary>
