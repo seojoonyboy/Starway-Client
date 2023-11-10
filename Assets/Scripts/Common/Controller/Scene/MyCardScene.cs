@@ -529,7 +529,7 @@ namespace Snowballs.Client.Scene
                         if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                         {
                             GameStorage.PlayerStorage.UpdateItem(response.data.items);
-                            GameStorage.MyCardStorage.AddCard(response.data.sonCards);
+                            GameStorage.MyCardStorage.AddCard(response.data.sonCards,true);
                             this.OpenCardGradeUpResultPopup();
                         }
                     });
@@ -1001,7 +1001,7 @@ namespace Snowballs.Client.Scene
                         int maxPartsCount = cardItem.MaxPartsCount;
 
                         GameStorage.PlayerStorage.UpdateItem(response.data.items);
-                        GameStorage.MyCardStorage.AddCard(response.data.sonCards);
+                        GameStorage.MyCardStorage.AddCard(response.data.sonCards,true);
 
                         this.LevelItemInit();
 
