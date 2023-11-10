@@ -113,7 +113,7 @@ namespace Snowballs.Client.Scene
             this.BindMainViewEvents();
 
             BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
-            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
 
             //test code
             // ShowStarGainEffect(3);
@@ -247,6 +247,7 @@ namespace Snowballs.Client.Scene
                     //일반 모드                    
                     normalMode.BeforeStartDate();
                     normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
+    
                     //일반 모드
                     // 스코어 모드
                     //scoreMode.SetSeasconInit();
@@ -268,6 +269,12 @@ namespace Snowballs.Client.Scene
                     //this.SetSideMenus();
 
                     GameStorage.ScoreModeStorage.InitImageSetDataDict();
+
+                    if (GameStorage.PlayerStorage.StageClearGetStar)
+                    {
+                        ShowStarGainEffect(1, 3);
+                        GameStorage.PlayerStorage.StageClearGetStar = false;
+                    }
                     break;
 
                 case STATE.CheckStageModeChangeEvent:
@@ -1142,7 +1149,9 @@ namespace Snowballs.Client.Scene
 
                 var data = SBDataSheet.Instance.StagePurchaseInfo[13];
 
-                CommonProcessController.BuyChance(data, (PaymentItem)data.PriceItem, (response, buyNo, dataCode) =>
+                PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.PriceItem].ConnectCode;
+
+                CommonProcessController.BuyChance(data, item, (response, buyNo, dataCode) =>
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
