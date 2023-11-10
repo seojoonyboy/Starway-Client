@@ -93,8 +93,6 @@ namespace Snowballs.Client.View.Puzzle
             ScoreModeInfoSon pB = null;
             if (GameStorage.ScoreModeStorage.NotExpiredSeasons.Count >0)
             {
-                GameScene.Instance.TutorialManager.PlayTutorial(9);
-                
                 pB = GameStorage.ScoreModeStorage.NotExpiredSeasons[0];
                 if (SBTime.Instance.ServerTime >= pB.DT_StartAt && SBTime.Instance.ServerTime <= pB.DT_AdjustEndAt)
                 {
