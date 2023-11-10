@@ -299,6 +299,8 @@ namespace Snowballs.Client.Scene
 
                         Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = false;
 
+                        GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
                         SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                         SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                         {

@@ -1004,7 +1004,7 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.IsLightStick = this.effectLightStick.isOn;
             InGameLoadingScene.LoadDatas.IsLight = this.effectLight.isOn;
             InGameLoadingScene.LoadDatas.IsStatusUI = this.effectStatusUI.isOn;
-            InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
+          //  InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
 
             if(GameStorage.RhythmGameStorage.StartStageInfo.type == InGameLoadingData.BackgroundType.FullPicture)
             {
@@ -1063,7 +1063,7 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.IsLightStick = this.effectLightStick.isOn;
             InGameLoadingScene.LoadDatas.IsLight = this.effectLight.isOn;
             InGameLoadingScene.LoadDatas.IsStatusUI = this.effectStatusUI.isOn;
-            InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
+        //    InGameLoadingScene.LoadDatas.IsSceneStatus = this.SceneStatus.isOn;
         }
 
         public void PlusVelocity()

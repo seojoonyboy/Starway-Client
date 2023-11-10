@@ -12,6 +12,9 @@ using System.Text;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
+using Snowballs.Sheets;
+using Snowballs.Client.Type;
+using Snowballs.Network.Dto;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -69,6 +72,15 @@ namespace Artistar.Rhythm.Controller
 
         [SerializeField]
         private GameObject failPopup;
+
+        [SerializeField]
+        private GameObject askContinuePopup;
+
+        [SerializeField]
+        private GameObject buyTicketPopup;
+
+        [SerializeField]
+        private GameObject notEnoughPopup;
 
         [SerializeField]
         private GameObject countPoup;
@@ -199,7 +211,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickStageType()
         {
-            switch (this.stage.mode) {
+          /*  switch (this.stage.mode) {
                 case StageMode.Straight:
                     this.stage.ResetByType(StageMode.Pyramid);
                     this.imageStageType.sprite = this.spritePyramid;
@@ -212,7 +224,7 @@ namespace Artistar.Rhythm.Controller
                     this.stage.ResetByType(StageMode.Straight);
                     this.imageStageType.sprite = this.spriteStraight;
                     break;
-            }
+            }*/
         }
 
         public void OnClickRestart()
@@ -241,12 +253,12 @@ namespace Artistar.Rhythm.Controller
 
             if (isFailPopup)
             {
-                this.imageContinue.color = this.autoOffColor;
+                this.imageContinue.color = this.autoOnColor;
                 InGameLoadingScene.LoadDatas.IsSceneStatus = false;
             }
             else
             {
-                this.imageContinue.color = this.autoOnColor;
+                this.imageContinue.color = this.autoOffColor;
                 InGameLoadingScene.LoadDatas.IsSceneStatus = true;
             }
         }
@@ -682,7 +694,57 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickPausePopupRetry()
         {
-            stage.Restart();
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
+
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
+            {
+                GameScene.Instance.enabled = true;
+                GameScene.Instance.sceneCam.enabled = true;
+
+                LoadingIndicator.Show();
+                BaseController.stageController.RhythmCancel((isSuccess) =>
+                {
+                    if (isSuccess)
+                    {
+                        BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                        {
+                            if (isSuccess)
+                            {
+                                stage.Restart();
+
+                                LoadingIndicator.Show();
+                                BlackNormalFade.FadeOut(() =>
+                                {
+                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                    });
+                                });
+                            }
+                            else
+                            {
+                                GameScene.Instance.enabled = true;
+                                GameScene.Instance.sceneCam.enabled = true;
+                            // 에러 팝업 띄우거나 재실행.
+                        }
+                        }, false);
+                    }
+                    else
+                    {
+                        GameScene.Instance.enabled = true;
+                        GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
+                });
+            }
+            else
+            {
+                this.pausePopup.SetActive(false);
+                this.buyTicketPopup.SetActive(true);
+            }
+            /*stage.Restart();
 
             GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
@@ -694,15 +756,39 @@ namespace Artistar.Rhythm.Controller
                 {
                     LoadingIndicator.Hide();
                 });
-            });
+            });*/
         }
 
 
         public void OnClickPausePopupQuit()
         {
-            stage.Restart();
+            BaseController.stageController.RhythmCancel((isSuccess) =>
+            {
+                if (isSuccess)
+                {
+                    stage.Restart();
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
 
-            GameScene.Instance.enabled = true;
+                    LoadingIndicator.Show();
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                        SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+                }
+                else
+                {
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
+            });
+
+            /*GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
 
             LoadingIndicator.Show();
@@ -713,13 +799,56 @@ namespace Artistar.Rhythm.Controller
                 {
                     LoadingIndicator.Hide();
                 });
-            });
+            });*/
         }
 
 
         public void OnClickFailPopupRetry()
         {
-            stage.Restart();
+            GameScene.Instance.enabled = true;
+            GameScene.Instance.sceneCam.enabled = true;
+
+            LoadingIndicator.Show();
+            BaseController.stageController.RhythmFail((isSuccess) =>
+            {
+                if (isSuccess)
+                {
+                    BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                    {
+                        if (isSuccess)
+                        {
+                            stage.Restart();
+
+                            LoadingIndicator.Show();
+                            BlackNormalFade.FadeOut(() =>
+                            {
+                                TextureController.ClearTextures();
+                                Resources.UnloadUnusedAssets();
+                                GC.Collect();
+
+                                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                {
+                                    LoadingIndicator.Hide();
+                                });
+                            });
+                        }
+                        else
+                        {
+                            GameScene.Instance.enabled = true;
+                            GameScene.Instance.sceneCam.enabled = true;
+                            // 에러 팝업 띄우거나 재실행.
+                        }
+                    }, false);
+                }
+                else
+                {
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
+            });
+            /*stage.Restart();
 
             GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
@@ -731,13 +860,38 @@ namespace Artistar.Rhythm.Controller
                 {
                     LoadingIndicator.Hide();
                 });
-            });
+            });*/
         }
 
 
         public void OnClickFailPopupQuit()
         {
-            stage.Restart();
+            BaseController.stageController.RhythmFail((isSuccess) =>
+            {
+                if (isSuccess)
+                {
+                    stage.Restart();
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+
+                    LoadingIndicator.Show();
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                        SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+                }
+                else
+                {
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
+            });
+            /*stage.Restart();
 
             GameScene.Instance.enabled = true;
             GameScene.Instance.sceneCam.enabled = true;
@@ -750,20 +904,116 @@ namespace Artistar.Rhythm.Controller
                 {
                     LoadingIndicator.Hide();
                 });
-            });
+            });*/
         }
 
         public void OnClickFailPopupContinue()
         {
-            this.failPopup.SetActive(false);
-            this.countPoup.SetActive(true);
+            // 버튼이나 타이틀 셋팅해줘야함.
 
-            health = InGameLoadingScene.LoadDatas.Variables.initialHP;
+            this.failPopup.SetActive(false);
+            this.askContinuePopup.SetActive(true);
+           // this.countPoup.SetActive(true);
+
+
+
+         /*   health = InGameLoadingScene.LoadDatas.Variables.initialHP;
             Gauge.fillAmount = 1f;
 
             LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
 
-            StartCoroutine(ResumeCount());
+            StartCoroutine(ResumeCount());*/
+        }
+
+        public void OnClickAskContinueOK()
+        {
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmContinueItem].ConnectCode;
+       
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmContinueItemCnt)
+            {
+                BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                {
+                    if (isSuccess)
+                    {
+                        this.askContinuePopup.SetActive(false);
+
+                        health = InGameLoadingScene.LoadDatas.Variables.initialHP;
+                        Gauge.fillAmount = 1f;
+
+                        LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
+
+                        StartCoroutine(ResumeCount());
+                    }
+                    else
+                    {
+                        GameScene.Instance.enabled = true;
+                        GameScene.Instance.sceneCam.enabled = true;
+                        // 에러 팝업 띄우거나 재실행.
+                    }
+                }, true);
+            }
+            else
+            {
+
+            }
+        }
+
+        public void OnClickAskContinueCancel()
+        {
+            this.failPopup.SetActive(true);
+            this.askContinuePopup.SetActive(false);
+        }
+
+
+        public void OnClickBuyTicketBuy()
+        {
+            // 팝업 셋팅해야함?
+
+            LoadingIndicator.Show();
+
+            var data = SBDataSheet.Instance.StagePurchaseInfo[11];
+
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.PriceItem].ConnectCode;
+
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.PriceValue)
+            {
+                CommonProcessController.BuyChance(data, item, (response, buyNo, dataCode) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        CommonProcessController.Ack(CommonProcessController.AckType.StagePurchase, buyNo, dataCode, (ackResponse) =>
+                        {
+                            // Ack 성공.
+                            if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
+                            {
+                                LoadingIndicator.Hide();
+
+                                ViewController.OpenRewardPopup(response.data, () =>
+                                {
+                                    // 얻은 상품을 셋팅한다.
+                                    //GameStorage.ItemStorage.GetReward(response.data);
+
+                                });
+                            }
+                            // Ack 실패.
+                            else
+                            {
+                                LoadingIndicator.Hide();
+                            }
+                        });
+                    }
+                    else
+                    {
+                        LoadingIndicator.Hide();
+                    }
+                });
+            }
+        }
+
+        public void OnClickBuyTicketCancel()
+        {
+            this.buyTicketPopup.SetActive(false);
         }
     }
 }

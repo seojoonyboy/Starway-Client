@@ -28102,6 +28102,9 @@ MonoBehaviour:
   missAnim: {fileID: 1652969398}
   pausePopup: {fileID: 385644782}
   failPopup: {fileID: 561388849}
+  askContinuePopup: {fileID: 791581529}
+  buyTicketPopup: {fileID: 588377794}
+  notEnoughPopup: {fileID: 1374479796}
   countPoup: {fileID: 1323137529}
   clearPoup: {fileID: 539733012}
   allPerfectClearPoup: {fileID: 742644843}
