@@ -258,6 +258,7 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.preview.gameObject.SetActive(true);
                     itemScript.preview.clip = null;
                     itemScript.preview.mute = true;
+                    itemScript.songSelect.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.preview.Stop();
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
@@ -443,7 +444,8 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging) itemScript.preview.Play();
                     itemScript.difficultyName = songLevelName;
-                    itemScript.mvImage.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging && itemScript.isMv);                             
+                    itemScript.mvImage.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging && itemScript.isMv);
+                    itemScript.songSelect.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.musicView = this;
                     itemScript.preview.Stop();
                     itemScript.preview.clip = null;
