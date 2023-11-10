@@ -16,6 +16,8 @@ namespace Snowballs.Client.View
         
         [SerializeField] private GameObject viewObj;
 
+        [SerializeField] private TMP_Text readyText;
+        
         [SerializeField] private TMP_Text normalText;
         [SerializeField] private TMP_Text scoreText;
 
@@ -79,7 +81,8 @@ namespace Snowballs.Client.View
             
             this.normalText.text = this.normalSubText.text = LocaleController.GetSystemLocale(150);
             this.scoreText.text = this.scoreSubText.text = LocaleController.GetSystemLocale(151);
-            
+            this.readyText.text = LocaleController.GetSystemLocale(40081);
+
         }
         public void ChangeView(ViewState state, bool isImmediate = false)
         {
