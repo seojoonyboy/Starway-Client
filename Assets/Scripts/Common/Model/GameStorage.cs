@@ -680,6 +680,14 @@ namespace Snowballs.Client.Model
             this.eventList.Remove(eventInfo);
         }
 
+        public void RemoveEvent(List<EventInfo> eventInfos)
+        {
+            for (int i = 0; i < eventInfos.Count; i++)
+            {
+                this.eventList.Remove(eventInfos[i]);
+            }
+        }
+
         public void ClearAllPassInfoEvents()
         {
             this.eventList.RemoveAll(x => x.GetType() == typeof(PassStateChangeEventInfo));
@@ -1155,7 +1163,7 @@ namespace Snowballs.Client.Model
 
         public int StageClearGoldCount = 0;
         public int StageClearHeartCount = 0;
-
+        public bool StageClearGetStar = false;
 
         public int EventTicket
         {
