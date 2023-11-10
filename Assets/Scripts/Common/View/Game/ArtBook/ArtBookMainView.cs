@@ -102,7 +102,6 @@ namespace Snowballs.Client.View
                 this.onClickDelegate = onClickDelegate;
 
                 this.scroller.GetComponent<ScrollRect>().vertical = true;
-
                 this.scroller.ReloadData();
             }
         }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -474,15 +475,6 @@ namespace Snowballs.Client.Scene
                     return this.GetArtBookItemParam((allCount - 1) - dataIndex, MagazineType.Level);
                 }, (cell, dataIndex) =>
                 {
-                    //SB_TUTORIAL 튜토리얼 재생 여부 확인
-                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(53))
-                    {
-                        GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(53, () =>
-                        {
-                            Debug.Log("53 Video Finished");
-                        });
-                    }
-
                     selectedMagazineCode = (allCount - dataIndex);
 
                     if (!showMagazineCodeList.Contains(selectedMagazineCode))
@@ -513,14 +505,19 @@ namespace Snowballs.Client.Scene
                 {
                     realIndex = allCount - dataIndex - 1;
                 }
-
-                this.artBookView.ArtBookMainView.Scroller.JumpToDataIndex(realIndex, offset);
-
+                
+                StartCoroutine(JumpToDataIndex(realIndex, offset));
                 isInit = true;
             }
 
             GameScene.Instance.RefreshMenuUI(false);
 
+        }
+
+        IEnumerator JumpToDataIndex(int realIndex, float offset)
+        {
+            yield return new WaitForEndOfFrame();
+            this.artBookView.ArtBookMainView.Scroller.JumpToDataIndex(realIndex, offset);
         }
 
         private void SetMainSpecialMagazine(bool isForced = false)
