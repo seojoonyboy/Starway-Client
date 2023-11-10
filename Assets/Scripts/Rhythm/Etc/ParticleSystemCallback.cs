@@ -26,7 +26,7 @@ public class ParticleSystemCallback : MonoBehaviour
 		{
 			if (this.gameObject.activeInHierarchy && this.effectController != null)
 			{
-				this.effectController.particleSystemStopCallback?.Invoke();
+			//	this.effectController.particleSystemStopCallback?.Invoke();
 			}
 		}
 	}

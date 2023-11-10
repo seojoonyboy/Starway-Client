@@ -70,7 +70,12 @@ namespace Artistar.Rhythm.Controller
                 FromNote = default(NoteController);
                 ToNote = default(NoteController);
                 Line = default(LineController);
-                LongTouchEffect = default(TouchEffectController);
+                //   LongTouchEffect = default(TouchEffectController);
+                if (LongTouchEffect != null)
+                {
+                    LongTouchEffect.DestroyEffect();
+                }
+                LongTouchEffect = null;
             }
 
             // 해당 터치의 노트, 라인 정보를 셋팅해준다.
@@ -121,9 +126,12 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-        TouchInfo info2;
+     
         private TouchInfo GetTouchInfos(int key)
         {
+            return touchInfos[key];
+            /*
+            TouchInfo info2;
             if (touchInfos.TryGetValue(key, out info2))
             {
                 return info2;
@@ -134,7 +142,7 @@ namespace Artistar.Rhythm.Controller
                 touchInfos.Add(key, newInfo);
 
                 return newInfo;
-            }
+            }*/
         }
 
         private bool IsTouchingLong()
@@ -182,12 +190,12 @@ namespace Artistar.Rhythm.Controller
 
             if (info.FromNote != null)
             {
-                info.LongTouchEffect.PlayEffectPlarticle(info.FromNote.EffectPosX);
-
                 if (!info.IsTouchEffect)
                 {
                     info.IsTouchEffect = true;
                 }
+
+                info.LongTouchEffect.PlayEffectPlarticle(info.FromNote.EffectPosX);
             }
         }
 
@@ -198,14 +206,15 @@ namespace Artistar.Rhythm.Controller
             if (info.LongTouchEffect != null)
             {
                 info.IsTouchEffect = false;
-                info.LongTouchEffect.DestroyEffect();
+             //   info.LongTouchEffect.DestroyEffect();
             }
         }
 
-        TouchInfo info;
+
         private bool IsTouch(int key)
         {
-           
+            return touchInfos[key].IsTouch;
+            /*
             if (touchInfos.TryGetValue(key, out info))
             {
                 return info.IsTouch;
@@ -216,7 +225,7 @@ namespace Artistar.Rhythm.Controller
                 touchInfos.Add(key, newInfo);
 
                 return newInfo.IsTouch;
-            }
+            }*/
         }
 
         private void PlayChannelEffect(int index)

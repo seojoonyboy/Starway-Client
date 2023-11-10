@@ -107,7 +107,6 @@ namespace Artistar.Rhythm.Controller
         // 오브젝트 풀링으로 생성을 위한 부모 Transform.
         [SerializeField]
         private Transform touchObjectPoolParent;
-         
 
         // 초기 노트 프리팹 생성 개수.
         int noteCreateCount = 40;
@@ -418,6 +417,9 @@ namespace Artistar.Rhythm.Controller
 
                 // 스테이지의 종료를 체크.
                 this.CheckStageComplete();
+
+
+             
             }
 
 #if UNITY_EDITOR
@@ -1102,7 +1104,7 @@ namespace Artistar.Rhythm.Controller
         // 콤보 수 +1
         private void ComboPlus(NoteController note)
         {
-            switch(note.Note.jUDGMENT)
+            switch (note.Note.jUDGMENT)
             {
                 case JUDGMENT.Perfect:
                 case JUDGMENT.Great:
@@ -1726,12 +1728,13 @@ namespace Artistar.Rhythm.Controller
                 {
                     CommonProcessController.MuteEffectSound("Ingame", 23);
                 }
-                
+
+                touchInfos[fingerId].Clear();
                 // GetTouchInfos(fingerId).IsTouchEffect = false;
             }
 
-            TouchInfo newInfo = new TouchInfo();
-            touchInfos[fingerId] = newInfo;
+            // TouchInfo newInfo = new TouchInfo();
+   
         }
 
 #endregion
@@ -1886,15 +1889,17 @@ namespace Artistar.Rhythm.Controller
 
         private void OnGetTouchEffect(TouchEffectController touchEffect)
         {
+            touchEffect.InitEffect();
+
             touchEffect.gameObject.SetActive(true);
         }
 
         private void OnReleaseTouchEffect(TouchEffectController touchEffect)
         {
+            touchEffect.InitEffect();
+
             touchEffect.SetIsAlive(false);
             touchEffect.gameObject.SetActive(false);
-
-            touchEffect.InitEffect();
         }
 
         private void OnDestroyTouchEffect(TouchEffectController touchEffect)
