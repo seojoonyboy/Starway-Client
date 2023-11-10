@@ -3063,7 +3063,7 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public void SetCard(SonCardDto card)
+            public void SetCard(SonCardDto card,bool isRankUp=false)
             {
                 //Raw = card;
                 if (Raw == null)
@@ -3082,7 +3082,7 @@ namespace Snowballs.Client.Model
                         {
                             Raw.parts = card.parts;
                         }
-                        else if(card.parts.Length!=0 || Raw.parts.Length > card.parts.Length)
+                        else if((card.parts.Length!=0 || Raw.parts.Length > card.parts.Length) && !isRankUp)
                         {
                             Raw.parts = null;
                         }
@@ -3419,7 +3419,7 @@ namespace Snowballs.Client.Model
             this.UpdateMyCardDataList();
         }
 
-        public void AddCard(SonCardDto[] cardDto)
+        public void AddCard(SonCardDto[] cardDto,bool isRankUp)
         {
             if (cardDto != null)
             {
@@ -3439,7 +3439,7 @@ namespace Snowballs.Client.Model
                             //eowls.
                             DotController.AddCard(cardDto[i].code);
                         }
-                        this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i]);
+                        this.MyCardDictionary[cardDto[i].code].SetCard(cardDto[i],isRankUp);
                     }
                 }
 
@@ -7438,7 +7438,7 @@ namespace Snowballs.Client.Model
 
         private void AddCardItem(SonCardDto[] items)
     {
-        GameStorage.MyCardStorage.AddCard(items);
+        GameStorage.MyCardStorage.AddCard(items,false);
     }
 
     private void AddProfileItem(int itemCode)
