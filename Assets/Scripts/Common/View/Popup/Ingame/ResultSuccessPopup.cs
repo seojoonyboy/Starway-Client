@@ -52,7 +52,13 @@ public class ResultSuccessPopup : Popup
             IngameNormalModeResultView.Params viewParam = new IngameNormalModeResultView.Params();
             viewParam.onClickToExitCallback = this.OnClickExitButton;
             viewParam.normalBlockScore = pB.stage.score;
-            viewParam.achieveStarText = string.Format("열쇠 획득까지 스타 <color=#F3DA4F>{0}</color>개를 더 수집하세요!", 3);
+
+            var data = SBDataSheet.Instance.StagePurchaseInfo[12];
+            int openCount = data.PriceValue;
+
+            int needCount = openCount - ((GameStorage.PlayerStorage.Star + 3) % openCount);
+
+            viewParam.achieveStarText = string.Format("열쇠 획득까지 스타 <color=#F3DA4F>{0}</color>개를 더 수집하세요!", needCount);
 
             this.selecteResultView.gameObject.SetActive(true);
             this.normalResultView.Refresh(viewParam);

@@ -2193,6 +2193,8 @@ public class InGameController : BaseController
                                         {
                                             for(int i = 0; i < responseDto.data.item.acquiredItems.Length; i++ )
                                             {
+                                               
+
                                                 //골드
                                                 if(responseDto.data.item.acquiredItems[i].code == 1)
                                                 {
@@ -2205,6 +2207,19 @@ public class InGameController : BaseController
                                                     int heartAmount = (int)responseDto.data.item.acquiredItems[i].count;
                                                     GameStorage.PlayerStorage.StageClearHeartCount += heartAmount;
                                                 }
+                                                else
+                                                {
+                                                    var product = SBDataSheet.Instance.ItemProduction[responseDto.data.item.acquiredItems[i].code];
+
+                                                    if((ItemDataItemType)product.ItemType == ItemDataItemType.UsableItem)
+                                                    {
+                                                        if((PaymentItem)product.ConnectCode == PaymentItem.Star)
+                                                        {
+                                                            GameStorage.PlayerStorage.StageClearGetStar = true;
+                                                        }
+                                                    }
+                                                }
+
                                             }
                                         }
                                     }

@@ -1163,7 +1163,7 @@ namespace Snowballs.Client.Model
 
         public int StageClearGoldCount = 0;
         public int StageClearHeartCount = 0;
-
+        public bool StageClearGetStar = false;
 
         public int EventTicket
         {
