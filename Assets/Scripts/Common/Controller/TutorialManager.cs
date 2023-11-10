@@ -129,7 +129,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        // if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        //if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -298,6 +298,7 @@ namespace Snowballs.Client.Controller.Tutorial
         
         if(!this.maskCanvas.activeSelf) this.maskCanvas.SetActive(true);
         
+        SBDebug.Log("HighlightTarget Code : " + commonData.TargetObject);
         this.HighlightTarget(commonData);
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
@@ -375,14 +376,15 @@ namespace Snowballs.Client.Controller.Tutorial
 
     private int[] ingameTargetList = new int[]
     {
-        1003, //로비(퍼즐,리듬) 이동 버튼
-        1005, //골드 재화
-        1006, //다이아 재화
-        1007, //매거진 버튼
-        1008, //내카드 버튼
-        1009, //카드뽑기 버튼
-        1010, //상점 버튼
-        22002, //하트 재화 영역
+        1003,   //로비(퍼즐,리듬) 이동 버튼
+        1005,   //골드 재화
+        1006,   //다이아 재화
+        1007,   //매거진 버튼
+        1008,   //내카드 버튼
+        1009,   //카드뽑기 버튼
+        1010,   //상점 버튼
+        22002,  //하트 재화 영역
+        23702   //리듬 티켓 재화 영역
     };
     
     private bool IsGameSceneTarget(int targetCode)
