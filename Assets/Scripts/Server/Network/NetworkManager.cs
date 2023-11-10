@@ -1333,6 +1333,9 @@ namespace Snowballs.Network
 							}
 							break;
 
+						case "PopupStore":
+							break;
+						
 							// 사용가능 한 부분이지만 QA가 필요한 부분이라 일단 주석.
 							/*
 							default:

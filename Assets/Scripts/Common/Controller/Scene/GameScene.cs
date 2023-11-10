@@ -243,7 +243,7 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.PASS, this.AccumulateUnreceivedPassReward);
 
             Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.MISSION, this.RefreshMissionData);
-            // Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.POPUP_STORE, this.RefreshPopupStoreData);
+            Snowballs.Network.SBHttp.AddInvokeListener(InvokeKind.POPUP_STORE, this.RefreshPopupStoreData);
         }
         
         public static List<InvokeDto> unreceivedStageReward;
@@ -1446,9 +1446,31 @@ namespace Snowballs.Client.Scene
                 DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
                 EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
                     new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime);
+
+                var currentAvailablePopupStore = GameStorage.PopupStoreStorage
+                    .GetAvailablePopupStore();
+
+                if (currentAvailablePopupStore != null && currentAvailablePopupStore.Count > 0)
+                {
+                    bool isExist = currentAvailablePopupStore.Exists(x => x.Code == popupStoreCode);
+                    if (!isExist)
+                    {
+                        GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
+                        GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
+                    }
+                }
                 
-                GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
-                GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
+                {
+                    HistoryDto historyDto = new HistoryDto("PopupStore", invokeDto.value);
+                    RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(
+                        0, 
+                        historyDto,
+                        Guid.NewGuid().ToString(), 
+                        SBTime.Instance.ISOServerTime
+                    );
+                
+                    networkManager.Ack(historyReqDto, ackResponse => { });
+                }
             }
         }
 
