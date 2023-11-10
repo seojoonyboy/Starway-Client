@@ -126,7 +126,6 @@ public class CardLevelUpResultPopup : Popup
                 }
 
                 this.desc1.text = param.levelScoreDesc;
-                this.desc2.text = param.decoAreaCountDesc;
 
                 break;
         }
