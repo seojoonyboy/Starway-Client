@@ -4318,7 +4318,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupRetry
+        m_MethodName: OnClickAskContinueCancel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10710,7 +10710,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupContinue
+        m_MethodName: OnClickBuyTicketBuy
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -30113,7 +30113,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupRetry
+        m_MethodName: OnClickBuyTicketCancel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -31867,7 +31867,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupContinue
+        m_MethodName: OnClickAskContinueOK
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -805,49 +805,60 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickFailPopupRetry()
         {
-            GameScene.Instance.enabled = true;
-            GameScene.Instance.sceneCam.enabled = true;
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 
-            LoadingIndicator.Show();
-            BaseController.stageController.RhythmFail((isSuccess) =>
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
             {
-                if (isSuccess)
+
+                GameScene.Instance.enabled = true;
+                GameScene.Instance.sceneCam.enabled = true;
+
+                LoadingIndicator.Show();
+                BaseController.stageController.RhythmFail((isSuccess) =>
                 {
-                    BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                    if (isSuccess)
                     {
-                        if (isSuccess)
+                        BaseController.stageController.OnRhythmReStart((isSuccess) =>
                         {
-                            stage.Restart();
-
-                            LoadingIndicator.Show();
-                            BlackNormalFade.FadeOut(() =>
+                            if (isSuccess)
                             {
-                                TextureController.ClearTextures();
-                                Resources.UnloadUnusedAssets();
-                                GC.Collect();
+                                stage.Restart();
 
-                                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                LoadingIndicator.Show();
+                                BlackNormalFade.FadeOut(() =>
                                 {
-                                    LoadingIndicator.Hide();
+                                    TextureController.ClearTextures();
+                                    Resources.UnloadUnusedAssets();
+                                    GC.Collect();
+
+                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                    });
                                 });
-                            });
-                        }
-                        else
-                        {
-                            GameScene.Instance.enabled = true;
-                            GameScene.Instance.sceneCam.enabled = true;
+                            }
+                            else
+                            {
+                                GameScene.Instance.enabled = true;
+                                GameScene.Instance.sceneCam.enabled = true;
                             // 에러 팝업 띄우거나 재실행.
                         }
-                    }, false);
-                }
-                else
-                {
-                    GameScene.Instance.enabled = true;
-                    GameScene.Instance.sceneCam.enabled = true;
+                        }, false);
+                    }
+                    else
+                    {
+                        GameScene.Instance.enabled = true;
+                        GameScene.Instance.sceneCam.enabled = true;
                     // 에러 팝업 띄우거나 재실행.
                 }
-            });
+                });
+            }
+            else
+            {
+                this.buyTicketPopup.SetActive(true);
+            }
             /*stage.Restart();
 
             GameScene.Instance.enabled = true;
@@ -970,7 +981,7 @@ namespace Artistar.Rhythm.Controller
         {
             // 팝업 셋팅해야함?
 
-            LoadingIndicator.Show();
+
 
             var data = SBDataSheet.Instance.StagePurchaseInfo[11];
 
@@ -978,6 +989,10 @@ namespace Artistar.Rhythm.Controller
 
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.PriceValue)
             {
+                GameScene.Instance.enabled = true;
+                GameScene.Instance.sceneCam.enabled = true;
+
+                LoadingIndicator.Show();
                 CommonProcessController.BuyChance(data, item, (response, buyNo, dataCode) =>
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
@@ -988,13 +1003,7 @@ namespace Artistar.Rhythm.Controller
                             if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                             {
                                 LoadingIndicator.Hide();
-
-                                ViewController.OpenRewardPopup(response.data, () =>
-                                {
-                                    // 얻은 상품을 셋팅한다.
-                                    //GameStorage.ItemStorage.GetReward(response.data);
-
-                                });
+                                GameStorage.ItemStorage.GetReward(response.data);
                             }
                             // Ack 실패.
                             else
@@ -1008,6 +1017,10 @@ namespace Artistar.Rhythm.Controller
                         LoadingIndicator.Hide();
                     }
                 });
+            }
+            else
+            {
+                this.notEnoughPopup.SetActive(true);
             }
         }
 

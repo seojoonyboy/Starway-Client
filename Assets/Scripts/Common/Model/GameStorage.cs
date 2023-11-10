@@ -2176,6 +2176,9 @@ namespace Snowballs.Client.Model
                 case PaymentItem.InfiniteModeTicket:
                     return (int)this.infiniteModeTicket.value;
 
+                case PaymentItem.RhythmTicket:
+                    return (int)this.rhythmTicket.value;
+
                 case PaymentItem.Star:
                     return (int)this.star.value;
 
