@@ -10186,9 +10186,9 @@ namespace Snowballs.Client.Model
                 return dto;
             }
 
-            public void SetRhythmData(int cod, int grade,  RhythmDto dto)
+            public void SetRhythmData(int cod, int mode,  RhythmDto dto)
             {
-                var valueDto = rhythmDtos.Find(x => x.code == cod && x.grade == grade);                        
+                var valueDto = rhythmDtos.Find(x => x.code == cod && x.grade == mode);                        
 
                 if(valueDto == null)
                 {
