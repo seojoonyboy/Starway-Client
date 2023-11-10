@@ -2987,7 +2987,7 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.SelectCard:
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.DecoTicketGoldDia);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial);
 
                     this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
 
