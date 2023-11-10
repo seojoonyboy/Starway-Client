@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Snowballs.Client.View.Etc;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEngine;
 
 namespace Snowballs.Client.Controller.Etc
@@ -18,14 +20,18 @@ namespace Snowballs.Client.Controller.Etc
             public int itemCount;
         }
 
+        private const int MAX_DOT_NUM = 4;            //가시적으로 보여줄 Dot 갯수
+        private int itemTotalCount;                   //전체 Item 수
+        private int prevIndex = 0;
         public void OnOpen(Param p)
         {
             this.ClearItems();
             this.paginationItemViews = new List<PaginationItemView>();
+            this.itemTotalCount = p.itemCount;
             
-            for (int i = 0; i < p.itemCount; i++)
+            for (int i = 0; i < MAX_DOT_NUM; i++)
             {
-                PaginationItemView pagintionItemView = Instantiate(this.paginationItemPref.gameObject, transform)
+                PaginationItemView pagintionItemView = Instantiate(this.paginationItemPref.gameObject, transform.GetChild(0))
                     .GetComponent<PaginationItemView>();
                 
                 this.paginationItemViews.Add(pagintionItemView);
@@ -35,10 +41,62 @@ namespace Snowballs.Client.Controller.Etc
         public void OnIndexChanged(int itemIndex)
         {
             if(this.paginationItemViews == null) return;
+            bool[] isOnArr = Enumerable.Repeat(false, MAX_DOT_NUM).ToArray();
+
+            int endIndex = this.itemTotalCount - 1;
+            //오른쪽으로 진행중...
+            if (this.prevIndex < itemIndex)
+            {
+                if (itemIndex > 1)
+                {
+                    if (itemIndex <= endIndex - 1)
+                    {
+                        isOnArr[MAX_DOT_NUM - 2] = true;
+                    }
+                    else if (itemIndex == endIndex)
+                    {
+                        isOnArr[MAX_DOT_NUM - 1] = true;
+                    }
+                }
+                else
+                {
+                    if (itemIndex == 1)
+                    {
+                        isOnArr[1] = true;
+                    }
+                }
+            }
+            //왼쪽으로 진행중...
+            else if (this.prevIndex > itemIndex)
+            {
+                if (itemIndex >= 2)
+                {
+                    if (itemIndex == endIndex - 1)
+                    {
+                        isOnArr[MAX_DOT_NUM - 2] = true;
+                    }
+                    else
+                    {
+                        isOnArr[1] = true;
+                    }
+                }
+                else
+                {
+                    isOnArr[itemIndex] = true;
+                    if (itemIndex == 1)
+                    {
+                        isOnArr[1] = true;
+                    }
+                    if (itemIndex == 0)
+                    {
+                        isOnArr[0] = true;
+                    }
+                }
+            }
 
             for (int i = 0; i < this.paginationItemViews.Count; i++)
             {
-                if (i == itemIndex)
+                if (isOnArr[i])
                 {
                     this.paginationItemViews[i].DoActive();
                 }
@@ -47,23 +105,12 @@ namespace Snowballs.Client.Controller.Etc
                     this.paginationItemViews[i].DoDeactive();
                 }
             }
+            this.prevIndex = itemIndex;
         }
 
         private void ClearItems()
         {
-            foreach (Transform child in this.transform) { Destroy(child.gameObject); }
-        }
-        
-        // Start is called before the first frame update
-        void Start()
-        {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
+            foreach (Transform child in this.transform.GetChild(0)) { Destroy(child.gameObject); }
         }
     }
 }

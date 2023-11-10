@@ -130,7 +130,7 @@ public class PopupStorePopup : Popup
         SBDebug.Log("Scroll Changed : " + arg1.CurSnapNearestItemIndex);
         
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
-
+        
         var targetHeaderLocale = 
             SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpName];
         this.headerText.text = LocaleController.GetStoreLocale(targetHeaderLocale);

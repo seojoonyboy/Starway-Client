@@ -23,6 +23,9 @@ namespace Snowballs.Client.View.PopupStorePopup
 
         private OnClickParams onClickParams;
         private Action<OnClickParams> onClickAction;
+
+        [SerializeField] private RectTransform rewardsViewRect;
+        [SerializeField] private HorizontalLayoutGroup rewardsViewHorizontalLayoutGroup;
         
         public class Params
         {
@@ -59,6 +62,19 @@ namespace Snowballs.Client.View.PopupStorePopup
         private void RefreshRewardItems(List<PackageBundle> storeBundles)
         {
             foreach (Transform reward in this.rewardItemsParent) { Destroy(reward.gameObject); }
+
+            if (storeBundles.Count > 5)
+            {
+                this.rewardsViewRect.pivot = new Vector2(0, 0.5f);
+                this.rewardsViewHorizontalLayoutGroup.childAlignment = TextAnchor.MiddleLeft;
+                this.rewardsViewHorizontalLayoutGroup.padding.left = 80;
+            }
+            else
+            {
+                this.rewardsViewRect.pivot = new Vector2(0.5f, 0.5f);
+                this.rewardsViewHorizontalLayoutGroup.childAlignment = TextAnchor.MiddleCenter;
+                this.rewardsViewHorizontalLayoutGroup.padding.left = 15;
+            }
             
             foreach (PackageBundle storeBundle in storeBundles)
             {
