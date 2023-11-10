@@ -24785,7 +24785,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mItemPrefabDataList:
   - mItemPrefab: {fileID: 1215531871}
-    mPadding: 1.5
+    mPadding: 0
     mInitCreateCount: 3
     mStartPosOffset: 0
   - mItemPrefab: {fileID: 5383316120092928791, guid: 38510f7a01447234f855c2dcc187c4c5, type: 3}
