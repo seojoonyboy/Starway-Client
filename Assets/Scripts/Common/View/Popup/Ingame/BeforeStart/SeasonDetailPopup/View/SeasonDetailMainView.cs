@@ -12,6 +12,7 @@ using Snowballs.Sheets;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Type;
 using System;
+using Snowballs.Client.Scene;
 using Snowballs.Util;
 
 public class SeasonDetailMainView : View
@@ -29,6 +30,8 @@ public class SeasonDetailMainView : View
     [SerializeField] private TextMeshProUGUI deActivatedHeaderText;
 
     [SerializeField] private Transform toggleOnUI, toggleOffUI;
+
+    [SerializeField] public GameObject forTutoMask_23605_obj;
     
     public class Param
     {
@@ -178,6 +181,9 @@ public class SeasonDetailMainView : View
 
 
         this.InitSeasonInfo(p.data, p.seasonBackgroundTextureDownloadPath);
+
+        var contentLinkComp = GameScene.Instance.TutorialManager.GetContentLinkComponent("Game");
+        contentLinkComp.AddRuntimeTarget(23605, this.forTutoMask_23605_obj);
     }
 
     public void RefreshMyCardItem(ScoreModeInfoSon data)

@@ -14,7 +14,8 @@ namespace Snowballs.Client.View
         [SerializeField] private MyCardRowCellView temp;
 
         [SerializeField] private GameObject background;
-
+        public GameObject Background => this.background;
+        
         [SerializeField] private TMP_Text themeTitle;
 
       

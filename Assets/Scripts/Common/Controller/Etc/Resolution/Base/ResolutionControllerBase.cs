@@ -35,6 +35,12 @@ public class ResolutionControllerBase : MonoBehaviour
 
 
     protected ScreenType _screenType;
+
+    public ScreenType GetScreenType()
+    {
+        return this._screenType;
+    }
+    
     private void Start()
     {
         
@@ -47,7 +53,7 @@ public class ResolutionControllerBase : MonoBehaviour
         this.ResizeFrontCanvas();
         
         onComplete?.Invoke();
-        // this.OnOpen();
+        this.OnOpen();
     }
 
     public float GetPaddingHeight

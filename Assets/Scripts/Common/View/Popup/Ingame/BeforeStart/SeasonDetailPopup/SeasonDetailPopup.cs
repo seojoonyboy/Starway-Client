@@ -57,7 +57,9 @@ public class SeasonDetailPopup : Popup
         mainViewParam.seasonBackgroundTextureDownloadPath = pB.seasonBackgroundTextureDownloadPath;
         this.mainView.InitScroller(mainViewParam);
 
-
+        var contentLinkContent = GameScene.Instance.TutorialManager.GetContentLinkComponent("Game");
+        contentLinkContent.AddRuntimeTarget(23605, this.mainView.forTutoMask_23605_obj);
+        GameScene.Instance.TutorialManager.PlayTutorial(14);
 
         //SeasonDetailRankingView.Param rankingViewParam = new SeasonDetailRankingView.Param();
         //rankingViewParam.scoreModeInfoCode = pB.scoreModeInfoCode;

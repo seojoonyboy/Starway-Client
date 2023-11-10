@@ -56,6 +56,7 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private Sprite defaultMaskImage;                   //SWIK : 튜토리얼용 기본 SoftMask 이미지
     
     [SerializeField] private CanvasScaler gameSceneRootCanvasScaler;
+    [SerializeField] private GameSceneResolutionController gameSceneResolutionController;
     
     private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
     private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
@@ -129,7 +130,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        //if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -174,7 +175,7 @@ namespace Snowballs.Client.Controller.Tutorial
     {
         this.isPlayingTutorial = true;
 
-        int[] popupWaitExceptTutorialTypes = new int[] { 13 };
+        int[] popupWaitExceptTutorialTypes = new int[] { 13, 14 };
         
         if (!popupWaitExceptTutorialTypes.Contains(tutorialType) && PopupRoot.Instance.IsPopupExist())
         {
@@ -384,7 +385,8 @@ namespace Snowballs.Client.Controller.Tutorial
         1009,   //카드뽑기 버튼
         1010,   //상점 버튼
         22002,  //하트 재화 영역
-        23702   //리듬 티켓 재화 영역
+        23702,   //리듬 티켓 재화 영역
+        23605    //시즌 정보 팝업 내 버프 카드 영역
     };
     
     private bool IsGameSceneTarget(int targetCode)
@@ -446,7 +448,15 @@ namespace Snowballs.Client.Controller.Tutorial
 
         if (isPortrait)
         {
-            gameSceneRootCanvasScaler.matchWidthOrHeight = 0;
+            var screenType = gameSceneResolutionController.GetScreenType();
+            if (screenType == ResolutionControllerBase.ScreenType.LongType)
+            {
+                gameSceneRootCanvasScaler.matchWidthOrHeight = 0;
+            }
+            else
+            {
+                gameSceneRootCanvasScaler.matchWidthOrHeight = 1;
+            }
         }
         else
         {
@@ -584,6 +594,8 @@ namespace Snowballs.Client.Controller.Tutorial
         
         if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
         if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
+
+        this.gameSceneRootCanvasScaler.matchWidthOrHeight = 1.0f;
     }
 
     private void SetContextImmediately(string context)
