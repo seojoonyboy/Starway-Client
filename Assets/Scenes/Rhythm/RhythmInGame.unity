@@ -3148,7 +3148,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupQuit
+        m_MethodName: OnClickNotEnoughCancel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11531,7 +11531,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1404682890}
         m_TargetAssemblyTypeName: Artistar.Rhythm.Controller.TestUIController, Assembly-CSharp
-        m_MethodName: OnClickFailPopupContinue
+        m_MethodName: OnClickNotEnoughOK
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

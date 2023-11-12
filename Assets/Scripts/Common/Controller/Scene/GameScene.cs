@@ -927,11 +927,12 @@ namespace Snowballs.Client.Scene
         public void OnRhythmTicketBtnClicked(int evt, object go)
         {
             // 임시로 주석
-            /*if (GameStorage.PlayerStorage.RhythmTicket >= SBDataSheet.Instance.TimeChargeItemInfo[3].ChargeMaxValue)
+            if (GameStorage.PlayerStorage.RhythmTicket >= SBDataSheet.Instance.TimeChargeItemInfo[3].ChargeMaxValue)
             {
+                // 토스트메시지 추가 요청 필요.
                 Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[19].MsgLocale), 0.8f);
                 return;
-            }*/
+            }
 
             if (PopupRoot.Instance.FindPopup("BuyRhythmTicketPopup"))
             {

@@ -121,6 +121,8 @@ namespace Artistar.Rhythm.Controller
             set => this.comboScore = value;
         }
 
+        private bool isFail = false;
+
         void Awake()
         {
             float aspectRatio = (float)Screen.width / (float)Screen.height;
@@ -355,6 +357,7 @@ namespace Artistar.Rhythm.Controller
                 {
                     //OnClickPlayOrPause();
                     //  StartCoroutine(loadScene());
+                    isFail = true;
                     this.OpenFailPopup();
                 }                
             }
@@ -393,6 +396,7 @@ namespace Artistar.Rhythm.Controller
                 Gauge.fillAmount = 0;
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
+                    isFail = true;
                     this.OpenFailPopup();
                 }
             }
@@ -714,9 +718,14 @@ namespace Artistar.Rhythm.Controller
                                 stage.Restart();
 
                                 LoadingIndicator.Show();
+
+                                TextureController.ClearTextures();
+                                Resources.UnloadUnusedAssets();
+                                GC.Collect();
+
                                 BlackNormalFade.FadeOut(() =>
                                 {
-                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
                                     SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                                     {
                                         LoadingIndicator.Hide();
@@ -810,7 +819,6 @@ namespace Artistar.Rhythm.Controller
 
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
             {
-
                 GameScene.Instance.enabled = true;
                 GameScene.Instance.sceneCam.enabled = true;
 
@@ -851,12 +859,13 @@ namespace Artistar.Rhythm.Controller
                     {
                         GameScene.Instance.enabled = true;
                         GameScene.Instance.sceneCam.enabled = true;
-                    // 에러 팝업 띄우거나 재실행.
-                }
+                        // 에러 팝업 띄우거나 재실행.
+                    }
                 });
             }
             else
             {
+                this.failPopup.SetActive(false);
                 this.buyTicketPopup.SetActive(true);
             }
             /*stage.Restart();
@@ -947,12 +956,18 @@ namespace Artistar.Rhythm.Controller
                 {
                     if (isSuccess)
                     {
+                        BaseController.stageController.PlusContinueTryCount();
+
                         this.askContinuePopup.SetActive(false);
+
+                        isFail = false;
 
                         health = InGameLoadingScene.LoadDatas.Variables.initialHP;
                         Gauge.fillAmount = 1f;
 
                         LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
+
+                        this.countPoup.SetActive(true);
 
                         StartCoroutine(ResumeCount());
                     }
@@ -966,7 +981,8 @@ namespace Artistar.Rhythm.Controller
             }
             else
             {
-
+                this.askContinuePopup.SetActive(false);
+                this.notEnoughPopup.SetActive(true);
             }
         }
 
@@ -976,11 +992,44 @@ namespace Artistar.Rhythm.Controller
             this.askContinuePopup.SetActive(false);
         }
 
+        public void OnClickNotEnoughOK()
+        {
+            BaseController.stageController.RhythmFail((isSuccess) =>
+            {
+                if (isSuccess)
+                {
+                    stage.Restart();
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+
+                    LoadingIndicator.Show();
+                    BlackNormalFade.FadeOut(() =>
+                    {
+                        SceneController.nextSceneSceneId = SceneController.Scene.Shop;
+                        SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                        {
+                            LoadingIndicator.Hide();
+                        });
+                    });
+                }
+                else
+                {
+                    GameScene.Instance.enabled = true;
+                    GameScene.Instance.sceneCam.enabled = true;
+                    // 에러 팝업 띄우거나 재실행.
+                }
+            });
+        }
+
+        public void OnClickNotEnoughCancel()
+        {
+            this.askContinuePopup.SetActive(true);
+            this.notEnoughPopup.SetActive(false);
+        }
 
         public void OnClickBuyTicketBuy()
         {
             // 팝업 셋팅해야함?
-
 
 
             var data = SBDataSheet.Instance.StagePurchaseInfo[11];
@@ -1004,6 +1053,16 @@ namespace Artistar.Rhythm.Controller
                             {
                                 LoadingIndicator.Hide();
                                 GameStorage.ItemStorage.GetReward(response.data);
+
+                                if(isFail)
+                                {
+                                    OnClickFailPopupRetry();
+                                }
+                                else
+                                {
+                                    OnClickPausePopupRetry();
+                                }
+
                             }
                             // Ack 실패.
                             else
@@ -1026,7 +1085,16 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickBuyTicketCancel()
         {
-            this.buyTicketPopup.SetActive(false);
+            if (isFail)
+            {
+                this.buyTicketPopup.SetActive(false);
+                this.failPopup.SetActive(true);
+            }
+            else
+            {
+                this.buyTicketPopup.SetActive(false);
+                this.pausePopup.SetActive(true);
+            }
         }
     }
 }

@@ -205,6 +205,8 @@ namespace Artistar.Rhythm.Controller
         private System.Random criticalRandom = new System.Random();
 
         private int criticalCheckValue = 0;
+
+        private int continueTryCount = 0;
         /// <summary>
         ///  판정변수. 미리 할당한다.
         /// </summary>
@@ -621,6 +623,13 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+
+        public void PlusContinueTryCount()
+        {
+            this.continueTryCount += 1;
+        }
+
+
         #endregion
 
 
@@ -672,6 +681,8 @@ namespace Artistar.Rhythm.Controller
             this.newTick = 0.0f;
             this.noteNewTick = 0.0f;
             this.velocity = this.stage.velocity;
+
+            this.continueTryCount = 0;
         }
 
 
@@ -1923,7 +1934,12 @@ namespace Artistar.Rhythm.Controller
             {
                 var networkManager = GameScene.Instance.NetworkManager;
 
-                RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, isContinue, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
+                RhythmStartDto dto = new RhythmStartDto(
+                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode, 
+                    (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, 
+                    isContinue, 
+                    (int)GameStorage.PlayerStorage.RhythmTicket,
+                    GameStorage.RhythmNoteSpeed);
 
                 RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
@@ -1965,7 +1981,7 @@ namespace Artistar.Rhythm.Controller
             RhythmResultDto dto = new RhythmResultDto(
                 GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo, 
                 RhythmState.COMPLETE, 
-                0,
+                continueTryCount,
                 (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
                 1,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
@@ -1974,7 +1990,7 @@ namespace Artistar.Rhythm.Controller
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
-                90);
+                Convert.ToInt32(newTick));
         
 
             if (InGameLoadingScene.IsTestPlay)
@@ -2018,6 +2034,7 @@ namespace Artistar.Rhythm.Controller
                 dto.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
                 dto.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
                 dto.highRecordedAt = SBTime.Instance.ISOServerTime;
+                dto.tryCount = continueTryCount;
                 dto.totalCount = 1;
 
                 GameStorage.RhythmGameStorage.rhythmSong.SetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, dto);
@@ -2033,6 +2050,7 @@ namespace Artistar.Rhythm.Controller
                     data.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
                     data.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
                     data.highRecordedAt = SBTime.Instance.ISOServerTime;
+                    data.tryCount = continueTryCount;
                     data.totalCount += 1;
                     data.grade = 1;
                 }
@@ -2046,7 +2064,7 @@ namespace Artistar.Rhythm.Controller
             RhythmResultDto dto = new RhythmResultDto(
                   GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
                   RhythmState.FAIL,
-                  0,
+                  continueTryCount,
                   (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
                   1,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
@@ -2055,7 +2073,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
-                  90);
+                  Convert.ToInt32(newTick));
 
             if (InGameLoadingScene.IsTestPlay)
             {
@@ -2086,7 +2104,7 @@ namespace Artistar.Rhythm.Controller
             RhythmResultDto dto = new RhythmResultDto(
                   GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
                   RhythmState.CANCEL,
-                  0,
+                  continueTryCount,
                   (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
                   1,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
@@ -2095,7 +2113,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
-                  90);
+                  Convert.ToInt32(newTick));
 
             if (InGameLoadingScene.IsTestPlay)
             {
