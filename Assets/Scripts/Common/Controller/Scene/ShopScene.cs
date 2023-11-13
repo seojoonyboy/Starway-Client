@@ -176,6 +176,11 @@ namespace Snowballs.Client.Scene
                             this.OnMileageView(this.gameObject);
                             break;
                     }
+
+                    BlackNormalFade.FadeIn(() =>
+                    {
+
+                    });
                     break;
             }
         }

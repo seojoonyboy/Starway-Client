@@ -79,7 +79,7 @@ namespace Artistar.Rhythm.Controller
         private float firstTick = 0;
         private float toNotePos = 0;
         //private float fromNotePos = 0;
-        private float firstX = 0;
+        private float firstX = 10000;
         private float fromToIntervalTime = 0;
 
         #endregion
@@ -264,7 +264,7 @@ namespace Artistar.Rhythm.Controller
             this.firstTick = 0;
             this.toNotePos = 0;
             //this.fromNotePos = 0;
-            this.firstX = 0;
+            this.firstX = 10000;
             this.fromToIntervalTime = 0;
             this.sr.size = noteInitSize;
             this.sr.enabled = true;
@@ -272,6 +272,11 @@ namespace Artistar.Rhythm.Controller
             this.transform.localScale = noteScale;
             //sorting 이 필요하면 살릴필요 있음.
             //sr.sortingOrder = -(int)(note.beginTime * 100f);
+
+            this.effectPosX = 10000f;
+            value = 0;
+            toNoteMidChannel = 0;
+            scaleY = 0;
         }
 
         float scaleY;

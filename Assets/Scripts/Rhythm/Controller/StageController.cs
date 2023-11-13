@@ -107,7 +107,6 @@ namespace Artistar.Rhythm.Controller
         // 오브젝트 풀링으로 생성을 위한 부모 Transform.
         [SerializeField]
         private Transform touchObjectPoolParent;
-         
 
         // 초기 노트 프리팹 생성 개수.
         int noteCreateCount = 40;
@@ -206,6 +205,8 @@ namespace Artistar.Rhythm.Controller
         private System.Random criticalRandom = new System.Random();
 
         private int criticalCheckValue = 0;
+
+        private int continueTryCount = 0;
         /// <summary>
         ///  판정변수. 미리 할당한다.
         /// </summary>
@@ -418,6 +419,9 @@ namespace Artistar.Rhythm.Controller
 
                 // 스테이지의 종료를 체크.
                 this.CheckStageComplete();
+
+
+             
             }
 
 #if UNITY_EDITOR
@@ -619,6 +623,13 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+
+        public void PlusContinueTryCount()
+        {
+            this.continueTryCount += 1;
+        }
+
+
         #endregion
 
 
@@ -670,6 +681,8 @@ namespace Artistar.Rhythm.Controller
             this.newTick = 0.0f;
             this.noteNewTick = 0.0f;
             this.velocity = this.stage.velocity;
+
+            this.continueTryCount = 0;
         }
 
 
@@ -1102,7 +1115,7 @@ namespace Artistar.Rhythm.Controller
         // 콤보 수 +1
         private void ComboPlus(NoteController note)
         {
-            switch(note.Note.jUDGMENT)
+            switch (note.Note.jUDGMENT)
             {
                 case JUDGMENT.Perfect:
                 case JUDGMENT.Great:
@@ -1726,12 +1739,13 @@ namespace Artistar.Rhythm.Controller
                 {
                     CommonProcessController.MuteEffectSound("Ingame", 23);
                 }
-                
+
+                touchInfos[fingerId].Clear();
                 // GetTouchInfos(fingerId).IsTouchEffect = false;
             }
 
-            TouchInfo newInfo = new TouchInfo();
-            touchInfos[fingerId] = newInfo;
+            // TouchInfo newInfo = new TouchInfo();
+   
         }
 
 #endregion
@@ -1886,15 +1900,17 @@ namespace Artistar.Rhythm.Controller
 
         private void OnGetTouchEffect(TouchEffectController touchEffect)
         {
+            touchEffect.InitEffect();
+
             touchEffect.gameObject.SetActive(true);
         }
 
         private void OnReleaseTouchEffect(TouchEffectController touchEffect)
         {
+            touchEffect.InitEffect();
+
             touchEffect.SetIsAlive(false);
             touchEffect.gameObject.SetActive(false);
-
-            touchEffect.InitEffect();
         }
 
         private void OnDestroyTouchEffect(TouchEffectController touchEffect)
@@ -1907,17 +1923,197 @@ namespace Artistar.Rhythm.Controller
 
         #region Network
 
+
+        public void OnRhythmReStart(Action<bool> callback, bool isContinue)
+        {
+            if (InGameLoadingScene.IsTestPlay)
+            {
+                callback(true);
+            }
+            else
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                RhythmStartDto dto = new RhythmStartDto(
+                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode, 
+                    (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, 
+                    isContinue, 
+                    (int)GameStorage.PlayerStorage.RhythmTicket,
+                    GameStorage.RhythmNoteSpeed);
+
+                RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.RhythmStart(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
+                        if (isContinue)
+                        {
+                            callback(true);
+                        }
+                        else
+                        {
+                            TextureController.ClearTextures();
+                            Resources.UnloadUnusedAssets();
+                            GC.Collect();
+
+                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+
+                            callback(true);
+                        }
+                      
+                    }
+                    else
+                    {
+                        callback(false);
+                    }
+                });
+            }
+        }
+
+
         public void RhythmSubmit(Action<bool> callback)
         {
             var networkManager = GameScene.Instance.NetworkManager;
 
-            RhythmResultDto dto = new RhythmResultDto(GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo, RhythmState.COMPLETE, (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore));
-            dto.perfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
-            dto.great = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
-            dto.good = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount;
-            dto.bad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
-            dto.miss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
-            dto.maxCombo = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount;
+            RhythmResultDto dto = new RhythmResultDto(
+                GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo, 
+                RhythmState.COMPLETE, 
+                continueTryCount,
+                (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
+                1,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
+                Convert.ToInt32(newTick));
+        
+
+            if (InGameLoadingScene.IsTestPlay)
+            {
+                callback(true);
+            }
+            else
+            {
+                RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.RhythmSubmit(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        this.SetGameStorageRhythmScore();
+                        callback(true);
+                    }
+                    else
+                    {
+                        callback(false);
+                    }
+                });
+            }
+        }
+
+        public void SetGameStorageRhythmScore()
+        {
+            var data = GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+          
+            int score = ((int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore));
+
+            if (data == null)
+            {
+                RhythmDto dto = new RhythmDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
+                dto.highRecord = score;
+                dto.grade = 1;
+                dto.mode = (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty;
+                dto.highRecordPerfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
+                dto.highRecordGreat = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
+                dto.highRecordGood = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount;
+                dto.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
+                dto.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
+                dto.highRecordedAt = SBTime.Instance.ISOServerTime;
+                dto.tryCount = continueTryCount;
+                dto.totalCount = 1;
+
+                GameStorage.RhythmGameStorage.rhythmSong.SetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, dto);
+            }
+            else
+            {
+                if (score > data.highRecord)
+                {
+                    data.highRecord = score;
+                    data.highRecordPerfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
+                    data.highRecordGreat = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
+                    data.highRecordGood = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount;
+                    data.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
+                    data.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
+                    data.highRecordedAt = SBTime.Instance.ISOServerTime;
+                    data.tryCount = continueTryCount;
+                    data.totalCount += 1;
+                    data.grade = 1;
+                }
+            }
+        }
+
+        public void RhythmFail(Action<bool> callback)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            RhythmResultDto dto = new RhythmResultDto(
+                  GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
+                  RhythmState.FAIL,
+                  continueTryCount,
+                  (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
+                  1,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
+                  Convert.ToInt32(newTick));
+
+            if (InGameLoadingScene.IsTestPlay)
+            {
+                callback(true);
+            }
+            else
+            {
+                RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.RhythmSubmit(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        callback(true);
+                    }
+                    else
+                    {
+                        callback(false);
+                    }
+                });
+            }
+        }
+
+        public void RhythmCancel(Action<bool> callback)
+        {
+            var networkManager = GameScene.Instance.NetworkManager;
+
+            RhythmResultDto dto = new RhythmResultDto(
+                  GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
+                  RhythmState.CANCEL,
+                  continueTryCount,
+                  (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
+                  1,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
+                  Convert.ToInt32(newTick));
 
             if (InGameLoadingScene.IsTestPlay)
             {

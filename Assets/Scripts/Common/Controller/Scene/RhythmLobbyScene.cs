@@ -265,48 +265,65 @@ namespace Snowballs.Client.Scene
         //리듬 시작! [프로토콜 보내고 인게임 진입]
         public void OnRhythmStart()
         {
-            var networkManager = GameScene.Instance.NetworkManager;
 
-            RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, false, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
+            var data = SBDataSheet.Instance.RhythmUseItemInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RythmUseItem].ConnectCode;
 
-            RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-            LoadingIndicator.Show();
-            networkManager.RhythmStart(requestDto, (response) =>
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RythmUseItemCnt)
             {
-                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, false, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
+
+                RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                LoadingIndicator.Show();
+                networkManager.RhythmStart(requestDto, (response) =>
                 {
-                    BlackNormalFade.FadeOut(() =>
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
+                        BlackNormalFade.FadeOut(() =>
+                        {
                         // 이거때문에 안됨. 공용으로 호출하게 수정필요.
                         GoodsView.Instance.canChangeView = true;
 
-                        TextureController.ClearTextures();
-                        Resources.UnloadUnusedAssets();
-                        GC.Collect();
+                            TextureController.ClearTextures();
+                            Resources.UnloadUnusedAssets();
+                            GC.Collect();
 
                         /*GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
                         GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
                         GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
                         GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;*/
-                        GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
-                        SBDebug.Log("------------------------------------------------------------------");
-                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
-                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
-                        SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
-                        SBDebug.Log("------------------------------------------------------------------");
+                            SBDebug.Log("------------------------------------------------------------------");
+                            SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+                            SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
+                            SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
+                            SBDebug.Log("------------------------------------------------------------------");
 
-                        Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = false;
+                            Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = false;
 
-                        SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                        SceneController.OpenScene(SceneController.Scene.Orientation, () =>
-                        {
-                            LoadingIndicator.Hide();
+                            GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
+                            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                            SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                            {
+                                LoadingIndicator.Hide();
+                            });
                         });
-                    });
-                }
-            });
+                    }
+                });
+            }
+            else
+            {
+                // 임시로 다이아부족 팝업 띄움.
+                ViewController.OpenNotEnoughPopup(41, (isOk) =>
+                {
+                    
+                });
+            }
         }
         
         public void OnSongRanking(GameObject arg)

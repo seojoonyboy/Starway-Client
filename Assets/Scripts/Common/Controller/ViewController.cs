@@ -1085,6 +1085,7 @@ public static class ViewController
     {
         BuyRhythmTicketPopup.Params popup = new BuyRhythmTicketPopup.Params();
 
+        // 수정필요.
         popup.Code = 100;
 
         var data = SBDataSheet.Instance.PopupInfo[popup.Code].GetPopUpLocale();

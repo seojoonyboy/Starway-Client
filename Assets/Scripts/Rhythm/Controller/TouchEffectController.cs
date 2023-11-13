@@ -21,7 +21,7 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private ParticleSystem effectParticle;
 
-        Vector3 effectPos = new Vector3(0f, Constants.LINE_POSITION_Y, 0f);
+        Vector3 effectPos = new Vector3(Constants.INIT_POS, Constants.LINE_POSITION_Y, 0f);
         Vector3 initPos = new Vector3(Constants.INIT_POS, Constants.INIT_POS, 0);
 
         private bool isAutioRelease = false;
@@ -42,7 +42,7 @@ namespace Artistar.Rhythm.Controller
 
         public void PlayEffectPlarticle(float x)
         {
-         //   return;
+            //   return;
             /*if (effectParticle.isPlaying)
             {
                 if (effectParticle.time >= RePlayTime)
@@ -55,8 +55,10 @@ namespace Artistar.Rhythm.Controller
             {
                 effectParticle.Play();
             }*/
-
+  
             this.effectPos.x = x;
+
+          //  Debug.Log(effectPos.x);
             this.transform.localPosition = effectPos;
         }
 
@@ -72,7 +74,7 @@ namespace Artistar.Rhythm.Controller
             if (isAutioRelease)
             {
                 isAutioRelease = false;
-                this.DestroyEffect();
+                //this.DestroyEffect();
             }
         }
 
@@ -83,6 +85,8 @@ namespace Artistar.Rhythm.Controller
 
         public void DestroyEffect()
         {
+          //  effectParticle.time = 0;
+          //  effectParticle.Stop();
             this.effectManagedPool.Release(this);
         }
     }
