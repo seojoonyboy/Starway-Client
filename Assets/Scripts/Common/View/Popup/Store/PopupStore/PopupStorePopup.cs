@@ -28,12 +28,6 @@ public class PopupStorePopup : Popup
     private PopupStorePackageView packageItemView;
 
     [SerializeField] 
-    private TextMeshProUGUI packageNameText;
-    
-    [SerializeField] 
-    private TextMeshProUGUI remainTimeText;
-
-    [SerializeField] 
     private LoopListView2 loopListView;
 
     private List<PopupStoreStorage.PopupStoreData> availablePopupStoreList;
@@ -125,28 +119,17 @@ public class PopupStorePopup : Popup
         }
     }
 
+    private PopupStorePackageView currentItemView;
+
     private void OnScrollChanged(LoopListView2 arg1, LoopListViewItem2 arg2)
     {
-        SBDebug.Log("Scroll Changed : " + arg1.CurSnapNearestItemIndex);
+        this.currentItemView = arg2.GetComponent<PopupStorePackageView>();
         
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
-        
-        var targetHeaderLocale = 
-            SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpName];
-        this.headerText.text = LocaleController.GetStoreLocale(targetHeaderLocale);
-        
-        var targetSubHeaderLocale =
-            SBDataSheet.Instance.StoreLocale[this.availablePopupStoreList[dataIndex].StoreData.PopUpDescription];
-        this.packageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale);
-
         this.paginationDotController.OnIndexChanged(dataIndex);
 
-        {
-            this.leftArrowObj.SetActive(dataIndex > 0);
-            this.rightArrowObj.SetActive(dataIndex < this.availablePopupStoreList.Count - 1);
-        }
-        
-        this.UpdatePurchaseButtonCondition();
+        this.leftArrowObj.SetActive(dataIndex > 0);
+        this.rightArrowObj.SetActive(dataIndex < this.availablePopupStoreList.Count - 1);
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -204,41 +187,10 @@ public class PopupStorePopup : Popup
         if(currentPageIndex != dataIndex) return;
 
         var remainTime = this.availablePopupStoreList[dataIndex].RemainTime;
-        this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
-        // SBDebug.Log(dataIndex + " 남은 시간 " + dt.ToString("HH:mm:ss"));
-    }
-
-    private void UpdatePurchaseButtonCondition()
-    {
-        var selectedStoreData = this.availablePopupStoreList[this.selectedIndex];
-        var storeData = selectedStoreData.StoreData;
         
-        if (selectedStoreData.IsInApp)
-        {
-            this.paymentIconImage.gameObject.SetActive(false);
-            this.priceText.text = LocaleController.GetLocalePrice(storeData);
-        }
-        else
-        {
-            //파일 불러오는 동안 잠시 안보이게 투명 이미지로 세팅해준다.
-            this.paymentIconImage.texture = this.emptyIconImage;
-            this.paymentIconImage.gameObject.SetActive(true);
-            
-            this.priceText.text = storeData.BuyItemCnt.ToString();
-            
-            var itemResourcePath = TextureController
-                .GetTexturePath(SBDataSheet.Instance.ItemResource[storeData.PopUpStoreUseItem]);
-            this.paymentIconImage.SetTexture(itemResourcePath);
-        }
-        
-        //TODO 실제 남은 구매 가능 횟수 및 로케일 적용
-        StringBuilder remainCountTextSB = new StringBuilder();
-        remainCountTextSB
-            .Append("구매 횟수 ")
-            .Append("0")
-            .Append("/")
-            .Append(storeData.LimitedPurchase);
-        this.remainCountText.text = remainCountTextSB.ToString();
+        if(this.currentItemView != null)
+            this.currentItemView.UpdateRemainTimeUI(remainTime);
+        // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
     }
     
     private IEnumerator OnEndTime(int dataIndex)
@@ -337,7 +289,7 @@ public class PopupStorePopup : Popup
                             (buyNo, dataCode, cb) =>
                             {
                                 //4. Ack 처리 요청
-                                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, cb);
+                                CommonProcessController.Ack(CommonProcessController.AckType.PopupStore, buyNo, dataCode, cb);
                             }, 
                             //OnPurchaseResultCallback...
                             (purchaseResult) =>

@@ -1460,18 +1460,6 @@ namespace Snowballs.Client.Scene
                         GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
                     }
                 }
-                
-                {
-                    HistoryDto historyDto = new HistoryDto("PopupStore", invokeDto.value);
-                    RequestDto<HistoryDto> historyReqDto = new RequestDto<HistoryDto>(
-                        0, 
-                        historyDto,
-                        Guid.NewGuid().ToString(), 
-                        SBTime.Instance.ISOServerTime
-                    );
-                
-                    networkManager.Ack(historyReqDto, ackResponse => { });
-                }
             }
         }
 

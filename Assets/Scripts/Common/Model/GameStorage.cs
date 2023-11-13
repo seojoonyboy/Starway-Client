@@ -2151,6 +2151,13 @@ namespace Snowballs.Client.Model
             this.adInfo[code].daily += 1;
         }
 
+        public void UpdatePopupStoreCount(int code)
+        {
+            this.popupStore[code].total += 1;
+            this.popupStore[code].inResetCycle += 1;
+            this.popupStore[code].daily += 1;
+        }
+
         public void UpdatePuzzleStartCollectRewardCount(int code)
         {
             this.puzzleStarCollectInfo[code].total += 1;
@@ -9617,20 +9624,20 @@ namespace Snowballs.Client.Model
         public void UpdateAvailablePopupStoreList()
         {
             if(this.availablePopupStoreList == null) this.availablePopupStoreList = new List<PopupStoreData>();
-
-            // var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
-            // foreach (StorePopUpDto storePopUpDto in storePopUps)
-            // {
-            //     var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
-            //     var endAt = storePopUpDto.expiredAt;
-            //     var endAtDt = DateTime.Parse(endAt);
-            //     
-            //     SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
-            //     
-            //     PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
-            //     this.availablePopupStoreList.Add(storeData);
-            // }
-            this.AddDummyPopupStoreData();
+            
+            var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
+            foreach (StorePopUpDto storePopUpDto in storePopUps)
+            {
+                var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
+                var endAt = storePopUpDto.expiredAt;
+                var endAtDt = DateTime.Parse(endAt);
+                
+                SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
+                
+                PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
+                this.availablePopupStoreList.Add(storeData);
+            }
+            // this.AddDummyPopupStoreData();
         }
         
         //Invoke에 의해 팝업 상점 추가시 호출되는 함수
@@ -9713,15 +9720,12 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public DateTime RemainTime
+            public TimeSpan RemainTime
             {
                 get
                 {
                     var diffTime = this.EndTime - SBTime.Instance.ServerTime;
-                    if(diffTime.TotalSeconds < 0) diffTime = TimeSpan.Zero;
-
-                    DateTime dt = new DateTime() + diffTime;
-                    return dt;
+                    return diffTime;
                 }
             }
             

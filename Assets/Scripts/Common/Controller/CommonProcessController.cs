@@ -89,7 +89,8 @@ public static class CommonProcessController
         Diamond = 2,
         Gold = 3,
         Mileage = 4,
-        StagePurchase = 5
+        StagePurchase = 5,
+        PopupStore = 6,
     }
 
     public static void Ack(AckType ackType, int buyNo, int dataCode, PurchaseController.OnAckResponseFromGameServerCallback cb)
@@ -116,6 +117,10 @@ public static class CommonProcessController
 
             case AckType.StagePurchase:
                 resource = "StagePurchaseInfo";
+                break;
+            
+            case AckType.PopupStore:
+                resource = "PopupStore";
                 break;
         }
 
@@ -147,6 +152,10 @@ public static class CommonProcessController
 
                     case AckType.StagePurchase:
                         GameStorage.PlayerStorage.UpdateStagePurchaseCount(dataCode);
+                        break;
+                    
+                    case AckType.PopupStore:
+                        GameStorage.PlayerStorage.UpdatePopupStoreCount(dataCode);
                         break;
                 }
                 cb(ackResponse);

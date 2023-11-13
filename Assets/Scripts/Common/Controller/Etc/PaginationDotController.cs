@@ -28,13 +28,26 @@ namespace Snowballs.Client.Controller.Etc
             this.ClearItems();
             this.paginationItemViews = new List<PaginationItemView>();
             this.itemTotalCount = p.itemCount;
-            
-            for (int i = 0; i < MAX_DOT_NUM; i++)
+
+            if (this.itemTotalCount > MAX_DOT_NUM)
             {
-                PaginationItemView pagintionItemView = Instantiate(this.paginationItemPref.gameObject, transform.GetChild(0))
-                    .GetComponent<PaginationItemView>();
+                for (int i = 0; i < MAX_DOT_NUM; i++)
+                {
+                    PaginationItemView pagintionItemView = Instantiate(this.paginationItemPref.gameObject, transform.GetChild(0))
+                        .GetComponent<PaginationItemView>();
                 
-                this.paginationItemViews.Add(pagintionItemView);
+                    this.paginationItemViews.Add(pagintionItemView);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < this.itemTotalCount; i++)
+                {
+                    PaginationItemView pagintionItemView = Instantiate(this.paginationItemPref.gameObject, transform.GetChild(0))
+                        .GetComponent<PaginationItemView>();
+                
+                    this.paginationItemViews.Add(pagintionItemView);
+                }
             }
         }
 
@@ -44,10 +57,11 @@ namespace Snowballs.Client.Controller.Etc
             bool[] isOnArr = Enumerable.Repeat(false, MAX_DOT_NUM).ToArray();
 
             int endIndex = this.itemTotalCount - 1;
+            
             //오른쪽으로 진행중...
             if (this.prevIndex < itemIndex)
             {
-                if (endIndex <= MAX_DOT_NUM - 1)
+                if (endIndex < MAX_DOT_NUM - 1)
                 {
                     isOnArr[itemIndex] = true;
                 }
@@ -55,11 +69,11 @@ namespace Snowballs.Client.Controller.Etc
                 {
                     if (itemIndex > 1)
                     {
-                        if (itemIndex <= endIndex - 1)
+                        if (itemIndex < endIndex - 1)
                         {
                             isOnArr[MAX_DOT_NUM - 2] = true;
                         }
-                        else if (itemIndex == endIndex)
+                        else
                         {
                             isOnArr[MAX_DOT_NUM - 1] = true;
                         }
@@ -76,7 +90,7 @@ namespace Snowballs.Client.Controller.Etc
             //왼쪽으로 진행중...
             else if (this.prevIndex > itemIndex)
             {
-                if (endIndex <= MAX_DOT_NUM - 1)
+                if (endIndex < MAX_DOT_NUM - 1)
                 {
                     isOnArr[itemIndex] = true;
                 }
@@ -104,7 +118,20 @@ namespace Snowballs.Client.Controller.Etc
                         {
                             isOnArr[0] = true;
                         }
-                    }   
+                    }
+                }
+            }
+            else
+            {
+                //좌측 끝점
+                if (itemIndex == 0)
+                {
+                    isOnArr[0] = true;
+                }
+                //우측 끝점
+                else if (itemIndex == endIndex)
+                {
+                    isOnArr[MAX_DOT_NUM - 1] = true;
                 }
             }
 

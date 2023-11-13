@@ -27,6 +27,9 @@ namespace Snowballs.Client.View.PopupStorePopup
         [SerializeField] private RectTransform rewardsViewRect;
         [SerializeField] private HorizontalLayoutGroup rewardsViewHorizontalLayoutGroup;
         
+        [SerializeField] private TextMeshProUGUI packageNameText;
+        [SerializeField] private TextMeshProUGUI remainTimeText;
+        
         public class Params
         {
             public PopupStoreStorage.PopupStoreData popupStoreData;
@@ -56,6 +59,11 @@ namespace Snowballs.Client.View.PopupStorePopup
             this.onClickAction = p.onClickAction;
 
             var storeBundles = this.popUpStoreData.StoreData.GetPopUpStoreBundle();
+            
+            var targetSubHeaderLocale =
+                SBDataSheet.Instance.StoreLocale[this.popUpStoreData.StoreData.PopUpDescription];
+            this.packageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale);
+            
             this.RefreshRewardItems(storeBundles);
         }
 
@@ -113,48 +121,10 @@ namespace Snowballs.Client.View.PopupStorePopup
             this.onClickAction?.Invoke(this.onClickParams);
         }
 
-        IEnumerator RemainTimeTask(CancellableSignal signal, DateTime endAt)
+        public void UpdateRemainTimeUI(TimeSpan remainTime)
         {
-            var wfef = new WaitForEndOfFrame();
-
-            DateTime now;
-            TimeSpan remainingTime;
-            
-            bool isPassEndTaskCalled = false;
-            do
-            {
-                now = SBTime.Instance.ServerTime;
-
-                if (now <= endAt)
-                {
-                    remainingTime = endAt - now;
-                    this.UpdateRemainTimeUI(remainingTime);
-                }
-                else
-                {
-                    var lastTerm = now - endAt;
-                    
-                    //하루 유예기간
-                    if (lastTerm.TotalSeconds <= 0)
-                    {
-                        this.OnEndTime();
-                    }
-                }
-                yield return wfef;
-                if (CancellableSignal.IsCanceled(signal)) { yield break; }
-            }
-            while (now <= endAt);
-        }
-
-        private void UpdateRemainTimeUI(TimeSpan timeSpan)
-        {
-            //DateTime dt = new DateTime() + timeSpan;
-            //this.remainTimeText.text = dt.ToString("HH:mm:ss");
-        }
-        
-        private void OnEndTime()
-        {
-            
+            DateTime dt = new DateTime(remainTime.Ticks);
+            this.remainTimeText.text = dt.ToString(@"hh\:mm\:ss");
         }
     }
 }
