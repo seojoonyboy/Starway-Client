@@ -930,7 +930,7 @@ namespace Snowballs.Client.Scene
             if (GameStorage.PlayerStorage.RhythmTicket >= SBDataSheet.Instance.TimeChargeItemInfo[3].ChargeMaxValue)
             {
                 // 토스트메시지 추가 요청 필요.
-                Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[19].MsgLocale), 0.8f);
+                Toast.Active(LocaleController.GetSystemLocale(SBDataSheet.Instance.ToastMsgInfo[20].MsgLocale), 0.8f);
                 return;
             }
 
