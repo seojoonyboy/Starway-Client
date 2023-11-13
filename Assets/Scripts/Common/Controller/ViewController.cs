@@ -1355,6 +1355,62 @@ public static class ViewController
         }
     }
 
+
+
+    public static void OpenStarRewardPopup(AcquiredItemDto rewards, Action callback = null, bool isSkipCard = false, string headerText = null)
+    {
+        // 카드가 있을경우 카드 먼저 보여준다.
+        if (rewards.sonCards != null && rewards.sonCards.Length > 0 && !isSkipCard)
+        {
+            ViewController.OpenCardRewardPopup(rewards, () =>
+            {
+                List<VariationItemDto> items = rewards.acquiredItems.ToList();
+
+                // 카드는 보여줄필요 없으니까 빼준다.
+                var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
+
+                if (showItems == null || showItems.Count == 0)
+                {
+                    if (callback != null) callback();
+                }
+                else
+                {
+                    ViewController.OpenStarRewardPopup(showItems, () =>
+                    {
+                        ViewController.CheckSpecialMagazinePicture(showItems);
+                        ViewController.OpenPicturePopup(rewards, () =>
+                        {
+                            if (callback != null) callback();
+                        });
+                    }, headerText);
+                }
+            });
+        }
+        else
+        {
+            List<VariationItemDto> items = rewards.acquiredItems.ToList();
+
+            // 카드는 보여줄필요 없으니까 빼준다.
+            var showItems = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.CardSon);
+
+            if (isSkipCard)
+                showItems = showItems.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.LevelUpItem);
+
+            ViewController.OpenStarRewardPopup(showItems, () =>
+            {
+                ViewController.CheckSpecialMagazinePicture(showItems);
+                ViewController.OpenPicturePopup(rewards, () =>
+                {
+                    if (callback != null) callback();
+                });
+            }, headerText);
+        }
+    }
+
+
+
+
+
     public static void CheckSpecialMagazinePicture(List<VariationItemDto> items)
     {
         var pictures = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType == ItemDataItemType.SpecialMagazinePicture);
@@ -1421,6 +1477,86 @@ public static class ViewController
             if (callback != null) callback();
         }
     }
+
+    private static void OpenStarRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
+    {
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.SpecialMagazinePicture);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemBox);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.ItemRandomBox);
+        items = items.FindAll(x => (ItemDataItemType)SBDataSheet.Instance.ItemProduction[x.code].ItemType != ItemDataItemType.WishPoint);
+
+        if (items != null && items.Count > 0)
+        {
+            StarBoxRewardReceivePopup.Params param = new StarBoxRewardReceivePopup.Params();
+            param.Code = 38;
+            param.dummyYesBtnContext = LocaleController.GetSystemLocale(12041);
+
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            //param.contextLocaleCode = data[0].DesLocale;
+            param.dummyHeaderText = LocaleController.GetSystemLocale(12040);
+            param.sideContextLocaleCode = data[1].DesLocale;
+
+            param.rewardParams = new List<RewardItemView.Param>();
+
+
+            List<VariationItemDto> duplicateList = new List<VariationItemDto>();
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox
+                  || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+                {
+                    continue;
+                }
+
+                // 중복 코드가 존재하면.
+                if(duplicateList.Exists(x => x.code == items[i].code))
+                {
+                    var existsItem = duplicateList.Find(x => x.code == items[i].code);
+
+                    existsItem.count += items[i].count;
+                }
+                else
+                {
+                    duplicateList.Add(items[i]);
+                }
+            }
+
+            for (int i = 0; i < duplicateList.Count; i++)
+            {
+                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[duplicateList[i].code].ItemType == ItemDataItemType.ItemBox
+                    || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[duplicateList[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+                {
+                    continue;
+                }
+
+                RewardItemView.Param item = new RewardItemView.Param();
+
+                item.itemCode = duplicateList[i].code;
+                item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[duplicateList[i].code].GetItemResourceByIconImage());
+                item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[duplicateList[i].code].GetItemLocaleByNameLocale());
+                item.count = duplicateList[i].count.ConvertCommaString();
+
+                param.rewardParams.Add(item);
+            }
+
+            StarBoxRewardReceivePopup rewardPopup = Popup.Load("StarBoxRewardReceivePopup", param, (popup, result) =>
+            {
+                if (callback != null) callback();
+            }) as StarBoxRewardReceivePopup;
+
+            //if (!string.IsNullOrEmpty(headerText))
+            //{
+            //    rewardPopup.UpdateContext(param.dummyHeaderText);
+            //}
+        }
+        else
+        {
+            if (callback != null) callback();
+        }
+    }
+
+
 
     private static void OpenCardRewardPopup(AcquiredItemDto rewards, Action callback = null)
     {

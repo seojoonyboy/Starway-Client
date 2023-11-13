@@ -985,7 +985,7 @@ namespace Artistar.Rhythm.Controller
                         GameScene.Instance.sceneCam.enabled = true;
                         // 에러 팝업 띄우거나 재실행.
                     }
-                });
+                }, GameStorage.PlayerStorage.GetCurrencyItemValue(item));
             }
             else
             {

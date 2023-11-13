@@ -1093,7 +1093,10 @@ namespace Snowballs.Client.Scene
 
             popupParam.dummyContext = string.Format("현재 스타열쇠가 {0}개 있습니다.\n스타 박스를 오픈하시겠습니까 ?", keyCount);
 
-            popupParam.isTenOpenAvaliable = (keyCount >= 10);
+            var data = SBDataSheet.Instance.StagePurchaseInfo[13];
+
+            int star10KeyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)data.PriceValue));
+            popupParam.isTenOpenAvaliable = (star10KeyCount > 0);
 
             popupParam.onOneOpenDelegate = (popup) =>
             {
@@ -1116,7 +1119,7 @@ namespace Snowballs.Client.Scene
                             {
                                 LoadingIndicator.Hide();
 
-                                ViewController.OpenRewardPopup(response.data, () =>
+                                ViewController.OpenStarRewardPopup(response.data, () =>
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(response.data);
@@ -1162,7 +1165,7 @@ namespace Snowballs.Client.Scene
                             {
                                 LoadingIndicator.Hide();
 
-                                ViewController.OpenRewardPopup(response.data, () =>
+                                ViewController.OpenStarRewardPopup(response.data, () =>
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(response.data);

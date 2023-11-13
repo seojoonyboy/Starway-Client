@@ -1968,7 +1968,7 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        public void OnRhythmContinue(Action<bool> callback)
+        public void OnRhythmContinue(Action<bool> callback, int beforeCurrencyValue)
         {
             if (InGameLoadingScene.IsTestPlay)
             {
@@ -1981,7 +1981,7 @@ namespace Artistar.Rhythm.Controller
                 RhythmContinueDto dto = new RhythmContinueDto(
                     GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
                     (int)this.stage.score,
-                    (int)GameStorage.PlayerStorage.RhythmTicket);
+                    beforeCurrencyValue);
 
                 dto.perfect = (int)stage.perfectCount;
                 dto.great = (int)stage.greatCount;
