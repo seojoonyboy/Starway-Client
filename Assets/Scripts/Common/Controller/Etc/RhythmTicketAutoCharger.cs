@@ -34,6 +34,12 @@ namespace Snowballs.Client.Etc
             this.isOpened = true;
         }
 
+        private void OnEnable()
+        {
+            SBDebug.Log("RhythmTicketAutoCharger OnEnable ~~ ");
+            this.CheckCondition();
+        }
+
         private void OnConsumeItemEvent(int paymentItem)
         {
             if (!this.isOpened) return;
@@ -203,6 +209,12 @@ namespace Snowballs.Client.Etc
         {
             string output = string.Format("{0:D2}:{1:D2}", (int)remainTime.TotalMinutes, remainTime.Seconds);
             this.rhythmTicketTimerText.text = output;
+        }
+
+        private void OnDisable()
+        {
+            SBDebug.Log("RhythmTicketAutoCharger OnDisable!!!");
+            StopTimer();
         }
     }
 }

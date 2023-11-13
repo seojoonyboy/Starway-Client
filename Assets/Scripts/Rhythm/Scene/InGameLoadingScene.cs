@@ -241,7 +241,9 @@ namespace Artistar.Rhythm.Core
 
             BlackNormalFade.FadeOut(() =>
             {
-                SceneController.OpenScene(SceneController.Scene.RhythmInGame, () =>
+               GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
+
+               SceneController.OpenScene(SceneController.Scene.RhythmInGame, () =>
                 {
 
                 });

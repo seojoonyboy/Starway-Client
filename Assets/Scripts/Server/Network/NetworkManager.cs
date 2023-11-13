@@ -1251,7 +1251,7 @@ namespace Snowballs.Network
 			});
 		}
 
-		//리듬 게임 시작. 오타인듯? RhythmStart 가 맞지 않나?
+
 		public void RhythmStart(RequestDto<RhythmStartDto> requestDto, Action<ResponseDto<RhythmResponseDto>> callback)
 		{
 			GameRhythm.RhythmStart(requestDto, (response) =>
@@ -1260,8 +1260,15 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void RhythmContinue(RequestDto<RhythmContinueDto> requestDto, Action<ResponseDto<RhythmResponseDto>> callback)
+		{
+			GameRhythm.RhythmContinue(requestDto, (response) =>
+			{
+				callback(response);
+			});
+		}
 
-		//리듬 게임 Submit. 오타인듯? RhythmSubmit 가 맞지 않나?
+
 		public void RhythmSubmit(RequestDto<RhythmResultDto> requestDto, Action<ResponseDto<RhythmResponseDto>> callback)
 		{
 			GameRhythm.RhythmSubmit(requestDto, (response) =>

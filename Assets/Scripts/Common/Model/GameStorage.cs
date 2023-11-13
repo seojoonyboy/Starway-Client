@@ -10115,9 +10115,9 @@ namespace Snowballs.Client.Model
                 rhythmSong.previewMusics.Add(privew);
             }
 
-            foreach (long val in rhythmfavorite)
+            foreach (var val in rhythmfavorite)
             {
-                rhythmSong.favorite.Add(val);
+                rhythmSong.favorite.Add((int)val);
             }
         }
 
@@ -10145,7 +10145,7 @@ namespace Snowballs.Client.Model
 
             public Dictionary<int, AudioClip> musicPreview = new Dictionary<int, AudioClip>();
 
-            public List<long> favorite = new List<long>();
+            public List<int> favorite = new List<int>();
 
             public int musicCode;
 
@@ -10213,6 +10213,96 @@ namespace Snowballs.Client.Model
                         }
                     }
                 }                                
+            }
+
+            public RhythmLeaderCardsGrade rhythmClaerGrade
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if(rhythmDtos[i].code == musicCode)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerNormal
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 1)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerHard
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 2)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerVerHard
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 3)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerExtreme
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 4)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
             }
 
             public bool isClaer
