@@ -1924,7 +1924,7 @@ namespace Artistar.Rhythm.Controller
         #region Network
 
 
-        public void OnRhythmReStart(Action<bool> callback, bool isContinue)
+        public void OnRhythmReStart(Action<bool> callback)
         {
             if (InGameLoadingScene.IsTestPlay)
             {
@@ -1937,6 +1937,7 @@ namespace Artistar.Rhythm.Controller
                 RhythmStartDto dto = new RhythmStartDto(
                     GameStorage.RhythmGameStorage.StartStageInfo.musicCode, 
                     (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, 
+                    true,
                     (int)GameStorage.PlayerStorage.RhythmTicket,
                     GameStorage.RhythmNoteSpeed);
 
@@ -1948,21 +1949,14 @@ namespace Artistar.Rhythm.Controller
                     {
                         GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
 
-                        if (isContinue)
-                        {
-                            callback(true);
-                        }
-                        else
-                        {
-                            TextureController.ClearTextures();
-                            Resources.UnloadUnusedAssets();
-                            GC.Collect();
+                        TextureController.ClearTextures();
+                        Resources.UnloadUnusedAssets();
+                        GC.Collect();
 
-                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+                        GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
-                            callback(true);
-                        }
-                      
+                        callback(true);
+
                     }
                     else
                     {
@@ -1971,6 +1965,53 @@ namespace Artistar.Rhythm.Controller
                 });
             }
         }
+
+
+
+        public void OnRhythmContinue(Action<bool> callback)
+        {
+            if (InGameLoadingScene.IsTestPlay)
+            {
+                callback(true);
+            }
+            else
+            {
+                var networkManager = GameScene.Instance.NetworkManager;
+
+                RhythmContinueDto dto = new RhythmContinueDto(
+                    GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo,
+                    (int)this.stage.score,
+                    (int)GameStorage.PlayerStorage.RhythmTicket);
+
+                dto.perfect = (int)stage.perfectCount;
+                dto.great = (int)stage.greatCount;
+                dto.good = (int)stage.goodCount;
+                dto.bad = (int)stage.badCount;
+                dto.miss = (int)stage.missCount;
+                dto.maxCombo = (int)stage.maxCombo;
+                dto.continueTime = Convert.ToInt32(BaseController.stageController.newTick);
+
+                RequestDto<RhythmContinueDto> requestDto = new RequestDto<RhythmContinueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                networkManager.RhythmContinue(requestDto, (response) =>
+                {
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
+                        //GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+
+                        callback(true);
+
+                    }
+                    else
+                    {
+                        callback(false);
+                    }
+                });
+            }
+        }
+
 
 
         public void RhythmSubmit(Action<bool> callback)

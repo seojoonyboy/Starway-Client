@@ -103,16 +103,16 @@ public class SceneController : MonoBehaviour
     public static IEnumerator LoadScene(Scene scene)
     {
         yield return new WaitForSeconds(0.1f);
-        
+
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(scene.ToString());
 
-        if(scene != Scene.Orientation)
-        SceneController.previousSceneId = SceneController.currentSceneSceneId;
+        if (scene != Scene.Orientation)
+            SceneController.previousSceneId = SceneController.currentSceneSceneId;
 
         asyncLoad.allowSceneActivation = false;
 
         while (!asyncLoad.isDone)
-        { 
+        {
             if (asyncLoad.progress >= 0.9f)
             {
                 yield return null;
@@ -130,20 +130,23 @@ public class SceneController : MonoBehaviour
         {
             GameScene.Instance.RefreshGameUI(scene);
             GameScene.Instance.RefreshAudio(scene);
-            
+
             GoodsView.Instance.MailBox.SetActive(scene == Scene.SelectLobby);
         }
 
         SBDebug.Log("Scene Changed");
-        
-        if(GameScene.Instance != null && GameScene.Instance.HeartAutoCharger != null)
+
+        if (GameScene.Instance != null && GameScene.Instance.HeartAutoCharger != null)
             GameScene.Instance.HeartAutoCharger.CheckCondition();
-        
-        if(GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
+
+        if (GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
             GameScene.Instance.CloverAutoCharger.CheckCondition();
 
-        if (GameScene.Instance != null && GameScene.Instance.RhythmTicketAutoCharger != null)
-            GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
+        if (scene != Scene.Orientation && scene != Scene.RhythmInGame)
+        {
+            if (GameScene.Instance != null && GameScene.Instance.RhythmTicketAutoCharger != null)
+                GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
+        }
 
         if (scene != Scene.Orientation)
             SceneController.currentSceneSceneId = scene;

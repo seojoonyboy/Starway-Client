@@ -202,10 +202,14 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickPlayOrPause()
         {
-            if (StageState.Pause == BaseController.stageController.state) {
+            if (StageState.Pause == BaseController.stageController.state) 
+            {
+                GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
                 BaseController.stageController.state = StageState.Play;
                 this.imagePlayOrPause.sprite = this.spritePause;
-            } else if (StageState.Play == BaseController.stageController.state) {
+            } else if (StageState.Play == BaseController.stageController.state) 
+            {
+                GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
                 BaseController.stageController.state = StageState.Pause;
                 this.imagePlayOrPause.sprite = this.spritePlay;
             }
@@ -660,10 +664,14 @@ namespace Artistar.Rhythm.Controller
         {
             OnClickPlayOrPause();
             this.pausePopup.SetActive(true);
+
+          //  GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
         }
 
         public void OnClickPausePopupResume()
         {
+           // GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
+
             this.pausePopup.SetActive(false);
             this.countPoup.SetActive(true);
 
@@ -738,7 +746,7 @@ namespace Artistar.Rhythm.Controller
                                 GameScene.Instance.sceneCam.enabled = true;
                             // 에러 팝업 띄우거나 재실행.
                         }
-                        }, false);
+                        });
                     }
                     else
                     {
@@ -853,7 +861,7 @@ namespace Artistar.Rhythm.Controller
                                 GameScene.Instance.sceneCam.enabled = true;
                             // 에러 팝업 띄우거나 재실행.
                         }
-                        }, false);
+                        });
                     }
                     else
                     {
@@ -952,7 +960,7 @@ namespace Artistar.Rhythm.Controller
        
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmContinueItemCnt)
             {
-                BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                BaseController.stageController.OnRhythmContinue((isSuccess) =>
                 {
                     if (isSuccess)
                     {
@@ -977,7 +985,7 @@ namespace Artistar.Rhythm.Controller
                         GameScene.Instance.sceneCam.enabled = true;
                         // 에러 팝업 띄우거나 재실행.
                     }
-                }, true);
+                });
             }
             else
             {
