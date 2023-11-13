@@ -108,7 +108,7 @@ namespace Snowballs.Client.View
             
             //기획팀 긴급 요청 사항 [임시]
             //스코어 모드에서는 랭킹버튼 보이지 않게 처리
-            this.rankButtonObj.SetActive(!isScoeMode);
+            //this.rankButtonObj.SetActive(!isScoeMode);
             
             if(isScoeMode)
             {
