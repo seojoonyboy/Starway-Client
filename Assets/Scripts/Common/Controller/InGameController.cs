@@ -2253,6 +2253,7 @@ public class InGameController : BaseController
                     else
                     {
                         LoadingIndicator.Hide();
+                        playerStorage.UpdatePlayerPassInfo(responseDto.data.pass);
                         callback?.Invoke(false);
                     }
                 }
