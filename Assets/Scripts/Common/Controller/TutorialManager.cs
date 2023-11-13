@@ -266,8 +266,7 @@ namespace Snowballs.Client.Controller.Tutorial
         this.HighlightTarget(commonData);
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
-
-        this.SetTutorialCanvasScaler();
+        
         this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
@@ -304,7 +303,6 @@ namespace Snowballs.Client.Controller.Tutorial
         
         string tutorialText = LocaleController.GetTutorialTextLocale(commonData.TutorialText);
 
-        this.SetTutorialCanvasScaler();
         this.SetTextBoxRect(commonData);
         
         int portraitXPos = commonData.PortraitXPos;
@@ -442,28 +440,6 @@ namespace Snowballs.Client.Controller.Tutorial
         }
     }
 
-    private void SetTutorialCanvasScaler()
-    {
-        bool isPortrait = Screen.width < Screen.height;
-
-        if (isPortrait)
-        {
-            var screenType = gameSceneResolutionController.GetScreenType();
-            if (screenType == ResolutionControllerBase.ScreenType.LongType)
-            {
-                gameSceneRootCanvasScaler.matchWidthOrHeight = 0;
-            }
-            else
-            {
-                gameSceneRootCanvasScaler.matchWidthOrHeight = 1;
-            }
-        }
-        else
-        {
-            gameSceneRootCanvasScaler.matchWidthOrHeight = 1;
-        }
-    }
-
     private void SetTextBoxRect(TutorialCommon tutorialCommon)
     {
         //yPos 0 : 하단, 1 : 중간, 2 : 상단
@@ -594,8 +570,6 @@ namespace Snowballs.Client.Controller.Tutorial
         
         if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
         if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
-
-        this.gameSceneRootCanvasScaler.matchWidthOrHeight = 1.0f;
     }
 
     private void SetContextImmediately(string context)

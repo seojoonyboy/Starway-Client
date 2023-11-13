@@ -22,6 +22,23 @@ public class GameSceneResolutionController : ResolutionControllerBase
 
     protected override void ResizePaddingCanvas() { }
 
+    protected override void OnOpen()
+    {
+        base.OnOpen();
+        
+        //가로로 긴 경우
+        if (this._screenType == ScreenType.WideType || 
+            this._screenType == ScreenType.ExtremeWide)
+        {
+            this.RootCanvasScaler.matchWidthOrHeight = 1.0f;
+        }
+        //세로로 긴 경우
+        else
+        {
+            this.RootCanvasScaler.matchWidthOrHeight = 0.0f;
+        }
+    }
+
     public void SetBackground(Texture2D texture)
     {
         this.fixedRatioBackgroundObj.GetComponent<RawImage>().color = Color.white;
