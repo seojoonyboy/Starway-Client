@@ -294,13 +294,13 @@ namespace Snowballs.Client.Model
         
         public static int MyFrameOrderType
         {
-            get { return PlayerPrefs.GetInt("MyFrameOrderType", 2); }
+            get { return PlayerPrefs.GetInt("MyFrameOrderType", 1); }
             set { PlayerPrefs.SetInt("MyFrameOrderType", value); }
         }
         
         public static int MyFrameSortType
         {
-            get { return PlayerPrefs.GetInt("MyFrameSortType", 1); }
+            get { return PlayerPrefs.GetInt("MyFrameSortType", 2); }
             set { PlayerPrefs.SetInt("MyFrameSortType", value); }
         }
 
@@ -10190,9 +10190,9 @@ namespace Snowballs.Client.Model
                 return dto;
             }
 
-            public void SetRhythmData(int cod, int mode,  RhythmDto dto)
+            public void SetRhythmData(int code, int mode,  RhythmDto dto)
             {
-                var valueDto = rhythmDtos.Find(x => x.code == cod && x.mode == mode);                        
+                var valueDto = rhythmDtos.Find(x => x.code == code && x.mode == mode);                        
 
                 if(valueDto == null)
                 {
@@ -10202,7 +10202,7 @@ namespace Snowballs.Client.Model
                 {
                     for (int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if (rhythmDtos[i].code == cod)
+                        if (rhythmDtos[i].mode == mode && rhythmDtos[i].code == code)
                         {
                             rhythmDtos[i] = dto;
                             break;
@@ -10355,16 +10355,16 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            public int CleraCount
+            public List<int> CleraCount
             {
                 get
                 {
-                    int conut = 0;
+                    List<int> conut = new List<int>();
                     for(int i = 0; i < rhythmDtos.Count; i++)
                     {
                         if(musicCode == rhythmDtos[i].code)
                         {
-                            conut = rhythmDtos[i].mode;
+                            conut.Add(rhythmDtos[i].mode);
                         }
                     }
 

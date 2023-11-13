@@ -17,12 +17,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void InAppRecommendCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void InAppRecommendCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<CodeDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/check/recommend]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<StoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/recommend", data, (response) =>
+			SBHttp.RequestAPI<StoreBuyDto, CodeDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/recommend", data, (response) =>
 			{
 				cb(response);
 			});
@@ -34,12 +34,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void InAppDiamondCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void InAppDiamondCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<CodeDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/check/diamond]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<StoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/diamond", data, (response) =>
+			SBHttp.RequestAPI<StoreBuyDto, CodeDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/diamond", data, (response) =>
 			{
 				cb(response);
 			});
@@ -51,12 +51,12 @@ namespace Snowballs.Network.API
 		/// </summary>
 		/// <param name="data">요청 데이터</param>
 		/// <param name="cb">응답 결과</param>
-		public static void InAppPopUpCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
+		public static void InAppPopUpCheck(RequestDto<StoreBuyDto> data, Action<ResponseDto<CodeDto>> cb)
 		{
 #if UNITY_EDITOR
 			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/store/check/popup]</color> " + JsonUtility.ToJson(data));
 #endif
-			SBHttp.RequestAPI<StoreBuyDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/popup", data, (response) =>
+			SBHttp.RequestAPI<StoreBuyDto, CodeDto>(BestHTTP.HTTPMethods.Post, "/api/store/check/popup", data, (response) =>
 			{
 				cb(response);
 			});

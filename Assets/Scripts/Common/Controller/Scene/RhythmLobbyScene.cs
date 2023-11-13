@@ -182,11 +182,12 @@ namespace Snowballs.Client.Scene
             param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
             param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
             param.rank = null;
-            param.score = null;
+            param.score = itemView.highScorText.text;
             param.albumCode = itemView.albumSong;
             param.isMV = itemView.isMv;
             param.isNormal = itemView.isNormal;
             param.isStage = itemView.isStage;
+            param.albumCode = itemView.albumSong;
             Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
             {
                 if(result.isOnOk) this.OnRhythmStart();
@@ -273,7 +274,7 @@ namespace Snowballs.Client.Scene
             {
                 var networkManager = GameScene.Instance.NetworkManager;
 
-                RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, false, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
+                RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
 
                 RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 

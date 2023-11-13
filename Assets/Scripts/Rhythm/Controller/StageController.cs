@@ -1937,7 +1937,6 @@ namespace Artistar.Rhythm.Controller
                 RhythmStartDto dto = new RhythmStartDto(
                     GameStorage.RhythmGameStorage.StartStageInfo.musicCode, 
                     (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, 
-                    isContinue, 
                     (int)GameStorage.PlayerStorage.RhythmTicket,
                     GameStorage.RhythmNoteSpeed);
 
@@ -2034,7 +2033,7 @@ namespace Artistar.Rhythm.Controller
                 dto.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
                 dto.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
                 dto.highRecordedAt = SBTime.Instance.ISOServerTime;
-                dto.tryCount = continueTryCount;
+                //dto.tryCount = continueTryCount;
                 dto.totalCount = 1;
 
                 GameStorage.RhythmGameStorage.rhythmSong.SetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, dto);
@@ -2050,7 +2049,7 @@ namespace Artistar.Rhythm.Controller
                     data.highRecordBad = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount;
                     data.highRecordMiss = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount;
                     data.highRecordedAt = SBTime.Instance.ISOServerTime;
-                    data.tryCount = continueTryCount;
+                //    data.tryCount = continueTryCount;
                     data.totalCount += 1;
                     data.grade = 1;
                 }

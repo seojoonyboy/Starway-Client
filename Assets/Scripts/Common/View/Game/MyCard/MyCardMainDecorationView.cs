@@ -197,6 +197,8 @@ namespace Snowballs.Client.View
             this.resetButton.enabled = false;
             this.resetButton.GetComponent<Image>().sprite = this.resetSpriteMulti.GetSprite(0);
             
+            this.resetButtonText.color = Color.white;
+            
             this.changeButton.enabled = false;
             this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
             

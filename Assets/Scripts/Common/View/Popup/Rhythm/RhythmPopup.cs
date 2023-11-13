@@ -53,9 +53,15 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI headerMVText;
     [SerializeField] private TextMeshProUGUI headerNormalText;
     [SerializeField] private TextMeshProUGUI headerStageText;
+    
+    [SerializeField] private TextMeshProUGUI headerAlbumText;
+    [SerializeField] private TextMeshProUGUI headerDifficultyText;
+    [SerializeField] private TextMeshProUGUI headerSpeedText;
+    [SerializeField] private TextMeshProUGUI headerHeighScroeText;
+    [SerializeField] private TextMeshProUGUI headerSelectBGText;
 
     [SerializeField] private Sprite[] album;
-    [SerializeField] private Image albumBG;
+    [SerializeField] private RawImage albumBG;
 
     [SerializeField] private GameObject[] backgroundType;
     [SerializeField] private Sprite[] backgroundTypeImage;
@@ -63,6 +69,7 @@ public class RhythmPopup : Popup
     [SerializeField] private RhythmLeaderCard[] cardSmallWithSkillViews;
 
     [SerializeField] private TextMeshProUGUI cardRank;
+    [SerializeField] private TextMeshProUGUI flipcard;
     [SerializeField] private Image leaderCardsRank;
 
     [SerializeField] private GameObject startBtn;
@@ -76,7 +83,7 @@ public class RhythmPopup : Popup
     {
         public string Title;
         public int code;
-        public string albumName;
+        public string albumName;        
         public string difficultyLock;
         public string rank;
         public string score;
@@ -100,10 +107,10 @@ public class RhythmPopup : Popup
         else claerRank.text = "-";
         if (pB.score != null) heighScore.text = pB.score;
         else heighScore.text = "-";
-        
-        if(pB.albumCode == 1) albumBG.sprite = album[0];        
-        else if(pB.albumCode == 2) albumBG.sprite = album[1];
-        else albumBG.sprite = album[2];
+
+        var imgae = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[pB.albumCode]);
+
+        albumBG.SetTexture(imgae);
 
 
         backgroundType[0].SetActive(pB.isMV);
@@ -164,6 +171,12 @@ public class RhythmPopup : Popup
         headerMVText.text = LocaleController.GetSystemLocale(40109);
         headerNormalText.text = LocaleController.GetSystemLocale(40110);
         headerStageText.text = LocaleController.GetSystemLocale(40111);
+        flipcard.text = LocaleController.GetSystemLocale(40102);
+        headerAlbumText.text = LocaleController.GetSystemLocale(40113);
+        headerDifficultyText.text = LocaleController.GetSystemLocale(40114);
+        headerSpeedText.text = LocaleController.GetSystemLocale(40115);
+        headerSelectBGText.text = LocaleController.GetSystemLocale(40116);
+        headerHeighScroeText.text = LocaleController.GetSystemLocale(40117);
     }
 
     // Update is called once per frame

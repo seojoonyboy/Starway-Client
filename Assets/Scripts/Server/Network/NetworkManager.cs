@@ -1066,7 +1066,7 @@ namespace Snowballs.Network
 			});
 		}
 
-		public void InAppRecommendCheck(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		public void InAppRecommendCheck(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<CodeDto>> callback)
 		{
 			GameStore.InAppRecommendCheck(requestDto, (response) =>
 			{
@@ -1074,7 +1074,7 @@ namespace Snowballs.Network
 			});
 		}
 
-		public void InAppDiamondCheck(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		public void InAppDiamondCheck(RequestDto<StoreBuyDto> requestDto, Action<ResponseDto<CodeDto>> callback)
 		{
 			GameStore.InAppDiamondCheck(requestDto, (response) =>
 			{
@@ -1084,7 +1084,7 @@ namespace Snowballs.Network
 
 		public void InAppPopupStoreCheck(
 			RequestDto<StoreBuyDto> requestDto,
-			Action<ResponseDto<AcquiredItemDto>> callback)
+			Action<ResponseDto<CodeDto>> callback)
 		{
 			GameStore.InAppPopUpCheck(requestDto, (response) =>
 			{
@@ -1270,13 +1270,13 @@ namespace Snowballs.Network
 			});
 		}
 
-		public void ExchangeReward(RequestDto<PopUpStoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
+		/*public void ExchangeReward(RequestDto<PopUpStoreBuyDto> requestDto, Action<ResponseDto<AcquiredItemDto>> callback)
 		{
 			GameStage.ExchangeReward(requestDto, (response) =>
 			{
 				callback(response);
 			});
-		}
+		}*/
 
 
 
