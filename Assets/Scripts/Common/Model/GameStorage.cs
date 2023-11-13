@@ -294,13 +294,13 @@ namespace Snowballs.Client.Model
         
         public static int MyFrameOrderType
         {
-            get { return PlayerPrefs.GetInt("MyFrameOrderType", 2); }
+            get { return PlayerPrefs.GetInt("MyFrameOrderType", 1); }
             set { PlayerPrefs.SetInt("MyFrameOrderType", value); }
         }
         
         public static int MyFrameSortType
         {
-            get { return PlayerPrefs.GetInt("MyFrameSortType", 1); }
+            get { return PlayerPrefs.GetInt("MyFrameSortType", 2); }
             set { PlayerPrefs.SetInt("MyFrameSortType", value); }
         }
 
