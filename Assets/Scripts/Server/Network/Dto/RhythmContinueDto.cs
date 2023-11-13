@@ -28,19 +28,19 @@ namespace Snowballs.Network.Dto
 		public Int32 maxCombo;
 		/// <summary>이어하기가 시작되는 곡 시간</summary>
 		public Int32 continueTime;
-		/// <summary>갖고 있는 티켓 수</summary>
-		public Int32 ticket;
+		/// <summary>이어하기 구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량</summary>
+		public Int32 beforeCurrency;
 		/// <summary>
 		/// <para>리듬 모드 이어하기 요청 정보</para>
 		/// </summary>
 		/// <param name="rhythmStartNo">리듬 모드 시작했을 때 전달받은 고유 번호</param>
 		/// <param name="score">이어하기 전 점수</param>
-		/// <param name="ticket">갖고 있는 티켓 수</param>
-		public RhythmContinueDto(Int32 rhythmStartNo, Int32 score, Int32 ticket)
+		/// <param name="beforeCurrency">이어하기 구매 시도할 때 유저가 소지하고 있던 지불할 아이템 수량</param>
+		public RhythmContinueDto(Int32 rhythmStartNo, Int32 score, Int32 beforeCurrency)
 		{
 			this.rhythmStartNo = rhythmStartNo;
 			this.score = score;
-			this.ticket = ticket;
+			this.beforeCurrency = beforeCurrency;
 		}
 	}
 }
