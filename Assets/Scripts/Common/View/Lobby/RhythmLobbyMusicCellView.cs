@@ -231,9 +231,9 @@ namespace Snowballs.Client.View.Lobby
             if (playListOn.activeSelf) GameStorage.RhythmGameStorage.rhythmSong.favorite.Add(idCode);
             else
             {
-                for(int i = GameStorage.RhythmGameStorage.rhythmSong.favorite.Count; i >= 0; i--)
+                for(int i = GameStorage.RhythmGameStorage.rhythmSong.favorite.Count - 1; i >= 0; i--)
                 {
-                    if(idCode == (int)GameStorage.RhythmGameStorage.rhythmSong.favorite[i])
+                    if(idCode == GameStorage.RhythmGameStorage.rhythmSong.favorite[i])
                     {
                         GameStorage.RhythmGameStorage.rhythmSong.favorite.RemoveAt(i);
                         break;
@@ -241,6 +241,7 @@ namespace Snowballs.Client.View.Lobby
                     
                 }                          
             }
+            isFavorite = !isFavorite;
         }
 
         public void Refresh(Params data, int itemIndex)

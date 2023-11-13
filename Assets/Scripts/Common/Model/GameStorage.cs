@@ -10111,9 +10111,9 @@ namespace Snowballs.Client.Model
                 rhythmSong.previewMusics.Add(privew);
             }
 
-            foreach (long val in rhythmfavorite)
+            foreach (var val in rhythmfavorite)
             {
-                rhythmSong.favorite.Add(val);
+                rhythmSong.favorite.Add((int)val);
             }
         }
 
@@ -10141,7 +10141,7 @@ namespace Snowballs.Client.Model
 
             public Dictionary<int, AudioClip> musicPreview = new Dictionary<int, AudioClip>();
 
-            public List<long> favorite = new List<long>();
+            public List<int> favorite = new List<int>();
 
             public int musicCode;
 
