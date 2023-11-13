@@ -9717,7 +9717,7 @@ namespace Snowballs.Client.Model
             {
                 get
                 {
-                    var diffTime = this.EndTime - DateTime.Now;
+                    var diffTime = this.EndTime - SBTime.Instance.ServerTime;
                     if(diffTime.TotalSeconds < 0) diffTime = TimeSpan.Zero;
 
                     DateTime dt = new DateTime() + diffTime;

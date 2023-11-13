@@ -11,6 +11,9 @@ namespace Snowballs.Client.View.Etc
         [SerializeField] 
         private GameObject offObj;
 
+        [SerializeField] 
+        private GameObject plusIconObj;
+        
         public void DoActive()
         {
             this.onObj.SetActive(true);
@@ -21,6 +24,16 @@ namespace Snowballs.Client.View.Etc
         {
             this.onObj.SetActive(false);
             this.offObj.SetActive(true);
+        }
+
+        public void DoActivePlusIcon()
+        {
+            this.plusIconObj.SetActive(true);
+        }
+
+        public void DoDeactivePlusIcon()
+        {
+            this.plusIconObj.SetActive(false);
         }
     }
 }

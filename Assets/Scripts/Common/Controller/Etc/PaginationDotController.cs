@@ -47,50 +47,64 @@ namespace Snowballs.Client.Controller.Etc
             //오른쪽으로 진행중...
             if (this.prevIndex < itemIndex)
             {
-                if (itemIndex > 1)
+                if (endIndex <= MAX_DOT_NUM - 1)
                 {
-                    if (itemIndex <= endIndex - 1)
-                    {
-                        isOnArr[MAX_DOT_NUM - 2] = true;
-                    }
-                    else if (itemIndex == endIndex)
-                    {
-                        isOnArr[MAX_DOT_NUM - 1] = true;
-                    }
+                    isOnArr[itemIndex] = true;
                 }
                 else
                 {
-                    if (itemIndex == 1)
+                    if (itemIndex > 1)
                     {
-                        isOnArr[1] = true;
+                        if (itemIndex <= endIndex - 1)
+                        {
+                            isOnArr[MAX_DOT_NUM - 2] = true;
+                        }
+                        else if (itemIndex == endIndex)
+                        {
+                            isOnArr[MAX_DOT_NUM - 1] = true;
+                        }
+                    }
+                    else
+                    {
+                        if (itemIndex == 1)
+                        {
+                            isOnArr[1] = true;
+                        }
                     }
                 }
             }
             //왼쪽으로 진행중...
             else if (this.prevIndex > itemIndex)
             {
-                if (itemIndex >= 2)
+                if (endIndex <= MAX_DOT_NUM - 1)
                 {
-                    if (itemIndex == endIndex - 1)
-                    {
-                        isOnArr[MAX_DOT_NUM - 2] = true;
-                    }
-                    else
-                    {
-                        isOnArr[1] = true;
-                    }
+                    isOnArr[itemIndex] = true;
                 }
                 else
                 {
-                    isOnArr[itemIndex] = true;
-                    if (itemIndex == 1)
+                    if (itemIndex >= 2)
                     {
-                        isOnArr[1] = true;
+                        if (itemIndex == endIndex - 1)
+                        {
+                            isOnArr[MAX_DOT_NUM - 2] = true;
+                        }
+                        else
+                        {
+                            isOnArr[1] = true;
+                        }
                     }
-                    if (itemIndex == 0)
+                    else
                     {
-                        isOnArr[0] = true;
-                    }
+                        isOnArr[itemIndex] = true;
+                        if (itemIndex == 1)
+                        {
+                            isOnArr[1] = true;
+                        }
+                        if (itemIndex == 0)
+                        {
+                            isOnArr[0] = true;
+                        }
+                    }   
                 }
             }
 
@@ -105,6 +119,22 @@ namespace Snowballs.Client.Controller.Etc
                     this.paginationItemViews[i].DoDeactive();
                 }
             }
+
+            //플러스 아이콘 세팅
+            {
+                if (endIndex > MAX_DOT_NUM - 1)
+                {
+                    if (itemIndex < this.itemTotalCount - 2)
+                    {
+                        this.paginationItemViews[MAX_DOT_NUM - 1].DoActivePlusIcon();
+                    }
+                    else
+                    {
+                        this.paginationItemViews[MAX_DOT_NUM - 1].DoDeactivePlusIcon();
+                    }
+                }
+            }
+            
             this.prevIndex = itemIndex;
         }
 
