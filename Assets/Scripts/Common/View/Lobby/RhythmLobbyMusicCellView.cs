@@ -132,8 +132,12 @@ namespace Snowballs.Client.View.Lobby
             isStage = data.Stage;
 
             isFavorite = data.favorite;
-            rankText.text = data.songRrade.ToString();
-            
+            if(data.songRrade == RhythmLeaderCardsGrade.None)
+            {
+                rankText.text = "-";
+            }
+            else rankText.text = data.songRrade.ToString();
+
             for(int i = 0; i < data.clearCount.Count; i++)
             {
                 if(data.clearCount.Count > 0)

@@ -206,8 +206,8 @@ namespace Snowballs.Client.View.Lobby
             data.alumCode = GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmAlbumSong;
             data.levelName = songLevelName;
             //if(musicFavorite.ContainsKey(data.code)) data.isfavorite = musicFavorite[data.code];
-            data.view = this;
-            data.songRrade = (Type.RhythmLeaderCardsGrade)GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmStartRank;
+            data.view = this;           
+            data.songRrade = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade;
             data.favorite = GameStorage.RhythmGameStorage.rhythmSong.Favorate;
             var mv = GameStorage.RhythmGameStorage.rhythmSong.SongList.GetRhythmBackground().Find(x => x.PlayBackgroundType == 1);
             var noraml = GameStorage.RhythmGameStorage.rhythmSong.SongList.GetRhythmBackground().Find(x => x.PlayBackgroundType == 2);

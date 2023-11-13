@@ -10211,6 +10211,24 @@ namespace Snowballs.Client.Model
                 }                                
             }
 
+            public RhythmLeaderCardsGrade rhythmClaerGrade
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for(int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if(rhythmDtos[i].code == musicCode)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
             public bool isClaer
             {
                 get
