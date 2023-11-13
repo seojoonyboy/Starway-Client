@@ -95,6 +95,13 @@ namespace Snowballs.Network
 					}
 				});
 
+#if BUILTIN_RESOURCE
+						await Task.Run(() =>
+						{
+							playerSheetStorage.WritePlayerSheetInfo(files);
+						});
+#endif
+
 				foreach (FileDto file in files)
 				{
 					// SBDebug.Log("TestAssetLoader 01 : " + file.filename);
@@ -238,10 +245,12 @@ namespace Snowballs.Network
 				switch (CommonProcessController.GetNameString())
 				{
 					case CommonProcessController.KWONEUNBIINFO:
+#if !BUILTIN_RESOURCE
 						await Task.Run(() =>
 						{
 							playerSheetStorage.WritePlayerSheetInfo(files);
 						});
+#endif
 						break;
 
 					default:

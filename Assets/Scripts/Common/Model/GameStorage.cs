@@ -7560,8 +7560,12 @@ namespace Snowballs.Client.Model
         Data targetFile = this.playerSheetDatas.Find(x => x.name == fileName);
         if (targetFile == null) return null;
 
-        string targetFilePath = targetFile.filePath;
-        
+#if BUILTIN_RESOURCE
+         string targetFilePath = AssetPathController.PATH_ASSETDATA_FILE_FOLDER + targetFile.filename;
+#else
+         string targetFilePath = targetFile.filePath;
+#endif
+
         if (File.Exists(targetFilePath))
         {
             byte[] data = File.ReadAllBytes(targetFilePath);
@@ -7634,6 +7638,10 @@ namespace Snowballs.Client.Model
 
     public bool IsFileExist(string fileName, string createdAt)
     {
+#if BUILTIN_RESOURCE
+        return true;
+#endif
+
         if (this.playerSheetDatas == null) return false;
         
         var selectData = this.playerSheetDatas.Find(x => x.filename == fileName);
@@ -7649,7 +7657,7 @@ namespace Snowballs.Client.Model
         
         foreach (FileDto file in files)
         {
-            string filePath = AssetPathController.PATH_ASSETDATA_FOLDER + file.filename;
+            string filePath = AssetPathController.PATH_ASSETDATA_FILE_FOLDER + file.filename;
             Data data = new Data(
                 file.name, 
                 file.filename, 

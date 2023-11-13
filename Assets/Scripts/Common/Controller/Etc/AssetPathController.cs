@@ -87,6 +87,17 @@ public static class AssetPathController
     public static readonly StringBuilder PATH_ASSETDATA_FOLDER =
         new StringBuilder(UnityPath.DocumentPath + "/akjnvuw/");
 
+
+    public static readonly StringBuilder PATH_ASSETDATA_FILE_FOLDER =
+    new StringBuilder(
+#if BUILTIN_RESOURCE
+        Application.streamingAssetsPath
+#else
+        UnityPath.DocumentPath
+#endif
+            + "/akjnvuw/");
+
+
     public static readonly StringBuilder PATH_FOLDER_DOCUMENT =
     new StringBuilder(
 #if BUILTIN_RESOURCE
