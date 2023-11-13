@@ -97,6 +97,46 @@ public class PopupStorePopup : Popup
             }
         }
     }
+    
+    private void UpdatePurchaseButtonCondition()
+    {
+        var selectedStoreData = this.availablePopupStoreList[this.selectedIndex];
+        var storeData = selectedStoreData.StoreData;
+        
+        if (selectedStoreData.IsInApp)
+        {
+            this.paymentIconImage.gameObject.SetActive(false);
+            this.priceText.text = LocaleController.GetLocalePrice(storeData);
+            
+            //인앱은 텍스트 가운데 정렬
+            this.priceText.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Center;
+        }
+        else
+        {
+            //파일 불러오는 동안 잠시 안보이게 투명 이미지로 세팅해준다.
+            this.paymentIconImage.texture = this.emptyIconImage;
+            this.paymentIconImage.gameObject.SetActive(true);
+            
+            this.priceText.text = storeData.BuyItemCnt.ToString();
+            
+            var itemResourcePath = TextureController
+                .GetTexturePath(SBDataSheet.Instance.ItemResource[storeData.PopUpStoreUseItem]);
+            this.paymentIconImage.SetTexture(itemResourcePath);
+            
+            //일반 구매는 텍스트 좌측 정렬
+            this.priceText.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
+        }
+        
+        //TODO 실제 남은 구매 가능 횟수 및 로케일 적용
+        StringBuilder remainCountTextSB = new StringBuilder();
+        remainCountTextSB
+            .Append("구매 횟수 ")
+            .Append("0")
+            .Append("/")
+            .Append(storeData.LimitedPurchase);
+        this.remainCountText.text = remainCountTextSB.ToString();
+        // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
+    }
 
     private void InitPagination()
     {
@@ -190,6 +230,8 @@ public class PopupStorePopup : Popup
         
         if(this.currentItemView != null)
             this.currentItemView.UpdateRemainTimeUI(remainTime);
+        
+        this.UpdatePurchaseButtonCondition();
         // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
     }
     
