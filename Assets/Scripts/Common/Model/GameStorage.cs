@@ -10229,6 +10229,78 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public RhythmLeaderCardsGrade ClaerNormal
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 1)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerHard
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 2)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerVerHard
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 3)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
+            public RhythmLeaderCardsGrade ClaerExtreme
+            {
+                get
+                {
+                    RhythmLeaderCardsGrade grade = RhythmLeaderCardsGrade.None;
+
+                    for (int i = 0; i < rhythmDtos.Count; i++)
+                    {
+                        if (rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == 4)
+                        {
+                            grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
+                        }
+                    }
+
+                    return grade;
+                }
+            }
+
             public bool isClaer
             {
                 get

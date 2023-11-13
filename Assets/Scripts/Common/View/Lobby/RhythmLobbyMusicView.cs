@@ -206,7 +206,7 @@ namespace Snowballs.Client.View.Lobby
             data.alumCode = GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmAlbumSong;
             data.levelName = songLevelName;
             //if(musicFavorite.ContainsKey(data.code)) data.isfavorite = musicFavorite[data.code];
-            data.view = this;           
+            data.view = this;
             data.songRrade = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade;
             data.favorite = GameStorage.RhythmGameStorage.rhythmSong.Favorate;
             var mv = GameStorage.RhythmGameStorage.rhythmSong.SongList.GetRhythmBackground().Find(x => x.PlayBackgroundType == 1);
@@ -288,6 +288,30 @@ namespace Snowballs.Client.View.Lobby
                         Debug.Log(GameStorage.RhythmCode);
                         Debug.Log(GameStorage.RhythmDifficulty);
                         OnDifficulty(GameStorage.RhythmDifficulty - 1);
+                        if(GameStorage.RhythmDifficulty == 1)
+                        {
+                            GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                            if(GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                            else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                        }
+                        else if(GameStorage.RhythmDifficulty == 2)
+                        {
+                            GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                            if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                            else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                        }
+                        else if (GameStorage.RhythmDifficulty == 3)
+                        {
+                            GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                            if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                            else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                        }
+                        else if (GameStorage.RhythmDifficulty == 4)
+                        {
+                            GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                            if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                            else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                        }
                     }
 
                     switch (state)
@@ -315,24 +339,72 @@ namespace Snowballs.Client.View.Lobby
                     cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal.ConvertCommaString();
                 }                    
                 else cellView.highScorText.text = "-";
+
+                if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) cellView.rankText.text = "-";
+                else cellView.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
             }
             else if (GameStorage.RhythmDifficulty == 2)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreHard != 0)
                     cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreHard.ConvertCommaString();
                 else cellView.highScorText.text = "-";
+
+                if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) cellView.rankText.text = "-";
+                else cellView.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
             }
             else if (GameStorage.RhythmDifficulty == 3)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard != 0)
                     cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard.ConvertCommaString();
                 else cellView.highScorText.text = "-";
+
+                if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) cellView.rankText.text = "-";
+                else cellView.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
             }
             else if (GameStorage.RhythmDifficulty == 4)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme != 0)
                     cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme.ConvertCommaString();
                 else cellView.highScorText.text = "-";
+
+                if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) cellView.rankText.text = "-";
+                else cellView.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+            }
+        }
+
+        public void Grad()
+        {
+            loopListView.UpdateAllShownItemSnapData();
+            int count = loopListView.ShownItemCount;
+            for (int i = 0; i < count; ++i)
+            {
+                LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+
+                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                if (itemScript != null)
+                {
+                    GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                    if (GameStorage.RhythmDifficulty == 1)
+                    {
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal.ToString();
+                    }
+                    else if(GameStorage.RhythmDifficulty == 2)
+                    {
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.ClaerHard.ToString();
+                    }
+                    else if (GameStorage.RhythmDifficulty == 3)
+                    {
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard.ToString();
+                    }
+                    else if (GameStorage.RhythmDifficulty == 4)
+                    {
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme.ToString();
+                    }
+                }
             }
         }
 
@@ -511,6 +583,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 1;
                     Difficulty();
+                    Grad();
                     break;
                 case 1:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -521,6 +594,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 2;
                     Difficulty();
+                    Grad();
                     break;
                 case 2:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -531,6 +605,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 3;
                     Difficulty();
+                    Grad();
                     break;
                 case 3:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -541,6 +616,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 4;
                     Difficulty();
+                    Grad();
                     break;
             }
         }
