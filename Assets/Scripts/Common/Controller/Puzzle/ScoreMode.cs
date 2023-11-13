@@ -108,7 +108,7 @@ namespace Snowballs.Client.View.Puzzle
                             {
                                 LoadingIndicator.Hide();
 
-                                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                                //GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
                                 GameScene.Instance.GoodsView.gameObject.SetActive(true);
 
                                 this.SetStageData(pB.Code);
