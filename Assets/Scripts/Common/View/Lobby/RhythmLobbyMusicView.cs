@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Snowballs.Client.Controller;
+using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
@@ -311,26 +312,26 @@ namespace Snowballs.Client.View.Lobby
             {                
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal != 0)
                 {
-                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal.ToString();
+                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal.ConvertCommaString();
                 }                    
                 else cellView.highScorText.text = "-";
             }
             else if (GameStorage.RhythmDifficulty == 2)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreHard != 0)
-                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreHard.ToString();
+                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreHard.ConvertCommaString();
                 else cellView.highScorText.text = "-";
             }
             else if (GameStorage.RhythmDifficulty == 3)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard != 0)
-                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard.ToString();
+                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard.ConvertCommaString();
                 else cellView.highScorText.text = "-";
             }
             else if (GameStorage.RhythmDifficulty == 4)
             {
                 if (GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme != 0)
-                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme.ToString();
+                    cellView.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme.ConvertCommaString();
                 else cellView.highScorText.text = "-";
             }
         }
@@ -429,14 +430,16 @@ namespace Snowballs.Client.View.Lobby
 
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 if (itemScript != null)
-                {                    
+                {
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1100f, 145f);
                     }
                     else
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(870f, 145f);
                     }
                     itemScript.preview.gameObject.SetActive(true);                    
                     itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);

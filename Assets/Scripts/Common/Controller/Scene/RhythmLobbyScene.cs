@@ -182,11 +182,12 @@ namespace Snowballs.Client.Scene
             param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
             param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
             param.rank = null;
-            param.score = null;
+            param.score = itemView.highScorText.text;
             param.albumCode = itemView.albumSong;
             param.isMV = itemView.isMv;
             param.isNormal = itemView.isNormal;
             param.isStage = itemView.isStage;
+            param.albumCode = itemView.albumSong;
             Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
             {
                 if(result.isOnOk) this.OnRhythmStart();
