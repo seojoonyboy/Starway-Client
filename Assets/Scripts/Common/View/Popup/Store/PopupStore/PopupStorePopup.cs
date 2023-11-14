@@ -255,6 +255,10 @@ public class PopupStorePopup : Popup
         
             this.result = new Result();
             this.result.args = true;
+            
+            GameStorage.PopupStoreStorage
+                .RemoveAvailablePopupStore(this.availablePopupStoreList[dataIndex].Code);
+            
             this.OnTriggerX();
         }
     }
@@ -371,6 +375,72 @@ public class PopupStorePopup : Popup
                 {
                     string sku = selectedStoreData.Sku;
                     
+                    int itemProductionCode = selectedStoreData.StoreData.PopUpStoreUseItem;
+                    var currencyItem = (PaymentItem)itemProductionCode;
+                    int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue(currencyItem);
+                    int priceValue = selectedStoreData.StoreData.BuyItemCnt;
+                    
+                    int popupCode = 0;
+                    switch (currencyItem)
+                    {
+                        //Note. 골드, 다이아 이외의 재화가 사용된다면 case 더 추가해 줘야함
+                        case PaymentItem.Gold:
+                            popupCode = 40;
+                            break;
+                        case PaymentItem.FreeDiamond:
+                            popupCode = 41;
+                            break;
+                    }
+                    
+                    //프로토콜을 보내기 이전에 잔여 재화 검사
+                    
+                    //1. 재화 부족시
+                    if (beforeCurrency < priceValue)
+                    {
+                        ViewController.OpenNotEnoughPopup(popupCode, (popupResponse) =>
+                        {
+                            if (currencyItem == PaymentItem.FreeDiamond)
+                            {
+                                ViewController.OpenBuyDiamondPopup((_isOnOk) =>
+                                {
+                                    //다이아몬드 구매팝업 -> 완료
+                                    if (_isOnOk)
+                                    {
+                                        //재화 부족 팝업 닫기
+                                        this.OnTriggerX();
+                                    }
+                                    //다이아몬드 구매팝업 -> 닫기
+                                    else
+                                    {
+                                        this.Show();
+                                    }
+                                });
+                            }
+                            else if(currencyItem == PaymentItem.Gold)
+                            {
+                                ViewController.OpenBuyGoldPopup((_isOnOk) =>
+                                {
+                                    //골드 구매팝업 -> 완료
+                                    if (_isOnOk)
+                                    {
+                                        //재화 부족 팝업 닫기
+                                        this.OnTriggerX();
+                                    }
+                                    //골드 구매팝업 -> 닫기
+                                    else
+                                    {
+                                        this.Show();
+                                    }
+                                });
+                            }
+                            else
+                            {
+                                this.Show();
+                            }
+                        });
+                        return;
+                    }
+                    
                     CommonProcessController.BuyFromPopUp(
                         selectedStoreData, 
                         (PaymentItem)selectedStoreData.StoreData.PopUpStoreUseItem, 
@@ -382,7 +452,7 @@ public class PopupStorePopup : Popup
                             // BuyFromRecommend 성공.
                             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                             {
-                                CommonProcessController.Ack(CommonProcessController.AckType.Recommend, buyNo, dataCode, (ackResponse) =>
+                                CommonProcessController.Ack(CommonProcessController.AckType.PopupStore, buyNo, dataCode, (ackResponse) =>
                                 {
                                     // Ack 성공.
                                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
@@ -392,10 +462,8 @@ public class PopupStorePopup : Popup
                                         this.Hide();
                                         ViewController.OpenRewardPopup(response.data, () =>
                                         {
-                                            // 얻은 상품을 셋팅한다.
-                                            // GameStorage.ItemStorage.GetReward(response.data);
-                                            // this.packageItem.gameObject.SetActive(false);
-                                            // this.Show();
+                                            // 얻은 재화를 갱신한다.
+                                            GameStorage.ItemStorage.GetReward(response.data);
                                         });
                                     }
                                     // Ack 실패.
@@ -413,7 +481,7 @@ public class PopupStorePopup : Popup
                         }
                     );
                     
-                    LoadingIndicator.Show();                                                //로딩 인디케이터 활성화
+                    LoadingIndicator.Show();        //로딩 인디케이터 활성화
                 }
             }
             this.Show();
