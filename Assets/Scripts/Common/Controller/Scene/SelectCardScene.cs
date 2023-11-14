@@ -320,8 +320,8 @@ namespace Snowballs.Client.Scene
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);
             }
 
-            param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
-            param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
+            // param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
+            // param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
 
             param.endTime = data.SellEndAt;
             param.timeFunc = () => { return SBTime.Instance.ServerTime; };
