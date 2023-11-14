@@ -1451,7 +1451,7 @@ namespace Snowballs.Client.Scene
                 var currentAvailablePopupStore = GameStorage.PopupStoreStorage
                     .GetAvailablePopupStore();
 
-                if (currentAvailablePopupStore != null && currentAvailablePopupStore.Count > 0)
+                if (currentAvailablePopupStore != null)
                 {
                     bool isExist = currentAvailablePopupStore.Exists(x => x.Code == popupStoreCode);
                     if (!isExist)

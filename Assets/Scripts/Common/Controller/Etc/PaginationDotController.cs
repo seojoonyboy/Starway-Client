@@ -61,28 +61,35 @@ namespace Snowballs.Client.Controller.Etc
             //오른쪽으로 진행중...
             if (this.prevIndex < itemIndex)
             {
-                if (endIndex < MAX_DOT_NUM - 1)
+                if (endIndex <= MAX_DOT_NUM - 1)
                 {
                     isOnArr[itemIndex] = true;
                 }
                 else
                 {
-                    if (itemIndex > 1)
+                    if (endIndex < MAX_DOT_NUM - 1)
                     {
-                        if (itemIndex < endIndex - 1)
-                        {
-                            isOnArr[MAX_DOT_NUM - 2] = true;
-                        }
-                        else
-                        {
-                            isOnArr[MAX_DOT_NUM - 1] = true;
-                        }
+                        isOnArr[itemIndex] = true;
                     }
                     else
                     {
-                        if (itemIndex == 1)
+                        if (itemIndex > 1)
                         {
-                            isOnArr[1] = true;
+                            if (itemIndex < endIndex - 1)
+                            {
+                                isOnArr[MAX_DOT_NUM - 2] = true;
+                            }
+                            else
+                            {
+                                isOnArr[MAX_DOT_NUM - 1] = true;
+                            }
+                        }
+                        else
+                        {
+                            if (itemIndex == 1)
+                            {
+                                isOnArr[1] = true;
+                            }
                         }
                     }
                 }
