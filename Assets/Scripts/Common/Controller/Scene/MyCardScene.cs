@@ -4171,7 +4171,8 @@ namespace Snowballs.Client.Scene
                 Toast.Active(txt, 0.8f);
                 return;
             }
-
+            isOpen = !this.clickBorder;
+            
             this.myCardView.SetTopButton(this.clickBorder);
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetInventory(this.clickBorder);
             
@@ -4222,8 +4223,6 @@ namespace Snowballs.Client.Scene
             
             param.count = selectFrame[dataIndex].Raw.value;
             param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
-
-            param.isOpen = !this.clickBorder;
             
             return param;
         }
