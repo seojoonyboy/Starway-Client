@@ -16,6 +16,15 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text titleshadow;
+
+    [SerializeField] private TMP_Text eventTitle;
+    [SerializeField] private TMP_Text eventTitleShadow;
+    [SerializeField] private TMP_Text eventSubTitle;
+    [SerializeField] private TMP_Text eventSubTitleShadow;
+    
+    [SerializeField] private TMP_Text buttonUpperTitle;
+    [SerializeField] private TMP_Text buttonUpperTitleShadow;
+    
     [SerializeField] private TMP_Text desc;
     [SerializeField] private TMP_Text descShadow;
 
@@ -25,12 +34,13 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
     [SerializeField] private GameObject eventObj;
     [SerializeField] private GameObject receiveIcon;
-    [SerializeField] private TMP_Text eventDescText;
     [SerializeField] private TMP_Text maxValueText;
     [SerializeField] private TMP_Text valueText;
 
     [SerializeField] private TMP_Text eventCountTitle;
     [SerializeField] private TMP_Text eventRewardTitle;
+
+    [SerializeField] private GameObject eventSubTitleBg;
 
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
@@ -44,11 +54,17 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         public WWWFile.DownloadPath background;
 
         public string title;
+        
+        public string eventTitle;
+        public string eventSubTitle;
+        public string ceilingRewardButtonUpperTitle;
+        public string oneGachaDesc;
+        public string tenGachaDesc;
+        
         public string desc;
 
         public bool isGachaEvent;
         public bool isReceiveAvaliable;
-        public string eventDescText;
         public string maxValueText;
         public string valueText;
 
@@ -75,6 +91,13 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             this.title.text = p.title;
             this.desc.text = p.desc;
 
+            this.eventTitleShadow.text = this.eventTitle.text = p.eventTitle;
+            this.eventSubTitleShadow.text = this.eventSubTitle.text = p.eventSubTitle;
+            
+            this.buttonUpperTitle.text = this.buttonUpperTitleShadow.text = p.ceilingRewardButtonUpperTitle;
+
+            CoroutineTaskManager.AddTask(UpdateShadowBgSize(p));
+            
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
@@ -87,7 +110,6 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             if(p.isGachaEvent)
             {
                 this.receiveIcon.gameObject.SetActive(p.isReceiveAvaliable);
-                this.eventDescText.text = p.eventDescText;
                 this.maxValueText.text = p.maxValueText;
                 this.valueText.text = p.valueText;
                 this.eventCountTitle.text = p.eventCountTitle;
@@ -117,6 +139,30 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
                 this.timeObj.SetActive(true);
 
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, p));
+            }
+        }
+    }
+
+    IEnumerator UpdateShadowBgSize(Param p)
+    {
+        yield return new WaitForEndOfFrame();
+        if(this == null) yield break;
+        
+        //eventSubTitle 배경 사이즈 조절
+        {
+            if (string.IsNullOrEmpty(p.eventTitle))
+            {
+                this.eventSubTitleBg.SetActive(false);
+            }
+            else
+            {
+                this.eventSubTitleBg.SetActive(true);
+                    
+                RectTransform bgRect = this.eventSubTitleBg.GetComponent<RectTransform>();
+                RectTransform textRect = this.eventSubTitle.GetComponent<RectTransform>();
+
+                float textHeight = textRect.sizeDelta.y;
+                bgRect.sizeDelta = new Vector2(bgRect.sizeDelta.x, textHeight + 40f);
             }
         }
     }

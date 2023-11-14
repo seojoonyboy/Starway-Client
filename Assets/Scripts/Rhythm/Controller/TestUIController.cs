@@ -15,6 +15,7 @@ using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
+using Snowballs.Client.Foundation;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -101,6 +102,16 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private TMP_Text score;
 
+
+        [SerializeField]
+        private Image lane;
+
+        [SerializeField]
+        private SpriteMulti laneSprites;
+
+        [SerializeField]
+        private GameObject ferverImage;
+
         // 실행할 스테이지 파일을 여기에 넣어주고 실행하면 됨
         static public string stageResourceName = "STAGEs/0003";
         public static TestUIController instance;
@@ -147,7 +158,7 @@ namespace Artistar.Rhythm.Controller
             //this.baseColor = this.check.color;
             this.check.gameObject.SetActive(true);
             this.noteCombo.gameObject.SetActive(false);
-
+            this.ferverImage.SetActive(false);
             health = BaseController.stageController.InitialHP;
             LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
 
@@ -530,7 +541,7 @@ namespace Artistar.Rhythm.Controller
             targetAnimator.SetText(Effect + changeText, false);
         }
 
-        public void Update()
+        /*public void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
@@ -539,7 +550,7 @@ namespace Artistar.Rhythm.Controller
                 anims[0].Play();
 
             }
-        }
+        }*/
         public void GetNoteTextColor(string noteCheck)
         {
 
@@ -658,6 +669,20 @@ namespace Artistar.Rhythm.Controller
                 images[i].enabled = false;
             }
         }
+
+
+        public void OnFeverUI()
+        {
+            this.lane.sprite = this.laneSprites.GetSprite(1);
+            this.ferverImage.SetActive(true);
+        }
+
+        public void OffFeverUI()
+        {
+            this.lane.sprite = this.laneSprites.GetSprite(0);
+            this.ferverImage.SetActive(false);
+        }
+
 
 
         public void OnClickPause()

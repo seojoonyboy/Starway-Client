@@ -57,8 +57,9 @@ namespace Snowballs.Client.View
         [SerializeField] private TMP_Text detailText;
 
         [SerializeField] private SelectCardScrollView scrollerView;
-
-        [SerializeField] private TMP_Text tenDesc;
+        
+        [SerializeField] private TMP_Text oneDesc;                  //1회뽑기 설명문구
+        [SerializeField] private TMP_Text tenDesc;                  //10회뽑기 설명문구
 
 
         public SelectCardScrollView ScrollerView
@@ -137,10 +138,13 @@ namespace Snowballs.Client.View
             ADGacha,
         }
 
-        public override void Refresh()
+        public void RefreshGachaLocaleTexts(string oneGachaDesc, string tenGachaDesc)
         {
-         
+            this.oneDesc.text = oneGachaDesc;
+            this.tenDesc.text = tenGachaDesc;
         }
+
+        public override void Refresh() { }
 
         public void Refresh(Param param)
         {

@@ -27,6 +27,12 @@ namespace Artistar.Rhythm.Controller
         Completed = 3,
     };
 
+    public enum StagePlayState
+    {
+        Normal = 0,
+        Fever = 1,
+    };
+
     /// <summary>
     /// 스테이지의 가장기본을 제어하는 StageController. 
     /// 노트관리나 스테이지상태 등등 굵직한것들을 관리하고 분할된 StageController 의 함수를 호출.
@@ -193,6 +199,17 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+        private StagePlayState playState = StagePlayState.Normal;
+
+        public StagePlayState PlayState
+        {
+            get { return this.playState; }
+            set
+            {
+                this.playState = value;
+            }
+        }
+
         // 현재 생성되어있는 Knot들.
         private List<Knot> knots = new List<Knot>(40);
 
@@ -207,6 +224,21 @@ namespace Artistar.Rhythm.Controller
         private int criticalCheckValue = 0;
 
         private int continueTryCount = 0;
+
+
+        private int boosterNoteClearCount = 0;
+
+        // 피버 시작된 시간.
+        [HideInInspector]
+        private float feverStartNewTick = 0f;
+
+        // 피버 마무리 되는 시간.
+        [HideInInspector]
+        private float feverStartEndTick = 0f;
+
+
+        private float feverStateCount = 0f;
+
         /// <summary>
         ///  판정변수. 미리 할당한다.
         /// </summary>
@@ -421,7 +453,9 @@ namespace Artistar.Rhythm.Controller
                 this.CheckStageComplete();
 
 
-             
+                this.CheckFeverComplete();
+
+
             }
 
 #if UNITY_EDITOR
@@ -683,6 +717,7 @@ namespace Artistar.Rhythm.Controller
             this.velocity = this.stage.velocity;
 
             this.continueTryCount = 0;
+            this.boosterNoteClearCount = 0;
         }
 
 
@@ -821,6 +856,9 @@ namespace Artistar.Rhythm.Controller
             if (this.stage.totalPlayTime < this.oldTick)
             {
                 this.UpdateStageState(StageState.Completed);
+
+                this.ForcedFerverOff();
+
                 if (null != this.delegateCompleted)
                     this.delegateCompleted();
             }
@@ -1147,6 +1185,7 @@ namespace Artistar.Rhythm.Controller
             controller.Note.isCount = true;
             this.ComboPlus(controller);
 
+            this.CheckFever(controller);
             this.ScoreCalculator(controller);
         }
 
@@ -1247,6 +1286,79 @@ namespace Artistar.Rhythm.Controller
             TestUIController.instance.RefreshScore();
         }
 
+        // 피버모드로 진입하는지 확인하는 함수
+
+        private void CheckFever(NoteController controller)
+        {
+            if(playState == StagePlayState.Fever || feverStateCount >= 2)
+            {
+                return;
+            }
+
+            if(controller.Note.type == NoteType.D)
+            {
+                boosterNoteClearCount += 1;
+            }
+
+            if(boosterNoteClearCount >= 5)
+            {
+                playState = StagePlayState.Fever;
+                this.StartFever();
+            }
+        }
+
+        private void StartFever()
+        {
+            SBDebug.Log("~~~~~~~~~~~~~~START FEVER~~~~~~~~~~~~~~");
+            this.feverStartNewTick = this.newTick;
+
+            this.feverStartEndTick = this.feverStartNewTick + 10f;
+
+            this.feverStateCount += 1;
+
+            this.boosterNoteClearCount = 0;
+
+            TestUIController.instance.OnFeverUI();
+        }
+
+        private void CheckFeverComplete()
+        {
+            if (this.playState == StagePlayState.Fever)
+            {
+                // 플레이가 완료되었다면 컴플릿티드 모드로 변환한다.
+                if (this.feverStartEndTick < this.oldTick)
+                {
+                    SBDebug.Log("END FEVER !!!!!");
+
+                    this.feverStartEndTick = 0f;
+                    this.feverStartEndTick = 0f;
+            
+                    this.playState = StagePlayState.Normal;
+
+                    TestUIController.instance.OffFeverUI();
+                }
+            }
+        }
+
+        private void ForcedFerverOff()
+        {
+            if (this.playState == StagePlayState.Fever)
+            {
+                SBDebug.Log("END FEVER !!!!!");
+
+                this.feverStartEndTick = 0f;
+                this.feverStartEndTick = 0f;
+                this.boosterNoteClearCount = 0;
+
+                this.playState = StagePlayState.Normal;
+
+                TestUIController.instance.OffFeverUI();
+            }
+        }
+
+
+
+
         #endregion
 
 
@@ -1256,7 +1368,7 @@ namespace Artistar.Rhythm.Controller
         void TouchPointBegin(Vector2 pos, ref bool isRefreshDashboard, TouchPhase touchPhase, int touchIndex)
         {
             JUDGMENT check;
-            int channel;
+           // int channel;
             NoteController controller = this.FindNotesByPosition(pos, touchPhase, out check);
 
             if (null != controller)
