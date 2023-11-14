@@ -3524,6 +3524,10 @@ RectTransform:
   - {fileID: 1264508376}
   - {fileID: 584657752}
   - {fileID: 1872810204}
+  - {fileID: 1755052078}
+  - {fileID: 871646761}
+  - {fileID: 156606677}
+  - {fileID: 979635233}
   m_Father: {fileID: 2041468755}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4646,7 +4650,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00006866455}
+  m_AnchoredPosition: {x: 0, y: 0.00002670288}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &142571205
@@ -5136,15 +5140,15 @@ RectTransform:
   m_GameObject: {fileID: 156606676}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1111112, y: 1.1111112, z: 1.1111112}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1343667475}
+  m_Father: {fileID: 100268137}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 214.85999, y: -890.6}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -628.44446}
   m_SizeDelta: {x: 392.26, y: 150.44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &156606678
@@ -32925,15 +32929,15 @@ RectTransform:
   m_GameObject: {fileID: 871646760}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1111112, y: 1.1111112, z: 1.1111112}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1343667475}
+  m_Father: {fileID: 100268137}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 216.14001, y: -500.88995}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -195.43335}
   m_SizeDelta: {x: 389.7, y: 628.98}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &871646762
@@ -36682,15 +36686,15 @@ RectTransform:
   m_GameObject: {fileID: 979635232}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1111112, y: 1.1111112, z: 1.1111112}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 732329833275670522}
+  m_Father: {fileID: 100268137}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 576, y: -1353}
+  m_AnchoredPosition: {x: 577.7778, y: -1182.6666}
   m_SizeDelta: {x: 1080, y: 92.57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &979635234
@@ -48908,9 +48912,6 @@ RectTransform:
   - {fileID: 2147255262}
   - {fileID: 1150829162}
   - {fileID: 1006320620}
-  - {fileID: 1755052078}
-  - {fileID: 871646761}
-  - {fileID: 156606677}
   m_Father: {fileID: 2012738313}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -65980,16 +65981,16 @@ RectTransform:
   m_GameObject: {fileID: 1755052077}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1111112, y: 1.1111112, z: 1.1111112}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1343667475}
+  m_Father: {fileID: 100268137}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 218.70001, y: -69.20001}
-  m_SizeDelta: {x: 394.9, y: 211}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 284.22217}
+  m_SizeDelta: {x: 394.90002, y: 211}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1755052079
 MonoBehaviour:
@@ -81314,7 +81315,6 @@ RectTransform:
   - {fileID: 772194878}
   - {fileID: 6559207920674811276}
   - {fileID: 321156603}
-  - {fileID: 979635233}
   - {fileID: 2052563751}
   m_Father: {fileID: 2246733120537754161}
   m_RootOrder: 1
