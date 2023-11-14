@@ -93,26 +93,11 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
             this.eventTitleShadow.text = this.eventTitle.text = p.eventTitle;
             this.eventSubTitleShadow.text = this.eventSubTitle.text = p.eventSubTitle;
+            
             this.buttonUpperTitle.text = this.buttonUpperTitleShadow.text = p.ceilingRewardButtonUpperTitle;
 
-            //eventSubTitle 배경 사이즈 조절
-            {
-                if (string.IsNullOrEmpty(p.eventTitle))
-                {
-                    this.eventSubTitleBg.SetActive(false);
-                }
-                else
-                {
-                    this.eventSubTitleBg.SetActive(true);
-                    
-                    RectTransform bgRect = this.eventSubTitleBg.GetComponent<RectTransform>();
-                    RectTransform textRect = this.eventSubTitle.GetComponent<RectTransform>();
-
-                    float textHeight = textRect.sizeDelta.y;
-                    bgRect.sizeDelta = new Vector2(bgRect.sizeDelta.x, textHeight + 40f);
-                }
-            }
-
+            CoroutineTaskManager.AddTask(UpdateShadowBgSize(p));
+            
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
@@ -154,6 +139,30 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
                 this.timeObj.SetActive(true);
 
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, p));
+            }
+        }
+    }
+
+    IEnumerator UpdateShadowBgSize(Param p)
+    {
+        yield return new WaitForEndOfFrame();
+        if(this == null) yield break;
+        
+        //eventSubTitle 배경 사이즈 조절
+        {
+            if (string.IsNullOrEmpty(p.eventTitle))
+            {
+                this.eventSubTitleBg.SetActive(false);
+            }
+            else
+            {
+                this.eventSubTitleBg.SetActive(true);
+                    
+                RectTransform bgRect = this.eventSubTitleBg.GetComponent<RectTransform>();
+                RectTransform textRect = this.eventSubTitle.GetComponent<RectTransform>();
+
+                float textHeight = textRect.sizeDelta.y;
+                bgRect.sizeDelta = new Vector2(bgRect.sizeDelta.x, textHeight + 40f);
             }
         }
     }

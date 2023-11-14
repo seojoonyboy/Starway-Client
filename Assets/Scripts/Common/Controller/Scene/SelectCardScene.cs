@@ -378,6 +378,14 @@ namespace Snowballs.Client.Scene
                     param.tenGachaDesc = LocaleController.GetSystemLocale(systemLocaleCode);
                 }
             }
+            else
+            {
+                param.eventTitle = String.Empty;
+                param.eventSubTitle = String.Empty;
+                param.ceilingRewardButtonUpperTitle = String.Empty;
+                param.oneGachaDesc = String.Empty;
+                param.tenGachaDesc = String.Empty;
+            }
             
             // param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());
 
