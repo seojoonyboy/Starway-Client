@@ -131,7 +131,7 @@ public class PopupStorePopup : Popup
         StringBuilder remainCountTextSB = new StringBuilder();
         remainCountTextSB
             .Append("구매 횟수 ")
-            .Append("0")
+            .Append(storeData.BuyItemCnt)
             .Append("/")
             .Append(storeData.LimitedPurchase);
         this.remainCountText.text = remainCountTextSB.ToString();

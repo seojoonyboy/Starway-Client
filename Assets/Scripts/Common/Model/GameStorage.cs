@@ -9635,6 +9635,8 @@ namespace Snowballs.Client.Model
                 SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
                 
                 PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
+                storeData.BuyCount = storePopUpDto.count;
+                
                 this.availablePopupStoreList.Add(storeData);
             }
             // this.AddDummyPopupStoreData();
@@ -9745,6 +9747,22 @@ namespace Snowballs.Client.Model
                     {
                         return string.Empty;
                     }
+                }
+            }
+
+            /// <summary>
+            /// 구매한 횟수
+            /// </summary>
+            private int buyCount;
+            public int BuyCount
+            {
+                get
+                {
+                    return this.buyCount;
+                }
+                set
+                {
+                    this.buyCount = value;
                 }
             }
             
