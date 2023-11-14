@@ -9625,21 +9625,21 @@ namespace Snowballs.Client.Model
         {
             if(this.availablePopupStoreList == null) this.availablePopupStoreList = new List<PopupStoreData>();
             
-            var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
-            foreach (StorePopUpDto storePopUpDto in storePopUps)
-            {
-                var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
-                var endAt = storePopUpDto.expiredAt;
-                var endAtDt = DateTime.Parse(endAt);
-                
-                SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
-                
-                PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
-                storeData.BuyCount = storePopUpDto.count;
-                
-                this.availablePopupStoreList.Add(storeData);
-            }
-            // this.AddDummyPopupStoreData();
+            // var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
+            // foreach (StorePopUpDto storePopUpDto in storePopUps)
+            // {
+            //     var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
+            //     var endAt = storePopUpDto.expiredAt;
+            //     var endAtDt = DateTime.Parse(endAt);
+            //     
+            //     SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
+            //     
+            //     PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
+            //     storeData.BuyCount = storePopUpDto.count;
+            //     
+            //     this.availablePopupStoreList.Add(storeData);
+            // }
+            this.AddDummyPopupStoreData();
         }
         
         //Invoke에 의해 팝업 상점 추가시 호출되는 함수
@@ -9693,7 +9693,7 @@ namespace Snowballs.Client.Model
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
                 //종료시간은 임의로 1분씩 늘어나게 설정한다.
-                remainTime = remainTime.AddSeconds(60);
+                remainTime = remainTime.AddSeconds(240);
                 PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
