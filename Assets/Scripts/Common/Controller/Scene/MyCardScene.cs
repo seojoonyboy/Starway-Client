@@ -66,9 +66,6 @@ namespace Snowballs.Client.Scene
         // 현재 선택된 꾸미기 패키지 ID.
         int selectedDecoPackageIndex = 0;
 
-        // 현재 설정된 파츠 Lock 정보.
-        List<MyCardPartStatusView.PartStatus> partStatus;
-
         int selectedDecoPackageItem = 0;
 
         // 꾸미기에 올려놓은 카드.
@@ -377,6 +374,8 @@ namespace Snowballs.Client.Scene
             GameScene.Instance.TutorialManager.PlayTutorial(7);
             
             GameStorage.PlayerStorage.AddMyFrame();
+            
+            this.SetFrame();
             
             this.FrameScrollerSetData();
             
@@ -4060,7 +4059,9 @@ namespace Snowballs.Client.Scene
                             
                             GameStorage.PlayerStorage.AddMyFrame();
                             
-                            FrameScrollerSetData();
+                            this.SetFrame();
+                            
+                            this.FrameScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Other,GetDecorateParam());
                             
@@ -4103,7 +4104,9 @@ namespace Snowballs.Client.Scene
 
                             GameStorage.PlayerStorage.AddMyFrame();
                             
-                            FrameScrollerSetData();
+                            this.SetFrame();
+                            
+                            this.FrameScrollerSetData();
                             
                             this.myCardView.MyCardMainView.MyCardMainDecorationView.ChangeState(MyCardMainDecorationView.State.SelectCard_Base,GetDecorateParam());
                         }
@@ -4150,18 +4153,14 @@ namespace Snowballs.Client.Scene
         {
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetDropDownText(select);
             
-            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
-            
-            this.FrameScrollerSetData(false);
+            this.FrameScrollerSetData();
         }
         
         public void OnMyBorderOrder(SwitchToggle go)
         {
             GameStorage.MyFrameOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
-
-            ViewController.GetFrameListSorting(selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
             
-            this.FrameScrollerSetData(false);
+            this.FrameScrollerSetData();
         }
         
         public void OnBorderDrawer(GameObject go)
@@ -4173,23 +4172,12 @@ namespace Snowballs.Client.Scene
                 return;
             }
 
-            foreach (var button in this.myCardView.TopButtonList)
-            {
-                button.enabled = this.clickBorder;
-            }
+            this.myCardView.SetTopButton(this.clickBorder);
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetInventory(this.clickBorder);
             
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.Scroller.ReloadData();
-            
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.ButtonEnabled.SetActive(!this.clickBorder);
-            
-            float offSet = this.clickBorder
+            var offSet = this.clickBorder
                 ? 700.0f + this.widthOffset
                 : 70.0f + this.widthOffset;
-            
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.arrow.gameObject.transform.localScale = 
-                this.clickBorder
-                    ? new Vector3(1.0f, 1.0f, 0.0f)
-                    : new Vector3(-1.0f, 1.0f, 0.0f);
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
                 .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
@@ -4199,13 +4187,8 @@ namespace Snowballs.Client.Scene
                     });
         }
         
-        public void FrameScrollerSetData(bool isInit=true)
+        public void FrameScrollerSetData()
         {
-            if (isInit)
-            {
-                this.selectFrame = GameStorage.PlayerStorage.myFrame;
-            }
-            
             ViewController.GetFrameListSorting(this.selectFrame, (FrameSortType)GameStorage.MyFrameSortType, (OrderType)GameStorage.MyFrameOrderType);
 
             this.myCardView.MyCardMainView.MyCardMainDecorationView.SetData((cell, view, cellIndex, dataIndex) =>
@@ -4215,6 +4198,11 @@ namespace Snowballs.Client.Scene
 
                 return this.GetAllBorderParam(index);
             });
+        }
+
+        private void SetFrame()
+        {
+            this.selectFrame = GameStorage.PlayerStorage.myFrame;
         }
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
@@ -4244,32 +4232,6 @@ namespace Snowballs.Client.Scene
         // 프레임 프레임
         #endregion
         
-
-        int CheckLockCount()
-        {
-            int partLockCount = 0;
-            for (int i = 0; i < partStatus.Count; i++)
-            {
-                if (partStatus[i] == MyCardPartStatusView.PartStatus.Lock)
-                {
-                    partLockCount++;
-                }
-            }
-            return partLockCount;
-        }
-
-        int CheckUnLockCount()
-        {
-            int partUnLockCount = 0;
-            for (int i = 0; i < partStatus.Count; i++)
-            {
-                if (partStatus[i] == MyCardPartStatusView.PartStatus.On)
-                {
-                    partUnLockCount++;
-                }
-            }
-            return partUnLockCount;
-        }
 
         protected override void OnClose()
         {

@@ -61,8 +61,6 @@ namespace Snowballs.Client.View
             public CardLargeView.Params selectedDecoCard;
 
             public MyCardBorderRowCellView.Params frameParams;
-
-            public bool touchSameCard;
             
             public CardGradeType grade;
         }
@@ -82,12 +80,10 @@ namespace Snowballs.Client.View
         public GameObject inventory => this.Inventory;
         
         [SerializeField] private GameObject arrowImage;
-        public GameObject arrow => this.arrowImage;
 
         [SerializeField] private TMP_Dropdown dropdown;
         
         [SerializeField] private GameObject buttonEnabled;
-        public GameObject ButtonEnabled => this.buttonEnabled;
         
         [SerializeField] private Toggle toggle;
         
@@ -112,8 +108,7 @@ namespace Snowballs.Client.View
         
         [Header("EnhancedScroller")]
         [SerializeField] private EnhancedScroller scroller;
-
-        public EnhancedScroller Scroller => this.scroller;
+        
         [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
         
         MyCardBorderCellView.OnEventListener onEventListener;
@@ -329,6 +324,18 @@ namespace Snowballs.Client.View
         public void SetDropDownText(TMP_Dropdown select)
         {
             this.dropDownText.text = select.options[select.value].text;
+        }
+
+        public void SetInventory(bool isClick)
+        {
+            this.scroller.ReloadData();
+            
+            this.buttonEnabled.SetActive(!isClick);
+            
+            this.arrowImage.gameObject.transform.localScale = 
+                isClick
+                    ? new Vector3(1.0f, 1.0f, 0.0f)
+                    : new Vector3(-1.0f, 1.0f, 0.0f);
         }
         
         public void OnClickReset(GameObject go)

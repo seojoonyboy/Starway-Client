@@ -81,7 +81,6 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject rhythmOff;
 
         [SerializeField] private List<Button> topButtonList;
-        public List<Button> TopButtonList => this.topButtonList;
         
         [SerializeField] private List<TMP_Text> topButtonTexts;
         
@@ -150,6 +149,14 @@ namespace Snowballs.Client.View
                     
             topButtonTexts[2].text = LocaleController.GetSystemLocale(40059);
             topButtonTexts[3].text = LocaleController.GetSystemLocale(40059);
+        }
+
+        public void SetTopButton(bool isClick)
+        {
+            foreach (var button in this.topButtonList)
+            {
+                button.enabled = isClick;
+            }
         }
 
         public void OnPuzzle(GameObject go)
