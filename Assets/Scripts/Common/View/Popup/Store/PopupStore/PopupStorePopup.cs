@@ -127,7 +127,6 @@ public class PopupStorePopup : Popup
             this.priceText.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
         }
         
-        //TODO 실제 남은 구매 가능 횟수 및 로케일 적용
         StringBuilder remainCountTextSB = new StringBuilder();
         remainCountTextSB
             .Append("구매 횟수 ")
@@ -135,7 +134,6 @@ public class PopupStorePopup : Popup
             .Append("/")
             .Append(storeData.LimitedPurchase);
         this.remainCountText.text = remainCountTextSB.ToString();
-        // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
     }
 
     private void InitPagination()
