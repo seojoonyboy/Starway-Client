@@ -11,12 +11,12 @@ namespace Snowballs.Network.Dto
 	public class RhythmRankDto
 	{
 		/// <summary>난이도별 랭킹 정보</summary>
-		public RhythmDifficultDto difficulty;
+		public RhythmDifficultDto[] difficulty;
 		/// <summary>
 		/// <para>리듬 모드 랭킹 정보 요청에 대한 응답</para>
 		/// </summary>
 		/// <param name="difficulty">난이도별 랭킹 정보</param>
-		public RhythmRankDto(RhythmDifficultDto difficulty)
+		public RhythmRankDto(RhythmDifficultDto[] difficulty)
 		{
 			this.difficulty = difficulty;
 		}
