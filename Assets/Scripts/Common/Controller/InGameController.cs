@@ -961,7 +961,7 @@ public class InGameController : BaseController
         int itemProductionCode = SBDataSheet.Instance.StagePurchaseInfo[stagePurchaseInfoCode].PriceItem;
         int beforeCurrency = GameStorage.PlayerStorage.GetCurrencyItemValue((PaymentItem)itemProductionCode);
 
-        //프로토콜을 보내기 이전에 전여 재화 검사
+        //프로토콜을 보내기 이전에 잔여 재화 검사
         if (beforeCurrency < priceValue)
         {
             LoadingIndicator.Hide();
