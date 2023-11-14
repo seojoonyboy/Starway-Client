@@ -10518,5 +10518,15 @@ namespace Snowballs.Client.Model
 
             return ratio;
         }
+
+        public RhythmGradeType GetGradeMinMaxValue(int gradeScore, out int min, out int max)
+        {
+            RhythmGradeType type = RhythmGradeType.D;
+
+            min = 0;
+            max = 0;
+
+            return type;
+        }
     }
 }

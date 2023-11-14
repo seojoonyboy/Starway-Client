@@ -289,4 +289,14 @@ namespace Snowballs.Client.Type
 		Starway = 2,
 		Infinity = 3,
     }
+
+	public enum RhythmGradeType
+    {
+		None = 0,
+		D = 1,
+		C = 2,
+		B = 3,
+		A = 4,
+		S = 5,
+    }
 }

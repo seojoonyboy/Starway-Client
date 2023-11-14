@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Snowballs.Client.View;
 using NaughtyAttributes;
+using System.Collections;
 
 public class StarBoxRewardReceivePopup : Popup
 {
@@ -20,6 +21,7 @@ public class StarBoxRewardReceivePopup : Popup
     #endregion
     
     [SerializeField] private List<RewardItemView> items;
+    [SerializeField] private List<Animation> itemAnims;
     [SerializeField] private VerticalLayoutGroup parentLayout;
 
     [SerializeField] private HorizontalLayoutGroup row1;
@@ -71,6 +73,21 @@ public class StarBoxRewardReceivePopup : Popup
             {
                 this.items[i].gameObject.SetActive(false);
             }
-        }  
+        }
+
+        StartCoroutine(PlayAnim(param));
+    }
+
+    IEnumerator PlayAnim(Params param)
+    {
+        yield return new WaitForSeconds(1.3f);
+
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (i < param.rewardParams.Count)
+            {
+                this.itemAnims[i].Play();
+            }
+        }
     }
 }

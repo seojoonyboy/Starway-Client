@@ -281,6 +281,11 @@ namespace Artistar.Rhythm.Controller
         private int comboMinvalue = 0;
         private int comboMaxvalue = 0;
 
+        // 이번 게이지 Min, Max 값.
+        private int gradeGaugeMinvalue = 0;
+        private int gradeGaugeMaxvalue = 0;
+
+
         // 장착된 카드의 노트 당 보너스 점수.
         private double cardsBonusScore = 0d;
 
@@ -1224,7 +1229,6 @@ namespace Artistar.Rhythm.Controller
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
- 
             double noteScore = 0d;
             double judgmentValue = 1d;
 
@@ -1269,7 +1273,14 @@ namespace Artistar.Rhythm.Controller
                 this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
             }
 
-    
+
+            // 등급 게이지값 셋팅
+           /* if (this.stage.gradeScore < gradeGaugeMinvalue || this.stage.gradeScore > gradeGaugeMaxvalue)
+            {
+              //  this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
+            }*/
+
+
             allScore = (uint)Math.Truncate((noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
 
 

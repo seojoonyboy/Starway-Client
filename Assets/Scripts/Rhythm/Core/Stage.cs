@@ -35,6 +35,8 @@ namespace Artistar.Rhythm.Core
         public UInt32 maxCombo = 0;
         public StageMode mode = StageMode.Pyramid;
 
+        public UInt32 gradeScore = 0;
+
         public UInt32 perfectCount = 0;
         public UInt32 greatCount = 0;
         public UInt32 goodCount = 0;
@@ -101,6 +103,7 @@ namespace Artistar.Rhythm.Core
             this.sortedKNOTs.Clear();
             this.score = 0;
             this.maxScore = 0;
+            this.gradeScore = 0;
         }
 
         public void Restart()
@@ -113,6 +116,7 @@ namespace Artistar.Rhythm.Core
             this.goodCount = 0;
             this.badCount = 0;
             this.missCount = 0;
+            this.gradeScore = 0;
         }
 
         public void Ready(StageMode mode)

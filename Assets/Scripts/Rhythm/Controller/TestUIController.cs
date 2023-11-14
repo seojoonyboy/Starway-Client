@@ -1056,8 +1056,18 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickNotEnoughCancel()
         {
-            this.askContinuePopup.SetActive(true);
+    
             this.notEnoughPopup.SetActive(false);
+            this.buyTicketPopup.SetActive(true);
+
+          /*  if (isFail)
+            {
+                this.failPopup.SetActive(true);
+            }
+            else
+            {
+                this.pausePopup.SetActive(true);
+            }*/
         }
 
         public void OnClickBuyTicketBuy()
@@ -1112,6 +1122,16 @@ namespace Artistar.Rhythm.Controller
             }
             else
             {
+                /*   if (isFail)
+                   {
+                       this.failPopup.SetActive(false);
+                   }
+                   else
+                   {
+                       this.pausePopup.SetActive(false);
+                   }*/
+                this.buyTicketPopup.SetActive(false);
+
                 this.notEnoughPopup.SetActive(true);
             }
         }
