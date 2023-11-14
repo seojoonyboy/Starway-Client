@@ -28,6 +28,8 @@ namespace Snowballs.Client.View.MyCard
         
         private Params data;
         public Params Data => data;
+
+        private bool isMove;
         
         public class Params
         {
@@ -40,12 +42,12 @@ namespace Snowballs.Client.View.MyCard
 
             public long count;
             public string updateAt;
-
-            public bool isOpen;
         }
 
         public void Refresh(Params param,int equipCode)
         {
+            this.SetFlowTitle();
+
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
             this.button.enabled = (param != null);
@@ -53,16 +55,6 @@ namespace Snowballs.Client.View.MyCard
             if (param == null)
             {
                 return;
-            }
-            
-            if (param.isOpen)
-            {
-                StartCoroutine(WaitSecond());
-            }
-            else
-            {
-                this.flowTitle.ReSet();
-                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
             }
 
             this.data = param;
@@ -75,10 +67,34 @@ namespace Snowballs.Client.View.MyCard
             
             this.count.text = param.count.ToString();
         }
+
+        private void SetFlowTitle()
+        {
+            if (MyCardScene.isOpen && !isMove)
+            {
+                isMove = true;
+                StartCoroutine(WaitSecond());
+            }
+            else
+            {
+                this.flowTitle.ReSet();
+                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
+                isMove = false;
+                
+                StartCoroutine(NotMoveSeconds());
+            }
+        }
         
         private IEnumerator WaitSecond()
         {
             yield return new WaitForSeconds(3.0f);
+            this.flowTitle.StartFlow();
+        }
+        
+        private IEnumerator NotMoveSeconds()
+        {
+            yield return new WaitForSeconds(5.0f);
+            this.isMove = true;
             this.flowTitle.StartFlow();
         }
         
