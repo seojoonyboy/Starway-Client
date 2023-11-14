@@ -218,7 +218,12 @@ public class PopupStorePopup : Popup
         }
         while (now <= endTime);
     }
-    
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+    }
+
     private void UpdateSeasonRemainingTime(int dataIndex, TimeSpan timeSpan)
     {
         var currentPageIndex = this.loopListView.CurSnapNearestItemIndex;
