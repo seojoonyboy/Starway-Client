@@ -1402,6 +1402,15 @@ namespace Snowballs.Network.Dto
 		/// </summary>
 		GameCanNotFoundRhythmSongListFromSheet = 5063,
 
+		/// <summary>
+		/// <para>GameCanNotFoundRhythmHPInfoFromSheet</para>
+		/// <para>* 해당 에러코드는 라이브 서버에서 BadRequest[400]으로 대체됩니다.</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		GameCanNotFoundRhythmHPInfoFromSheet = 5064,
+
 #endif
 	}
 }

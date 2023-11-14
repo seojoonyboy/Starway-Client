@@ -18,5 +18,7 @@ namespace Snowballs.Network.Dto
 		CANCEL = 2,
 		/// <summary>SYSTEM_FAIL: 3</summary>
 		SYSTEM_FAIL = 3,
+		/// <summary>RETRY: 4</summary>
+		RETRY = 4,
 	}
 }
