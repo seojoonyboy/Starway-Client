@@ -10973,7 +10973,7 @@ MonoBehaviour:
   starBoxRedCount: {fileID: 1567294809}
   starBoxGaugeCount: {fileID: 295696589}
   starBoxGauge: {fileID: 173921862}
-  starBoxEffect: {fileID: 0}
+  starBoxEffect: {fileID: 2042653563}
 --- !u!1 &1482225607
 GameObject:
   m_ObjectHideFlags: 0
@@ -15155,6 +15155,11 @@ PrefabInstance:
 --- !u!4 &2042653562 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3388545343952227530, guid: 247abf18b0ef2594793353391ac1e8c2, type: 3}
+  m_PrefabInstance: {fileID: 2042653561}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2042653563 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3567919154637438933, guid: 247abf18b0ef2594793353391ac1e8c2, type: 3}
   m_PrefabInstance: {fileID: 2042653561}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2048948130
