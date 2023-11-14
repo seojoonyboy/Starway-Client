@@ -354,18 +354,26 @@ public class PopupStorePopup : Popup
                                             GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
                                             
                                             this.Show();
+                                            
+                                            //팝업 상점을 닫아준다.
+                                            this.OnTriggerX();
                                         });
                                     }
+                                    //Ack 실패
                                     else
                                     {
                                         LoadingIndicator.Hide();
-                                        //OnPurchaseResultCallback Ack 실패 결과
+                                        
+                                        this.Show();
+                                            
+                                        //팝업 상점을 닫아준다.
+                                        this.OnTriggerX();
                                     }
                                 }
                                 else
                                 {
                                     LoadingIndicator.Hide();
-                                    // OnPurchaseResultCallback 실패 결과
+                                    this.Show();
                                 }
                             });
                         }
@@ -449,27 +457,36 @@ public class PopupStorePopup : Popup
                         String.Empty,
                         (response, buyNo, dataCode) =>
                         {
-                            // BuyFromRecommend 성공.
+                            // 팝업 상점 상품 구매 성공.
                             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                             {
+                                GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
+                                
                                 CommonProcessController.Ack(CommonProcessController.AckType.PopupStore, buyNo, dataCode, (ackResponse) =>
                                 {
                                     // Ack 성공.
                                     if (ackResponse != null && (ResponseCode)ackResponse.code == ResponseCode.OK)
                                     {
                                         LoadingIndicator.Hide();
-
-                                        this.Hide();
+                                        
                                         ViewController.OpenRewardPopup(response.data, () =>
                                         {
                                             // 얻은 재화를 갱신한다.
                                             GameStorage.ItemStorage.GetReward(response.data);
+                                            this.Show();
+                                            
+                                            //팝업 상점을 닫아준다.
+                                            this.OnTriggerX();
                                         });
                                     }
                                     // Ack 실패.
                                     else
                                     {
                                         LoadingIndicator.Hide();
+                                        this.Show();
+                                        
+                                        //팝업 상점을 닫아준다.
+                                        this.OnTriggerX();
                                     }
                                 });
                             }
@@ -477,6 +494,7 @@ public class PopupStorePopup : Popup
                             else
                             {
                                 LoadingIndicator.Hide();
+                                this.Show();
                             }
                         }
                     );
