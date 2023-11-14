@@ -4177,8 +4177,6 @@ namespace Snowballs.Client.Scene
             {
                 button.enabled = this.clickBorder;
             }
-
-            isOpen = !this.clickBorder;
             
             this.myCardView.MyCardMainView.MyCardMainDecorationView.Scroller.ReloadData();
             
@@ -4236,6 +4234,8 @@ namespace Snowballs.Client.Scene
             
             param.count = selectFrame[dataIndex].Raw.value;
             param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
+
+            param.isOpen = !this.clickBorder;
             
             return param;
         }
