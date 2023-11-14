@@ -9631,6 +9631,9 @@ namespace Snowballs.Client.Model
                 var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
                 var endAt = storePopUpDto.expiredAt;
                 var endAtDt = DateTime.Parse(endAt);
+             
+                //만료된건 제외
+                if(endAtDt < SBTime.Instance.ServerTime) continue;
                 
                 SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
                 
