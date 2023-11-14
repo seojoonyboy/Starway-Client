@@ -40,20 +40,12 @@ namespace Snowballs.Client.View.MyCard
 
             public long count;
             public string updateAt;
+
+            public bool isOpen;
         }
 
         public void Refresh(Params param,int equipCode)
         {
-            if (MyCardScene.isOpen)
-            {
-                StartCoroutine(WaitSecond());
-            }
-            else
-            {
-                this.flowTitle.ReSet();
-                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
-            }
-
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
             this.button.enabled = (param != null);
@@ -61,6 +53,16 @@ namespace Snowballs.Client.View.MyCard
             if (param == null)
             {
                 return;
+            }
+            
+            if (param.isOpen)
+            {
+                StartCoroutine(WaitSecond());
+            }
+            else
+            {
+                this.flowTitle.ReSet();
+                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
             }
 
             this.data = param;
