@@ -255,8 +255,10 @@ namespace Snowballs.Client.Scene
             var selectCardView = this.mainSceneView as SelectCardView;
             selectCardView.RefreshGachaLocaleTexts(
                 selectCardParam.oneGachaDesc, 
-                selectCardParam.tenGachaDesc
+                selectCardParam.tenGachaDescLeft,
+                selectCardParam.tenGachaDescRight
             );
+            
         }
 
         private void CheckEventState()
@@ -329,19 +331,33 @@ namespace Snowballs.Client.Scene
 
                 this.SetCeilingIndex(data);
 
-                param.maxValueText = string.Format("/{0}", eventData[ceilingIndex].Value);
+                param.maxValueText = string.Format("{0}", eventData[ceilingIndex].Value);
                 param.valueText = GameStorage.PlayerStorage.GetPlayerItemCount(data.StoreData.Countitem).ConvertCommaString();// "0";
                 param.eventCountTitle = LocaleController.GetSystemLocale(482);
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);
-                
-                var ceilingRewardTitleExist = popupDescList.ElementAtOrDefault(2) != null;
-                if (ceilingRewardTitleExist)
+
+                var eventMediumDescExist = popupDescList.ElementAtOrDefault(0) != null;
+                if (eventMediumDescExist)
                 {
-                    int systemLocaleCode = popupDescList[2].DesLocale;
-                    param.ceilingRewardButtonUpperTitle = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
+                    int systemLocaleCode = popupDescList[0].DesLocale;
+                    param.eventMediumTitle = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
+                        "{0}", 
+                        eventData[0].Value.ToString()
+                    );
+                    
+                    SBDebug.Log("eventMediumTitle : " + param.eventMediumTitle);
+                }
+
+                var eventMediumDesc2Exist = popupDescList.ElementAtOrDefault(1) != null;
+                if (eventMediumDesc2Exist)
+                {
+                    int systemLocaleCode = popupDescList[1].DesLocale;
+                    param.eventMediumTitle2 = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
                         "{0}", 
                         eventData[ceilingIndex].Value.ToString()
                     );
+                    
+                    SBDebug.Log("eventMediumTitle2 : " + param.eventMediumTitle2);
                 }
             }
             
@@ -349,46 +365,28 @@ namespace Snowballs.Client.Scene
             
             if (popupDescCount > 0)
             {
-                //0번째 -> 제목
-                //1번째 -> 소제목
-                //2번째 -> 소원보상 상단 제목
-                //3번째 -> 1개 뽑기 설명
-                //4번째 -> 10개 뽑기 설명
-                var eventTitleExist =  popupDescList.ElementAtOrDefault(0) != null;
-                if (eventTitleExist)
+                var gachaOneLeftExist = popupDescList.ElementAtOrDefault(2) != null;
+                if (gachaOneLeftExist)
                 {
-                    int systemLocaleCode = popupDescList[0].DesLocale;
-                    param.eventTitle = LocaleController.GetSystemLocale(systemLocaleCode);
-                }
-                
-                var eventSubTitleExist = popupDescList.ElementAtOrDefault(1) != null;
-                if (eventSubTitleExist)
-                {
-                    int systemLocaleCode = popupDescList[1].DesLocale;
-                    param.eventSubTitle = LocaleController.GetSystemLocale(systemLocaleCode);
+                    int systemLocaleCode = popupDescList[2].DesLocale;
+                    param.tenGachaDescLeft = LocaleController.GetSystemLocale(systemLocaleCode);
                 }
 
-                var oneGachaDescExist = popupDescList.ElementAtOrDefault(3) != null;
-                if (oneGachaDescExist)
+                var gachaOneRightExist = popupDescList.ElementAtOrDefault(3) != null;
+                if (gachaOneRightExist)
                 {
                     int systemLocaleCode = popupDescList[3].DesLocale;
-                    param.oneGachaDesc = LocaleController.GetSystemLocale(systemLocaleCode);
-                }
-
-                var tenGachaDescExist = popupDescList.ElementAtOrDefault(4) != null;
-                if (tenGachaDescExist)
-                {
-                    int systemLocaleCode = popupDescList[4].DesLocale;
-                    param.tenGachaDesc = LocaleController.GetSystemLocale(systemLocaleCode);
+                    param.tenGachaDescRight = LocaleController.GetSystemLocale(systemLocaleCode);
                 }
             }
             else
             {
-                param.eventTitle = String.Empty;
-                param.eventSubTitle = String.Empty;
-                param.ceilingRewardButtonUpperTitle = String.Empty;
+                param.eventLargeTitle = String.Empty;
+                param.eventMediumTitle = String.Empty;
+                param.eventMediumTitle2 = String.Empty;
                 param.oneGachaDesc = String.Empty;
-                param.tenGachaDesc = String.Empty;
+                param.tenGachaDescLeft = String.Empty;
+                param.tenGachaDescRight = String.Empty;
             }
             
             // param.desc = LocaleController.GetLocale(data.StoreData.GetProductLocaleByDesLocale());

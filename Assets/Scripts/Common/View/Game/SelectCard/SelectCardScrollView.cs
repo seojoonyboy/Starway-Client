@@ -31,8 +31,6 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject dotParent;
         [SerializeField] private GameObject dot;
 
-
-    
         bool isTween = false;
         
         int pageIndex = 0;

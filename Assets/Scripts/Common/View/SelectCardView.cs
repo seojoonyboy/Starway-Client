@@ -58,10 +58,13 @@ namespace Snowballs.Client.View
 
         [SerializeField] private SelectCardScrollView scrollerView;
         
-        [SerializeField] private TMP_Text oneDesc;                  //1회뽑기 설명문구
-        [SerializeField] private TMP_Text tenDesc;                  //10회뽑기 설명문구
+        [SerializeField] private TMP_Text oneDesc;                      //1회뽑기 설명문구
+        [SerializeField] private TMP_Text tenDesc_Left;                 //10회뽑기 좌측 설명 문구
+        [SerializeField] private TMP_Text tenDesc_Right;                //10회뽑기 우측 설명 문구
 
-
+        [SerializeField] private RectTransform tenDescGroupRect;
+        [SerializeField] private RectTransform tenDescBgRect;
+        
         public SelectCardScrollView ScrollerView
         {
             get
@@ -138,10 +141,36 @@ namespace Snowballs.Client.View
             ADGacha,
         }
 
-        public void RefreshGachaLocaleTexts(string oneGachaDesc, string tenGachaDesc)
+        public void RefreshGachaLocaleTexts(string oneGachaDesc, string tenGachaDesc_left, string tenGachaDesc_right)
         {
             this.oneDesc.text = oneGachaDesc;
-            this.tenDesc.text = tenGachaDesc;
+            this.tenDesc_Left.text = tenGachaDesc_left;
+            this.tenDesc_Right.text = tenGachaDesc_right;
+
+            tenDescBgRect.gameObject.SetActive(true);
+
+            CoroutineTaskManager.AddTask(UpdateBgSize());
+            
+            IEnumerator UpdateBgSize()
+            {
+                RectTransform tenDescLeftRect = this.tenDesc_Left.GetComponent<RectTransform>();
+                RectTransform tenDescRightRect = this.tenDesc_Right.GetComponent<RectTransform>();
+
+                if (string.IsNullOrEmpty(tenGachaDesc_right))
+                {
+                    tenDescBgRect.sizeDelta = new Vector2(0, this.tenDescBgRect.sizeDelta.y);
+                }
+                else
+                {
+                    yield return new WaitForEndOfFrame();
+                    
+                    tenDescBgRect.sizeDelta = new Vector2(
+                        tenDescLeftRect.rect.width + tenDescRightRect.rect.width + 50f, 
+                        this.tenDescBgRect.sizeDelta.y
+                    );
+                }
+                
+            }
         }
 
         public override void Refresh() { }
