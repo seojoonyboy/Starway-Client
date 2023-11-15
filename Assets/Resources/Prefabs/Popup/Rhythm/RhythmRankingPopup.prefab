@@ -885,11 +885,12 @@ MonoBehaviour:
   sideContext: {fileID: 0}
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
-  cellViewSize: 0
-  cellViewPrefab: {fileID: 0}
+  cellViewSize: 144
+  cellViewPrefab: {fileID: 1981351759583413903, guid: 9a10ecd1be2f0df4883b64a53336b164, type: 3}
   scroller: {fileID: 1819732464810251142}
+  myRankView: {fileID: 7967347108391934349}
   songTitle: {fileID: 3884377653223936599}
-  albumImage: {fileID: 4762044522551165989}
+  albumImage: {fileID: 318599904776844829}
   difficulty:
   - {fileID: 2944243420193477976}
   - {fileID: 2735578925458213388}
@@ -898,10 +899,7 @@ MonoBehaviour:
   difficultyBG:
   - {fileID: 21300000, guid: a4e32251d5700094596a6724b53b9047, type: 3}
   - {fileID: 21300000, guid: d815fbb10b97c8c49be4cece5aa18f9c, type: 3}
-  albumBG:
-  - {fileID: 21300000, guid: 215e66931999f804a82a19b28df0f841, type: 3}
-  - {fileID: 21300000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}
-  - {fileID: 21300000, guid: 49dc801764b1b064eb422ed73a9243d7, type: 3}
+  overallRanking: {fileID: 8612272594841861528}
 --- !u!1 &2117625575546299752
 GameObject:
   m_ObjectHideFlags: 0
@@ -1854,7 +1852,7 @@ GameObject:
   m_Component:
   - component: {fileID: 621080256383188120}
   - component: {fileID: 2584302614994584502}
-  - component: {fileID: 4762044522551165989}
+  - component: {fileID: 318599904776844829}
   m_Layer: 5
   m_Name: RhythmAlbum
   m_TagString: Untagged
@@ -1891,7 +1889,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3573888836230540183}
   m_CullTransparentMesh: 1
---- !u!114 &4762044522551165989
+--- !u!114 &318599904776844829
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1900,7 +1898,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3573888836230540183}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -1911,16 +1909,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 49dc801764b1b064eb422ed73a9243d7, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &3670110099991432035
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,7 +2444,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 4
-  m_VerticalAlignment: 4096
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: -6
   m_wordSpacing: 0
@@ -3853,6 +3848,7 @@ GameObject:
   - component: {fileID: 8643919559827397298}
   - component: {fileID: 7217275222673427966}
   - component: {fileID: 2645872139935856163}
+  - component: {fileID: 7967347108391934349}
   - component: {fileID: 2829410817797589739}
   - component: {fileID: 3835827481037070263}
   m_Layer: 5
@@ -3923,6 +3919,34 @@ MonoBehaviour:
   levelHeader: {fileID: 5819627658505627931}
   BG: {fileID: 7390915886466727744}
   BG2: {fileID: 40218956555467893}
+--- !u!114 &7967347108391934349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6998905377055946757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd87cc2c90d15e04a99db3cf027a9717, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cellIdentifier: 
+  nickNameText: {fileID: 2663272086046113239}
+  portraitView: {fileID: 1598634634123219916}
+  top1Icon: {fileID: 4171939425506805912}
+  top2Icon: {fileID: 751663939598498318}
+  top3Icon: {fileID: 7906203091544546301}
+  normalRankNumText: {fileID: 7908512201677294277}
+  heighScoreText: {fileID: 6440958835671098158}
+  rankText: {fileID: 1355233361993419125}
+  BG: {fileID: 7390915886466727744}
+  BG2: {fileID: 40218956555467893}
+  rank_BG: {fileID: 6529511636105595890}
+  scroe_BG2: {fileID: 5204251644451780247}
+  BGS:
+  - {fileID: 21300000, guid: 440fb6990d4b0c64f9df98375a2c9345, type: 3}
+  - {fileID: 21300000, guid: eee956f86a20717448f1f757509df69e, type: 3}
 --- !u!114 &2829410817797589739
 MonoBehaviour:
   m_ObjectHideFlags: 0

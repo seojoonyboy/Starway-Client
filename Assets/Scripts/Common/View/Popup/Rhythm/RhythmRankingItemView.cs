@@ -1,0 +1,152 @@
+using EnhancedUI.EnhancedScroller;
+using Snowballs.Client.Foundation;
+using Snowballs.Client.Model;
+using Snowballs.Client.View;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class RhythmRankingItemView : EnhancedScrollerCellView
+{
+    [SerializeField] private TextMeshProUGUI nickNameText;
+
+    [SerializeField] private RoundPortraitView portraitView;
+
+    [SerializeField] private RawImage top1Icon, top2Icon, top3Icon;
+    [SerializeField] private TextMeshProUGUI normalRankNumText;
+    [SerializeField] private TextMeshProUGUI heighScoreText;
+    [SerializeField] private TextMeshProUGUI rankText;
+
+    [SerializeField] private Image BG;
+    [SerializeField] private Image BG2;
+
+    [SerializeField] private Image rank_BG;
+    [SerializeField] private Image scroe_BG2;
+
+    [SerializeField] private Sprite[] BGS;
+
+    private RhythmRankingPopup.Item _data;
+    public RhythmRankingPopup.Item Data => this._data;
+
+    RhythmRankingPopup ranking;
+
+    Color color;
+
+    public void SetData(RhythmRankingPopup.Item data, RhythmRankingPopup rankingPopup)
+    {
+        this._data = data;
+        this.ranking = rankingPopup;
+        this.nickNameText.text = this.Data.nickName;
+        if(this.Data.score == 0) this.heighScoreText.text = "-";
+        else this.heighScoreText.text = this.Data.score.ConvertCommaString();
+        if(this.Data.grade == Snowballs.Client.Type.RhythmLeaderCardsGrade.None) this.rankText.text = "-";
+        else this.rankText.text = this.Data.grade.ToString();
+        this.OnProfileChanged(data.profileCode);
+        ToggleRankIcon();
+    }
+
+
+
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private void OnProfileChanged(int profileCode)
+    {
+        RoundPortraitView.Params portraitViewParams = new RoundPortraitView.Params();
+
+        ProfileSonStorage profileStorage = GameStorage.Instance.GetStorage<ProfileSonStorage>();
+        var profileImagePath = profileStorage.GetProfileImagePath(profileCode);
+        if (File.Exists(profileImagePath))
+        {
+            var bytes = File.ReadAllBytes(profileImagePath);
+
+            Texture2D texture = new Texture2D(1, 1);
+            texture.LoadImage(bytes);
+            portraitViewParams.mainImage = texture;
+        }
+
+        portraitView.Refresh(portraitViewParams);
+    }
+
+    private void ToggleRankIcon()
+    {
+        var rankNum = this.Data.rankNum;
+
+        this.top1Icon.gameObject.SetActive(rankNum == 1);
+        this.top2Icon.gameObject.SetActive(rankNum == 2);
+        this.top3Icon.gameObject.SetActive(rankNum == 3);
+        //if(this.Data.myRankNum && this.Data.rankNum >= 4)
+        //{
+        //    this.normalRankIcon.gameObject.SetActive(true);
+        //}        
+        //else
+        //{
+        //    this.normalRankIcon.gameObject.SetActive(false);
+        //}
+        this.normalRankNumText.gameObject.SetActive(rankNum >= 4);
+
+        if(rankNum <= 3)
+        {
+            rank_BG.sprite = BGS[0];
+            scroe_BG2.sprite = BGS[0];
+        }
+        else
+        {
+            rank_BG.sprite = BGS[1];
+            scroe_BG2.sprite = BGS[1];
+        }
+
+        MyRank();
+
+        if (this.normalRankNumText.gameObject.activeSelf)
+        {
+            this.normalRankNumText.text = rankNum.ToString();
+            if (this.Data.myRankNum)
+            {
+                this.normalRankNumText.color = Color.white;
+            }
+            else
+            {
+                this.normalRankNumText.color = Color.black;
+            }
+        }
+    }
+
+    public void MyRank()
+    {
+        if (this.Data.myRankNum)
+        {
+            ColorUtility.TryParseHtmlString("#E89B15", out color);
+            //starwayHeader.color = color;
+            //levelHeader.color = color;
+        }
+        else
+        {
+            ColorUtility.TryParseHtmlString("#EAC955", out color);
+            //starwayHeader.color = color;
+            //levelHeader.color = color;
+        }
+
+        if (this.Data.myRankBG)
+        {
+            this.BG.gameObject.SetActive(true);
+            this.BG2.gameObject.SetActive(false);
+        }
+        else
+        {
+            this.BG.gameObject.SetActive(false);
+            this.BG2.gameObject.SetActive(true);
+        }
+    }
+}

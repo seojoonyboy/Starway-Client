@@ -334,8 +334,7 @@ namespace Snowballs.Client.Scene
             param.headerText = "랭킹";
             param.songTitleText = itemView.musicTitle.text;
             param.RhythmAlbumSong = itemView.albumSong;
-            param.difficultyLock = itemView.difficulty;
-            Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+            param.difficultyLock = itemView.difficulty;                   
         }
 
 
