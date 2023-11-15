@@ -1064,6 +1064,16 @@ namespace Artistar.Rhythm.Core
 
             InGameLoadingScene.LoadDatas.Variables.criticalRatio = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
             InGameLoadingScene.LoadDatas.Variables.lifeDecreaseRatio = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
+
+            InGameLoadingScene.LoadDatas.Variables.defaultWeighRatio = GameStorage.RhythmGameStorage.GetDefaultWeight(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.feverWeighRatio = GameStorage.RhythmGameStorage.GetFeverWeight(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+
+            InGameLoadingScene.LoadDatas.Variables.feverMaxCount = GameStorage.RhythmGameStorage.GetFeverMaxCount(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.feverRetentionTime = GameStorage.RhythmGameStorage.GetFeverRetentionTime(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+
+
+            InGameLoadingScene.LoadDatas.Variables.boosterCountNoteType = GameStorage.RhythmGameStorage.GetFeverCountNoteType(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.boosterActiveCount = GameStorage.RhythmGameStorage.GetFeverActiveCount(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
         }
 
         public void SetBasicSetting()

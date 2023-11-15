@@ -10559,5 +10559,60 @@ namespace Snowballs.Client.Model
             max = data.ScoreMaxGauge;
 
         }
+
+        public double GetDefaultWeight(InGameLoadingData.DifficultyType difficulty)
+        {
+            double value = 0;
+
+            value = SBDataSheet.Instance.RhythmLevelType[(int)difficulty].DefaultWeight;
+
+            return value;
+        }
+
+        public double GetFeverWeight(InGameLoadingData.DifficultyType difficulty)
+        {
+            double value = 0;
+
+            value = SBDataSheet.Instance.RhythmLevelType[(int)difficulty].FeverWeight;
+
+            return value;
+        }
+
+        public int GetFeverMaxCount(InGameLoadingData.DifficultyType difficulty)
+        {
+            int value = 0;
+
+            value = SBDataSheet.Instance.RhythmLevelType[(int)difficulty].MaxCount;
+
+            return value;
+        }
+
+        public float GetFeverRetentionTime(InGameLoadingData.DifficultyType difficulty)
+        {
+            float value = 0;
+
+            value = (float)SBDataSheet.Instance.RhythmLevelType[(int)difficulty].RetentionTime;
+
+            return value;
+        }
+
+        public NoteType GetFeverCountNoteType(InGameLoadingData.DifficultyType difficulty)
+        {
+            NoteType type = NoteType.D;
+
+            //type = (NoteType)SBDataSheet.Instance.RhythmLevelType[(int)difficulty].NoteType;
+
+            return type;
+        }
+
+        public int GetFeverActiveCount(InGameLoadingData.DifficultyType difficulty)
+        {
+            int value = 0;
+
+            value = SBDataSheet.Instance.RhythmLevelType[(int)difficulty].NoteCount;
+
+            return value;
+        }
     }
+
 }
