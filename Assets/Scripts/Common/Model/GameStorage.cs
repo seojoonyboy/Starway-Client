@@ -196,6 +196,12 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static int RhythmSongPos
+        {
+            get { return PlayerPrefs.GetInt("RhythmSongPos", 0); }
+            set { PlayerPrefs.SetInt("RhythmSongPos", value); }
+        }
+
         public static float RhythmNoteSpeed
         {
             get { return PlayerPrefs.GetFloat("RhythmNoteSpeed", 7.0f); }
