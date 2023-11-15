@@ -135,15 +135,14 @@ public class SceneController : MonoBehaviour
         }
 
         SBDebug.Log("Scene Changed");
-
-        if (GameScene.Instance != null && GameScene.Instance.HeartAutoCharger != null)
-            GameScene.Instance.HeartAutoCharger.CheckCondition();
-
-        if (GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
-            GameScene.Instance.CloverAutoCharger.CheckCondition();
-
         if (scene != Scene.Orientation && scene != Scene.RhythmInGame)
         {
+            if (GameScene.Instance != null && GameScene.Instance.HeartAutoCharger != null)
+            GameScene.Instance.HeartAutoCharger.CheckCondition();
+
+            if (GameScene.Instance != null && GameScene.Instance.CloverAutoCharger != null)
+            GameScene.Instance.CloverAutoCharger.CheckCondition();
+
             if (GameScene.Instance != null && GameScene.Instance.RhythmTicketAutoCharger != null)
                 GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
         }
