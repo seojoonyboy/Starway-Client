@@ -520,12 +520,12 @@ namespace Snowballs.Client.View.Lobby
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
-                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1100f, 145f);
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1050f, 145f);
                     }
                     else
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
-                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(870f, 145f);
+                        itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(820f, 145f);
                     }
                     itemScript.preview.gameObject.SetActive(true);                    
                     itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
