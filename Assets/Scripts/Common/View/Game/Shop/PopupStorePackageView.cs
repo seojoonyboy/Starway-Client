@@ -123,8 +123,12 @@ namespace Snowballs.Client.View.PopupStorePopup
 
         public void UpdateRemainTimeUI(TimeSpan remainTime)
         {
-            DateTime dt = new DateTime(remainTime.Ticks);
-            this.remainTimeText.text = dt.ToString(@"hh\:mm\:ss");
+            try
+            {
+                DateTime dt = new DateTime(remainTime.Ticks);
+                this.remainTimeText.text = dt.ToString(@"hh\:mm\:ss");
+            }
+            catch (ArgumentOutOfRangeException ex) { }
         }
     }
 }
