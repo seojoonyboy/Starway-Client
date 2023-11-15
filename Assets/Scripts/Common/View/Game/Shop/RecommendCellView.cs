@@ -4,7 +4,6 @@ using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using DG.Tweening;
 using EnhancedUI.EnhancedScroller;
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -12,8 +11,6 @@ namespace Snowballs.Client.View
 {
     public class RecommendCellView : EnhancedScrollerCellView
     {
-        [SerializeField] private bool moveEffectDisable;
-        
         public delegate Params OnGetParamDelegate(RecommendCellView view, int dataIndex);
         OnGetParamDelegate onGetParamDelegate;
 
@@ -39,6 +36,8 @@ namespace Snowballs.Client.View
         [SerializeField]
         private TMP_Text revoke;
 
+        private int activeCount;
+
         
         public class Params
         {
@@ -63,19 +62,8 @@ namespace Snowballs.Client.View
             if (this.onGetParamDelegate != null)
             {
                 var param = this.onGetParamDelegate(this, this.dataIndex);
-
-                Int32 name = this.gameObject.name.ToInt32();
                 
-                if(!moveEffectDisable && name<5 && !ShopScene.effectCheck)
-                    StartCoroutine(WaitEffect());
-                else
-                {
-                    if (!moveEffectDisable)
-                    {
-                        DOTween.Init();
-                        ShopScene.effectCheck = true;
-                    }
-                }
+                this.StartEffect();
 
                 switch (param.productType)
                 {
@@ -120,13 +108,32 @@ namespace Snowballs.Client.View
         {
             yield return null;
             var obj = this.gameObject;
-            MoveEffect.ShopEffect(MoveEffect.MOVETYPE.Shop, obj, obj.name);
+            MoveEffect.ShopEffect(MoveEffect.MOVETYPE.Shop, obj, obj.name,(() =>
+            {
+                if (obj.name.ToInt32() == this.activeCount)
+                {
+                    ShopScene.effectCheck = true;
+                }
+            }));
         }
 
-        public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate, OnDetailDelegate onDetailDelegate)
+        private void StartEffect()
+        {
+            var name = this.gameObject.name.ToInt32();
+            
+            DOTween.Rewind("Shop");
+                
+            var isEffect = this.activeCount == 0 || name < this.activeCount + 1;
+            
+            if((isEffect && !ShopScene.effectCheck))
+                StartCoroutine(WaitEffect());
+        }
+
+        public void SetData(OnGetParamDelegate onGetParamDelegate, OnClickDelegate onClickDelegate, OnDetailDelegate onDetailDelegate,int liveCount = 0)
         {
             if (this.isInstantiate)
             {
+                this.activeCount = liveCount;
                 this.RefreshCellView();
                 return;
             }
@@ -134,6 +141,7 @@ namespace Snowballs.Client.View
             this.onGetParamDelegate = onGetParamDelegate;
             this.onClickDelegate = onClickDelegate;
             this.onDetailDelegate = onDetailDelegate;
+            this.activeCount = liveCount;
 
             this.isInstantiate = true;
             this.RefreshCellView();

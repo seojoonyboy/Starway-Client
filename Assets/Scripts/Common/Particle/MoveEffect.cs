@@ -42,31 +42,39 @@ namespace Assets.Scripts.Particle
             
             shopEffectComplete = callback;
             
-            var shopItemAppear= new Sequence[Constant.iThree];
+            var shopItemAppear= new Sequence[3];
+            var shopItemFade= new Sequence[1];
             var endValue = moveType == MOVETYPE.Shop ? -500.0f : -300.0f;
             var dur = moveType == MOVETYPE.Shop ? 0.5f : 1.0f;
-            var num = moveType == MOVETYPE.Shop ? Constant.iZero : Constant.iOne;
+            var num = moveType switch
+            {
+                MOVETYPE.Shop => 0,
+                MOVETYPE.Mileage => 2,
+                _ => 1
+            };
             
             string[] nameArr ={
                 "Shop",
                 "GoldDia",
-                "Mileage"
+                "Mileage",
+                "Fade"
             } ; 
-            
-            if (moveType == MOVETYPE.Mileage)
-            {
-                num = Constant.iTwo;
-            }
             
             var i = index.ToInt32();
             shopItemAppear[num] = DOTween.Sequence()
                 .SetAutoKill(false)
-                .Append(icon.GetComponent<CanvasGroup>().DOFade(Constant.one, dur).From(Constant.zero))
                 .Join(icon.transform.DOLocalMoveY(endValue * i, Constant.one).From(false, true).SetEase(Ease.OutExpo)).OnComplete(() =>
                 {
                     DOTween.Kill(nameArr[num]);
                 });
+
+            shopItemFade[0] = DOTween.Sequence()
+                .Append(icon.GetComponent<CanvasGroup>().DOFade(1, dur).From(0));
+            
             shopItemAppear[num].SetId(nameArr[num]);
+            shopItemFade[0].SetId(nameArr[3]);
+            
+            callback?.Invoke();
         }
         
         public static void GoodsViewEffect(MOVETYPE moveType,GameObject icon,float startPos,float returnPos,GoodsAppearComplete callback = null)
