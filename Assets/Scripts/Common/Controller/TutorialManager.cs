@@ -114,6 +114,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
     public void OnClickSkipButton()
     {
+        CommonProcessController.PlayEffectSound("Lobby", 1);
+        
         isSkipButtonClicked = true;
         this.CloseTutorial();
     }

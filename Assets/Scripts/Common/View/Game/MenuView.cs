@@ -299,7 +299,7 @@ namespace Snowballs.Client.View
             this.selectMode.SetActive(!active);
             this.touchPanel.SetActive(!active);
 
-            
+            CommonProcessController.PlayEffectSound("Lobby", 1);
 
             active = !active;
         }
