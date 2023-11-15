@@ -63,8 +63,10 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         code = pB.musicCode;
 
         InitDifficulty(pB);
+        scroller.Delegate = this;
         LoadData(pB);
         InitLocalizeTextSettings();
+        OnDifficulty(GameStorage.RhythmDifficulty - 1);
     }
 
     public class Item

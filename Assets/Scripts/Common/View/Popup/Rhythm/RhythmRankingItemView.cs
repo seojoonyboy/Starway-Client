@@ -2,6 +2,11 @@ using EnhancedUI.EnhancedScroller;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.View;
+using Snowballs.Network.API;
+using Snowballs.Network.Dto;
+using Snowballs.Sheets;
+using Snowballs.Util;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -37,6 +42,7 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
 
     public void SetData(RhythmRankingPopup.Item data, RhythmRankingPopup rankingPopup)
     {
+        initText();
         this._data = data;
         this.ranking = rankingPopup;
         this.nickNameText.text = this.Data.nickName;
@@ -59,6 +65,13 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
     void Update()
     {
         
+    }
+
+    void initText()
+    {
+        this.nickNameText.text = "";
+        this.heighScoreText.text = "";
+        this.rankText.text = "";
     }
 
     private void OnProfileChanged(int profileCode)
@@ -107,7 +120,7 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
             scroe_BG2.sprite = BGS[1];
         }
 
-        MyRank();
+        //MyRank();
 
         if (this.normalRankNumText.gameObject.activeSelf)
         {
@@ -148,5 +161,95 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
             this.BG.gameObject.SetActive(false);
             this.BG2.gameObject.SetActive(true);
         }
+    }
+
+    public void Onclick()
+    {
+        LoadingIndicator.Show();
+        CommonProcessController.PlayButtonSound();
+
+        CodeDto codeDto = new CodeDto((int)this.Data.no);
+        RequestDto<CodeDto> requestDto =
+            new RequestDto<CodeDto>(
+                0,
+                codeDto,
+                Guid.NewGuid().ToString(),
+                SBTime.Instance.ISOServerTime
+            );
+
+        GamePlayer.FindSonPlayerInfo(requestDto, (playerDto) =>
+        {
+            LoadingIndicator.Hide();
+
+            if ((playerDto != null) && (playerDto.code == (int)ResponseCode.OK))
+            {
+
+                //PlayerInfoPopup.Params p = new PlayerInfoPopup.Params();
+                ReNewPlayerInfoPopup.Params p = new ReNewPlayerInfoPopup.Params();
+                p.Code = 3;
+
+                p.nickNameHeaderLocaleCode = 10201;
+                p.levelHeaderLocaleCode = 10202;
+                p.starWayHeaderLocaleCode = 10203;
+
+                p.leaderCardHeaderLocaleCode = 10204;
+                p.magazineHeaderLocaleCode = 10205;
+                p.cardInvenHeaderLocaleCode = 10206;
+
+                p.haveCardNumberTextLocaleCode = 10208;
+                p.inventoryStatusTextLocaleCode = 10207;
+                p.uidHeaderLocaleCode = 10209;
+
+                p.isCloseBtnNeed = true;
+                p.playerDto = playerDto.data;
+
+                int magazineDelegateCode = (int)p.playerDto.lobby;
+                if (magazineDelegateCode != 0)
+                {
+                    if (playerDto.data.lobbyKind == EquipKind.LOBBY_STAGE)
+                    {
+                        var magazineResource = SBDataSheet.Instance
+                            .StageMagazinePicture[magazineDelegateCode]
+                            .GetMagazineResourceBySmallImage();
+
+                        p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                    }
+                    else
+                    {
+                        var magazineResource = SBDataSheet.Instance
+                         .SpecialMagazinePicture[magazineDelegateCode]
+                         .GetMagazineResourceBySmallImage();
+
+                        p.magazinePath = TextureController.GetTexturePath(magazineResource);
+                    }
+                }
+                else
+                {
+                    p.magazinePath = null;
+                }
+
+                int idCardDelegateCode = p.playerDto.idCard;
+                if (idCardDelegateCode != 0)
+                {
+                    var idCardResource = SBDataSheet.Instance.IDCardInfoSon[idCardDelegateCode].GetIDCardResourceSonByImage();
+                    p.idCard = TextureController.GetTexturePath(idCardResource);
+                }
+                else
+                {
+                    p.idCard = null;
+                }
+
+                this.ranking.Hide();
+                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) =>
+                {
+                    this.ranking.Show();
+                    if (result.isOnX)
+                    {
+                        // kill을 따로 해주고있어서 ..
+                        //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
+                    }
+                });
+            }
+        });
     }
 }
