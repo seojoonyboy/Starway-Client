@@ -138,6 +138,9 @@ public class RhythmPopup : Popup
         initLocale();
         InitLeaderCardsBuff();
         InitLeaderCards();
+
+        var contentLink = GameScene.Instance.TutorialManager.GetContentLinkComponent("Game");
+        contentLink.AddRuntimeTarget(23706, this.startBtn);
         
         GameScene.Instance.TutorialManager.PlayTutorial(13);
     }
