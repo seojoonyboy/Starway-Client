@@ -494,9 +494,14 @@ namespace Artistar.Rhythm.Core
 
         void SetBoosterNote()
         {
+            if (GameStorage.RhythmGameStorage.StartStageInfo.BoosterNoteCount == 0)
+            {
+                return;
+            }
+
             int boosterCount = 0;
 
-            for(int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
+            for (int i = 0; i < InGameLoadingScene.LoadDatas.SortedKnots.Count; i++)
             {
                 int randomIndex = UnityEngine.Random.Range(0, InGameLoadingScene.LoadDatas.SortedKnots.Count);
 
