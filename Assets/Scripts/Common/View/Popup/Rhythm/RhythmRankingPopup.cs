@@ -59,7 +59,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         Params pB = (Params)this.paramBuffer;
         this.headerText.text = pB.headerText;
         this.songTitle.text = pB.songTitleText;
-        albumImage.SetTexture(pB.texture);
+        albumImage.SetTexture(pB.texture,true);
         code = pB.musicCode;
 
         InitDifficulty(pB);
