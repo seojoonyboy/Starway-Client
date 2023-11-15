@@ -196,6 +196,12 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static int RhythmSongPos
+        {
+            get { return PlayerPrefs.GetInt("RhythmSongPos", 0); }
+            set { PlayerPrefs.SetInt("RhythmSongPos", value); }
+        }
+
         public static float RhythmNoteSpeed
         {
             get { return PlayerPrefs.GetFloat("RhythmNoteSpeed", 7.0f); }
@@ -3826,6 +3832,20 @@ namespace Snowballs.Client.Model
                 float leaderCardsGrade = allPlusRank / leaderCount;
 
                 return (RhythmLeaderCardsGrade)(((int)Math.Truncate(leaderCardsGrade)) + 1);
+            }
+        }
+
+        public int ScoreMaxGaugeValue
+        {
+            get
+            {
+                if(RhythmLeaderCardsGrade == RhythmLeaderCardsGrade.S)
+                {
+                    return 0;
+                }
+
+                int value = SBDataSheet.Instance.RhythmScoreRank[(int)RhythmLeaderCardsGrade + 1].ScoreMaxGauge;
+                return value;
             }
         }
 
@@ -10521,14 +10541,23 @@ namespace Snowballs.Client.Model
             return ratio;
         }
 
-        public RhythmGradeType GetGradeMinMaxValue(int gradeScore, out int min, out int max)
+        public void GetGradeMinMaxValue(RhythmScoreGradeType current, out int min, out int max)
         {
-            RhythmGradeType type = RhythmGradeType.D;
+            //RhythmScoreGradeType newGrade = RhythmScoreGradeType.D;
+
+            if (current == RhythmScoreGradeType.S)
+            {
+                min = 0;
+                max = Int32.MaxValue;
+
+                return;
+            }
+
+            var data = SBDataSheet.Instance.RhythmScoreRank[(int)current + 1];
 
             min = 0;
-            max = 0;
+            max = data.ScoreMaxGauge;
 
-            return type;
         }
     }
 }

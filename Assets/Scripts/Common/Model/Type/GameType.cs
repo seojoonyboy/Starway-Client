@@ -290,7 +290,7 @@ namespace Snowballs.Client.Type
 		Infinity = 3,
     }
 
-	public enum RhythmGradeType
+	public enum RhythmScoreGradeType
     {
 		None = 0,
 		D = 1,
