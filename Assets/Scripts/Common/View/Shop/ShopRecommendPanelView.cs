@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Snowballs.Client.View;
 using Snowballs.Client.Type;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;
@@ -18,6 +17,9 @@ namespace Snowballs.Client.View
 
         // 총 아이템 개수.
         private int maxCount;
+
+        // 보이고 있는 아이템 갯수
+        private int activeCount;
 
         // 스크롤
         [SerializeField] private EnhancedScroller scroller;
@@ -44,6 +46,15 @@ namespace Snowballs.Client.View
         public void Start()
         {
             this.scroller.Delegate = this;
+            this.scroller.ReloadData();
+            
+            this.scroller.scrollerScrolled += (enhancedScroller, val, position) =>
+            {
+                if (activeCount == 0)
+                {
+                    activeCount = this.scroller.EndCellViewIndex;
+                }
+            };
         }
 
         public void SetData(List<RecommendProductType> productTypeList, int maxCount, RecommendCellView.OnGetParamDelegate onGetParamDelegate, RecommendCellView.OnClickDelegate onClickDelegate, RecommendCellView.OnDetailDelegate onDetailDelegate)
@@ -96,7 +107,8 @@ namespace Snowballs.Client.View
             cellView.name = dataIndex.ToString();
             cellView.dataIndex = dataIndex;
             cellView.cellIndex = cellIndex;
-            cellView.SetData(this.onGetParamDelegate, onClickDelegate, this.onDetailDelegate);
+            
+            cellView.SetData(this.onGetParamDelegate, onClickDelegate, this.onDetailDelegate,this.activeCount);
 
             return cellView;
         }
