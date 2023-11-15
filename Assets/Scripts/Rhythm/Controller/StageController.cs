@@ -363,7 +363,7 @@ namespace Artistar.Rhythm.Controller
         void Awake()
         {
             // 기기에 따른 프레임 설정.
-            //this.SetTargetFrameRate();
+            this.SetTargetFrameRate();
 
             // SoundController 초기화.
             this.InitSoundController();
@@ -676,7 +676,7 @@ namespace Artistar.Rhythm.Controller
         #region Private Methods
 
         // 리듬 인게임 Framerate 설정.
-        /* private void SetTargetFrameRate()
+         private void SetTargetFrameRate()
          {
  #if UNITY_ANDROID
              // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
@@ -709,7 +709,7 @@ namespace Artistar.Rhythm.Controller
              Application.targetFrameRate = 60;
 
          }
-        */
+        
 
         private void InitStageVariables()
         {

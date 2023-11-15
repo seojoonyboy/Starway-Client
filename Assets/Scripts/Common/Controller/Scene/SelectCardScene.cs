@@ -317,6 +317,10 @@ namespace Snowballs.Client.Scene
             // param.trans = resolutionController.FixedBgRect;
             param.isGachaEvent = data.StoreData.EventBool;
 
+            int popupDesBundleCode = data.StoreData.DesLocale;
+            var popupDescList = SBDataSheet.Instance.PopupDes.Values.ToList().FindAll(x => x.Bundle == popupDesBundleCode);
+            int popupDescCount = popupDescList.Count;
+            
             if (data.StoreData.EventBool)
             {
                 var eventData = data.StoreData.GetCardGachaEvent();
@@ -329,13 +333,20 @@ namespace Snowballs.Client.Scene
                 param.valueText = GameStorage.PlayerStorage.GetPlayerItemCount(data.StoreData.Countitem).ConvertCommaString();// "0";
                 param.eventCountTitle = LocaleController.GetSystemLocale(482);
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);
+                
+                var ceilingRewardTitleExist = popupDescList.ElementAtOrDefault(2) != null;
+                if (ceilingRewardTitleExist)
+                {
+                    int systemLocaleCode = popupDescList[2].DesLocale;
+                    param.ceilingRewardButtonUpperTitle = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
+                        "{0}", 
+                        eventData[ceilingIndex].Value.ToString()
+                    );
+                }
             }
             
             param.title = LocaleController.GetLocale(data.StoreData.GetProductLocaleByNameLocale());
             
-            int popupDesBundleCode = data.StoreData.DesLocale;
-            var popupDescList = SBDataSheet.Instance.PopupDes.Values.ToList().FindAll(x => x.Bundle == popupDesBundleCode);
-            int popupDescCount = popupDescList.Count;
             if (popupDescCount > 0)
             {
                 //0번째 -> 제목
@@ -355,13 +366,6 @@ namespace Snowballs.Client.Scene
                 {
                     int systemLocaleCode = popupDescList[1].DesLocale;
                     param.eventSubTitle = LocaleController.GetSystemLocale(systemLocaleCode);
-                }
-
-                var ceilingRewardTitleExist = popupDescList.ElementAtOrDefault(2) != null;
-                if (ceilingRewardTitleExist)
-                {
-                    int systemLocaleCode = popupDescList[2].DesLocale;
-                    param.ceilingRewardButtonUpperTitle = LocaleController.GetSystemLocale(systemLocaleCode);
                 }
 
                 var oneGachaDescExist = popupDescList.ElementAtOrDefault(3) != null;

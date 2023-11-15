@@ -860,6 +860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
+  - {fileID: 21300000, guid: db410a57a6877964cb87a5c811d3120d, type: 3}
   - {fileID: 21300000, guid: d96bc28f963133b488ceb872de9e1d1e, type: 3}
   - {fileID: 21300000, guid: e36c11b047ed9894da750ce6874e9fa8, type: 3}
   - {fileID: 21300000, guid: 3b4ee9d307eb32a4ea11fa339d143478, type: 3}
@@ -12066,6 +12067,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
+  - {fileID: 21300000, guid: db410a57a6877964cb87a5c811d3120d, type: 3}
   - {fileID: 21300000, guid: d96bc28f963133b488ceb872de9e1d1e, type: 3}
   - {fileID: 21300000, guid: e36c11b047ed9894da750ce6874e9fa8, type: 3}
   - {fileID: 21300000, guid: 3b4ee9d307eb32a4ea11fa339d143478, type: 3}

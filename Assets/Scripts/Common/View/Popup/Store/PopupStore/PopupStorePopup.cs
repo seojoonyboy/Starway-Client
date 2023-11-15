@@ -130,7 +130,7 @@ public class PopupStorePopup : Popup
         StringBuilder remainCountTextSB = new StringBuilder();
         remainCountTextSB
             .Append("구매 횟수 ")
-            .Append(storeData.BuyItemCnt)
+            .Append(selectedStoreData.BuyCount)
             .Append("/")
             .Append(storeData.LimitedPurchase);
         this.remainCountText.text = remainCountTextSB.ToString();
@@ -207,7 +207,7 @@ public class PopupStorePopup : Popup
             if (now <= endTime)
             {
                 remainingTime = endTime - now;
-                this.UpdateSeasonRemainingTime(dataIndex, remainingTime);
+                this.UpdateRemainingTime(dataIndex, remainingTime);
             }
             else
             {
@@ -224,7 +224,7 @@ public class PopupStorePopup : Popup
         StopAllCoroutines();
     }
 
-    private void UpdateSeasonRemainingTime(int dataIndex, TimeSpan timeSpan)
+    private void UpdateRemainingTime(int dataIndex, TimeSpan timeSpan)
     {
         var currentPageIndex = this.loopListView.CurSnapNearestItemIndex;
         if(currentPageIndex != dataIndex) return;
