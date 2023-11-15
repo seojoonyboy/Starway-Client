@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using Snowballs.Client.Type;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -75,6 +76,10 @@ namespace Artistar.Rhythm.Core
 
             // 장착한 카드에 따른 스코어 등급 배율.
             public double scoreGradeRatio = 1d;
+
+            // 장착한 카드에 따른 초기 스코어 등급.
+            public RhythmScoreGradeType currentScoreGrade = RhythmScoreGradeType.A;
+            public int gradeScoreMaxGaugeValue = 0;
 
             // 장착된 카드의 노트 당 보너스 점수.
             public double cardsBonusScore = 0d;

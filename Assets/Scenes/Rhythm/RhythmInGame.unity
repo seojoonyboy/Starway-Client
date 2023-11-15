@@ -844,7 +844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 232, y: 0}
+  m_AnchoredPosition: {x: 234, y: 0}
   m_SizeDelta: {x: 70, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &65243604
@@ -885,7 +885,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9d4d3c1b06d460f45aaf940ac69388a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: db410a57a6877964cb87a5c811d3120d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -12036,7 +12036,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e36c11b047ed9894da750ce6874e9fa8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d96bc28f963133b488ceb872de9e1d1e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -27863,6 +27863,7 @@ MonoBehaviour:
   goodDecreaseHPRatio: 1
   badDerceaseHPRatio: 1
   missDecreaseHPRatio: 1
+  currentScoreGrade: 1
   lifeDecreaseRatio: 0
   gameEffectController: {fileID: 1404682893}
   effectLight: {fileID: 0}
@@ -28189,6 +28190,11 @@ MonoBehaviour:
   lane: {fileID: 1982148828}
   laneSprites: {fileID: 1982148830}
   ferverImage: {fileID: 265962316}
+  currentGrade: {fileID: 65243605}
+  currentGradeSprites: {fileID: 65243604}
+  nextGrade: {fileID: 700029362}
+  nextGradeSprites: {fileID: 700029364}
+  scoreGradeGauge: {fileID: 907740968}
 --- !u!114 &1404682891
 MonoBehaviour:
   m_ObjectHideFlags: 0

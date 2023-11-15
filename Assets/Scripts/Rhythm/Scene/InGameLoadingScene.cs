@@ -16,6 +16,7 @@ using UnityEngine.Video;
 using Snowballs.Client.Foundation;
 using Snowballs.Sheets;
 using System.Text;
+using Snowballs.Client.Type;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -1055,6 +1056,9 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.Variables.missDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[1].LifeDisRatio;
 
             InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio = SBDataSheet.Instance.RhythmScoreRank[(int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade].ScoreRank;
+
+            InGameLoadingScene.LoadDatas.Variables.currentScoreGrade = (RhythmScoreGradeType)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
+            InGameLoadingScene.LoadDatas.Variables.gradeScoreMaxGaugeValue = GameStorage.MyCardStorage.ScoreMaxGaugeValue;
 
             InGameLoadingScene.LoadDatas.Variables.cardsBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
 
