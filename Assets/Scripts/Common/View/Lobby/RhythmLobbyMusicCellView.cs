@@ -205,10 +205,18 @@ namespace Snowballs.Client.View.Lobby
                     param.RhythmAlbumSong = albumSong;
                     param.difficultyLock = difficulty;
                     param.texture = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[this.albumSong]);
+                    
+                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                    pathList.Add(param.texture);
+                    
                     GameStorage.RhythmGameStorage.RhythmRank = response.data;
                     param.musicCode = this.idCode;
                     param.rhythmRankDto = response.data;
-                    Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+                    TextureController.PreloadTexture(pathList,(b =>
+                    {
+                        Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+                    } ));
+                    
                 }
             });
             
