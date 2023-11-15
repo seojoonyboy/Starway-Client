@@ -40,8 +40,6 @@ namespace Assets.Scripts.Particle
         {
             if(SceneController.currentSceneSceneId == SceneController.Scene.InGame) return;
             
-            shopEffectComplete = callback;
-            
             var shopItemAppear= new Sequence[3];
             var shopItemFade= new Sequence[1];
             var endValue = moveType == MOVETYPE.Shop ? -500.0f : -300.0f;
@@ -68,9 +66,11 @@ namespace Assets.Scripts.Particle
                     DOTween.Kill(nameArr[num]);
                 });
 
-            shopItemFade[0] = DOTween.Sequence()
-                .Append(icon.GetComponent<CanvasGroup>().DOFade(1, dur).From(0));
-            
+            if (icon.GetComponent<CanvasGroup>() != null)
+            {
+                shopItemFade[0] = DOTween.Sequence().Append(icon.GetComponent<CanvasGroup>().DOFade(1, dur).From(0));
+            }
+
             shopItemAppear[num].SetId(nameArr[num]);
             shopItemFade[0].SetId(nameArr[3]);
             
