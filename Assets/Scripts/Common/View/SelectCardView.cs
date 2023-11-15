@@ -192,8 +192,6 @@ namespace Snowballs.Client.View
             this.adTitle.text = this.subscriptionTitle.text = param.valueOneTitle;
             this.adText.text = this.subscriptionText.text = param.subscriptionText;
 
-            this.tenDesc.text = param.tenDesc;
-
             this.valueOneTitle.text = param.valueOneTitle;
             this.valueTenTitle.text = param.valueTenTitle;
             
