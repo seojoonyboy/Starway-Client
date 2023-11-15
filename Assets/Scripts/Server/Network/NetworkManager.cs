@@ -1218,6 +1218,15 @@ namespace Snowballs.Network
 			});
 		}
 
+		public void GetRhythmRank(RequestDto<CodeDto> requestDto, Action<ResponseDto<RhythmRankDto>> callback)
+        {
+			GameRank.GetRhythm(requestDto, (response) =>
+			{
+				callback(response);
+			});
+
+		}
+
 		public void GetWeekdailyMission(Action<ResponseDto<MissionListDto>> callback)
 		{
 			GameMission.GetWeekdaily((response) =>

@@ -86,6 +86,7 @@ public class StarBoxRewardReceivePopup : Popup
         {
             if (i < param.rewardParams.Count)
             {
+                yield return new WaitForSeconds(0.25f);
                 this.itemAnims[i].Play();
             }
         }

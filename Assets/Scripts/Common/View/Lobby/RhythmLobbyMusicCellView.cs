@@ -2,6 +2,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
+using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using System;
@@ -138,15 +139,34 @@ namespace Snowballs.Client.View.Lobby
             }
             else rankText.text = data.songRrade.ToString();
 
-            for(int i = 0; i < data.clearCount.Count; i++)
+            initClaerDiffculty();
+            rhythmClaerDiffculty(data);
+
+            claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
+            claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
+            claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
+            claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
+        }
+
+        void initClaerDiffculty()
+        {
+            claerDiffculty[0].sprite = isClaer[1];
+            claerDiffculty[1].sprite = isClaer[1];
+            claerDiffculty[2].sprite = isClaer[1];
+            claerDiffculty[3].sprite = isClaer[1];
+        }
+
+        void rhythmClaerDiffculty(Params data)
+        {
+            for (int i = 0; i < data.clearCount.Count; i++)
             {
-                if(data.clearCount.Count > 0)
+                if (data.clearCount.Count > 0)
                 {
-                    if (data.clearCount[i] == 1) claerDiffculty[0].sprite = isClaer[0];                    
-                    else if(data.clearCount[i] == 2) claerDiffculty[1].sprite = isClaer[0];                    
-                    else if(data.clearCount[i] == 3) claerDiffculty[2].sprite = isClaer[0];                    
-                    else if(data.clearCount[i] == 4) claerDiffculty[3].sprite = isClaer[0];                    
-                }                
+                    if (data.clearCount[i] == 1) claerDiffculty[0].sprite = isClaer[0];
+                    else if (data.clearCount[i] == 2) claerDiffculty[1].sprite = isClaer[0];
+                    else if (data.clearCount[i] == 3) claerDiffculty[2].sprite = isClaer[0];
+                    else if (data.clearCount[i] == 4) claerDiffculty[3].sprite = isClaer[0];
+                }
                 else
                 {
                     claerDiffculty[0].sprite = isClaer[1];
@@ -155,11 +175,6 @@ namespace Snowballs.Client.View.Lobby
                     claerDiffculty[3].sprite = isClaer[1];
                 }
             }
-           
-            claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
-            claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
-            claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
-            claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
         }
               
         public void OnClick(GameObject go)
@@ -173,13 +188,42 @@ namespace Snowballs.Client.View.Lobby
         }
 
         public void OnSongRanking(GameObject go)
-        {            
-            RhythmRankingPopup.Params param = new RhythmRankingPopup.Params();
-            param.headerText = "랭킹";
-            param.songTitleText = musicTitle.text;
-            param.RhythmAlbumSong = albumSong;
-            param.difficultyLock = difficulty;
-            Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+        {                        
+            LoadingIndicator.Show();
+            var networkManager2 = GameScene.Instance.NetworkManager;
+            CodeDto dto = new CodeDto(idCode);
+            RequestDto<CodeDto> requestDto =
+               new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+            networkManager2.GetRhythmRank(requestDto, (response) =>
+            {
+                LoadingIndicator.Hide();
+                if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                {
+                    RhythmRankingPopup.Params param = new RhythmRankingPopup.Params();
+                    param.headerText = "랭킹";
+                    param.songTitleText = musicTitle.text;
+                    param.RhythmAlbumSong = albumSong;
+                    param.difficultyLock = difficulty;
+                    param.texture = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[this.albumSong]);
+                    
+                    List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+                    pathList.Add(param.texture);
+                    
+                    GameStorage.RhythmGameStorage.RhythmRank = response.data;
+                    param.musicCode = this.idCode;
+                    param.rhythmRankDto = response.data;
+                    TextureController.PreloadTexture(pathList,(b =>
+                    {
+                        Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+                    } ));
+                    
+                }
+            });
+            
+
+
+
+            //Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
         }
 
         void initFavorite()

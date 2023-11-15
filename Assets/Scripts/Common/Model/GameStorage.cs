@@ -10108,7 +10108,9 @@ namespace Snowballs.Client.Model
         //앨범 리스트
         public List<RhythmAlbumTheme> RhythmAlbum = new List<RhythmAlbumTheme>();
 
-        public RhythmSong rhythmSong = new RhythmSong();        
+        public RhythmSong rhythmSong = new RhythmSong();
+
+        public RhythmRankDto RhythmRank;
 
         public RhythmGameStorage(RhythmDto[] dtos, long[] rhythmfavorite = null)
         {

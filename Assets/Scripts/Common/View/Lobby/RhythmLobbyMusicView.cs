@@ -471,8 +471,9 @@ namespace Snowballs.Client.View.Lobby
             {
                 for(int i = rhythmSongList.Count - 1; i >= 0; i--)
                 {                    
-                    GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
-                    if(!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
+                    //GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
+                    GameStorage.RhythmGameStorage.rhythmSong.musicCode = rhythmSongList[i].Code;
+                    if (!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
                     {
                         rhythmSongList.RemoveAt(i);
                     }

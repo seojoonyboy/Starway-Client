@@ -11753,7 +11753,7 @@ GameObject:
   - component: {fileID: 7859628848306671873}
   - component: {fileID: 1763633652590564612}
   - component: {fileID: 6738459388868916061}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: box_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23048,7 +23048,7 @@ GameObject:
   - component: {fileID: 5680749581166136188}
   - component: {fileID: 3970836716064882340}
   - component: {fileID: 906701810920913467}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: box_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28379,7 +28379,7 @@ GameObject:
   - component: {fileID: 6469665843162762422}
   - component: {fileID: 8162267858340683817}
   - component: {fileID: 1638184287100077657}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: box_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33756,7 +33756,7 @@ GameObject:
   m_Component:
   - component: {fileID: 841913682852643649}
   - component: {fileID: 611459951657167354}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: StarBox_Animation_open
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34287,7 +34287,9 @@ GameObject:
   - component: {fileID: 482004960127466298}
   - component: {fileID: 8926493328945622706}
   - component: {fileID: 6692549935810166904}
-  m_Layer: 0
+  - component: {fileID: 732783865127885784}
+  - component: {fileID: 222339782231885087}
+  m_Layer: 7
   m_Name: box_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34352,6 +34354,42 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &732783865127885784
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027663434248638011}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 1
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 1
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 210
+  m_TargetDisplay: 0
+--- !u!114 &222339782231885087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027663434248638011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 452fbd5363d224b45858dc1a3eb229d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  layerName: IngameModal
 --- !u!1 &6048581438288458700
 GameObject:
   m_ObjectHideFlags: 0
@@ -51402,7 +51440,7 @@ GameObject:
   - component: {fileID: 6141656294261938860}
   - component: {fileID: 7946015386107321380}
   - component: {fileID: 8484011622264891158}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: box_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
