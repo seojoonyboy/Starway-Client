@@ -21,22 +21,26 @@ namespace Snowballs.Client.View
         [SerializeField]
         private TMP_Text score;
 
+        [SerializeField]
+        private GameObject scoreTitle;
+
+        [SerializeField]
+        private GameObject NewRecordTitle;
         public class Param
         {
            // public string score;
             public int score;
-            public string grade;
+            public int grade;
             public bool isNew;
         }
 
         public void Refresh(Param param)
         {
-          //  this.grade.text = param.grade;
             this.score.text ="0";
+            this.grade.sprite = this.gradeSprites.GetSprite(param.grade - 1);
 
-            /*  this.score.DOCounter(0, 100000, 3f)
-                  .SetEase(Ease.Linear)
-                  .SetDelay(0.5f);*/
+            this.scoreTitle.SetActive(!param.isNew); 
+            this.NewRecordTitle.SetActive(param.isNew);
 
             StartCoroutine(StartScoreTween(param.score));
         }

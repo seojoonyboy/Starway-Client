@@ -488,6 +488,23 @@ namespace Artistar.Rhythm.Controller
 
             result.totalScore = (int)stage.score;
 
+            var data = GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+          
+            if (data == null)
+            {
+                result.isNewRecord = true;
+            }
+            else
+            {
+                if (stage.score > data.highRecord)
+                {
+                    result.isNewRecord = true;
+                }
+            }
+
+            result.grade = (int)BaseController.stageController.currentScoreGrade;
+
+
             GameStorage.RhythmGameStorage.SetRhythmGameResultData(result);
 
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);

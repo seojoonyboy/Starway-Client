@@ -24,6 +24,8 @@ namespace Artistar.Rhythm.Core
             public double totalScore;
 
             public int grade;
+
+            public bool isNewRecord;
         }
 
 

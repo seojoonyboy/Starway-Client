@@ -2255,7 +2255,7 @@ namespace Artistar.Rhythm.Controller
             {
                 RhythmDto dto = new RhythmDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
                 dto.highRecord = score;
-                dto.grade = 1;
+                dto.grade = (int)this.currentScoreGrade;
                 dto.mode = (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty;
                 dto.highRecordPerfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
                 dto.highRecordGreat = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
@@ -2281,7 +2281,7 @@ namespace Artistar.Rhythm.Controller
                     data.highRecordedAt = SBTime.Instance.ISOServerTime;
                 //    data.tryCount = continueTryCount;
                     data.totalCount += 1;
-                    data.grade = 1;
+                    data.grade = (int)this.currentScoreGrade;
                 }
             }
         }
