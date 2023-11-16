@@ -87,6 +87,15 @@ namespace Artistar.Rhythm.Core
             public double criticalRatio = 0d;
 
             public double lifeDecreaseRatio = 0d;
+
+            public double defaultWeighRatio = 0d;
+            public double feverWeighRatio = 0d;
+
+            public int feverMaxCount = 0;
+            public float feverRetentionTime = 0;
+
+            public NoteType boosterCountNoteType = NoteType.D;
+            public int boosterActiveCount = 0;
         }
 
         // 응원봉.
