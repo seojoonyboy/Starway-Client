@@ -9,6 +9,7 @@ using Snowballs.Client.Model;
 
 using TMPro;
 using DG.Tweening;
+using Snowballs.Client.Scene;
 
 namespace Snowballs.Client.View
 {
@@ -682,7 +683,9 @@ namespace Snowballs.Client.View
                     this.disableMenu.gameObject.SetActive(false);
 
                     this.viewObj.transform.localPosition = new Vector3(0, GetTransformY, 0);
-
+                    
+                    GameScene.Instance.TutorialManager.PlayTutorial(6);
+                    
                     break;
 
                 case CardState.Disable:

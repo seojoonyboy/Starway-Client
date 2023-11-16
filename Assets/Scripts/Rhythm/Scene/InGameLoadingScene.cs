@@ -162,10 +162,9 @@ namespace Artistar.Rhythm.Core
 
             this.SetTargetFrameRate();
 
-            CommonProcessController.PlayEffectSoundNotInvoke("Lobby", 4);
-
             BlackNormalFade.FadeIn(() =>
             {
+                CommonProcessController.PlayEffectSoundNotInvoke("Lobby", 4);
                 OnCliCkStart();
             });
         }

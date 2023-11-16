@@ -58,11 +58,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
-  m_Name: JalnanOTF SDF Ingame Outline
+  m_Name: JalnanOTF SDF RhythmIngame Outline
   m_EditorClassIdentifier: 
-  hashCode: 2009353667
+  hashCode: 1323061009
   material: {fileID: 4341552698874154100}
-  materialHashCode: -496637181
+  materialHashCode: -682449135
   m_Version: 1.1.0
   m_SourceFontFileGUID: a50db3d25e94a1041b5e0c68891f60c1
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: a50db3d25e94a1041b5e0c68891f60c1, type: 3}
@@ -225403,7 +225403,9 @@ MonoBehaviour:
   m_FontFeatureTable:
     m_GlyphPairAdjustmentRecords: []
   fallbackFontAssets: []
-  m_FallbackFontAssetTable: []
+  m_FallbackFontAssetTable:
+  - {fileID: 11400000, guid: 691c1e1221600764ba5678575964315e, type: 2}
+  - {fileID: 11400000, guid: 7a51ea9e237e385408311dd5f39cab2b, type: 2}
   m_CreationSettings:
     sourceFontFileName: 
     sourceFontFileGUID: a50db3d25e94a1041b5e0c68891f60c1
@@ -225505,7 +225507,7 @@ Material:
     - _ColorMask: 15
     - _CullMode: 0
     - _Diffuse: 0.5
-    - _FaceDilate: 0.135
+    - _FaceDilate: 0.081
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
     - _GlowInner: 0.05
@@ -225516,15 +225518,15 @@ Material:
     - _LightAngle: 3.1416
     - _MaskSoftnessX: 0
     - _MaskSoftnessY: 0
-    - _OutlineSoftness: 0.159
+    - _OutlineSoftness: 0.166
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.123
+    - _OutlineWidth: 0.073
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
-    - _ScaleRatioB: 0.5645833
-    - _ScaleRatioC: 0.5645833
+    - _ScaleRatioB: 0.6095833
+    - _ScaleRatioC: 0.6095833
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -225551,7 +225553,7 @@ Material:
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _GlowColor: {r: 0, g: 1, b: 0, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0.03773582, g: 0.03773582, b: 0.03773582, a: 1}
+    - _OutlineColor: {r: 0.13207549, g: 0.13207549, b: 0.13207549, a: 1}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
