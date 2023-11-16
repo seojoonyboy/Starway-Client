@@ -345,8 +345,7 @@ namespace Snowballs.Client.View
                     }
                     else
                     {
-                        var nextStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
-                        this.RefreshPopupStoreRemainTime(nextStoreData.Code);
+                        this.RefreshPopupStoreRemainTime(0);
                     }
                 }
                 yield return wfef;
@@ -356,7 +355,7 @@ namespace Snowballs.Client.View
         }
 
         private Coroutine popupStoreRemainTimeTask;
-        private void RefreshPopupStoreRemainTime(int popupStoreCode)
+        private void RefreshPopupStoreRemainTime(int arg1)
         {
             var targetStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
             if (targetStoreData != null)
@@ -367,7 +366,7 @@ namespace Snowballs.Client.View
 
                 this.popupStoreRemainTimeTask =
                     CoroutineTaskManager.AddTask(this.PopupStoreRemainTimeTask(
-                        popupStoreCode,    
+                        targetStoreData.Code,    
                         signal, 
                         targetStoreData.EndTime
                     )

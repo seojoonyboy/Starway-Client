@@ -460,10 +460,18 @@ public class PopupStorePopup : Popup
                         String.Empty,
                         (response, buyNo, dataCode) =>
                         {
+                            SBDebug.Log("BuyFromPopUp buyNo : " + buyNo);
+                            
                             // 팝업 상점 상품 구매 성공.
                             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                             {
                                 GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
+                                
+                                //로비 아이콘 갱신
+                                BroadcastTunnel<string, int>.Notify(
+                                    "Snowballs.Client.RefreshPopupStore", 
+                                    0
+                                );
                                 
                                 CommonProcessController.Ack(CommonProcessController.AckType.PopupStore, buyNo, dataCode, (ackResponse) =>
                                 {
@@ -479,6 +487,7 @@ public class PopupStorePopup : Popup
                                             this.Show();
                                             
                                             //팝업 상점을 닫아준다.
+                                            
                                             this.OnTriggerX();
                                         });
                                     }
