@@ -521,14 +521,12 @@ public class PopupStorePopup : Popup
     public void OnClickLeftArrowButton()
     {
         var itemIndex = this.loopListView.CurSnapNearestItemIndex;
-        this.loopListView.MovePanelToItemIndex(itemIndex - 1, 0);
-        this.loopListView.FinishSnapImmediately();
+        this.loopListView.SetSnapTargetItemIndex(itemIndex - 1);
     }
 
     public void OnClickRightArrowButton()
     {
         var itemIndex = this.loopListView.CurSnapNearestItemIndex;
-        this.loopListView.MovePanelToItemIndex(itemIndex + 1, 0);
-        this.loopListView.FinishSnapImmediately();
+        this.loopListView.SetSnapTargetItemIndex(itemIndex + 1);
     }
 }
