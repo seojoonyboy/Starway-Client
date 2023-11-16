@@ -436,30 +436,32 @@ namespace Snowballs.Client.Scene
 
         private void InitBanner()
         {
-            this.lobbyBannerView.gameObject.SetActive(true);
-
             GameStorage.EventStorage.UpdateLobbyBannerDataList();
             
             var data = GameStorage.EventStorage.LobbyBannerDisplayList;
+            this.lobbyBannerView.gameObject.SetActive(data.Count > 0);
 
-            this.lobbyBannerView.SetData(data.Count, 570f, (cell, dataIndex) =>
+            if (data.Count > 0)
             {
-                return this.GetLobbyBannerParam(dataIndex);
-            }, (cell, dataIndex) =>
-            {
-                //Debug.Log("dataInde = " + dataIndex);
+                this.lobbyBannerView.SetData(data.Count, 570f, (cell, dataIndex) =>
+                {
+                    return this.GetLobbyBannerParam(dataIndex);
+                }, (cell, dataIndex) =>
+                {
+                    //Debug.Log("dataInde = " + dataIndex);
 
-                var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
+                    var data = GameStorage.EventStorage.LobbyBannerDisplayList[dataIndex];
 
-                if (data.LobbyBanner.URI.Contains("Pass")) 
-                    ClickEventIcon(data.LobbyBanner.URI, 4);
-                else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
-                    ClickEventIcon(data.LobbyBanner.URI, 3);
-                else if(data.LobbyBanner.URI.Contains("ScoreMode"))
-                    ClickScoreMode();
-                else 
-                    CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
-            });
+                    if (data.LobbyBanner.URI.Contains("Pass")) 
+                        ClickEventIcon(data.LobbyBanner.URI, 4);
+                    else if (data.LobbyBanner.URI.Contains("DailyBonus")) 
+                        ClickEventIcon(data.LobbyBanner.URI, 3);
+                    else if(data.LobbyBanner.URI.Contains("ScoreMode"))
+                        ClickScoreMode();
+                    else 
+                        CommonProcessController.OnOpenUri(data.LobbyBanner.URI);
+                });
+            }
 
             void ClickEventIcon(string uri, int lobbyIconType)
             {
