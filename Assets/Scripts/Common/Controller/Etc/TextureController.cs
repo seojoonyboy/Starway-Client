@@ -134,6 +134,8 @@ public static class TextureController
         CoroutineTaskManager.AddTask(LoadRemoteImage(target, path, isCaching, isStreamingAssetPath));
     }
 
+    private static string builtinDefaultTexturePath = "NewUI_StarWay/00.Common/Img_Qurd_2px";
+    
     private static IEnumerator LoadRemoteImage(RawImage target, WWWFile.DownloadPath path, bool isCaching = false, bool isStreamingAssetPath = false)
     {
         string image = path.GetFilePath();
@@ -157,7 +159,12 @@ public static class TextureController
 
                 if (webRequest.result != UnityWebRequest.Result.Success)
                 {
-                    Debug.LogError("Failed to download image [" + image + "]: " + webRequest.error);
+                    SBDebug.LogWarning("<color=red>Failed to download image [" + image + "]: " + webRequest.error + "</color>");
+                    var defaultTexture = Resources.Load(builtinDefaultTexturePath) as Texture2D;
+                    if (target != null)
+                    {
+                        target.texture = defaultTexture;
+                    }
                 }
                 else
                 {
@@ -178,7 +185,12 @@ public static class TextureController
 
                 if (webRequest.result != UnityWebRequest.Result.Success)
                 {
-                    Debug.LogError("Failed to download image [" + image + "]: " + webRequest.error);
+                    SBDebug.LogWarning("<color=red>Failed to download image [" + image + "]: " + webRequest.error + "</color>");
+                    var defaultTexture = Resources.Load(builtinDefaultTexturePath) as Texture2D;
+                    if (target != null)
+                    {
+                        target.texture = defaultTexture;
+                    }
                 }
                 else
                 {
@@ -402,12 +414,22 @@ public static class TextureController
     public static WWWFile.DownloadPath GetTexturePath(StoreResource resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
-
+        var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+        var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);
+        
         if (GameStorage.PlayerStorage != null)
         {
             if (GameStorage.PlayerStorage.Locale.Equals("ko"))
             {
                 return pathKoKR;
+            }
+            else if (GameStorage.PlayerStorage.Locale.Equals("en"))
+            {
+                return pathEnUS;
+            }
+            else if (GameStorage.PlayerStorage.Locale.Equals("jp"))
+            {
+                return pathJaJP;
             }
         }
         else
@@ -490,13 +512,25 @@ public static class TextureController
     public static WWWFile.DownloadPath GetTexturePath(BannerResource resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
-
+        var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+        var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);
+        
         if (GameStorage.PlayerStorage != null)
         {
             if (GameStorage.PlayerStorage.Locale.Equals("ko"))
             {
                 return pathKoKR;
             }
+            else if (GameStorage.PlayerStorage.Locale.Equals("en"))
+            {
+                return pathEnUS;
+            }
+            else if (GameStorage.PlayerStorage.Locale.Equals("jp"))
+            {
+                return pathJaJP;
+            }
+            
+            return pathEnUS;
         }
         else
         {
