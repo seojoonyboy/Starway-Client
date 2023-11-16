@@ -384,14 +384,6 @@ namespace Snowballs.Client.Scene
             this.selectedDecoCard = null;
             
             this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.Decoration);
-            
-            if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(56))
-            {
-                GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(56, () =>
-                {
-                    Debug.Log("56 Video Finished");
-                });
-            }
         }
 
         public void OnCardBook(GameObject go)
@@ -3038,8 +3030,7 @@ namespace Snowballs.Client.Scene
 
                         }
                     }
-
-                    CoroutineTaskManager.AddTask(PlayTutorial(0.2f, 6));
+                    
                     // MoveEffect.MoveYEffect(MoveEffect.MOVETYPE.GOODS, GameScene.Instance.GoodsView.gameObject, 1360.0f, 960f);
                     // GameScene.Instance.InActiveGoodsView();
                     break;
