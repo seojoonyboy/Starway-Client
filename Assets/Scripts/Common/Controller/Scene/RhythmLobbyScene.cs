@@ -188,11 +188,19 @@ namespace Snowballs.Client.Scene
             param.isNormal = itemView.isNormal;
             param.isStage = itemView.isStage;
             param.albumCode = itemView.albumSong;
-            Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+            param.texture = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[itemView.albumSong]);
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+            pathList.Add(param.texture);
+
+            TextureController.PreloadTexture(pathList, (b =>
             {
-                if(result.isOnOk) this.OnRhythmStart();
-                else { }
-            });
+                Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+                {
+                    if (result.isOnOk) this.OnRhythmStart();
+                    else { }
+                });
+            }));             
         }
         
         private void CheckFileSize(string filePath, Action<bool, string> callback)

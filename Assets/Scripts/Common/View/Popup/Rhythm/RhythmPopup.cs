@@ -91,6 +91,7 @@ public class RhythmPopup : Popup
         public bool isMV;
         public bool isNormal;
         public bool isStage;
+        public WWWFile.DownloadPath texture;
 
     }
 
@@ -107,10 +108,8 @@ public class RhythmPopup : Popup
         else claerRank.text = "-";
         if (pB.score != null) heighScore.text = pB.score;
         else heighScore.text = "-";
-
-        var imgae = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[pB.albumCode]);
-
-        albumBG.SetTexture(imgae);
+        
+        albumBG.SetTexture(pB.texture, true);
 
 
         backgroundType[0].SetActive(pB.isMV);
