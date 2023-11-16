@@ -254,7 +254,8 @@ namespace Snowballs.Client.Scene
 
             var selectCardView = this.mainSceneView as SelectCardView;
             selectCardView.RefreshGachaLocaleTexts(
-                selectCardParam.oneGachaDesc, 
+                selectCardParam.oneGachaDescLeft,
+                selectCardParam.oneGachaDescRight,
                 selectCardParam.tenGachaDescLeft,
                 selectCardParam.tenGachaDescRight
             );
@@ -369,14 +370,16 @@ namespace Snowballs.Client.Scene
                 if (gachaOneLeftExist)
                 {
                     int systemLocaleCode = popupDescList[2].DesLocale;
-                    param.tenGachaDescLeft = LocaleController.GetSystemLocale(systemLocaleCode);
+                    param.oneGachaDescLeft = param.tenGachaDescLeft = 
+                        LocaleController.GetSystemLocale(systemLocaleCode);
                 }
 
                 var gachaOneRightExist = popupDescList.ElementAtOrDefault(3) != null;
                 if (gachaOneRightExist)
                 {
                     int systemLocaleCode = popupDescList[3].DesLocale;
-                    param.tenGachaDescRight = LocaleController.GetSystemLocale(systemLocaleCode);
+                    param.oneGachaDescRight = param.tenGachaDescRight = 
+                        LocaleController.GetSystemLocale(systemLocaleCode);
                 }
             }
             else
@@ -384,7 +387,8 @@ namespace Snowballs.Client.Scene
                 param.eventLargeTitle = String.Empty;
                 param.eventMediumTitle = String.Empty;
                 param.eventMediumTitle2 = String.Empty;
-                param.oneGachaDesc = String.Empty;
+                param.oneGachaDescLeft = String.Empty;
+                param.oneGachaDescRight = String.Empty;
                 param.tenGachaDescLeft = String.Empty;
                 param.tenGachaDescRight = String.Empty;
             }

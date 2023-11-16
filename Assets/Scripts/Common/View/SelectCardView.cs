@@ -58,10 +58,14 @@ namespace Snowballs.Client.View
 
         [SerializeField] private SelectCardScrollView scrollerView;
         
-        [SerializeField] private TMP_Text oneDesc;                      //1회뽑기 설명문구
+        [SerializeField] private TMP_Text oneDesc_left;                 //1회뽑기 좌측 설명 문구
+        [SerializeField] private TMP_Text oneDesc_right;                //1회뽑기 우측 설명 문구
         [SerializeField] private TMP_Text tenDesc_Left;                 //10회뽑기 좌측 설명 문구
         [SerializeField] private TMP_Text tenDesc_Right;                //10회뽑기 우측 설명 문구
 
+        [SerializeField] private RectTransform oneDescGroupRect;
+        [SerializeField] private RectTransform oneDescBGRect;
+        
         [SerializeField] private RectTransform tenDescGroupRect;
         [SerializeField] private RectTransform tenDescBgRect;
         
@@ -141,35 +145,65 @@ namespace Snowballs.Client.View
             ADGacha,
         }
 
-        public void RefreshGachaLocaleTexts(string oneGachaDesc, string tenGachaDesc_left, string tenGachaDesc_right)
+        public void RefreshGachaLocaleTexts(string oneGachaDesc_left, string oneGachaDesc_right, string tenGachaDesc_left, string tenGachaDesc_right)
         {
-            this.oneDesc.text = oneGachaDesc;
+            this.oneDesc_left.text = oneGachaDesc_left;
+            this.oneDesc_right.text = oneGachaDesc_right;
             this.tenDesc_Left.text = tenGachaDesc_left;
             this.tenDesc_Right.text = tenGachaDesc_right;
 
+            oneDescBGRect.gameObject.SetActive(true);
             tenDescBgRect.gameObject.SetActive(true);
 
             CoroutineTaskManager.AddTask(UpdateBgSize());
             
             IEnumerator UpdateBgSize()
             {
-                RectTransform tenDescLeftRect = this.tenDesc_Left.GetComponent<RectTransform>();
-                RectTransform tenDescRightRect = this.tenDesc_Right.GetComponent<RectTransform>();
+                //1연차쪽 Desc 배경 세팅
+                {
+                    RectTransform oneDescLeftRect = this.oneDesc_left.GetComponent<RectTransform>();
+                    RectTransform oneDescRightRect = this.oneDesc_right.GetComponent<RectTransform>();
 
-                if (string.IsNullOrEmpty(tenGachaDesc_right))
-                {
-                    tenDescBgRect.sizeDelta = new Vector2(0, this.tenDescBgRect.sizeDelta.y);
-                }
-                else
-                {
-                    yield return new WaitForEndOfFrame();
-                    
-                    tenDescBgRect.sizeDelta = new Vector2(
-                        tenDescLeftRect.rect.width + tenDescRightRect.rect.width + 50f, 
-                        this.tenDescBgRect.sizeDelta.y
-                    );
+                    if (string.IsNullOrEmpty(oneGachaDesc_right))
+                    {
+                        oneDescGroupRect.gameObject.SetActive(false);
+                        oneDescBGRect.sizeDelta = new Vector2(0, this.oneDescBGRect.sizeDelta.y);
+                    }
+                    else
+                    {
+                        oneDescGroupRect.gameObject.SetActive(true);
+                        
+                        yield return new WaitForEndOfFrame();
+                        
+                        oneDescBGRect.sizeDelta = new Vector2(
+                            oneDescLeftRect.rect.width + oneDescRightRect.rect.width + 100f, 
+                            this.oneDescBGRect.sizeDelta.y
+                        );
+                    }
                 }
                 
+                //10연차쪽 Desc 배경 세팅
+                {
+                    RectTransform tenDescLeftRect = this.tenDesc_Left.GetComponent<RectTransform>();
+                    RectTransform tenDescRightRect = this.tenDesc_Right.GetComponent<RectTransform>();
+
+                    if (string.IsNullOrEmpty(tenGachaDesc_right))
+                    {
+                        tenDescGroupRect.gameObject.SetActive(false);
+                        tenDescBgRect.sizeDelta = new Vector2(0, this.tenDescBgRect.sizeDelta.y);
+                    }
+                    else
+                    {
+                        tenDescGroupRect.gameObject.SetActive(true);
+                        
+                        yield return new WaitForEndOfFrame();
+                        
+                        tenDescBgRect.sizeDelta = new Vector2(
+                            tenDescLeftRect.rect.width + tenDescRightRect.rect.width + 100f, 
+                            this.tenDescBgRect.sizeDelta.y
+                        );
+                    }
+                }
             }
         }
 

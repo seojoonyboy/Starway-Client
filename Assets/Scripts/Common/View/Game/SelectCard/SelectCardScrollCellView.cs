@@ -58,7 +58,8 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         public string eventLargeTitle;
         public string eventMediumTitle;
         public string eventMediumTitle2;
-        public string oneGachaDesc;
+        public string oneGachaDescLeft;
+        public string oneGachaDescRight;
         public string tenGachaDescLeft;
         public string tenGachaDescRight;
         
