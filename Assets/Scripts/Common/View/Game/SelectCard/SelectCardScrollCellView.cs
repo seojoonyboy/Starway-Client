@@ -17,14 +17,14 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text titleshadow;
 
-    [SerializeField] private TMP_Text eventTitle;
-    [SerializeField] private TMP_Text eventTitleShadow;
-    [SerializeField] private TMP_Text eventSubTitle;
-    [SerializeField] private TMP_Text eventSubTitleShadow;
+    [SerializeField] private TMP_Text eventLargeTitle;
+    [SerializeField] private TMP_Text eventLargeTitleShadow;
     
-    [SerializeField] private TMP_Text buttonUpperTitle;
-    [SerializeField] private TMP_Text buttonUpperTitleShadow;
-    
+    [SerializeField] private TMP_Text eventMediumTitle;
+    [SerializeField] private TMP_Text eventMediumTitleShadow;
+    [SerializeField] private TMP_Text eventMediumTitle2;
+    [SerializeField] private TMP_Text eventMediumTitle2Shadow;
+
     [SerializeField] private TMP_Text desc;
     [SerializeField] private TMP_Text descShadow;
 
@@ -41,7 +41,7 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     [SerializeField] private TMP_Text eventRewardTitle;
 
     [SerializeField] private GameObject eventSubTitleBg;
-
+    [SerializeField] private GameObject normalGachaEffectObj;
     public delegate Param OnGetParamDelegate(SelectCardScrollCellView view, int dataIndex);
     OnGetParamDelegate onGetParamDelegate;
 
@@ -55,11 +55,13 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
         public string title;
         
-        public string eventTitle;
-        public string eventSubTitle;
-        public string ceilingRewardButtonUpperTitle;
-        public string oneGachaDesc;
-        public string tenGachaDesc;
+        public string eventLargeTitle;
+        public string eventMediumTitle;
+        public string eventMediumTitle2;
+        public string oneGachaDescLeft;
+        public string oneGachaDescRight;
+        public string tenGachaDescLeft;
+        public string tenGachaDescRight;
         
         public string desc;
 
@@ -91,13 +93,11 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             this.title.text = p.title;
             this.desc.text = p.desc;
 
-            this.eventTitleShadow.text = this.eventTitle.text = p.eventTitle;
-            this.eventSubTitleShadow.text = this.eventSubTitle.text = p.eventSubTitle;
+            this.eventLargeTitle.text = this.eventLargeTitleShadow.text = p.eventLargeTitle;
             
-            this.buttonUpperTitle.text = this.buttonUpperTitleShadow.text = p.ceilingRewardButtonUpperTitle;
+            this.eventMediumTitle.text = this.eventMediumTitleShadow.text = p.eventMediumTitle;
+            this.eventMediumTitle2.text = this.eventMediumTitle2Shadow.text = p.eventMediumTitle2;
 
-            CoroutineTaskManager.AddTask(UpdateShadowBgSize(p));
-            
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
@@ -107,6 +107,8 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             }
 
             this.eventObj.gameObject.SetActive(p.isGachaEvent);
+            this.normalGachaEffectObj.SetActive(!p.isGachaEvent);
+            
             if(p.isGachaEvent)
             {
                 this.receiveIcon.gameObject.SetActive(p.isReceiveAvaliable);
@@ -139,30 +141,6 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
                 this.timeObj.SetActive(true);
 
                 CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, p));
-            }
-        }
-    }
-
-    IEnumerator UpdateShadowBgSize(Param p)
-    {
-        yield return new WaitForEndOfFrame();
-        if(this == null) yield break;
-        
-        //eventSubTitle 배경 사이즈 조절
-        {
-            if (string.IsNullOrEmpty(p.eventTitle))
-            {
-                this.eventSubTitleBg.SetActive(false);
-            }
-            else
-            {
-                this.eventSubTitleBg.SetActive(true);
-                    
-                RectTransform bgRect = this.eventSubTitleBg.GetComponent<RectTransform>();
-                RectTransform textRect = this.eventSubTitle.GetComponent<RectTransform>();
-
-                float textHeight = textRect.sizeDelta.y;
-                bgRect.sizeDelta = new Vector2(bgRect.sizeDelta.x, textHeight + 40f);
             }
         }
     }

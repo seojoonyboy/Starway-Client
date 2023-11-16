@@ -199,7 +199,7 @@ namespace Artistar.Rhythm.Core
         public NoteType type;
         public Line forwardLine;
         public Line backwardLine;
-        public UInt32 score;
+        public int score;
         public JUDGMENT jUDGMENT;
         public bool isCount;
         public bool isLastNote;

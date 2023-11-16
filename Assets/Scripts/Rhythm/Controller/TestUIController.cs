@@ -112,6 +112,23 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private GameObject ferverImage;
 
+
+        [SerializeField]
+        private Image currentGrade;
+
+        [SerializeField]
+        private SpriteMulti currentGradeSprites;
+
+
+        [SerializeField]
+        private Image nextGrade;
+
+        [SerializeField]
+        private SpriteMulti nextGradeSprites;
+
+        [SerializeField]
+        private Image scoreGradeGauge;
+
         // 실행할 스테이지 파일을 여기에 넣어주고 실행하면 됨
         static public string stageResourceName = "STAGEs/0003";
         public static TestUIController instance;
@@ -161,6 +178,8 @@ namespace Artistar.Rhythm.Controller
             this.ferverImage.SetActive(false);
             health = BaseController.stageController.InitialHP;
             LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
+
+            this.RefreshScoreGrade(BaseController.stageController.currentScoreGrade);
 
             //for (int i = 0; i < 4; i++)
             //{
@@ -293,6 +312,11 @@ namespace Artistar.Rhythm.Controller
         public void RefreshScore()
         {
             this.score.text = string.Format("{0:#,###0}", this.stage.score);
+        }
+
+        public void RefresGradeScoreGauge(float val, float max)
+        {
+            this.scoreGradeGauge.fillAmount = val / max;
         }
 
         public void PlayOrPause(UInt32 reserved)
@@ -463,6 +487,23 @@ namespace Artistar.Rhythm.Controller
             result.maxComboCount = (int)stage.maxCombo;
 
             result.totalScore = (int)stage.score;
+
+            var data = GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+          
+            if (data == null)
+            {
+                result.isNewRecord = true;
+            }
+            else
+            {
+                if (stage.score > data.highRecord)
+                {
+                    result.isNewRecord = true;
+                }
+            }
+
+            result.grade = (int)BaseController.stageController.currentScoreGrade;
+
 
             GameStorage.RhythmGameStorage.SetRhythmGameResultData(result);
 
@@ -685,10 +726,44 @@ namespace Artistar.Rhythm.Controller
 
 
 
+        public void RefreshScoreGrade(RhythmScoreGradeType grade)
+        {
+            switch(grade)
+            {
+                case RhythmScoreGradeType.S:
+
+                    this.currentGrade.sprite = this.currentGradeSprites.GetSprite((int)grade - 1);
+
+                    if (this.nextGrade.gameObject.activeInHierarchy)
+                    {
+                        this.nextGrade.gameObject.SetActive(false);
+                    }
+
+                    this.scoreGradeGauge.fillAmount = 1f;
+
+                    break;
+
+                default:
+
+                    this.currentGrade.sprite = this.currentGradeSprites.GetSprite((int)grade - 1);
+                    this.nextGrade.sprite = this.nextGradeSprites.GetSprite((int)grade);
+
+                    if(!this.nextGrade.gameObject.activeInHierarchy)
+                    {
+                        this.nextGrade.gameObject.SetActive(true);
+                    }
+                    break;
+            }
+
+        }
+
         public void OnClickPause()
         {
-            OnClickPlayOrPause();
-            this.pausePopup.SetActive(true);
+            if (BaseController.stageController.state == StageState.Play)
+            {
+                OnClickPlayOrPause();
+                this.pausePopup.SetActive(true);
+            }
 
           //  GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
         }

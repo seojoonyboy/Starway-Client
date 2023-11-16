@@ -12,6 +12,7 @@ using StageMode = Artistar.Rhythm.Core.StageMode;
 using Snowballs.Util;
 using Snowballs.Client.Controller;
 using System.Collections;
+using Snowballs.Client.Type;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -275,15 +276,18 @@ namespace Artistar.Rhythm.Controller
         // 장착한 카드에 따른 스코어 등급 배율.
         private double scoreGradeRatio = 1d;
 
+        // 장착한 카드에 따른 초기 스코어 등급.
+        public RhythmScoreGradeType currentScoreGrade = RhythmScoreGradeType.D;
+
         // 콤보에 따른 배율.
         private double comboRatio = 1d;
 
         private int comboMinvalue = 0;
         private int comboMaxvalue = 0;
 
-        // 이번 게이지 Min, Max 값.
-        private int gradeGaugeMinvalue = 0;
-        private int gradeGaugeMaxvalue = 0;
+        // 스코어 등급 게이지 Min, Max 값.
+        private int gradeGaugeMinValue = 0;
+        private int gradeGaugeMaxValue = 0;
 
 
         // 장착된 카드의 노트 당 보너스 점수.
@@ -294,6 +298,15 @@ namespace Artistar.Rhythm.Controller
 
         // HP 감소 %.
         public double lifeDecreaseRatio = 0d;
+
+        public double defaultWeightRatio = 0d;
+        public double feverWeightRatio = 0d;
+
+        public int feverMaxCount = 0;
+        public float feverRetentionTime = 0f;
+
+        public NoteType boosterCountNoteType = NoteType.D;
+        public int boosterActiveCount = 0;
 
         #endregion
 
@@ -529,6 +542,8 @@ namespace Artistar.Rhythm.Controller
             // 상단 좌우측 UI 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
             this.SetStatusUI();
 
+          
+
             // 오브젝트 풀에 사용 할 오브젝트 생성.
             if (this.noteObjectPool == null)
             {
@@ -759,12 +774,28 @@ namespace Artistar.Rhythm.Controller
             // 장착한 카드에 따른 스코어 등급 배율.
             this.scoreGradeRatio = InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio;
 
+            this.currentScoreGrade = InGameLoadingScene.LoadDatas.Variables.currentScoreGrade;
+            this.gradeGaugeMaxValue = InGameLoadingScene.LoadDatas.Variables.gradeScoreMaxGaugeValue;
 
             // 장착된 카드의 노트 당 보너스 점수.
             this.cardsBonusScore = InGameLoadingScene.LoadDatas.Variables.cardsBonusScore;
 
             this.criticalRatio = InGameLoadingScene.LoadDatas.Variables.cardsBonusScore;
             this.lifeDecreaseRatio = InGameLoadingScene.LoadDatas.Variables.lifeDecreaseRatio;
+
+            this.defaultWeightRatio = InGameLoadingScene.LoadDatas.Variables.defaultWeighRatio;
+            this.feverWeightRatio = InGameLoadingScene.LoadDatas.Variables.feverWeighRatio;
+
+            this.feverMaxCount = InGameLoadingScene.LoadDatas.Variables.feverMaxCount;
+            this.feverRetentionTime = InGameLoadingScene.LoadDatas.Variables.feverRetentionTime;
+
+            this.boosterCountNoteType = InGameLoadingScene.LoadDatas.Variables.boosterCountNoteType;
+            this.boosterActiveCount = InGameLoadingScene.LoadDatas.Variables.boosterActiveCount;
+        }
+
+        private void SetScoreGradeMaxValue(RhythmScoreGradeType type)
+        {
+
         }
 
 
@@ -1232,7 +1263,7 @@ namespace Artistar.Rhythm.Controller
             double noteScore = 0d;
             double judgmentValue = 1d;
 
-            uint allScore = 0;
+            int allScore = 0;
 
             switch (note.Note.type)
             {
@@ -1268,50 +1299,85 @@ namespace Artistar.Rhythm.Controller
             }
 
             // 콤보 배율 셋팅
-            if(TestUIController.instance.ComboScore < comboMinvalue || TestUIController.instance.ComboScore > comboMaxvalue)
+            if (TestUIController.instance.ComboScore < comboMinvalue || TestUIController.instance.ComboScore > comboMaxvalue)
             {
                 this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
             }
 
 
-            // 등급 게이지값 셋팅
-           /* if (this.stage.gradeScore < gradeGaugeMinvalue || this.stage.gradeScore > gradeGaugeMaxvalue)
-            {
-              //  this.comboRatio = GameStorage.RhythmGameStorage.GetComboBonusRatio((int)TestUIController.instance.ComboScore, out comboMinvalue, out comboMaxvalue);
-            }*/
 
 
-            allScore = (uint)Math.Truncate((noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
+
+            allScore = (int)Math.Truncate((100d + noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
 
 
             // 크리티컬 체크
             criticalCheckValue = criticalRandom.Next(100);
 
-            if(criticalRatio >= criticalCheckValue)
+            if (criticalRatio >= criticalCheckValue)
             {
                 allScore = allScore * 2;
             }
 
             this.stage.score += allScore;
 
+
+            // 스코어 등급 점수 계산 
+            double weightRatio = this.defaultWeightRatio;
+            if (playState == StagePlayState.Fever)
+            {
+                weightRatio = this.feverWeightRatio;
+            }
+
+            int scoreGradeAllScore = (int)Math.Truncate(((((double)gradeGaugeMaxValue / 100d * weightRatio) + (noteScore / 10d * (judgmentValue * 0.01d))) * this.comboRatio));
+            this.stage.scoreGradeScore += scoreGradeAllScore;
+
+            // 등급 게이지값 셋팅
+            if (this.stage.scoreGradeScore >= gradeGaugeMaxValue)
+            {
+                UpdateScoreGrade();
+                TestUIController.instance.RefreshScoreGrade(this.currentScoreGrade);
+            }
+
             TestUIController.instance.RefreshScore();
+
+            if (gradeGaugeMaxValue != Int32.MaxValue)
+            {
+                TestUIController.instance.RefresGradeScoreGauge(this.stage.scoreGradeScore, gradeGaugeMaxValue);
+            }
+        }
+
+        private void UpdateScoreGrade()
+        {
+            if(currentScoreGrade == RhythmScoreGradeType.S)
+            {
+                return;
+            }
+
+            int preGradeGaugeMaxValue = gradeGaugeMaxValue;
+
+            this.currentScoreGrade = (RhythmScoreGradeType)((int)this.currentScoreGrade + 1);
+
+            GameStorage.RhythmGameStorage.GetGradeMinMaxValue(this.currentScoreGrade, out gradeGaugeMinValue, out gradeGaugeMaxValue);
+
+            this.stage.scoreGradeScore = this.stage.scoreGradeScore - preGradeGaugeMaxValue;
         }
 
         // 피버모드로 진입하는지 확인하는 함수
 
         private void CheckFever(NoteController controller)
         {
-            if(playState == StagePlayState.Fever || feverStateCount >= 2)
+            if(playState == StagePlayState.Fever || feverStateCount >= this.feverMaxCount)
             {
                 return;
             }
 
-            if(controller.Note.type == NoteType.D)
+            if(controller.Note.type == this.boosterCountNoteType)
             {
                 boosterNoteClearCount += 1;
             }
-
-            if(boosterNoteClearCount >= 5)
+            
+            if(boosterNoteClearCount >= this.boosterActiveCount)
             {
                 playState = StagePlayState.Fever;
                 this.StartFever();
@@ -1323,7 +1389,7 @@ namespace Artistar.Rhythm.Controller
             SBDebug.Log("~~~~~~~~~~~~~~START FEVER~~~~~~~~~~~~~~");
             this.feverStartNewTick = this.newTick;
 
-            this.feverStartEndTick = this.feverStartNewTick + 10f;
+            this.feverStartEndTick = this.feverStartNewTick + this.feverRetentionTime;
 
             this.feverStateCount += 1;
 
@@ -2189,7 +2255,7 @@ namespace Artistar.Rhythm.Controller
             {
                 RhythmDto dto = new RhythmDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
                 dto.highRecord = score;
-                dto.grade = 1;
+                dto.grade = (int)this.currentScoreGrade;
                 dto.mode = (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty;
                 dto.highRecordPerfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount;
                 dto.highRecordGreat = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount;
@@ -2215,7 +2281,7 @@ namespace Artistar.Rhythm.Controller
                     data.highRecordedAt = SBTime.Instance.ISOServerTime;
                 //    data.tryCount = continueTryCount;
                     data.totalCount += 1;
-                    data.grade = 1;
+                    data.grade = (int)this.currentScoreGrade;
                 }
             }
         }

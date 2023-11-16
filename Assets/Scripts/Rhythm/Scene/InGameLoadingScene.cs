@@ -16,6 +16,7 @@ using UnityEngine.Video;
 using Snowballs.Client.Foundation;
 using Snowballs.Sheets;
 using System.Text;
+using Snowballs.Client.Type;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -1056,10 +1057,23 @@ namespace Artistar.Rhythm.Core
 
             InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio = SBDataSheet.Instance.RhythmScoreRank[(int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade].ScoreRank;
 
+            InGameLoadingScene.LoadDatas.Variables.currentScoreGrade = (RhythmScoreGradeType)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
+            InGameLoadingScene.LoadDatas.Variables.gradeScoreMaxGaugeValue = GameStorage.MyCardStorage.ScoreMaxGaugeValue;
+
             InGameLoadingScene.LoadDatas.Variables.cardsBonusScore = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
 
             InGameLoadingScene.LoadDatas.Variables.criticalRatio = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
             InGameLoadingScene.LoadDatas.Variables.lifeDecreaseRatio = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
+
+            InGameLoadingScene.LoadDatas.Variables.defaultWeighRatio = GameStorage.RhythmGameStorage.GetDefaultWeight(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.feverWeighRatio = GameStorage.RhythmGameStorage.GetFeverWeight(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+
+            InGameLoadingScene.LoadDatas.Variables.feverMaxCount = GameStorage.RhythmGameStorage.GetFeverMaxCount(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.feverRetentionTime = GameStorage.RhythmGameStorage.GetFeverRetentionTime(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+
+
+            InGameLoadingScene.LoadDatas.Variables.boosterCountNoteType = GameStorage.RhythmGameStorage.GetFeverCountNoteType(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
+            InGameLoadingScene.LoadDatas.Variables.boosterActiveCount = GameStorage.RhythmGameStorage.GetFeverActiveCount(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
         }
 
         public void SetBasicSetting()
