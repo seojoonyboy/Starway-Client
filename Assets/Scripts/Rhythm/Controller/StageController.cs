@@ -2140,26 +2140,34 @@ namespace Artistar.Rhythm.Controller
 
                 RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                networkManager.RhythmStart(requestDto, (response) =>
+                if(!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
                 {
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    networkManager.RhythmStart(requestDto, (response) =>
                     {
-                        GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
 
-                        TextureController.ClearTextures();
-                        Resources.UnloadUnusedAssets();
-                        GC.Collect();
+                            TextureController.ClearTextures();
+                            Resources.UnloadUnusedAssets();
+                            GC.Collect();
 
-                        GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
-                        callback(true);
+                            callback(true);
 
-                    }
-                    else
-                    {
-                        callback(false);
-                    }
-                });
+                        }
+                        else
+                        {
+                            callback(false);
+                        }
+                    });
+                }
+                else
+                {
+                    callback(true);
+                }
+                
             }
         }
 
@@ -2190,22 +2198,29 @@ namespace Artistar.Rhythm.Controller
 
                 RequestDto<RhythmContinueDto> requestDto = new RequestDto<RhythmContinueDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                networkManager.RhythmContinue(requestDto, (response) =>
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
                 {
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    networkManager.RhythmContinue(requestDto, (response) =>
                     {
-                        GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
 
-                        //GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+                            //GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
 
-                        callback(true);
+                            callback(true);
 
-                    }
-                    else
-                    {
-                        callback(false);
-                    }
-                });
+                        }
+                        else
+                        {
+                            callback(false);
+                        }
+                    });
+                }
+                else
+                {
+                    callback(true);
+                }
             }
         }
 
@@ -2238,18 +2253,25 @@ namespace Artistar.Rhythm.Controller
             {
                 RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                networkManager.RhythmSubmit(requestDto, (response) =>
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
                 {
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    networkManager.RhythmSubmit(requestDto, (response) =>
                     {
-                        this.SetGameStorageRhythmScore();
-                        callback(true);
-                    }
-                    else
-                    {
-                        callback(false);
-                    }
-                });
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            this.SetGameStorageRhythmScore();
+                            callback(true);
+                        }
+                        else
+                        {
+                            callback(false);
+                        }
+                    });
+                }
+                else
+                {
+                    callback(true);
+                }
             }
         }
 
@@ -2320,17 +2342,24 @@ namespace Artistar.Rhythm.Controller
             {
                 RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                networkManager.RhythmSubmit(requestDto, (response) =>
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
                 {
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    networkManager.RhythmSubmit(requestDto, (response) =>
                     {
-                        callback(true);
-                    }
-                    else
-                    {
-                        callback(false);
-                    }
-                });
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            callback(true);
+                        }
+                        else
+                        {
+                            callback(false);
+                        }
+                    });
+                }
+                else
+                {
+                    callback(true);
+                }
             }
         }
 
@@ -2360,17 +2389,24 @@ namespace Artistar.Rhythm.Controller
             {
                 RequestDto<RhythmResultDto> requestDto = new RequestDto<RhythmResultDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
 
-                networkManager.RhythmSubmit(requestDto, (response) =>
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
                 {
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    networkManager.RhythmSubmit(requestDto, (response) =>
                     {
-                        callback(true);
-                    }
-                    else
-                    {
-                        callback(false);
-                    }
-                });
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            callback(true);
+                        }
+                        else
+                        {
+                            callback(false);
+                        }
+                    });
+                }
+                else
+                {
+                    callback(true);
+                }
             }
         }
 
