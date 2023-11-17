@@ -324,28 +324,36 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckTimingTime = 0f;
 
         // 노트 판정 위한 허용 되는 +- 시간.
-        private const float NoteCheckTime = 0.2f;
+        //private const float NoteCheckTime = 0.2f;
+        private const float NoteCheckTime = 0.3f;
 
         // 노트 Perfect 판정을 위한 허용 되는 시간.
-        private const float NoteCheckPerfectTime = 0.050f;
+        //private const float NoteCheckPerfectTime = 0.050f;
+        private const float NoteCheckPerfectTime = 0.100f;
 
         // 노트 Great 판정을 위한 허용 되는 시간.
-        private const float NoteCheckGreatTime = 0.075f;
+        //private const float NoteCheckGreatTime = 0.075f;
+        private const float NoteCheckGreatTime = 0.150f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        private const float NoteCheckGoodTime = 0.100f;
+        //private const float NoteCheckGoodTime = 0.100f;
+        private const float NoteCheckGoodTime = 0.200f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        private const float NoteCheckBadTime = 0.200f;
+        //private const float NoteCheckBadTime = 0.200f;
+        private const float NoteCheckBadTime = 0.300f;
 
         // 노트 판정을 위한 뒤쪽에 대한 보정값. (원근감 때문에 기준선 위쪽 아래쪽 차이가 있어 보인다.)
+        //private const float NoteCheckInterpolationValue = 1.15f;
         private const float NoteCheckInterpolationValue = 1.15f;
 
         // 플릭노트의 판정을 좀 더 여유롭게 주기위한 보정 값.
-        private const float FlickInterpolationValue = 1.15f;
+        //private const float FlickInterpolationValue = 1.15f;
+        private const float FlickInterpolationValue = 2f;
 
         // 롱노트 떼기를 좀 더 여유롭게 주기위한 보정 값.
-        private const float LongEndInterpolationValue = 1.15f;
+        //private const float LongEndInterpolationValue = 1.15f;
+        private const float LongEndInterpolationValue = 2f;
 
         #endregion
 
