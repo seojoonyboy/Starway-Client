@@ -63,7 +63,7 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] private Sprite[] isClaer;
 
         [SerializeField] public GameObject songSelect;
-        
+        [SerializeField] private FlowTitle flowTitle;
 
 
         public RhythmLobbyMusicView musicView;
@@ -98,13 +98,18 @@ namespace Snowballs.Client.View.Lobby
 
         public int[] clear;
 
+        //Rhythm_bg_08
+        public Sprite selectImage;
+        public Sprite initImage;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
             mItemDataIndex = itemIndex;
             preview.clip = data.previewMusic;            
             MainIcon.GetComponent<Image>().sprite = data.image;
-            musicTitle.text = data.title;
+            InitTextUI(data);
+            //musicTitle.text = data.title;
             idCode = data.code;            
             difficulty = data.level;
             difficultyName = data.levelName;
@@ -146,6 +151,11 @@ namespace Snowballs.Client.View.Lobby
             claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
             claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
             claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
+        }
+
+        private void InitTextUI(Params data)
+        {
+            this.flowTitle.SetText(data.title);
         }
 
         void initClaerDiffculty()
@@ -297,6 +307,6 @@ namespace Snowballs.Client.View.Lobby
             musicData = data;
             mItemDataIndex = itemIndex;
             preview.clip = null;
-        }
+        }        
     }
 }

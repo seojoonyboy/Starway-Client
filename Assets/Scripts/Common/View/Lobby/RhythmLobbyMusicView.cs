@@ -63,7 +63,7 @@ namespace Snowballs.Client.View.Lobby
 
         RhythmLobbyMusicCellView cellView;
         
-        bool ismove = true;
+        bool ismove = false;
 
         int songpos;
 
@@ -109,49 +109,62 @@ namespace Snowballs.Client.View.Lobby
             //loopListView.SetSnapTargetItemIndex(GameStorage.RhythmSongPos);
             //loopListView.SetSnapTargetItemIndex(3, 3400);
             // 기존 데이터 갯수 + 4 무조건
-            loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
+            //loopListView.InitListView(-1, OnGetItemByIndex);
+            loopListView.InitListView((rhythmSongList.Count), OnGetItemByIndex);
             
 
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; };
+            loopListView.mOnDragingAction += () => { if (loopListView.CurSnapNearestItemIndex == 1) songpos = 1;};
+            //loopListView.mOnSnapNearestChanged = SetMusicGraphics;
             
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
             loopListView.mOnSnapItemFinished += (arg,_) => 
-            { 
+            {
+                if (songpos == 1) FristGraphics();
                 state = state == State.Idle ? State.Start : State.Stop; 
                 ismove = true;                 
                 Debug.Log("Move : " + loopListView.SnapMoveDefaultMaxAbsVec);
-                GameStorage.RhythmSongPos = loopListView.CurSnapNearestItemIndex;
+                GameStorage.RhythmSongPos = loopListView.CurSnapNearestItemIndex;                                
             };
-            
-            StartSettingMusic().Forget();            
+
+            StartSettingMusic().Forget();
         }
 
+        int val = 0;
         public LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
-        {            
+        {
+            // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
+            //if (index == 0)
+            //{
+            //    LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
+            //    return itemEmpty;
+            //}
+
+            // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
+            //if (index == rhythmSongList.Count + 1)
+            //{
+            //    LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
+            //    return itemEmpty;
+            //}
 
             if (index < 0)
             {
                 return null;
             }
-
-            // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
-            if (index == 0)
-            {
-                LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
-                return itemEmpty;
-            }
+            //if (index >= 0)
+            //{
+            //    val = index % rhythmSongList.Count;
+            //}
+            //else
+            //{
+            //    val = rhythmSongList.Count + ((index + 1) % rhythmSongList.Count) - 1;
+            //}
             
-            // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
-            if (index == rhythmSongList.Count + 1)
-            {
-                LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
-                return itemEmpty;
-            }
-
             // 데이터 추가!
             RhythmLobbyMusicCellView.Params itemData = null;
-            if (index != 0 && index != rhythmSongList.Count + 1)
+            //itemData = GetData(val);
+            if (index != 0 && index != rhythmSongList.Count)
             {
                 // 데이터 추가!
                 itemData = GetData(index);
@@ -172,8 +185,8 @@ namespace Snowballs.Client.View.Lobby
                 itemScript.BindEvent(RhythmLobbyMusicCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });                                
             }            
             // 마지막으로 추가한 데이터를 설정해준다.
-            itemScript.SetData(itemData, index);
-            itemScript2.SetAnimationType(mAnimaionType);
+            itemScript.SetData(itemData, index);            
+            itemScript2.SetAnimationType(mAnimaionType);            
 
             return item;
         }
@@ -181,8 +194,9 @@ namespace Snowballs.Client.View.Lobby
         // 더미데이터..
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
-            RhythmLobbyMusicCellView.Params data = new();            
-            if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];                      
+            RhythmLobbyMusicCellView.Params data = new();
+            if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];
+            //if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index];
             //LoadAudioPriveTask().Forget();
             data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;            
             data.data = "비버";
@@ -238,6 +252,87 @@ namespace Snowballs.Client.View.Lobby
                 SetMusicGraphics();                
             }            
         }
+
+        void FristGraphics()
+        {
+            LoopListViewItem2 item = loopListView.GetShownItemByIndex(0);
+
+            RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+            if (itemScript != null)
+            {
+                if (songpos == 1)
+                {
+                    itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
+                    itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1050f, 145f);
+                }                
+                itemScript.selectSong.gameObject.SetActive(true);
+                itemScript.ranking.SetActive(true);
+                itemScript.BG.SetActive(true);
+                itemScript.mvImage.SetActive(itemScript.isMv);
+                itemScript.highScorText.gameObject.SetActive(true);
+                itemScript.difficultyName = songLevelName;
+                itemScript.preview.gameObject.SetActive(true);
+                itemScript.preview.clip = null;
+                itemScript.preview.mute = true;
+                itemScript.songSelect.SetActive(true);
+                itemScript.preview.Stop();
+
+
+                if (songpos == 1)
+                {
+                    cellView = itemScript;
+                    GameStorage.RhythmCode = itemScript.idCode;
+                    GameStorage.RhythmSongPos = loopListView.CurSnapNearestItemIndex;
+                    difficultyLock[0].gameObject.SetActive((0 <= itemScript.difficulty - 1));
+                    difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
+                    difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
+                    difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
+                    if (priveViewMusic[itemScript.idCode] != null)
+                    {
+                        itemScript.preview.clip = priveViewMusic[itemScript.idCode];
+                    }
+
+                    if (ismove)
+                    {
+                        ismove = false;
+                        CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
+                    }
+
+                    Difficulty();
+                    itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+                    itemScript.preview.PlayDelayed(0.1f);
+                    itemScript.preview.mute = false;
+                    Debug.Log(GameStorage.RhythmCode);
+                    Debug.Log(GameStorage.RhythmDifficulty);
+                    OnDifficulty(GameStorage.RhythmDifficulty - 1);
+                    if (GameStorage.RhythmDifficulty == 1)
+                    {
+                        GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                        if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                    }
+                    else if (GameStorage.RhythmDifficulty == 2)
+                    {
+                        GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                        if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                    }
+                    else if (GameStorage.RhythmDifficulty == 3)
+                    {
+                        GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                        if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                    }
+                    else if (GameStorage.RhythmDifficulty == 4)
+                    {
+                        GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
+                        if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
+                        else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
+                    }
+                }                
+            }
+            songpos = 0;
+        }
         
         private void SetMusicGraphics()
         {
@@ -246,10 +341,10 @@ namespace Snowballs.Client.View.Lobby
             for (int i = 0; i < count; ++i)
             {
                 LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
-                
+
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
-                if (itemScript != null)
-                {                                    
+                if (itemScript != null && songpos != 1)
+                {
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.selectImage;
@@ -260,7 +355,7 @@ namespace Snowballs.Client.View.Lobby
                         itemScript.MainIcon.GetComponent<Image>().sprite = this.initImage;
                         itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(820f, 145f);
                     }
-                                                         
+
                     itemScript.selectSong.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.ranking.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.BG.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
@@ -272,8 +367,8 @@ namespace Snowballs.Client.View.Lobby
                     itemScript.preview.mute = true;
                     itemScript.songSelect.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     itemScript.preview.Stop();
-                                        
-                    
+
+
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
                         cellView = itemScript;
@@ -283,10 +378,10 @@ namespace Snowballs.Client.View.Lobby
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
                         difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));
-                        //if (priveViewMusic[itemScript.idCode] != null)
-                        //{
-                        //    //itemScript.preview.clip = priveViewMusic[itemScript.idCode];
-                        //}
+                        if (priveViewMusic[itemScript.idCode] != null)
+                        {
+                            itemScript.preview.clip = priveViewMusic[itemScript.idCode];
+                        }
 
                         if (ismove)
                         {
@@ -295,9 +390,9 @@ namespace Snowballs.Client.View.Lobby
                         }
 
                         Difficulty();
-                        //itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
-                        //itemScript.preview.PlayDelayed(0.1f);
-                        //itemScript.preview.mute = false;
+                        itemScript.preview.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+                        itemScript.preview.PlayDelayed(0.1f);
+                        itemScript.preview.mute = false;
                         Debug.Log(GameStorage.RhythmCode);
                         Debug.Log(GameStorage.RhythmDifficulty);
                         OnDifficulty(GameStorage.RhythmDifficulty - 1);
@@ -325,19 +420,19 @@ namespace Snowballs.Client.View.Lobby
                             if (GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade == Type.RhythmLeaderCardsGrade.None) itemScript.rankText.text = "-";
                             else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.rhythmClaerGrade.ToString();
                         }
-                    }                                     
+                    }
                     switch (state)
                     {
-                        case State.Start :
+                        case State.Start:
                             itemScript.preview.PlayDelayed(1.0f);
                             state = State.Stop;
                             break;
-                        case State.Stop :
-                            ismove = true;                            
+                        case State.Stop:
+                            //ismove = true;                            
                             break;
-                    }                    
+                    }
                 }
-            }                        
+            }            
         }
 
         public void Difficulty()
@@ -495,10 +590,11 @@ namespace Snowballs.Client.View.Lobby
 
             loopListView.UpdateAllShownItemSnapData();
 
-            loopListView.SetListItemCount((rhythmSongList.Count+ 2), true);
+            //loopListView.SetListItemCount(-1);
+            loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
                        
             loopListView.MovePanelToItemIndex(0, 0);
-            
+
             inIt();
 
             loopListView.FinishSnapImmediately();           

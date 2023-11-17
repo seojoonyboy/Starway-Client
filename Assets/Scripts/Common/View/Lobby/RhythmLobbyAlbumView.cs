@@ -62,7 +62,7 @@ namespace Snowballs.Client.View.Lobby
 
 
             loopListView.mOnEndDragAction += () => { state = State.Move; };
-            loopListView.mOnBeginDragAction += () => { state = State.Move; };
+            loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };
 
             loopListView.mOnSnapItemFinished += (arg, _) => 
             { 
@@ -199,15 +199,15 @@ namespace Snowballs.Client.View.Lobby
                             break;
                         case State.Move:
                             if (ismove)
-                            {
-                                ismove = false;
+                            {                                
                                 CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
+                                ismove = false;
                             }
                             break;
                         case State.Stop:
                             var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
                             loopMusic.RefreshAllShownItem();
-                            ismove = true;
+                            //ismove = true;
                             break;
                         case State.Idle:                            
                             break;

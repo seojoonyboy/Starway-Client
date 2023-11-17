@@ -3924,7 +3924,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8643919559827397298}
   - component: {fileID: 7217275222673427966}
-  - component: {fileID: 2645872139935856163}
   - component: {fileID: 7967347108391934349}
   - component: {fileID: 2829410817797589739}
   - component: {fileID: 3835827481037070263}
@@ -3971,31 +3970,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6998905377055946757}
   m_CullTransparentMesh: 1
---- !u!114 &2645872139935856163
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6998905377055946757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22cb30b7095ee304993249c1356ad413, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cellIdentifier: 
-  nickNameText: {fileID: 2663272086046113239}
-  portraitView: {fileID: 1598634634123219916}
-  top1Icon: {fileID: 4171939425506805912}
-  top2Icon: {fileID: 751663939598498318}
-  top3Icon: {fileID: 7906203091544546301}
-  normalRankNumText: {fileID: 7908512201677294277}
-  starWayRankText: {fileID: 6440958835671098158}
-  starwayHeader: {fileID: 1173790243611507073}
-  levelText: {fileID: 1355233361993419125}
-  levelHeader: {fileID: 5819627658505627931}
-  BG: {fileID: 7390915886466727744}
-  BG2: {fileID: 40218956555467893}
 --- !u!114 &7967347108391934349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4098,9 +4072,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2645872139935856163}
-        m_TargetAssemblyTypeName: RankingItemView, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 7967347108391934349}
+        m_TargetAssemblyTypeName: RhythmRankingItemView, Assembly-CSharp
+        m_MethodName: Onclick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
