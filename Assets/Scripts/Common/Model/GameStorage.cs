@@ -23,6 +23,7 @@ using Artistar.Rhythm.Core;
 using StageMode = Snowballs.Network.Dto.StageMode;
 using UnityEngine.Networking;
 using Cysharp.Threading.Tasks;
+using Unity.VisualScripting;
 
 namespace Snowballs.Client.Model
 {
@@ -308,6 +309,18 @@ namespace Snowballs.Client.Model
         {
             get { return PlayerPrefs.GetInt("MyFrameSortType", 2); }
             set { PlayerPrefs.SetInt("MyFrameSortType", value); }
+        }
+        
+        public static int MySongOrderType
+        {
+            get { return PlayerPrefs.GetInt("MySongOrderType", 1); }
+            set { PlayerPrefs.SetInt("MySongOrderType", value); }
+        }
+        
+        public static int MySongSortType
+        {
+            get { return PlayerPrefs.GetInt("MySongSortType", 2); }
+            set { PlayerPrefs.SetInt("MySongSortType", value); }
         }
 
         public static int UID
@@ -10060,6 +10073,19 @@ namespace Snowballs.Client.Model
 
         }
 
+        public class SongData
+        {
+            public RhythmSongList songData;
+
+            public RhythmDto rhythmData;
+
+            public SongData(RhythmSongList code, RhythmDto data)
+            {
+                songData = code;
+                rhythmData = data;
+            }
+        }
+        
         public bool IsTutorialSongMusicFileExist()
         {
             if (SBDataSheet.Instance.TutorialStageInfo == null) return false;
@@ -10165,7 +10191,23 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public List<SongData> songData = new ();
 
+
+        public void AddSongData(int code)
+        {
+            songData.Clear();
+
+            var musicList = GameStorage.RhythmGameStorage.songLists.ToList().FindAll(x => x.RhythmAlbumSong == code);
+            
+            for (var index = 0; index < musicList.Count; index++)
+            {
+                var songlist = musicList[index];
+                SongData newSongData = new SongData(songlist, GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(songlist.Code));
+                this.songData.Add(newSongData);
+            }
+        }
+        
 
         //public RhythmGameStorage(long[] rhythmFavorite)
         //{
@@ -10230,6 +10272,20 @@ namespace Snowballs.Client.Model
                 for (int i = 0; i < rhythmDtos.Count; i++)
                 {
                     if(code == rhythmDtos[i].code && mode == rhythmDtos[i].mode)
+                    {
+                        dto = rhythmDtos[i];
+                        break;
+                    }
+                }
+                return dto;
+            }
+            
+            public RhythmDto GetRhythmData(int code)
+            {
+                RhythmDto dto = null;
+                for (int i = 0; i < rhythmDtos.Count; i++)
+                {
+                    if(code == rhythmDtos[i].code)
                     {
                         dto = rhythmDtos[i];
                         break;
@@ -10519,6 +10575,115 @@ namespace Snowballs.Client.Model
         public void SetRhythmGameClearData(RhythmGameClearData.Clear data)
         {
             RhythmGameClearData = new RhythmGameClearData(data);
+        }
+        
+        public void SongListSorting(ref List<SongData> songList, SongSortType sortType, OrderType orderType)
+        {
+            switch(sortType)
+            {
+                case SongSortType.Word:
+                    this.OnSortWord(ref songList, orderType);
+                    break;
+                case SongSortType.Score:
+                    this.OnSortScore(ref songList, orderType);
+                    break;
+                case SongSortType.Grade:
+                    this.OnSortGrade(ref songList, orderType);
+                    break;
+            }
+        }
+        
+        public void OnSortScore(ref List<SongData> cardList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                cardList.Sort((l, r) =>
+                {
+                    if (l.rhythmData == null)
+                    {
+                        return r.rhythmData == null ? String.CompareOrdinal(LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()), LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale())) : 1;
+                    }
+                    else
+                    {
+                        return r.rhythmData == null ? -1 : l.rhythmData.highRecord > r.rhythmData.highRecord ? 1 : -1;
+                    }
+                });
+            }
+            else
+            {
+                cardList.Sort((l, r) =>
+                {
+                    if (l.rhythmData == null)
+                    {
+                        return r.rhythmData == null
+                            ? String.CompareOrdinal(
+                                LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale()),
+                                LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()))
+                            : -1;
+                    }
+                    else
+                    {
+                        return r.rhythmData == null ? 1 : l.rhythmData.highRecord < r.rhythmData.highRecord ? 1 : -1;
+                    }
+                });
+            }
+        }
+        public void OnSortWord(ref List<SongData> cardList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()), LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale()));
+                });
+            }
+            else
+            {
+                cardList.Sort((l, r) =>
+                {
+                    return String.CompareOrdinal(LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale()), LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()));
+                });
+            }
+        }
+        
+        public void OnSortGrade(ref List<SongData> cardList, OrderType orderType)
+        {
+            if (orderType == OrderType.Asc)
+            {
+                cardList.Sort((l, r) =>
+                {
+                    if (l.rhythmData == null)
+                    {
+                        return r.rhythmData == null ? String.CompareOrdinal(LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()), LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale())) : 1;
+                    }
+                    else
+                    {
+                        return r.rhythmData == null ? -1 :
+                            l.rhythmData.grade > r.rhythmData.grade ? 1 :
+                            l.rhythmData.highRecord > r.rhythmData.highRecord ? 1 : -1;
+                    }
+                });
+            }
+            else
+            {
+                cardList.Sort((l, r) =>
+                {
+                    if (l.rhythmData == null)
+                    {
+                        return r.rhythmData == null
+                            ? String.CompareOrdinal(
+                                LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale()),
+                                LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()))
+                            : -1;
+                    }
+                    else
+                    {
+                        return r.rhythmData == null ? 1 :
+                            l.rhythmData.grade < r.rhythmData.grade ? 1 :
+                            l.rhythmData.highRecord < r.rhythmData.highRecord ? 1 : -1;
+                    }
+                });
+            }
         }
 
 

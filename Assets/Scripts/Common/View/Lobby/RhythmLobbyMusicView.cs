@@ -9,6 +9,7 @@ using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using SuperScrollView;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
@@ -28,9 +29,11 @@ namespace Snowballs.Client.View.Lobby
         public enum Event
         {
             Filter,
+            Order,
         }
         
         [SerializeField] private LoopListView2 loopListView;
+        public LoopListView2 listView => loopListView;
         
         private State state;
         
@@ -60,10 +63,13 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] Image[] difficultyLock;
         [SerializeField] private Sprite[] difficultyBG;
+        [SerializeField] private TMP_Dropdown dropdown;
+        [SerializeField] private TMP_Text dropDownText;
 
         public static RhythmLobbyMusicView Instance = null;
 
         int albumcode = 0;
+        public int AlbumCode => albumcode;
 
         public string songLevelName;
 
@@ -81,6 +87,14 @@ namespace Snowballs.Client.View.Lobby
                 rhythmSongList.Add(GameStorage.RhythmGameStorage.songLists[i]);
             }             
             previewMusics = GameStorage.RhythmGameStorage.rhythmSong.previewMusics;
+            
+            
+            for (int i = 0; i < 3; i++)
+            {
+                this.dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
+            }
+            this.dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
+            this.dropdown.value = GameStorage.MyFrameSortType - 1;
 
             //priveViewMusic.Clear();
 
@@ -437,8 +451,6 @@ namespace Snowballs.Client.View.Lobby
         {
             loopListView.UpdateAllShownItemSnapData();
             int count = loopListView.ShownItemCount;
-            if (songpos != 0) return;
-            else
             {
                 for (int i = 0; i < count; ++i)
                 {
@@ -834,10 +846,32 @@ namespace Snowballs.Client.View.Lobby
             }
         }
 
-        public void OnFilter(GameObject go)
+
+        public void RefreshSongList(List<RhythmGameStorage.SongData> songDataList)
+        {
+            this.rhythmSongList.Clear();
+
+            foreach (var song in songDataList)
+            {
+                this.rhythmSongList.Add(song.songData);
+            }
+        }
+        
+        public void SetDropDownText(TMP_Dropdown select)
+        {
+            this.dropDownText.text = select.options[select.value].text;
+        }
+        
+        public void OnFilter(TMP_Dropdown go)
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(Event.Filter,go);
+        }
+        
+        public void OnOrder(SwitchToggle go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(Event.Order,go);
         }
     }
 }

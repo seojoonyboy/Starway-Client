@@ -771,6 +771,11 @@ public static class ViewController
     {
         GameStorage.PlayerStorage.FrameListSorting(ref list, sortType, orderType);
     }
+    
+    public static void GetMusicListSorting(List<RhythmGameStorage.SongData> list, SongSortType sortType, OrderType orderType)
+    {
+        GameStorage.RhythmGameStorage.SongListSorting(ref list, sortType, orderType);
+    }
 
 
     public static void SetEnjoyCard(SonCardDto card)
