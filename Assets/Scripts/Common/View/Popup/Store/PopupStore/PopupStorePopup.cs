@@ -20,6 +20,8 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using SuperScrollView;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class PopupStorePopup : Popup
@@ -48,10 +50,12 @@ public class PopupStorePopup : Popup
     [SerializeField] private TextMeshProUGUI remainCountText;
     [SerializeField] private RawImage paymentIconImage;
     [SerializeField] private Texture2D emptyIconImage;
-    
-    private int selectedIndex = 0;
 
     private Dictionary<int, Coroutine> remainTimeTasks;
+    
+    private int selectedIndex = 0;
+    private bool _isDragging = false;
+    private Vector2 _dragStartPosition = Vector2.zero;
 
     public new class Params : Popup.Params
     {
@@ -96,8 +100,37 @@ public class PopupStorePopup : Popup
                 this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);   
             }
         }
+        
+        this.loopListView.mOnBeginDragAction = OnBeginDrag;
+        this.loopListView.mOnEndDragAction = OnEndDrag;
     }
-    
+
+    private void OnEndDrag()
+    {
+        if (_isDragging)
+        {
+            _isDragging = false;
+
+            var delta = this.loopListView.PointerEventData.position - _dragStartPosition;
+
+            bool isLeftDrag = delta.x > 0;
+            if (isLeftDrag)
+            {
+                this.OnClickLeftArrowButton();
+            }
+            else
+            {
+                this.OnClickRightArrowButton();
+            }
+        }
+    }
+
+    private void OnBeginDrag()
+    {
+        _isDragging = true;
+        _dragStartPosition = this.loopListView.PointerEventData.position;
+    }
+
     private void UpdatePurchaseButtonCondition()
     {
         var selectedStoreData = this.availablePopupStoreList[this.selectedIndex];
