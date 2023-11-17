@@ -120,7 +120,7 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
             scroe_BG2.sprite = BGS[1];
         }
 
-        //MyRank();
+        MyRank();
 
         if (this.normalRankNumText.gameObject.activeSelf)
         {
