@@ -162,6 +162,8 @@ namespace Snowballs.Client.Scene
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
             this.mainSceneView.BindEvent(RhythmLoobyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
+            
+            this.musicView.BindEvent(RhythmLobbyMusicView.Event.Filter,(evt,arg) => { this.OnFilter((GameObject)arg); });
         }
 
         public void OnClick(GameObject arg)
@@ -692,6 +694,11 @@ namespace Snowballs.Client.Scene
             }
 
             return param;
+        }
+
+        private void OnFilter(GameObject go)
+        {
+            
         }
     }
 }

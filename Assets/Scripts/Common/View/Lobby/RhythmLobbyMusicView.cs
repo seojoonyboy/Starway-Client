@@ -23,7 +23,13 @@ namespace Snowballs.Client.View.Lobby
             Start,          // 처음에 음악이 정상적인 위치에 도달했을때
             Move,           // 움직일때
             Stop,           // 멈춰있을때
-        }        
+        }
+
+        public enum Event
+        {
+            Filter,
+        }
+        
         [SerializeField] private LoopListView2 loopListView;
         
         private State state;
@@ -729,6 +735,12 @@ namespace Snowballs.Client.View.Lobby
                     Grad();
                     break;
             }
+        }
+
+        public void OnFilter(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(Event.Filter,go);
         }
     }
 }
