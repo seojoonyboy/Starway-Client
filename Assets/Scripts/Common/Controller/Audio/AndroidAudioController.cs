@@ -48,7 +48,6 @@ namespace Snowballs.Client.Controller
                 this.audioPlayers.Add(channel, new Dictionary<string, OboeAudioClipPlayer>());
             }
 
-            int poolSize = 10;
             OboeAudioClip oboeAudioClip = new OboeAudioClip(audioClip);
             OboeAudioClipPlayer audioClipPlayer = new OboeAudioClipPlayer(oboeAudioClip);
             audioClipPlayer.Stop();

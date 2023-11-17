@@ -43,6 +43,8 @@ namespace Snowballs.Client.Controller
             
             Common = 4,
             
+            Ingame = 5,
+            
             NormalBlock_Explode = 10,
             Puzzle_Rocket = 11,
             Puzzle_Meteor = 12,
@@ -69,7 +71,7 @@ namespace Snowballs.Client.Controller
                 
             }
 
-            //퍼즐 인게임 관련 오디오 풀 초기화
+            //퍼즐, 리듬 인게임 관련 오디오 풀 초기화
             {
                 this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
                 this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
@@ -78,6 +80,7 @@ namespace Snowballs.Client.Controller
                 this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
                 this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
                 this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
+                this.InitAudioSourcePool(Channel.Ingame, 10);
             }
 #endif
         }
@@ -440,7 +443,6 @@ namespace Snowballs.Client.Controller
                     {
                         SBDebug.Log("OboeAudioClipPlayer is null");
                     }
-
                     oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(targetClip);
                     
                     SBDebug.Log(
@@ -652,39 +654,41 @@ namespace Snowballs.Client.Controller
             }
             else
             {
-                switch (id)
+                if (id is >= 0 and <= 2)
                 {
-                    case 0:
-                    case 1:
-                    case 2:
-                        return Channel.NormalBlock_Explode;
-                    case 3:
-                    case 4:
-                    case 5:
-                        return Channel.Puzzle_Bomb;
-                    case 6:
-                    case 7:
-                        return Channel.Puzzle_Rocket;
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                        return Channel.Puzzle_Meteor;
-                    case 12:
-                    case 13:
-                        return Channel.Puzzle_BlackHole;
-                    case 14:
-                    case 15:
-                    case 16:
-                    case 17:
-                        return Channel.Puzzle_ShootingStar;
-                    case 18:
-                    case 19:
-                    case 20:
-                        return Channel.Puzzle_Mission;
+                    return Channel.NormalBlock_Explode;
                 }
+                if (id is >= 3 and <= 5)
+                {
+                    return Channel.Puzzle_Bomb;
+                }
+                if (id is >= 6 and <= 7)
+                {
+                    return Channel.Puzzle_Rocket;
+                }
+
+                if (id is >= 8 and <= 11)
+                {
+                    return Channel.Puzzle_Meteor;
+                }
+
+                if (id is >= 12 and <= 13)
+                {
+                    return Channel.Puzzle_BlackHole;
+                }
+                
+                if (id is >= 14 and <= 17)
+                {
+                    return Channel.Puzzle_ShootingStar;
+                }
+                
+                if (id is >= 18 and <= 20)
+                {
+                    return Channel.Puzzle_Mission;
+                }
+                
+                return Channel.Ingame;
             }
-            return Channel.Common;
         }
 
         private AudioSource GetAvailableAudioSource(Channel channel)
@@ -973,37 +977,46 @@ namespace Snowballs.Client.Controller
                 audioDict = new SerializedDictionary<string, List<AudioSheetData>>();
                 foreach (var sheetName in filteredSheetNames)
                 {
+                    SBDebug.Log("Audio Controller SheetName : " + sheetName);
+                    
                     List<AudioSheetData> dataList = new List<AudioSheetData>();
                     var data = Resources.Load("Sounds/Sheets/" + sheetName) as TextAsset;
                     // SBDebug.Log("Audio Controller 03");
                     if (data != null)
                     {
                         var jArray = JArray.Parse(data.text);
-                        // SBDebug.Log("Audio Controller 04");
+                        
                         foreach (JObject item in jArray)
                         {
                             string id = item.GetValue("id").ToString();
                             string keyName = item.GetValue("keyName").ToString();
                             string path = item.GetValue("path").ToString().Split('.')[0];
 
-                            // SBDebug.Log("Audio Controller id : " + id);
-                            // SBDebug.Log("Audio Controller keyName : " + keyName);
-                            // SBDebug.Log("Audio Controller path : " + path);
+                            SBDebug.Log("Audio Controller id : " + id);
+                            SBDebug.Log("Audio Controller keyName : " + keyName);
+                            SBDebug.Log("Audio Controller path : " + path);
                         
                             AudioSheetData audioSheetData = new AudioSheetData(id, keyName, path);
                             dataList.Add(audioSheetData);
                             
 #if !UNITY_EDITOR && UNITY_ANDROID
-                            androidAudioController.InitAudioClipPlayers(
-                                this.GetTargetChannel(sheetName, id), 
-                                id, 
-                                audioSheetData.audioClip
-                            );
+                            if (audioSheetData.audioClip != null)
+                            {
+                                androidAudioController.InitAudioClipPlayers(
+                                    this.GetTargetChannel(sheetName, id), 
+                                    id, 
+                                    audioSheetData.audioClip
+                                );
+                            }
 #else
 #endif
                         }
+                        this.audioDict.Add(sheetName, dataList);
                     }
-                    this.audioDict.Add(sheetName, dataList);
+                    else
+                    {
+                        SBDebug.LogWarning("Audio Controller Data is null " + sheetName);
+                    }
                 }
                 return true;
             }
