@@ -197,7 +197,7 @@ namespace Snowballs.Client.View.Lobby
             //}
             //if(index > 0 && index <= rhythmSongList.Count)
             //itemData = GetData(index);
-            if (index != 0 && index != rhythmSongList.Count)
+            if (index != 0 && index != rhythmSongList.Count + 1)
             {
                 // 데이터 추가!
                 itemData = GetData(index);
@@ -627,7 +627,7 @@ namespace Snowballs.Client.View.Lobby
                         else itemScript.rankText.text = GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme.ToString();
                     }
                 }
-            }
+            }                        
         }
 
         public void PreviewPlay(int musicCode)
