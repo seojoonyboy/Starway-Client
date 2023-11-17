@@ -155,11 +155,13 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
         {
             this.BG.gameObject.SetActive(true);
             this.BG2.gameObject.SetActive(false);
+            this.nickNameText.color = Color.white;
         }
         else
         {
             this.BG.gameObject.SetActive(false);
             this.BG2.gameObject.SetActive(true);
+            this.nickNameText.color = Color.black;
         }
     }
 
