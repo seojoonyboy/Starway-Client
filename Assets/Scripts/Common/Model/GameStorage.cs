@@ -10556,7 +10556,7 @@ namespace Snowballs.Client.Model
                     List<int> conut = new List<int>();
                     for(int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if(musicCode == rhythmDtos[i].code)
+                        if(musicCode == rhythmDtos[i].code && rhythmDtos[i].grade > 0)
                         {
                             conut.Add(rhythmDtos[i].mode);
                         }
