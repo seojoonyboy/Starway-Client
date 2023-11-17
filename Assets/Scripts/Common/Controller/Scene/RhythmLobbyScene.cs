@@ -42,6 +42,8 @@ namespace Snowballs.Client.Scene
 
         [SerializeField] private RhythmLobbyMusicView musicView;
 
+        private List<RhythmGameStorage.SongData> songData = new (); 
+
         float vla = 0;
 
         bool isClick = false;
@@ -163,7 +165,8 @@ namespace Snowballs.Client.Scene
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
             this.mainSceneView.BindEvent(RhythmLoobyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             
-            this.musicView.BindEvent(RhythmLobbyMusicView.Event.Filter,(evt,arg) => { this.OnFilter((GameObject)arg); });
+            this.musicView.BindEvent(RhythmLobbyMusicView.Event.Filter,(evt,arg) => { this.OnFilter((TMP_Dropdown)arg); });
+            this.musicView.BindEvent(RhythmLobbyMusicView.Event.Order,(evt,arg) => { this.OnOrder((SwitchToggle)arg); });
         }
 
         public void OnClick(GameObject arg)
@@ -696,9 +699,44 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
-        private void OnFilter(GameObject go)
+        public void OnFilter(TMP_Dropdown select)
         {
+            switch (select.value)
+            {
+                case 0:
+                    GameStorage.MySongSortType = (int)SongSortType.Word;
+                    break;
+                case 1:
+                    GameStorage.MySongSortType = (int)SongSortType.Score;
+                    break;
+                case 2:
+                    GameStorage.MySongSortType = (int)SongSortType.Grade;
+                    break;
+            }
+
+            this.musicView.SetDropDownText(select);
             
+            RefreshDropDown();
+        }
+        
+        public void OnOrder(SwitchToggle go)
+        {
+            GameStorage.MySongOrderType = (go.ToggleIsOn) ? (int)OrderType.Asc : (int)OrderType.Desc;
+
+            RefreshDropDown();
+        }
+
+        private void RefreshDropDown()
+        {
+            GameStorage.RhythmGameStorage.AddSongData(this.musicView.AlbumCode);
+
+            this.songData = GameStorage.RhythmGameStorage.songData;
+            
+            ViewController.GetMusicListSorting(this.songData, (SongSortType)GameStorage.MySongSortType, (OrderType)GameStorage.MySongOrderType);
+                
+            this.musicView.RefreshSongList(songData);
+            
+            this.musicView.listView.RefreshAllShownItem();
         }
     }
 }

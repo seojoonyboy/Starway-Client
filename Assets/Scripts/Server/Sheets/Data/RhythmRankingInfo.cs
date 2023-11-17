@@ -23,6 +23,7 @@ namespace Snowballs.Sheets.Data
 			get { return SBTime.Instance.ecma262ToServerTime(RhythmRankingResetTime); }
 		}
 		public Int32 RhythmRankingResetLocale;
+		public Int32 RhythmRankingReward;
 
 		public RhythmSongList GetRhythmSongListByRhythmSongRankingList()
 		{
@@ -33,6 +34,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (RhythmRankingResetLocale == default) return null;
 			return SBDataSheet.Instance.SystemLocale[RhythmRankingResetLocale];
+		}
+		public List<ScoreRewardSon> GetRhythmRankingReward()
+		{
+			if (RhythmRankingReward == default) return null;
+			return SBDataSheet.Instance.GetScoreRewardSonListByBundle(RhythmRankingReward);
 		}
 	}
 }

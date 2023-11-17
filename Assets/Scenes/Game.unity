@@ -9395,6 +9395,17 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &535612963 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4184158891418798389, guid: 163ec49db8c485946b2bbabe4279356a, type: 3}
+  m_PrefabInstance: {fileID: 4184158891110282018}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4184158891110282021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &552825332
 GameObject:
   m_ObjectHideFlags: 0
@@ -22985,6 +22996,7 @@ MonoBehaviour:
   defaultMaskImage: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
   gameSceneRootCanvasScaler: {fileID: 2323013472972908510}
   gameSceneResolutionController: {fileID: 5959366847878809963}
+  popupRootCanvasScaler: {fileID: 535612963}
   selectedPortrait: {fileID: 2109209200}
 --- !u!328 &1524058689
 VideoPlayer:

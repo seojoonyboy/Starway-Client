@@ -57,6 +57,7 @@ namespace Snowballs.Client.Controller.Tutorial
     
     [SerializeField] private CanvasScaler gameSceneRootCanvasScaler;
     [SerializeField] private GameSceneResolutionController gameSceneResolutionController;
+    private float prevGameSceneRootCanvasScaler;
     
     private List<Dictionary<string, object>> tutorialCommonDict;        //SWIK
     private List<Dictionary<string, object>> tutorialTypeDict;          //SWIK
@@ -173,8 +174,11 @@ namespace Snowballs.Client.Controller.Tutorial
         this.Run(tutorialType, tutorialSet, true).Forget();
     }
 
+    private bool _isRhythmIngame = false;
+    
     private async UniTask Run(int tutorialType, List<TutorialCommon> set, bool isRhythmIngame, Action onFinished = null)
     {
+        this._isRhythmIngame = isRhythmIngame;
         this.isPlayingTutorial = true;
 
         int[] popupWaitExceptTutorialTypes = new int[] { 13, 14 };
@@ -186,6 +190,12 @@ namespace Snowballs.Client.Controller.Tutorial
             {
                 await UniTask.WaitUntil(() => PopupRoot.Instance.IsPopupExist() == false);
             }
+        }
+
+        if (this._isRhythmIngame)
+        {
+            this.prevGameSceneRootCanvasScaler = this.gameSceneRootCanvasScaler.matchWidthOrHeight;
+            this.gameSceneRootCanvasScaler.matchWidthOrHeight = 1.0f;
         }
      
         GameScene.Instance.LockBackButton();
@@ -572,6 +582,8 @@ namespace Snowballs.Client.Controller.Tutorial
         
         if(this.cancelTextAnimToken != null) this.cancelTextAnimToken.Cancel();
         if(this._tutorialCancellationToken != null) this._tutorialCancellationToken.Cancel();
+
+        if(this._isRhythmIngame) this.gameSceneRootCanvasScaler.matchWidthOrHeight = this.prevGameSceneRootCanvasScaler;
     }
 
     private void SetContextImmediately(string context)
