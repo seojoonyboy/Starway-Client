@@ -91,6 +91,8 @@ namespace SuperScrollView
         bool mSupportScrollBar = true;
         bool mIsDraging = false;
         PointerEventData mPointerEventData = null;
+        public PointerEventData PointerEventData => this.mPointerEventData;
+        
         public System.Action mOnBeginDragAction = null;
         public System.Action mOnDragingAction = null;
         public System.Action mOnEndDragAction = null;
@@ -1239,11 +1241,11 @@ namespace SuperScrollView
                 return;
             }
             mIsDraging = false;
-            mPointerEventData = null;
             if (mOnEndDragAction != null)
             {
                 mOnEndDragAction();
             }
+            mPointerEventData = null;
             ForceSnapUpdateCheck();
         }
 
