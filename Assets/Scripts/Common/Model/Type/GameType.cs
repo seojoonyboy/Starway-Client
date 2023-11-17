@@ -211,6 +211,13 @@ namespace Snowballs.Client.Type
 		Acquired = 2,
 		Count = 3,
 	}
+	
+	public enum SongSortType
+	{
+		Word = 1,
+		Score = 2,
+		Grade = 3,
+	}
 
 	public enum FilterType
     {
