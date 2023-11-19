@@ -30,12 +30,12 @@ namespace Artistar.Rhythm.Core
         public float topMarginTick = 0f;
         public float bottomMarginTick = 0f;
 
-        public int score = 0;
+        public double score = 0;
         public UInt32 maxScore = 0;
         public UInt32 maxCombo = 0;
         public StageMode mode = StageMode.Pyramid;
 
-        public int scoreGradeScore = 0;
+        public double scoreGradeScore = 0;
 
         public UInt32 perfectCount = 0;
         public UInt32 greatCount = 0;

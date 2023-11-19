@@ -137,7 +137,6 @@ public class DownloadCheckPopup : Popup
 
             while (!uwr.isDone)
             {
-
                 float downloadDataProgress = (uwr.downloadProgress * 100);
 
                 progress(downloadDataProgress);
@@ -155,9 +154,8 @@ public class DownloadCheckPopup : Popup
                 this.gaugeValue.fillAmount = 1f;
                 this.gaugePercent.text = String.Format("{0}%", 100);
                 SaveVersionTextData();
-
+                yield return new WaitForSeconds(1f);
                 LoadingIndicator.Show();
-
                 yield return new WaitForSeconds(1f);
 
                 this.OnTriggerOk();

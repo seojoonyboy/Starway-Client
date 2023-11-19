@@ -14,12 +14,11 @@ public class StarBoxOpenPopup : Popup
     [HorizontalLine(color: EColor.Red)]
     [Space(20)]
     #endregion
-    
-    [SerializeField] private TMP_Text countText;
 
 
-    [SerializeField] private Button tenButton;
-
+    [SerializeField] private Button tenButton;    
+    [SerializeField] private TMP_Text oneText;
+    [SerializeField] private TMP_Text tenText;
 
     public new class Params : Popup.Params
     {
@@ -37,6 +36,9 @@ public class StarBoxOpenPopup : Popup
         Params param = (Params)this.paramBuffer;
 
         base.OnOpen();
+
+        this.oneText.text = param.oneOpenText;
+        this.tenText.text = param.tenOpenText;
 
         tenButton.interactable = param.isTenOpenAvaliable;
     }

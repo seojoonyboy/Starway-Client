@@ -58,7 +58,7 @@ public class ResultSuccessPopup : Popup
 
             int needCount = openCount - ((GameStorage.PlayerStorage.Star + 3) % openCount);
 
-            viewParam.achieveStarText = string.Format("열쇠 획득까지 스타 <color=#F3DA4F>{0}</color>개를 더 수집하세요!", needCount);
+            viewParam.achieveStarText = string.Format(LocaleController.GetSystemLocale(16304), needCount);
 
             this.selecteResultView.gameObject.SetActive(true);
             this.normalResultView.Refresh(viewParam);
