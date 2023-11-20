@@ -129,6 +129,7 @@ namespace Snowballs.Client.Scene
         private void RefreshStarBox(int obj)
         {
             normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
+            normalMode.OnRefreshUnlimited();
         }
 
 

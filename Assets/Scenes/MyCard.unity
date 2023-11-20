@@ -78665,7 +78665,7 @@ MonoBehaviour:
   shadowText: {fileID: 759231452}
   selectedCard: {fileID: 1471318374}
   emptyObj: {fileID: 548072914}
-  Inventory: {fileID: 1878591235}
+  inventory: {fileID: 1878591235}
   arrowImage: {fileID: 1373337530}
   redDot: {fileID: 424710240}
   dropdown: {fileID: 567191791}
