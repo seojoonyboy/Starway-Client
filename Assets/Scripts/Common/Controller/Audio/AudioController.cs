@@ -292,21 +292,27 @@ namespace Snowballs.Client.Controller
         /// <summary>
         /// 미리듣기 음원들을 불러온다 [초기화]
         /// </summary>
-        public void OpenPreviewBGM()
+        public void OpenPreviewBGM(Action onFinished = null)
         {
             this.previewAudioClips = new List<PreviewAudioData>();
+            StartCoroutine(_Task(onFinished));
 
-            foreach (RhythmPlayPreviewMusic previewMusic in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
+            IEnumerator _Task(Action onFinished = null)
             {
-                int musicCode = previewMusic.Code;
+                foreach (RhythmPlayPreviewMusic previewMusic in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
+                {
+                    int musicCode = previewMusic.Code;
                 
-                var path = LocaleController.GetRhythmPlayPreviewMusicLocale(musicCode);
-                if(string.IsNullOrEmpty(path)) continue;
-                path = (string.Format("file://{0}", path));
+                    var path = LocaleController.GetRhythmPlayPreviewMusicLocale(musicCode);
+                    if(string.IsNullOrEmpty(path)) continue;
+                    path = (string.Format("file://{0}", path));
 
-                CoroutineTaskManager.AddTask(_InitPreView(path, musicCode));
+                    yield return _InitPreView(path, musicCode);
+                }
+                
+                onFinished?.Invoke();
             }
-
+            
             IEnumerator _InitPreView(string path, int musicCode)
             {
                 using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
