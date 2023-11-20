@@ -165,11 +165,19 @@ namespace Artistar.Rhythm.Core
 
             this.SetTargetFrameRate();
 
+            this.StartCoroutine(PlayEffectSound());
+
             BlackNormalFade.FadeIn(() =>
             {
-                CommonProcessController.PlayEffectSound("Lobby", 4);
+          
                 OnCliCkStart();
             });
+        }
+
+        IEnumerator PlayEffectSound()
+        {
+            yield return new WaitForSeconds(0.35f);
+            CommonProcessController.PlayEffectSound("Lobby", 4);
         }
 
         private void SetTargetFrameRate()

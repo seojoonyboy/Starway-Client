@@ -332,8 +332,7 @@ namespace Snowballs.Client.Scene
             }
             else
             {
-                // 임시로 다이아부족 팝업 띄움.
-                ViewController.OpenNotEnoughPopup(41, (isOk) =>
+                ViewController.OpenRhythmTicketBuyPopup((isOk) =>
                 {
                     
                 });

@@ -606,7 +606,7 @@ namespace Artistar.Rhythm.Controller
 
         private IEnumerator GameStart()
         {
-            yield return new WaitForSeconds(4f);
+            yield return new WaitForSeconds(3f);
 
             // 스테이지 상태를 Play 상태로 전환.
             this.UpdateStageState(StageState.Play);
