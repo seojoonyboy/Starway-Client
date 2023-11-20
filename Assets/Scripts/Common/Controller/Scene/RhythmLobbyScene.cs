@@ -332,6 +332,7 @@ namespace Snowballs.Client.Scene
             }
             else
             {
+                LoadingIndicator.Hide();
                 ViewController.OpenRhythmTicketBuyPopup((isOk) =>
                 {
                     

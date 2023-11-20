@@ -1148,9 +1148,10 @@ namespace Artistar.Rhythm.Controller
 
             GameScene.Instance.sceneCam.enabled = true;
 
-            LoadingIndicator.Show();
+  
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmContinueItemCnt)
             {
+                LoadingIndicator.Show();
                 BaseController.stageController.OnRhythmContinue((isSuccess) =>
                 {
                     LoadingIndicator.Hide();

@@ -914,4 +914,28 @@ public class LocaleController : MonoBehaviour
         }
         return result;
     }
+
+    public static string GetRhythmPlayPreviewMusicLocale(Int32 musicCode)
+    {
+        string result = String.Empty;
+
+        if (SBDataSheet.Instance.RhythmPlayPreviewMusic.ContainsCode(musicCode)) return result;
+        
+        var previewMusic = SBDataSheet.Instance.RhythmPlayPreviewMusic[musicCode];
+        string locale = GameStorage.PlayerStorage.Locale;
+        if (locale == "ko")
+        {
+            result = previewMusic.KoKRAddress;
+        }
+        else if (locale == "en")
+        {
+            result = previewMusic.EnUSAddress;
+        }
+        else
+        {
+            result = previewMusic.EnUSAddress;
+        }
+
+        return result;
+    }
 }
