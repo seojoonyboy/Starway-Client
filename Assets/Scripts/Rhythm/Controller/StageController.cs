@@ -503,6 +503,20 @@ namespace Artistar.Rhythm.Controller
 #endif
         }
 
+
+#if !UNITY_EDITOR
+        void OnApplicationPause(bool isPaused)
+        {
+            if (StageState.Play == this._state)
+            {
+                if(isPaused)
+                {
+                    TestUIController.instance.OnClickPlayOrPause();
+                }
+            }
+        }
+#endif
+
 #endregion
 
 

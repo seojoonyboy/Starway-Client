@@ -122,7 +122,10 @@ namespace Artistar.Rhythm.Core
                 GameScene.Instance.enabled = false;
             }
 
+#if UNITY_EDITOR
             Application.runInBackground = true;
+#endif
+
 #if !LOAD_WEB
             SetVelocity(0);
             InitControl();
