@@ -17,11 +17,9 @@ namespace Snowballs.Client.Controller
     public class AudioController : MonoBehaviour
     {
         [SerializeField] private AudioSource audioBGM;
+        [SerializeField] private AudioSource previewAudioBGM;
+        
         [SerializeField] private AudioClip[] audioBGMClips;
-
-        [SerializeField] private AudioSource[] lobbyRankBtnChannel;
-        [SerializeField] private AudioSource[] menuBtnChannel;
-        [SerializeField] private AudioSource[] playBtnChannel;
 
         [SerializeField] private AudioSource audioVoice;
         [SerializeField] private AudioClip[] audioVoiceClips;
@@ -129,8 +127,7 @@ namespace Snowballs.Client.Controller
         public enum BGM
         {
             Title,
-            Lobby,
-            InGame,
+            Game,           //퍼즐 인게임, 리듬 로비 미리듣기, 리듬 인게임...
         }
 
         public enum VoiceBundle
@@ -201,9 +198,9 @@ namespace Snowballs.Client.Controller
                     case SceneController.Scene.RhythmLobby:
                     case SceneController.Scene.RhythmInGameLoading:
                     case SceneController.Scene.RhythmInGame:
-                        if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Game] || !audioBGM.isPlaying)
                         {
-                            audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
+                            audioBGM.clip = audioBGMClips[(int)BGM.Game];
                             audioBGM.Stop();
                         }
                         audioBGM.volume = 0f;
@@ -215,19 +212,16 @@ namespace Snowballs.Client.Controller
                     case SceneController.Scene.SelectCard:
                     case SceneController.Scene.Shop:
                     case SceneController.Scene.RhythmResult:
-                        if (audioBGM.clip != audioBGMClips[(int)BGM.Lobby] || !audioBGM.isPlaying)
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Game] || !audioBGM.isPlaying)
                         {
-                            audioBGM.clip = audioBGMClips[(int)BGM.Lobby];
+                            audioBGM.clip = audioBGMClips[(int)BGM.Game];
                             audioBGM.Play();
                         }
                         audioBGM.volume = 0.5f;
                         break;
 
                     case SceneController.Scene.InGame:
-                        if (audioBGM.clip != audioBGMClips[(int)BGM.InGame] || !audioBGM.isPlaying)
-                        {
-                            StartCoroutine(LoadIngameBGM());
-                        }
+                        StartCoroutine(LoadIngameBGM());
                         audioBGM.volume = 0.7f;
                         break;
                 }
@@ -267,14 +261,12 @@ namespace Snowballs.Client.Controller
                 if (www.result == UnityWebRequest.Result.Success)
                 {
                     AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-                    
-                    audioBGMClips[(int)BGM.Lobby] = myClip;
+                    audioBGMClips[(int)BGM.Game] = myClip;
                 }
             }
         }
 
-
-        IEnumerator LoadIngameBGM()
+        private IEnumerator LoadIngameBGM()
         {    
             using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetCurrentStageBGMUri, AudioType.OGGVORBIS))
             {
@@ -282,20 +274,102 @@ namespace Snowballs.Client.Controller
 
                 if (www.result == UnityWebRequest.Result.ConnectionError)
                 {
-                    Debug.Log(www.error);
-                    audioBGM.clip = audioBGMClips[(int)BGM.InGame];
+                    var defaultBGMClip = Resources.Load<AudioClip>(TitleDefaultBGM);
+                    audioBGM.clip = defaultBGMClip;
                     audioBGM.Play();
                 }
                 else
                 {
                     AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
-
                     audioBGM.clip = myClip;
                     audioBGM.Play();
                 }
             }
         }
 
+        private List<PreviewAudioData> previewAudioClips;
+
+        /// <summary>
+        /// 미리듣기 음원들을 불러온다 [초기화]
+        /// </summary>
+        public void OpenPreviewBGM()
+        {
+            this.previewAudioClips = new List<PreviewAudioData>();
+
+            foreach (RhythmPlayPreviewMusic previewMusic in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
+            {
+                int musicCode = previewMusic.Code;
+                
+                var path = LocaleController.GetRhythmPlayPreviewMusicLocale(musicCode);
+                if(string.IsNullOrEmpty(path)) continue;
+                path = (string.Format("file://{0}", path));
+
+                CoroutineTaskManager.AddTask(_InitPreView(path, musicCode));
+            }
+
+            IEnumerator _InitPreView(string path, int musicCode)
+            {
+                using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(path, AudioType.OGGVORBIS))
+                {
+                    yield return www.SendWebRequest();                
+                    if (www.result == UnityWebRequest.Result.Success)
+                    {
+                        AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+
+                        PreviewAudioData previewAudioData = new PreviewAudioData(musicCode, myClip);
+                        previewAudioClips.Add(previewAudioData);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 미리듣기 음원들을 해제한다.
+        /// </summary>
+        public void ClosePreviewBGM()
+        {
+            if (this.previewAudioBGM.clip != null)
+            {
+                this.previewAudioBGM.Stop();
+                this.previewAudioBGM.clip = null;   
+            }
+
+            this.previewAudioClips.Clear();
+        }
+
+        /// <summary>
+        /// 미리듣기 음원 파일을 가져온다.
+        /// </summary>
+        /// <param name="musicCode">해당 Music Code 값</param>
+        public PreviewAudioData GetRhythmPreviewAudioClip(int musicCode)
+        {
+            if(this.previewAudioClips == null || this.previewAudioClips.Count == 0) return null;
+            return this.previewAudioClips.Find(x => x.code == musicCode);
+        }
+        
+        
+        /// <summary>
+        /// 미리듣기를 재생한다.
+        /// </summary>
+        /// <param name="musicCode">해당 Music Code 값</param>
+        /// <param name="volume">볼륨</param>
+        /// <param name="milSec">재생 지연 시간</param>
+        public void PlayRhythmPreviewBGM(
+            int musicCode,
+            float volume = 1, 
+            float intervalMillSec = 0)
+        {
+            if(this.previewAudioClips == null || this.previewAudioClips.Count == 0) return;
+
+            var targetAudioClip = this.previewAudioClips.Find(x => x.code == musicCode);
+            if(targetAudioClip == null) return;
+
+            float sec = (float)intervalMillSec / 1000.0f;
+            
+            previewAudioBGM.clip = targetAudioClip.audioClip;
+            previewAudioBGM.volume = volume;
+            previewAudioBGM.PlayDelayed(sec);
+        }
 
         // 배경 음악 STOP.
         public void StopBGM()
@@ -1057,6 +1131,18 @@ namespace Snowballs.Client.Controller
             this.path = path;
                 
             this.audioClip = Resources.Load(this.path) as AudioClip;
+        }
+    }
+
+    public class PreviewAudioData
+    {
+        public Int32 code;
+        public AudioClip audioClip;
+
+        public PreviewAudioData(Int32 code, AudioClip audioClip)
+        {
+            this.code = code;
+            this.audioClip = audioClip;
         }
     }
 }
