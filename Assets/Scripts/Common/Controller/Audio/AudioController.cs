@@ -377,6 +377,18 @@ namespace Snowballs.Client.Controller
             previewAudioBGM.PlayDelayed(sec);
         }
 
+        /// <summary>
+        /// 현재 재생중인 미리듣기 음원 정지
+        /// </summary>
+        public void StopPreviewMusic()
+        {
+            if (this.previewAudioBGM.isPlaying)
+            {
+                this.previewAudioBGM.Stop();
+                this.previewAudioBGM.clip = null;
+            }
+        }
+
         // 배경 음악 STOP.
         public void StopBGM()
         {
