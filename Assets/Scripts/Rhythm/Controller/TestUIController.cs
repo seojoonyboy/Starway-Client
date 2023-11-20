@@ -723,7 +723,7 @@ namespace Artistar.Rhythm.Controller
         public void GetNoteTextColor(string noteCheck)
         {
 
-           // AllStopAnim();
+            AllStopAnim();
 
             switch (noteCheck)
             {

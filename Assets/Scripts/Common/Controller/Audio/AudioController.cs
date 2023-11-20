@@ -422,7 +422,7 @@ namespace Snowballs.Client.Controller
             }
         }
 
-        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f, bool notInvoke = false)
+        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f, bool isZeroIndex= false)
         {
             if (SoundEffectAvailable)
             {
@@ -456,15 +456,23 @@ namespace Snowballs.Client.Controller
                     
                     oboeAudioClipPlayer.Play();
 #else
-                    AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
-                    if(audioSource == null) return;
+                    AudioSource audioSource;
+                    if (isZeroIndex)
+                    {
+                        audioSource = this.GetAudioSourceZeroIndex(SE_Type);
+                    }
+                    else
+                    {
+                        audioSource = this.GetAvailableAudioSource(SE_Type);
+                        if (audioSource == null) return;
+                    }        
                     
                     //Note. Android Oboe Asset 연동 예정
                     audioSource.clip = targetClip;
                     audioSource.volume = volume;
                     audioSource.Play();
 #endif
-                    if (notInvoke)
+                    if (isZeroIndex)
                         return;
 
                     //Sound 중첩에 따른 증폭음 밸런싱...
@@ -585,8 +593,8 @@ namespace Snowballs.Client.Controller
                     
                     androidAudioController.AudioSource.PlayOneShot(oboeAudioClipPlayer.OboeAudioClip);
 #else
-                    AudioSource audioSource = this.GetAvailableAudioSource(SE_Type);
-                    if (audioSource == null) return;
+                    AudioSource audioSource = this.GetAudioSourceZeroIndex(SE_Type);
+                //     if (audioSource == null) return;
 
                     //Note. Android Oboe Asset 연동 예정
                     audioSource.clip = targetClip;
@@ -694,6 +702,11 @@ namespace Snowballs.Client.Controller
         private AudioSource GetAvailableAudioSource(Channel channel)
         {
             return this.audioSourcePool[channel].Find(x => x.clip == null);
+        }
+
+        private AudioSource GetAudioSourceZeroIndex(Channel channel)
+        {
+            return this.audioSourcePool[channel][0];
         }
 
         //음원이 중첩되었을 때 처리를 위한 기존 음원 FadeOut 처리 

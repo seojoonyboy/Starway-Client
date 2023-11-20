@@ -1585,7 +1585,7 @@ namespace Artistar.Rhythm.Controller
                             else if (note.type == NoteType.B)
                             {
                                 if (!IsTouchingLong())
-                                    CommonProcessController.PlayEffectSoundNotInvoke("Ingame", 23);
+                                    CommonProcessController.PlayEffectSoundAtZeroIndex("Ingame", 23);
                             }
                             else if(note.type == NoteType.D)
                             {
