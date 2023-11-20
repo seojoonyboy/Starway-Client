@@ -657,8 +657,7 @@ namespace Artistar.Rhythm.Controller
         }
 
         IEnumerator PlayCompleteEffect()
-        {
-         
+        { 
             if (CheckAllPerfectClear())
             {
                 this.allPerfectClearPoup.gameObject.SetActive(true);
@@ -672,7 +671,7 @@ namespace Artistar.Rhythm.Controller
 
             stage.Restart();
 
-            yield return new WaitForSeconds(5.0f);
+            yield return new WaitForSeconds(4.0f);
 
             BaseController.stageController.RhythmSubmit((isSuccess) =>
             {
