@@ -167,7 +167,7 @@ namespace Artistar.Rhythm.Core
 
             BlackNormalFade.FadeIn(() =>
             {
-                CommonProcessController.PlayEffectSoundNotInvoke("Lobby", 4);
+                CommonProcessController.PlayEffectSound("Lobby", 4);
                 OnCliCkStart();
             });
         }
