@@ -5,10 +5,6 @@ using System.Collections.Generic;
 using Artistar.Rhythm.Core;
 using System.Collections;
 using TMPro;
-using Febucci.UI;
-using UnityEngine.SceneManagement;
-using UnityEngine.Video;
-using System.Text;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
@@ -16,6 +12,7 @@ using Snowballs.Sheets;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Foundation;
+using DG.Tweening;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -197,8 +194,13 @@ namespace Artistar.Rhythm.Controller
         private SpriteMulti laneSprites;
 
         [SerializeField]
-        private GameObject ferverImage;
+        private GameObject feverImage;
 
+        [SerializeField]
+        private GameObject tweenFeverImage;
+
+        [SerializeField]
+        private DOTweenAnimation tweenFeverTween;
 
         [SerializeField]
         private Image currentGrade;
@@ -262,7 +264,7 @@ namespace Artistar.Rhythm.Controller
             //this.baseColor = this.check.color;
             this.check.gameObject.SetActive(true);
             this.noteCombo.gameObject.SetActive(false);
-            this.ferverImage.SetActive(false);
+            this.feverImage.SetActive(false);
             health = BaseController.stageController.InitialHP;
             LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
 
@@ -279,7 +281,16 @@ namespace Artistar.Rhythm.Controller
 
             this.InitAllPopup();
 
+            this.StartGame(stageResourceName);
+
             StartCoroutine(StartGame());
+        }
+
+        IEnumerator StartGame()
+        {
+            BlackNormalFade.FadeIn(() => { });
+
+            yield return new WaitForSeconds(1f);
 
             //TODO 리듬게임인 경우 N초 후에 게임을 일시정지 하면서 등장한다.
             //튜토리얼 중간에 일시정지도 필요하다.
@@ -293,13 +304,6 @@ namespace Artistar.Rhythm.Controller
             {
                 GameScene.Instance.sceneCam.enabled = false;
             }
-        }
-
-        IEnumerator StartGame()
-        {
-            this.StartGame(stageResourceName);
-            yield return new WaitForSeconds(3f);
-            BlackNormalFade.FadeIn(() => { });
         }
 
 
@@ -323,18 +327,10 @@ namespace Artistar.Rhythm.Controller
 
 
             // -------RetryConfirm Popup -------
-            this.retryConfirmTitle.text = "재시도";
-            this.retryConfirmContents.text = string.Format("뮤직 포인트 <color=red>{0}</color>개를 소모하여\n곡을 처음부터 다시 플레이 하시겠습니까?.", data.RhythmRestartItemCnt);
-            this.retryConfirmNeed.text = "필요";
-            this.retryConfirmNeedValue.text = data.RhythmRestartItemCnt.ToString();
-            this.retryConfirmHave.text = "소지";
-            this.retryConfirmHaveValue.text = GameStorage.PlayerStorage.RhythmTicket.ToString();
-            this.retryConfirmCancel.text = "취소";
-            this.retryConfirmContinue.text = "이어하기";
-            this.retryConfirmContinueValue.text = string.Format("-{0}", data.RhythmRestartItemCnt); ;
+            RefreshRetryConfirmPopup();
 
 
-            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmContinueItem].ConnectCode;
 
           
              // -------AskContinue Popup -------
@@ -343,7 +339,7 @@ namespace Artistar.Rhythm.Controller
             this.askContinueNeed.text = "필요";
             this.askContinueNeedValue.text = data.RhythmContinueItemCnt.ConvertCommaString();
             this.askContinueHave.text = "소지";
-            this.askContinueHaveValue.text = GameStorage.PlayerStorage.GetCurrencyItemValue(item).ToString();
+            this.askContinueHaveValue.text = GameStorage.PlayerStorage.GetCurrencyItemValue(item).ConvertCommaString();
             this.askContinueCancel.text = "취소";
             this.askContinueContinue.text = "이어하기";
 
@@ -366,6 +362,21 @@ namespace Artistar.Rhythm.Controller
             this.notEnoughContents.text = "리듬 모드를 종료하고 상점으로 \n이동하여 다이아를 구매 하시겠습니까?";
             this.notEnoughCancel.text = "취소";
             this.notEnoughShop.text = "상점으로";
+        }
+
+        void RefreshRetryConfirmPopup()
+        {
+            // -------RetryConfirm Popup -------
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            this.retryConfirmTitle.text = "재시도";
+            this.retryConfirmContents.text = string.Format("뮤직 포인트 <color=red>{0}</color>개를 소모하여\n곡을 처음부터 다시 플레이 하시겠습니까?.", data.RhythmRestartItemCnt);
+            this.retryConfirmNeed.text = "필요";
+            this.retryConfirmNeedValue.text = data.RhythmRestartItemCnt.ToString();
+            this.retryConfirmHave.text = "소지";
+            this.retryConfirmHaveValue.text = GameStorage.PlayerStorage.RhythmTicket.ToString();
+            this.retryConfirmCancel.text = "취소";
+            this.retryConfirmContinue.text = "재시도";
+            this.retryConfirmContinueValue.text = string.Format("-{0}", data.RhythmRestartItemCnt); ;
         }
 
         public void StartGame(string stageResourceName)
@@ -392,13 +403,23 @@ namespace Artistar.Rhythm.Controller
             {
                 GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
                 BaseController.stageController.state = StageState.Play;
-              
-            } else if (StageState.Play == BaseController.stageController.state) 
+
+                if (BaseController.stageController.PlayState == StagePlayState.Fever)
+                {
+                    this.tweenFeverTween.DOPlayAllById("3");
+                }
+            } 
+            else if (StageState.Play == BaseController.stageController.state) 
             {
                 GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
                 BaseController.stageController.state = StageState.Pause;
 
                 BaseController.stageController.StopLongTouchSound();
+
+                if (BaseController.stageController.PlayState == StagePlayState.Fever)
+                {
+                    this.tweenFeverTween.DOPauseAllById("3");
+                }
             }
         }
 
@@ -786,13 +807,16 @@ namespace Artistar.Rhythm.Controller
         public void OnFeverUI()
         {
             this.lane.sprite = this.laneSprites.GetSprite(1);
-            this.ferverImage.SetActive(true);
+            this.feverImage.SetActive(true);
+            this.tweenFeverTween.DORestartAllById("3");
+            this.tweenFeverImage.gameObject.SetActive(true);
         }
 
         public void OffFeverUI()
         {
             this.lane.sprite = this.laneSprites.GetSprite(0);
-            this.ferverImage.SetActive(false);
+            this.feverImage.SetActive(false);
+            this.tweenFeverImage.gameObject.SetActive(false);
         }
 
 
@@ -927,6 +951,9 @@ namespace Artistar.Rhythm.Controller
                 {
                     this.pausePopup.SetActive(false);
                 }
+
+                this.retryConfirmPopup.SetActive(false);
+
                this.buyTicketPopup.SetActive(true);
            }
         }
@@ -1118,13 +1145,20 @@ namespace Artistar.Rhythm.Controller
         {
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
             PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmContinueItem].ConnectCode;
-       
+
+            GameScene.Instance.sceneCam.enabled = true;
+
+            LoadingIndicator.Show();
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmContinueItemCnt)
             {
                 BaseController.stageController.OnRhythmContinue((isSuccess) =>
                 {
+                    LoadingIndicator.Hide();
+                    GameScene.Instance.sceneCam.enabled = false;
+
                     if (isSuccess)
                     {
+                  
                         BaseController.stageController.PlusContinueTryCount();
 
                         this.askContinuePopup.SetActive(false);
@@ -1233,15 +1267,19 @@ namespace Artistar.Rhythm.Controller
                                 LoadingIndicator.Hide();
                                 GameStorage.ItemStorage.GetReward(response.data);
 
-                                if(isFail)
+                                this.buyTicketPopup.SetActive(false);
+
+                                this.RefreshRetryConfirmPopup();
+
+                                if (isFail)
                                 {
                                     OnClickFailPopupRetry();
                                 }
                                 else
                                 {
+                                    
                                     OnClickPausePopupRetry();
                                 }
-
                             }
                             // Ack 실패.
                             else
@@ -1277,11 +1315,13 @@ namespace Artistar.Rhythm.Controller
             if (isFail)
             {
                 this.buyTicketPopup.SetActive(false);
+               // this.retryConfirmPopup.SetActive(false);
                 this.failPopup.SetActive(true);
             }
             else
             {
                 this.buyTicketPopup.SetActive(false);
+              //  this.retryConfirmPopup.SetActive(false);
                 this.pausePopup.SetActive(true);
             }
         }
