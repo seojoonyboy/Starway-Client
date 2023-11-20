@@ -87,7 +87,8 @@ public class RhythmSettingPopup : Popup
     {
         float minus = float.Parse(value);
         timing += minus;
-        if(timing > 5.0f) timing = 5.0f;        
+        if(timing > 5.0f) timing = 5.0f;
+        else if(timing < (-5.0f)) timing = -5.0f;
         timingValue.text = timing.ToString("F1");
 
     }

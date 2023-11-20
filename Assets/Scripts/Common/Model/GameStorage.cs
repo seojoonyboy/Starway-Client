@@ -223,8 +223,8 @@ namespace Snowballs.Client.Model
 
         public static int RhythmDifficulty
         {
-            get { return PlayerPrefs.GetInt(string.Format("RhtymDifficulty_{0}", RhythmCode), 0); }
-            set { PlayerPrefs.SetInt(string.Format("RhtymDifficulty_{0}", RhythmCode), value); }
+            get { return PlayerPrefs.GetInt("RhtymDifficulty", 0); }
+            set { PlayerPrefs.SetInt("RhtymDifficulty", value); }
         }
 
         public static float RhythmNoteTiming
@@ -10170,6 +10170,8 @@ namespace Snowballs.Client.Model
 
         public RhythmRankDto RhythmRank;
 
+        public List<RhythmRankingInfo> rankingInfos = new List<RhythmRankingInfo>();
+
         public RhythmGameStorage(RhythmDto[] dtos, long[] rhythmfavorite = null)
         {
             foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
@@ -10200,6 +10202,11 @@ namespace Snowballs.Client.Model
             foreach (var val in rhythmfavorite)
             {
                 rhythmSong.favorite.Add((int)val);
+            }
+
+            foreach(RhythmRankingInfo info in SBDataSheet.Instance.RhythmRankingInfo.Values)
+            {
+                rankingInfos.Add(info);
             }
         }
 
@@ -10288,7 +10295,7 @@ namespace Snowballs.Client.Model
                         dto = rhythmDtos[i];
                         break;
                     }
-                }
+                }                
                 return dto;
             }
             
@@ -10576,6 +10583,19 @@ namespace Snowballs.Client.Model
 
                     return conut;
                 }
+            }
+            
+            public List<ScoreRewardSon> GetTotalRewardInfo(int scoreModeInfoCode)
+            {
+                if (SBDataSheet.Instance.RhythmRankingInfo == null) return null;
+                if (SBDataSheet.Instance.ScoreRewardSon == null) return null;
+
+                var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.RhythmSongRankingList == scoreModeInfoCode);
+                if (targetScoreModeInfo == null) return null;
+
+                var scoreModeRewardCode = targetScoreModeInfo.GetRhythmRankingReward();
+
+                return scoreModeRewardCode;
             }
         }
 
