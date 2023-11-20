@@ -666,9 +666,9 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
     }
 
-    public static void PlayEffectSoundNotInvoke(string sheetName, int id, float volume = 1.0f)
+    public static void PlayEffectSoundAtZeroIndex(string sheetName, int id, float volume = 1.0f)
     {
-        GameScene.Instance.PlaySoundEffectNotInvoke(sheetName, id, volume);
+        GameScene.Instance.PlaySoundEffectAtZeroIndex(sheetName, id, volume);
     }
 
     public static void PlayOneShotEffectSound(string sheetName, int id, float volume = 1.0f)
