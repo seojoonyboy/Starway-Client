@@ -4038,6 +4038,8 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
                             
+                            GameStorage.PlayerStorage.AddMyFrame();
+                            
                             this.SetFrame();
                             
                             this.FrameScrollerSetData();
