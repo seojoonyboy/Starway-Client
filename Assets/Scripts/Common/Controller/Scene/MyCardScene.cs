@@ -2938,6 +2938,7 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.Main:
+                    DotController.LoadFrame();
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                     GameStorage.MyCardStorage.SetMyCardMainCardResource(ViewController.GetFilterOrderCardItem(true, myCardSelectedList));
                     ViewController.GetCardListSorting(GameStorage.MyCardStorage.MyCardMainCardResource, (SortType)GameStorage.MyCardSortType, (OrderType)GameStorage.MyCardOrderType);
@@ -4048,8 +4049,6 @@ namespace Snowballs.Client.Scene
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
                             
-                            GameStorage.PlayerStorage.AddMyFrame();
-                            
                             this.SetFrame();
                             
                             this.FrameScrollerSetData();
@@ -4092,8 +4091,6 @@ namespace Snowballs.Client.Scene
                         {
                             GameStorage.MyCardStorage.AddCard(response.data.card);
                             GameStorage.ItemStorage.GetReward(response.data.item);
-
-                            GameStorage.PlayerStorage.AddMyFrame();
                             
                             this.SetFrame();
                             
@@ -4176,6 +4173,12 @@ namespace Snowballs.Client.Scene
                     () =>
                     {
                         this.clickBorder = !this.clickBorder;
+                        if (!this.clickBorder)
+                        {
+                            DotController.RemoveFrameList();
+                            this.myCardView.MyCardMainView.MyCardMainDecorationView.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
+                            this.myCardView.MyCardMainView.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
+                        }
                     });
         }
         
@@ -4214,6 +4217,9 @@ namespace Snowballs.Client.Scene
             
             param.count = selectFrame[dataIndex].Raw.value;
             param.updateAt = selectFrame[dataIndex].Raw.updatedAt;
+
+            // 프레임 쪽 레드닷
+            param.isRedDot = DotController.ContainsFrame(param.code);
             
             return param;
         }

@@ -911,7 +911,15 @@ namespace Snowballs.Client.Model
                 }
             }
         }
-
+        
+        public bool IsRedDot
+        {
+            get
+            {
+                return DotController.IsFrameNew();
+            }
+        }
+        
         public int GetFrameCount(int frameCode)
         {
             return (int)this.myFrame.Find(x => x.Raw.code == frameCode).Raw.value;
@@ -7422,6 +7430,10 @@ namespace Snowballs.Client.Model
                         case ItemDataItemType.EnhanceItem:
                            // AddActiveItem(acquiredDto.items);
                             isAddActiveItem = true;
+                            break;
+                        case ItemDataItemType.Frame:
+                            GameStorage.PlayerStorage.AddMyFrame();
+                            DotController.AddFrame(acquiredDto.acquiredItems[i].code);
                             break;
                     }
                 }

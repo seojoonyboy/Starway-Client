@@ -18,6 +18,7 @@ namespace Snowballs.Client.View.MyCard
         [SerializeField] private GameObject equipIcon;
         [SerializeField] private GameObject mainIcon;
         [SerializeField] private GameObject nameBg;
+        [SerializeField] private GameObject dot;
         [SerializeField] private Button button;
         
         [SerializeField] private TextMeshProUGUI count;
@@ -42,6 +43,8 @@ namespace Snowballs.Client.View.MyCard
 
             public long count;
             public string updateAt;
+            
+            public bool isRedDot;
         }
 
         public void Refresh(Params param,int equipCode)
@@ -63,6 +66,7 @@ namespace Snowballs.Client.View.MyCard
             
             TextureController.SetTexture(this.icon,param.iconImageAddress);
             
+            this.dot.SetActive(param.isRedDot);
             this.equipIcon.SetActive(this.data.code == equipCode);
             
             this.count.text = param.count.ToString();
