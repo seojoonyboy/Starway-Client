@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -76,8 +77,7 @@ namespace Snowballs.Client.View
         [SerializeField] private CardLargeView selectedCard;
         
         [SerializeField] private GameObject emptyObj;
-        [SerializeField] private GameObject Inventory;
-        public GameObject inventory => this.Inventory;
+        [SerializeField] private GameObject inventory;
         
         [SerializeField] private GameObject arrowImage;
         [SerializeField] private GameObject redDot;
@@ -323,27 +323,34 @@ namespace Snowballs.Client.View
                 this.ChangeState(stateInfo,this.paramBuffer);
             }
         }
+        
+        public void RefreshInventory(bool isClick, float offset)
+        {
+            this.scroller.ReloadData();
+
+            this.buttonEnabled.SetActive(!isClick);
+            this.redDot.SetActive(false);
+
+            this.arrowImage.gameObject.transform.localScale =
+                isClick
+                    ? new Vector3(1.0f, 1.0f, 0.0f)
+                    : new Vector3(-1.0f, 1.0f, 0.0f);
+            
+            var offSet = isClick
+                ? 700.0f + offset
+                : 70.0f + offset;
+            
+            this.inventory.transform.DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic);
+        }
 
         public void SetDropDownText(TMP_Dropdown select)
         {
             this.dropDownText.text = select.options[select.value].text;
         }
-
-        public void SetInventory(bool isClick)
-        {
-            this.scroller.ReloadData();
-            
-            this.buttonEnabled.SetActive(!isClick);
-            
-            this.arrowImage.gameObject.transform.localScale = 
-                isClick
-                    ? new Vector3(1.0f, 1.0f, 0.0f)
-                    : new Vector3(-1.0f, 1.0f, 0.0f);
-        }
         
-        public void RefreshDot(bool isRedDot)
+        public void SetInventoryButtonPos(float offset)
         {
-            this.redDot.SetActive(isRedDot);
+            this.inventory.transform.localPosition = new Vector3(700.0f + offset, 200.0f, 0.0f);
         }
         
         public void OnClickReset(GameObject go)

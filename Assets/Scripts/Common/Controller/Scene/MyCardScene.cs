@@ -104,7 +104,8 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardCardBookView.MyCardCardBookMainView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardSortType));
             this.myCardView.MyCardCardBookView.MyCardCardBookThemeView.RefreshSortText(this.GetSortText((SortType)GameStorage.MyCardThemeSortType));
 
-            this.InitFramePos();
+            this.widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetInventoryButtonPos(this.widthOffset);
         }
         
         private void BindMainViewEvents()
@@ -216,18 +217,6 @@ namespace Snowballs.Client.Scene
 
         }
         
-        private void InitFramePos()
-        {
-            this.widthOffset = (mainSceneView.GetComponent<RectTransform>().rect.width - 1080.0f) * 0.5f;
-            
-            float offSet = this.clickBorder
-                ? 70.0f + this.widthOffset
-                : 700.0f + this.widthOffset;
-
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform.localPosition =
-                new Vector3(offSet, 200.0f, 0.0f);
-        }
-
         private void ChangeStartView()
         {
             switch (myCardForcedState)
@@ -4162,24 +4151,14 @@ namespace Snowballs.Client.Scene
             isOpen = !this.clickBorder;
             
             this.myCardView.SetTopButton(this.clickBorder);
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.SetInventory(this.clickBorder);
+            this.myCardView.MyCardMainView.RefreshDot(false);
+            this.myCardView.MyCardMainView.MyCardMainDecorationView.RefreshInventory(this.clickBorder,this.widthOffset);
             
-            var offSet = this.clickBorder
-                ? 700.0f + this.widthOffset
-                : 70.0f + this.widthOffset;
-            
-            this.myCardView.MyCardMainView.MyCardMainDecorationView.inventory.transform
-                .DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic).OnComplete(
-                    () =>
-                    {
-                        this.clickBorder = !this.clickBorder;
-                        if (!this.clickBorder)
-                        {
-                            DotController.RemoveFrameList();
-                            this.myCardView.MyCardMainView.MyCardMainDecorationView.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
-                            this.myCardView.MyCardMainView.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
-                        }
-                    });
+            this.clickBorder = !this.clickBorder;
+            if (!this.clickBorder)
+            {
+                DotController.RemoveFrameList();
+            }
         }
         
         public void FrameScrollerSetData()
@@ -4193,11 +4172,6 @@ namespace Snowballs.Client.Scene
 
                 return this.GetAllBorderParam(index);
             });
-        }
-
-        private void SetFrame()
-        {
-            this.selectFrame = GameStorage.PlayerStorage.myFrame;
         }
         
         MyCardBorderRowCellView.Params GetAllBorderParam(int dataIndex)
@@ -4222,6 +4196,11 @@ namespace Snowballs.Client.Scene
             param.isRedDot = DotController.ContainsFrame(param.code);
             
             return param;
+        }
+        
+        private void SetFrame()
+        {
+            this.selectFrame = GameStorage.PlayerStorage.myFrame;
         }
 
         // 프레임 프레임
