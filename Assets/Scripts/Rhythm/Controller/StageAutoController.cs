@@ -78,8 +78,8 @@ namespace Artistar.Rhythm.Controller
                         this.ComboPlus(controller.Note.jUDGMENT);
                         this.ScoreCalculator(controller);*/
 
-                        if (null != this.delegateUpdateDashboard)
-                            isRefreshDashboard = true;
+                      //  if (null != this.delegateUpdateDashboard)
+                       //     isRefreshDashboard = true;
 
                         this.delegateNoteCheck?.Invoke();
                     }
@@ -108,8 +108,8 @@ namespace Artistar.Rhythm.Controller
                                 controller.Explode(true);
 
 
-                                if (null != this.delegateUpdateDashboard)
-                                    isRefreshDashboard = true;
+                               // if (null != this.delegateUpdateDashboard)
+                                //    isRefreshDashboard = true;
                                 this.delegateNoteCheck?.Invoke();
                             }
                         }

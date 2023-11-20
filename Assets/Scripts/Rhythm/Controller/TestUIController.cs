@@ -22,15 +22,15 @@ namespace Artistar.Rhythm.Controller
     public class TestUIController : BaseController
     {
         // Play or Pause
-        public Image imagePlayOrPause;
+        /*public Image imagePlayOrPause;
         public Sprite spritePlay;
-        public Sprite spritePause;
+        public Sprite spritePause;*/
 
         // StageMode : Straight, Pyramid, Popcorn
-        public Image imageStageType;
+        /*public Image imageStageType;
         public Sprite spriteStraight;
         public Sprite spritePyramid;
-        public Sprite spritePopcorn;
+        public Sprite spritePopcorn;*/
 
      //   public Text textDashboard;
      //   public Text textCompleted;
@@ -45,9 +45,9 @@ namespace Artistar.Rhythm.Controller
         public Image imageAutoType;
         public Color32 autoOnColor;
         public Color32 autoOffColor;
-        private TextAnimator textComboAnimator;
-        private TextAnimator textNoteAnimator;        
-        private Color baseColor;
+     //   private TextAnimator textComboAnimator;
+     //   private TextAnimator textNoteAnimator;        
+      //  private Color baseColor;
 
         public Image Gauge;
         public TextMeshProUGUI LifeGauge;
@@ -67,41 +67,128 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private Animation missAnim;
 
-
+        [Header("Pause Popup")]
         [SerializeField]
         private GameObject pausePopup;
+        [SerializeField]
+        private TMP_Text pauseTitle;
+        [SerializeField]
+        private TMP_Text pauseResume;
+        [SerializeField]
+        private TMP_Text pauseRetry;
+        [SerializeField]
+        private TMP_Text pauseQuit;
 
+
+        [Header("Fail Popup")]
         [SerializeField]
         private GameObject failPopup;
+        [SerializeField]
+        private TMP_Text failTitle;
+        [SerializeField]
+        private TMP_Text failContents;
+        [SerializeField]
+        private TMP_Text failQuit;
+        [SerializeField]
+        private TMP_Text failRetry;
+        [SerializeField]
+        private TMP_Text failContinue;
 
+
+        [Header("RetryConfirm Popup")]
+        [SerializeField]
+        private GameObject retryConfirmPopup;
+        [SerializeField]
+        private TMP_Text retryConfirmTitle;
+        [SerializeField]
+        private TMP_Text retryConfirmContents;
+        [SerializeField]
+        private TMP_Text retryConfirmNeed;
+        [SerializeField]
+        private TMP_Text retryConfirmNeedValue;
+        [SerializeField]
+        private TMP_Text retryConfirmHave;
+        [SerializeField]
+        private TMP_Text retryConfirmHaveValue;
+        [SerializeField]
+        private TMP_Text retryConfirmCancel;
+        [SerializeField]
+        private TMP_Text retryConfirmContinue;
+        [SerializeField]
+        private TMP_Text retryConfirmContinueValue;
+
+
+        [Header("AskContinue Popup")]
         [SerializeField]
         private GameObject askContinuePopup;
+        [SerializeField]
+        private TMP_Text askContinueTitle;
+        [SerializeField]
+        private TMP_Text askContinueContents;
+        [SerializeField]
+        private TMP_Text askContinueNeed;
+        [SerializeField]
+        private TMP_Text askContinueNeedValue;
+        [SerializeField]
+        private TMP_Text askContinueHave;
+        [SerializeField]
+        private TMP_Text askContinueHaveValue;
+        [SerializeField]
+        private TMP_Text askContinueCancel;
+        [SerializeField]
+        private TMP_Text askContinueContinue;
 
+
+        [Header("BuyTicket Popup")]
         [SerializeField]
         private GameObject buyTicketPopup;
+        [SerializeField]
+        private TMP_Text buyTicketTitle;
+        [SerializeField]
+        private TMP_Text buyTicketContents;
+        [SerializeField]
+        private TMP_Text buyTicketNeed;
+        [SerializeField]
+        private TMP_Text buyTicketNeedValue;
+        [SerializeField]
+        private TMP_Text buyTicketProduct;
+        [SerializeField]
+        private TMP_Text buyTicketProductValue;
+        [SerializeField]
+        private TMP_Text buyTicketCancel;
+        [SerializeField]
+        private TMP_Text buyTicketBuy;
 
+
+        [Header("NotEnough Popup")]
         [SerializeField]
         private GameObject notEnoughPopup;
+        [SerializeField]
+        private TMP_Text notEnoughTitle;
+        [SerializeField]
+        private TMP_Text notEnoughContents;
+        [SerializeField]
+        private TMP_Text notEnoughCancel;
+        [SerializeField]
+        private TMP_Text notEnoughShop;
 
+        [Header("Count Popup")]
         [SerializeField]
         private GameObject countPoup;
 
+        [Header("Clear Popup")]
         [SerializeField]
         private GameObject clearPoup;
 
+        [Header("AllPerfectClear Popup")]
         [SerializeField]
         private GameObject allPerfectClearPoup;
 
-        [SerializeField]
-        private TMP_Text countText;
 
-        [SerializeField]
-        private Animation countAnim;
-
+        [Header("ETC..")]
 
         [SerializeField]
         private TMP_Text score;
-
 
         [SerializeField]
         private Image lane;
@@ -166,12 +253,12 @@ namespace Artistar.Rhythm.Controller
         }
         void Start()
         {
-            BaseController.stageController.delegateUpdateDashboard = this.UpdateDashboard;
+        //    BaseController.stageController.delegateUpdateDashboard = this.UpdateDashboard;
             BaseController.stageController.delegatePlayOrPause = this.PlayOrPause;
             BaseController.stageController.delegateCompleted = this.Completed;
             BaseController.stageController.delegateNoteCheck = this.NoteComboCheck;
             
-            this.textComboAnimator = this.textComboScore.GetComponent<TextAnimator>();
+         //   this.textComboAnimator = this.textComboScore.GetComponent<TextAnimator>();
             //this.baseColor = this.check.color;
             this.check.gameObject.SetActive(true);
             this.noteCombo.gameObject.SetActive(false);
@@ -186,11 +273,13 @@ namespace Artistar.Rhythm.Controller
             //    this.images[i].gameObject.SetActive(false);
             //}
 
-            this.StartGame(stageResourceName);
-            // StartCoroutine(ABC());
+            //this.StartGame(stageResourceName);
+      
             instance = this;
 
-            BlackNormalFade.FadeIn(() => { });
+            this.InitAllPopup();
+
+            StartCoroutine(StartGame());
 
             //TODO 리듬게임인 경우 N초 후에 게임을 일시정지 하면서 등장한다.
             //튜토리얼 중간에 일시정지도 필요하다.
@@ -206,10 +295,77 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-        IEnumerator ABC()
+        IEnumerator StartGame()
         {
-            yield return new WaitForSeconds(0.1f);
             this.StartGame(stageResourceName);
+            yield return new WaitForSeconds(3f);
+            BlackNormalFade.FadeIn(() => { });
+        }
+
+
+        void InitAllPopup()
+        {
+            // -------Pause Popup -------
+            this.pauseTitle.text ="일시정지";
+            this.pauseResume.text = "재개하기";
+            this.pauseRetry.text = "재시도";
+            this.pauseQuit.text = "로비";
+
+
+            // -------Fail Popup -------
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+
+            this.failTitle.text = "클리어 실패";
+            this.failContents.text = string.Format("라이프를 모두 소진했습니다.\n다이아를 <color=red>{0}</color>개 사용하여 라이프를 모두 획복하고\n라이브를 계속할 수 있습니다.", data.RhythmContinueItemCnt);
+            this.failQuit.text = "로비가기";
+            this.failRetry.text = "재시도";
+            this.failContinue.text = "이어하기";
+
+
+            // -------RetryConfirm Popup -------
+            this.retryConfirmTitle.text = "재시도";
+            this.retryConfirmContents.text = string.Format("뮤직 포인트 <color=red>{0}</color>개를 소모하여\n곡을 처음부터 다시 플레이 하시겠습니까?.", data.RhythmRestartItemCnt);
+            this.retryConfirmNeed.text = "필요";
+            this.retryConfirmNeedValue.text = data.RhythmRestartItemCnt.ToString();
+            this.retryConfirmHave.text = "소지";
+            this.retryConfirmHaveValue.text = GameStorage.PlayerStorage.RhythmTicket.ToString();
+            this.retryConfirmCancel.text = "취소";
+            this.retryConfirmContinue.text = "이어하기";
+            this.retryConfirmContinueValue.text = string.Format("-{0}", data.RhythmRestartItemCnt); ;
+
+
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
+
+          
+             // -------AskContinue Popup -------
+            this.askContinueTitle.text = "이어하기";
+            this.askContinueContents.text = string.Format("다이아 <color=red>{0}</color>개를 소모하여\n곡을 이어서 플레이 하시겠습니까 ? ", data.RhythmContinueItemCnt);
+            this.askContinueNeed.text = "필요";
+            this.askContinueNeedValue.text = data.RhythmContinueItemCnt.ConvertCommaString();
+            this.askContinueHave.text = "소지";
+            this.askContinueHaveValue.text = GameStorage.PlayerStorage.GetCurrencyItemValue(item).ToString();
+            this.askContinueCancel.text = "취소";
+            this.askContinueContinue.text = "이어하기";
+
+
+            // -------BuyTicket Popup -------
+            var purchaseData = SBDataSheet.Instance.StagePurchaseInfo[11];
+
+            this.buyTicketTitle.text = "티켓 구매";
+            this.buyTicketContents.text = string.Format("다이아 <color=red>{0}</color>개를 소모하여\n티켓 {1}장을 구매 하시겠습니까 ? ", purchaseData.PriceValue, purchaseData.ProvideValue);
+            this.buyTicketNeed.text = "필요";
+            this.buyTicketNeedValue.text = purchaseData.PriceValue.ConvertCommaString();
+            this.buyTicketProduct.text = "";
+            this.buyTicketProductValue.text = purchaseData.ProvideValue.ConvertCommaString();
+            this.buyTicketCancel.text = "취소";
+            this.buyTicketBuy.text = "구매하기";
+
+
+            // -------NotEnough Popup -------
+            this.notEnoughTitle.text = "다이아 부족";
+            this.notEnoughContents.text = "리듬 모드를 종료하고 상점으로 \n이동하여 다이아를 구매 하시겠습니까?";
+            this.notEnoughCancel.text = "취소";
+            this.notEnoughShop.text = "상점으로";
         }
 
         public void StartGame(string stageResourceName)
@@ -236,31 +392,14 @@ namespace Artistar.Rhythm.Controller
             {
                 GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
                 BaseController.stageController.state = StageState.Play;
-                this.imagePlayOrPause.sprite = this.spritePause;
+              
             } else if (StageState.Play == BaseController.stageController.state) 
             {
                 GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
                 BaseController.stageController.state = StageState.Pause;
-                this.imagePlayOrPause.sprite = this.spritePlay;
-            }
-        }
 
-        public void OnClickStageType()
-        {
-          /*  switch (this.stage.mode) {
-                case StageMode.Straight:
-                    this.stage.ResetByType(StageMode.Pyramid);
-                    this.imageStageType.sprite = this.spritePyramid;
-                    break;
-                case StageMode.Pyramid:
-                    this.stage.ResetByType(StageMode.Popcorn);
-                    this.imageStageType.sprite = this.spritePopcorn;
-                    break;
-                default: // StageType.Popcorn:
-                    this.stage.ResetByType(StageMode.Straight);
-                    this.imageStageType.sprite = this.spriteStraight;
-                    break;
-            }*/
+                BaseController.stageController.StopLongTouchSound();
+            }
         }
 
         public void OnClickRestart()
@@ -301,17 +440,17 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        StringBuilder scoreSB = new StringBuilder();
+       // StringBuilder scoreSB = new StringBuilder();
 
-        public void UpdateDashboard(UInt32 reserved)
+      /*  public void UpdateDashboard(UInt32 reserved)
         {
             //this.textDashboard.text = string.Format("{0}/{1}", this.stage.score, this.stage.maxScore);           
             //Debug.Log("sssssss");
-        }
+        }*/
 
         public void RefreshScore()
         {
-            this.score.text = string.Format("{0:#,###0}", this.stage.score);
+            this.score.text = string.Format("{0:#,###0}", (int)Math.Truncate(this.stage.score));
         }
 
         public void RefresGradeScoreGauge(float val, float max)
@@ -403,24 +542,29 @@ namespace Artistar.Rhythm.Controller
             LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
         }
 
-        public void BadDamage(NoteController note)
+        public void JudgmentDamage(double judgmentRatio, NoteController note)
         {
+            if(judgmentRatio == 0)
+            {
+                return;
+            }
+
             switch (note.Note.type)
             {
                 case NoteType.A:
-                    badDamage = BaseController.stageController.normalNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    badDamage = BaseController.stageController.normalNoteMissScore * (judgmentRatio * 0.01d);
                     break;
 
                 case NoteType.B:
-                    badDamage = BaseController.stageController.longNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    badDamage = BaseController.stageController.longNoteMissScore * (judgmentRatio * 0.01d);
                     break;
 
                 case NoteType.C:
-                    badDamage = BaseController.stageController.flickNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    badDamage = BaseController.stageController.flickNoteMissScore * (judgmentRatio * 0.01d);
                     break;
 
                 case NoteType.D:
-                    badDamage = BaseController.stageController.boosterNoteMissScore * (BaseController.stageController.badDerceaseHPRatio * 0.01d);
+                    badDamage = BaseController.stageController.boosterNoteMissScore * (judgmentRatio * 0.01d);
                     break;
             }
 
@@ -577,109 +721,37 @@ namespace Artistar.Rhythm.Controller
             return false;
         }
 
-        private void SetAnimator(TextAnimator targetAnimator, string changeText, string Effect)
-        {
-            targetAnimator.SetText(Effect + changeText, false);
-        }
-
-        /*public void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-
-                anims[0].Stop();
-                anims[0].Play();
-
-            }
-        }*/
         public void GetNoteTextColor(string noteCheck)
         {
 
-            AllStopAnim();
+           // AllStopAnim();
 
             switch (noteCheck)
             {
                 case Constants.PERFECT:
-                    //this.SetAnimator(this.textNoteAnimator, this.check.text, "<rainb>");                    
-                    //images[0].gameObject.SetActive(true);
-                    //images[1].gameObject.SetActive(false);
-                    //images[2].gameObject.SetActive(false);
-                    //images[3].gameObject.SetActive(false);
-                    //if (images[1].GetComponent<Animation>().isPlaying)
-                    //{
-                    //    images[1].GetComponent<Animation>().Stop();
-                    //    images[1].enabled = false;                            
-                    //}
-                    if (anims[0].wrapMode != WrapMode.Loop)
-                    {
-                    //    anims[0].wrapMode = WrapMode.Loop;
-                    }
-
-                   // Debug.Log("AAAAAAAAAA");
-
-                    anims[0].Stop();
+                
+                    anims[0].Rewind();
                     anims[0].Play();
-                    //images[0].GetComponent<Animation>().PlayQueued("Perfect"); //재싱중인 애니메이션이 끝나면 재생
-                    //images[0].GetComponent<Animation>().playAutomatically = true; //재싱중인 애니메이션이 끝나서 재생
+              
                     break;
                 case Constants.GOOD:
-                    //this.check.color = baseColor;
-                    //images[0].gameObject.SetActive(false);
-                    //images[1].gameObject.SetActive(false);
-                    //images[2].gameObject.SetActive(true);
-                    //images[3].gameObject.SetActive(false);
-                    //images[2].GetComponent<Animation>().CrossFadeQueued("Good");                    
-                    //images[2].GetComponent<Animation>().playAutomatically = true;                    
-                    if (anims[2].wrapMode != WrapMode.Loop)
-                    {
-                     //   anims[2].wrapMode = WrapMode.Loop;
-                    }
-                    anims[2].Stop();
+                 
+                    anims[2].Rewind();
                     anims[2].Play();
                     break;
                 case Constants.Great:
-                    //this.check.color = Color.green;
-                    //images[0].gameObject.SetActive(false);
-                    //images[1].gameObject.SetActive(true);
-                    //images[2].gameObject.SetActive(false);
-                    //images[3].gameObject.SetActive(false);
-                    //images[1].GetComponent<Animation>().CrossFadeQueued("Great");
-                    //images[1].GetComponent<Animation>().playAutomatically = true;                    
-                    if (anims[1].wrapMode != WrapMode.Loop)
-                    {
-                     //   anims[1].wrapMode = WrapMode.Loop;
-                    }
-                    anims[1].Stop();
+
+                    anims[1].Rewind();
                     anims[1].Play();
                     break;
                 case Constants.BAD:
-                    //this.check.color = Color.gray;
-                    //images[0].gameObject.SetActive(false);
-                    //images[1].gameObject.SetActive(false);
-                    //images[2].gameObject.SetActive(false);
-                    //images[3].gameObject.SetActive(true);
-                    //images[3].GetComponent<Animation>().CrossFadeQueued("Miss");
-                    //images[3].GetComponent<Animation>().playAutomatically = true;                    
-                    if (anims[3].wrapMode != WrapMode.Loop)
-                    {
-                        //   anims[3].wrapMode = WrapMode.Loop;
-                    }
+               
                     anims[3].Rewind();
                     anims[3].Play();
                     break;
 
                 case Constants.MISS:
-                    //this.check.color = Color.gray;
-                    //images[0].gameObject.SetActive(false);
-                    //images[1].gameObject.SetActive(false);
-                    //images[2].gameObject.SetActive(false);
-                    //images[3].gameObject.SetActive(true);
-                    //images[3].GetComponent<Animation>().CrossFadeQueued("Miss");
-                    //images[3].GetComponent<Animation>().playAutomatically = true;                    
-                    if (anims[4].wrapMode != WrapMode.Loop)
-                    {
-                     //   anims[3].wrapMode = WrapMode.Loop;
-                    }
+                       
                     anims[4].Rewind();
                     anims[4].Play();
 
@@ -694,11 +766,11 @@ namespace Artistar.Rhythm.Controller
         {
             for(int i = 0; i < anims.Count; i++)
             {
-                //if(anims[i].isPlaying)
-              //  {
+               if(anims[i].isPlaying)
+               {
                     anims[i].Stop();
                     images[i].enabled = false;
-             //   }
+               }
             }
         }
 
@@ -780,102 +852,103 @@ namespace Artistar.Rhythm.Controller
 
         IEnumerator ResumeCount()
         {
-            countText.text = "3";
             CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
-            countAnim.Rewind();
-            countAnim.Play();
             yield return new WaitForSeconds(1.0f);
 
-
-            countText.text = "2";
             CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
-            countAnim.Rewind();
-            countAnim.Play();
             yield return new WaitForSeconds(1.0f);
 
-
-            countText.text = "1";
             CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
-            countAnim.Rewind();
-            countAnim.Play();
             yield return new WaitForSeconds(1.0f);
 
             this.countPoup.SetActive(false);
             OnClickPlayOrPause();
         }
 
-        public void OnClickPausePopupRetry()
+        public void OnClickRetryConfirmPopupOK()
         {
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
-            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
+           PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 
-            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
-            {
-                GameScene.Instance.enabled = true;
-                GameScene.Instance.sceneCam.enabled = true;
+           if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
+           {
+               GameScene.Instance.enabled = true;
+               GameScene.Instance.sceneCam.enabled = true;
 
-                LoadingIndicator.Show();
-                BaseController.stageController.RhythmCancel((isSuccess) =>
+               LoadingIndicator.Show();
+               BaseController.stageController.RhythmCancel((isSuccess) =>
+               {
+                   if (isSuccess)
+                   {
+                       BaseController.stageController.OnRhythmReStart((isSuccess) =>
+                       {
+                           if (isSuccess)
+                           {
+                               stage.Restart();
+
+                               LoadingIndicator.Show();
+
+                               TextureController.ClearTextures();
+                               Resources.UnloadUnusedAssets();
+                               GC.Collect();
+
+                               BlackNormalFade.FadeOut(() =>
+                               {
+                                   SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                                   SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                   {
+                                       LoadingIndicator.Hide();
+                                   });
+                               });
+                           }
+                           else
+                           {
+                               GameScene.Instance.enabled = true;
+                               GameScene.Instance.sceneCam.enabled = true;
+                           // 에러 팝업 띄우거나 재실행.
+                       }
+                       });
+                   }
+                   else
+                   {
+
+                       GameScene.Instance.enabled = true;
+                       GameScene.Instance.sceneCam.enabled = true;
+                   // 에러 팝업 띄우거나 재실행.
+               }
+               });
+           }
+           else
+           {
+                if (isFail)
                 {
-                    if (isSuccess)
-                    {
-                        BaseController.stageController.OnRhythmReStart((isSuccess) =>
-                        {
-                            if (isSuccess)
-                            {
-                                stage.Restart();
-
-                                LoadingIndicator.Show();
-
-                                TextureController.ClearTextures();
-                                Resources.UnloadUnusedAssets();
-                                GC.Collect();
-
-                                BlackNormalFade.FadeOut(() =>
-                                {
-                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
-                                    {
-                                        LoadingIndicator.Hide();
-                                    });
-                                });
-                            }
-                            else
-                            {
-                                GameScene.Instance.enabled = true;
-                                GameScene.Instance.sceneCam.enabled = true;
-                            // 에러 팝업 띄우거나 재실행.
-                        }
-                        });
-                    }
-                    else
-                    {
-                        GameScene.Instance.enabled = true;
-                        GameScene.Instance.sceneCam.enabled = true;
-                    // 에러 팝업 띄우거나 재실행.
+                    this.failPopup.SetActive(false);
                 }
-                });
+                else
+                {
+                    this.pausePopup.SetActive(false);
+                }
+               this.buyTicketPopup.SetActive(true);
+           }
+        }
+
+        public void OnClickRetryConfirmPopupCancel()
+        {
+            this.retryConfirmPopup.SetActive(false);
+            if (isFail)
+            {
+                this.failPopup.SetActive(true);
             }
             else
             {
-                this.pausePopup.SetActive(false);
-                this.buyTicketPopup.SetActive(true);
+                this.pausePopup.SetActive(true);
             }
-            /*stage.Restart();
-
-            GameScene.Instance.enabled = true;
-            GameScene.Instance.sceneCam.enabled = true;
-
-            LoadingIndicator.Show();
-            BlackNormalFade.FadeOut(() =>
-            {
-                SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
-                {
-                    LoadingIndicator.Hide();
-                });
-            });*/
         }
-
+        public void OnClickPausePopupRetry()
+        {
+            this.pausePopup.SetActive(false);
+            this.retryConfirmPopup.SetActive(true);
+        }
 
         public void OnClickPausePopupQuit()
         {
@@ -922,7 +995,9 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickFailPopupRetry()
         {
-            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            this.failPopup.SetActive(false);
+            this.retryConfirmPopup.SetActive(true);
+            /*var data = SBDataSheet.Instance.RhythmHPInfo[1];
             PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 
             if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
@@ -975,20 +1050,7 @@ namespace Artistar.Rhythm.Controller
             {
                 this.failPopup.SetActive(false);
                 this.buyTicketPopup.SetActive(true);
-            }
-            /*stage.Restart();
-
-            GameScene.Instance.enabled = true;
-            GameScene.Instance.sceneCam.enabled = true;
-
-            LoadingIndicator.Show();
-            BlackNormalFade.FadeOut(() =>
-            {
-                SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
-                {
-                    LoadingIndicator.Hide();
-                });
-            });*/
+            }*/
         }
 
 

@@ -1087,14 +1087,16 @@ namespace Snowballs.Client.Scene
         {
             StarBoxOpenPopup.Params popupParam = new StarBoxOpenPopup.Params();
 
-            popupParam.dummyHeaderText = "STARBOX";
+            popupParam.dummyHeaderText = LocaleController.GetSystemLocale(15015);
 
             int keyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)priceValue));
 
-            popupParam.dummyContext = string.Format("현재 스타열쇠가 {0}개 있습니다.\n스타 박스를 오픈하시겠습니까 ?", keyCount);
+            popupParam.dummyContext = string.Format(LocaleController.GetSystemLocale(15018), keyCount);
+
+            popupParam.oneOpenText = LocaleController.GetSystemLocale(15019);
+            popupParam.tenOpenText = LocaleController.GetSystemLocale(15020);
 
             var data = SBDataSheet.Instance.StagePurchaseInfo[13];
-
             int star10KeyCount = (int)(Math.Truncate((float)GameStorage.PlayerStorage.Star / (float)data.PriceValue));
             popupParam.isTenOpenAvaliable = (star10KeyCount > 0);
 
@@ -1202,9 +1204,9 @@ namespace Snowballs.Client.Scene
         private void OnOpenStarBoxNotEnoughPopup(int priceValue)
         {
             StarBoxNotEnoughPopup.Params popupParam = new StarBoxNotEnoughPopup.Params();
-            popupParam.dummyHeaderText = "STARBOX";
-            popupParam.dummyContext = string.Format("스타를 {0}개 더 모으면 개봉이 가능합니다.", priceValue - GameStorage.PlayerStorage.Star);
-            popupParam.dummyYesBtnContext = "확인";
+            popupParam.dummyHeaderText = LocaleController.GetSystemLocale(15015);
+            popupParam.dummyContext = string.Format(LocaleController.GetSystemLocale(15016), priceValue - GameStorage.PlayerStorage.Star);
+            popupParam.dummyYesBtnContext = LocaleController.GetSystemLocale(15017);
             popupParam.countText = string.Format("{0}/{1}", GameStorage.PlayerStorage.Star, priceValue);
             popupParam.gaugeValue = ((float)GameStorage.PlayerStorage.Star) / ((float)priceValue);
 

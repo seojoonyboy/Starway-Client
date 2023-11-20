@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 using TMPro;
 using DG.Tweening;
+using Snowballs.Client.Model;
 
 
 namespace Snowballs.Client.View
@@ -32,7 +34,8 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject mycardSubButton;
         [SerializeField] private GameObject decoSubButton;
-
+        
+        [SerializeField] private List<GameObject> redDot;
         public ViewState State
         {
             get
@@ -76,6 +79,8 @@ namespace Snowballs.Client.View
             switch(state)
             {
                 case ViewState.MyCard:
+                    // 탭 쪽 레드닷
+                    this.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
 
                     if(lineBarObj != null)
@@ -152,6 +157,14 @@ namespace Snowballs.Client.View
                         this.decoSubText.gameObject.SetActive(false);
                     }
                     break;
+            }
+        }
+
+        public void RefreshDot(bool isRedDot)
+        {
+            foreach (var dot in this.redDot)
+            {
+                dot.gameObject.SetActive(isRedDot);
             }
         }
 

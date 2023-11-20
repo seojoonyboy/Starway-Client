@@ -60,7 +60,7 @@ namespace Artistar.Rhythm.Controller
 
         public delegate void DelegateController(UInt32 reserved = 0);
 
-        public DelegateController delegateUpdateDashboard = null; // 데쉬보드 호출
+      //  public DelegateController delegateUpdateDashboard = null; // 데쉬보드 호출
 
         public DelegateController delegatePlayOrPause = null; // 플레이 or 정지
 
@@ -273,6 +273,13 @@ namespace Artistar.Rhythm.Controller
         public double badDerceaseHPRatio = 1d;
         public double missDecreaseHPRatio = 1d;
 
+        public bool perfectCombo = true;
+        public bool greatCombo = true;
+        public bool goodCombo = false;
+        public bool badCombo = false;
+        public bool missCombo = false;
+
+
         // 장착한 카드에 따른 스코어 등급 배율.
         private double scoreGradeRatio = 1d;
 
@@ -324,36 +331,29 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckTimingTime = 0f;
 
         // 노트 판정 위한 허용 되는 +- 시간.
-        //private const float NoteCheckTime = 0.2f;
-        private const float NoteCheckTime = 0.3f;
+        private const float NoteCheckTime = 0.2f;
 
         // 노트 Perfect 판정을 위한 허용 되는 시간.
-        //private const float NoteCheckPerfectTime = 0.050f;
-        private const float NoteCheckPerfectTime = 0.100f;
+        private const float NoteCheckPerfectTime = 0.050f;
 
         // 노트 Great 판정을 위한 허용 되는 시간.
-        //private const float NoteCheckGreatTime = 0.075f;
-        private const float NoteCheckGreatTime = 0.150f;
+        private const float NoteCheckGreatTime = 0.075f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        //private const float NoteCheckGoodTime = 0.100f;
-        private const float NoteCheckGoodTime = 0.200f;
+        private const float NoteCheckGoodTime = 0.100f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        //private const float NoteCheckBadTime = 0.200f;
-        private const float NoteCheckBadTime = 0.300f;
+        private const float NoteCheckBadTime = 0.200f;
 
         // 노트 판정을 위한 뒤쪽에 대한 보정값. (원근감 때문에 기준선 위쪽 아래쪽 차이가 있어 보인다.)
-        //private const float NoteCheckInterpolationValue = 1.15f;
         private const float NoteCheckInterpolationValue = 1.15f;
 
         // 플릭노트의 판정을 좀 더 여유롭게 주기위한 보정 값.
-        //private const float FlickInterpolationValue = 1.15f;
-        private const float FlickInterpolationValue = 2f;
+        private const float FlickInterpolationValue = 1.15f;
 
         // 롱노트 떼기를 좀 더 여유롭게 주기위한 보정 값.
-        //private const float LongEndInterpolationValue = 1.15f;
-        private const float LongEndInterpolationValue = 2f;
+        private const float LongEndInterpolationValue = 1.15f;
+
 
         #endregion
 
@@ -538,8 +538,8 @@ namespace Artistar.Rhythm.Controller
 
             this.Init();
 
-            if (null != this.delegateUpdateDashboard)
-                this.delegateUpdateDashboard();
+         //   if (null != this.delegateUpdateDashboard)
+         //       this.delegateUpdateDashboard();
 
             // 스테이지 백그라운드 관련 셋팅.
             this.SetBackgroundSetting();
@@ -592,7 +592,7 @@ namespace Artistar.Rhythm.Controller
 
         private IEnumerator GameStart()
         {
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(4f);
 
             // 스테이지 상태를 Play 상태로 전환.
             this.UpdateStageState(StageState.Play);
@@ -691,6 +691,14 @@ namespace Artistar.Rhythm.Controller
             this.continueTryCount += 1;
         }
 
+        public void StopLongTouchSound()
+        {
+            if (this.IsTouchingLong())
+            {
+                CommonProcessController.MuteEffectSound("Ingame", 23);
+            }
+        }
+
 
         #endregion
 
@@ -699,40 +707,50 @@ namespace Artistar.Rhythm.Controller
         #region Private Methods
 
         // 리듬 인게임 Framerate 설정.
-         private void SetTargetFrameRate()
-         {
- #if UNITY_ANDROID
-             // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
-             // https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.samsung.android@5.0/manual/vrr.html
-             if (Holder.Instance != null && Holder.Instance.Active)
-             {
-                 if (VariableRefreshRate.Instance != null)
-                 {
-                     int[] SupportedRefreshRates = VariableRefreshRate.Instance.SupportedRefreshRates;
+        private void SetTargetFrameRate()
+        {
+#if UNITY_ANDROID
+            // 가변 재생이 가능한 기기들이고 60Hz 이상의 프레임이 있는 기기들의 targetFrameRate 을 셋팅해준다.
+            // https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.samsung.android@5.0/manual/vrr.html
+            if (Holder.Instance != null && Holder.Instance.Active)
+            {
+                if (VariableRefreshRate.Instance != null)
+                {
+                    int[] SupportedRefreshRates = VariableRefreshRate.Instance.SupportedRefreshRates;
 
-                     int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
+                    int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
 
-                     if (frameRate > 60)
-                     {
-                         VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
+                    for (int i = 0; i < SupportedRefreshRates.Length; i++)
+                    {
+                        if (SupportedRefreshRates[i] == 60)
+                        {
+                            VariableRefreshRate.Instance.SetRefreshRateByIndex(i);
+                            Application.targetFrameRate = 60;
+                            return;
+                        }
+                    }
 
-                         Debug.Log("[SDJ] frameRate : " + frameRate);
+                    /*if (frameRate > 60)
+                    {
+                        VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
 
-                         Application.targetFrameRate = frameRate;
-                         return;
-                     }
-                 }
-             }
- #elif !UNITY_EDITOR && UNITY_IOS
+                        Debug.Log("[SDJ] frameRate : " + frameRate);
 
-             // iOS도 필요에따라 높일지 정해야함.
-             // iOS 는 그냥 최대 60으로 감.
+                        Application.targetFrameRate = frameRate;
+                        return;
+                    }*/
+                }
+            }
+#elif !UNITY_EDITOR && UNITY_IOS
 
- #endif
-             Application.targetFrameRate = 60;
+            // iOS도 필요에따라 높일지 정해야함.
+            // iOS 는 그냥 최대 60으로 감.
 
-         }
-        
+#endif
+            Application.targetFrameRate = 60;
+
+        }
+
 
         private void InitStageVariables()
         {
@@ -778,6 +796,12 @@ namespace Artistar.Rhythm.Controller
             this.goodDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.goodDecreaseHPRatio;
             this.badDerceaseHPRatio = InGameLoadingScene.LoadDatas.Variables.badDerceaseHPRatio;
             this.missDecreaseHPRatio = InGameLoadingScene.LoadDatas.Variables.missDecreaseHPRatio;
+
+            this.perfectCombo = InGameLoadingScene.LoadDatas.Variables.perfectCombo;
+            this.greatCombo = InGameLoadingScene.LoadDatas.Variables.greatCombo;
+            this.goodCombo = InGameLoadingScene.LoadDatas.Variables.goodCombo;
+            this.badCombo = InGameLoadingScene.LoadDatas.Variables.badCombo;
+            this.missCombo = InGameLoadingScene.LoadDatas.Variables.missCombo;
 
             // 장착한 카드에 따른 스코어 등급 배율.
             this.scoreGradeRatio = InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio;
@@ -1195,24 +1219,73 @@ namespace Artistar.Rhythm.Controller
 
 
         // 콤보 수 +1
-        private void ComboPlus(NoteController note)
+        private void ComboAndDamageCheck(NoteController note)
         {
             switch (note.Note.jUDGMENT)
             {
                 case JUDGMENT.Perfect:
+                    if(this.perfectCombo)
+                    {
+                        TestUIController.instance.ComboScore++;
+                    }
+                    else
+                    {
+                        TestUIController.instance.ComboReset();
+                    }
+
+                    if (this.perfectDecreaseHPRatio != 0)
+                    {
+                        TestUIController.instance.JudgmentDamage(this.perfectDecreaseHPRatio, note);
+                    }
+
+                    break;
                 case JUDGMENT.Great:
+                    if (this.greatCombo)
+                    {
+                        TestUIController.instance.ComboScore++;
+                    }
+                    else
+                    {
+                        TestUIController.instance.ComboReset();
+                    }
 
-                    TestUIController.instance.ComboScore++;
-
+                    if (this.greatDecreaseHPRatio != 0)
+                    {
+                        TestUIController.instance.JudgmentDamage(this.greatDecreaseHPRatio, note);
+                    }
                     break;
 
                 case JUDGMENT.Good:
-                    TestUIController.instance.ComboReset();
+                    if (this.goodCombo)
+                    {
+                        TestUIController.instance.ComboScore++;
+                    }
+                    else
+                    {
+                        TestUIController.instance.ComboReset();
+                    }
+
+                    if (this.goodDecreaseHPRatio != 0)
+                    {
+                        TestUIController.instance.JudgmentDamage(this.goodDecreaseHPRatio, note);
+                    }
+
                     break;
 
                 case JUDGMENT.Bad:
-                    TestUIController.instance.ComboReset();
-                    TestUIController.instance.BadDamage(note);
+                    if (this.badCombo)
+                    {
+                        TestUIController.instance.ComboScore++;
+                    }
+                    else
+                    {
+                        TestUIController.instance.ComboReset();
+                    }
+
+                    if (this.badDerceaseHPRatio != 0)
+                    {
+                        TestUIController.instance.JudgmentDamage(this.badDerceaseHPRatio, note);
+                    }    
 
                     break;
             }     
@@ -1227,7 +1300,8 @@ namespace Artistar.Rhythm.Controller
             controller.Note.jUDGMENT = judgment;
             controller.Note.SetNoteCheckBy(judgment);
             controller.Note.isCount = true;
-            this.ComboPlus(controller);
+
+            this.ComboAndDamageCheck(controller);
 
             this.CheckFever(controller);
             this.ScoreCalculator(controller);
@@ -1265,13 +1339,17 @@ namespace Artistar.Rhythm.Controller
 
         }
 
+        double noteScore = 0d;
+        double judgmentValue = 1d;
+        double allScore = 0;
+        double scoreGradeAllScore = 0;
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
-            double noteScore = 0d;
-            double judgmentValue = 1d;
-
-            int allScore = 0;
+            noteScore = 0d;
+            judgmentValue = 1d;
+            allScore = 0;
+            scoreGradeAllScore = 0;
 
             switch (note.Note.type)
             {
@@ -1313,10 +1391,7 @@ namespace Artistar.Rhythm.Controller
             }
 
 
-
-
-
-            allScore = (int)Math.Truncate((100d + noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d));
+            allScore = (100d + noteScore + this.cardsBonusScore) * this.scoreGradeRatio * this.comboRatio * (judgmentValue * 0.01d);
 
 
             // 크리티컬 체크
@@ -1324,7 +1399,7 @@ namespace Artistar.Rhythm.Controller
 
             if (criticalRatio >= criticalCheckValue)
             {
-                allScore = allScore * 2;
+                allScore = allScore * 2d;
             }
 
             this.stage.score += allScore;
@@ -1337,7 +1412,7 @@ namespace Artistar.Rhythm.Controller
                 weightRatio = this.feverWeightRatio;
             }
 
-            int scoreGradeAllScore = (int)Math.Truncate(((((double)gradeGaugeMaxValue / 100d * weightRatio) + (noteScore / 10d * (judgmentValue * 0.01d))) * this.comboRatio));
+            scoreGradeAllScore =(((double)gradeGaugeMaxValue / 100d * weightRatio) + (noteScore / 10d * (judgmentValue * 0.01d))) * this.comboRatio;
             this.stage.scoreGradeScore += scoreGradeAllScore;
 
             // 등급 게이지값 셋팅
@@ -1351,7 +1426,7 @@ namespace Artistar.Rhythm.Controller
 
             if (gradeGaugeMaxValue != Int32.MaxValue)
             {
-                TestUIController.instance.RefresGradeScoreGauge(this.stage.scoreGradeScore, gradeGaugeMaxValue);
+                TestUIController.instance.RefresGradeScoreGauge((int)this.stage.scoreGradeScore, gradeGaugeMaxValue);
             }
         }
 

@@ -34,6 +34,8 @@ public class DotController
 
     // 없애는게 목적.
     public static List<int> PictureList;
+    
+    public static List<int> FrameList;
 
 
     // 없애는게 목적.
@@ -588,6 +590,93 @@ public class DotController
         {
             SpecialPictureList = new List<int>();
         }
+    }
+    
+    public static void AddFrame(int code)
+    {
+        if(FrameList == null)
+        {
+            LoadJsonFrameData();
+        }
+        
+        FrameList.Add(code);
+        SaveJsonFrameData();
+    }
+    
+    public static void RemoveFrameList()
+    {
+        if (FrameList == null)
+        {
+            LoadJsonFrameData();
+            return;
+        }
+        
+        FrameList.Clear();
+        SaveJsonFrameData();
+    }
+
+    public static bool IsFrameNew()
+    {
+        return FrameList != null && FrameList.Count != 0;
+    }
+    
+    public static void LoadFrame()
+    {
+        if (FrameList == null)
+        {
+            LoadJsonFrameData();
+        }
+    }
+
+    public static bool ContainsFrame(int code)
+    {
+        if (FrameList == null)
+        {
+            LoadJsonFrameData();
+        }
+
+        return FrameList.Contains(code);
+    }
+
+
+    static void SaveJsonFrameData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+        
+        FileStream fo = new FileStream(path + "/" + GameStorage.PlayerStorage.PlayerUID + "frame.txt", FileMode.Create);
+        StreamWriter sw = new StreamWriter(fo, System.Text.Encoding.UTF8);
+
+        sw.Write(JsonUtility.ToJson(new JsonListWrapper<int>(FrameList)));
+        sw.Flush();
+        sw.Close();
+    }
+
+    static void LoadJsonFrameData()
+    {
+        string path = Application.persistentDataPath + "/dot";
+
+        DirectoryInfo di = new DirectoryInfo(path);
+        if (di.Exists == false)
+        {
+            di.Create();
+        }
+
+        if (File.Exists(path + "/" + GameStorage.PlayerStorage.PlayerUID + "frame.txt"))
+        {
+            StreamReader sr = new StreamReader(path + "/" + GameStorage.PlayerStorage.PlayerUID + "frame.txt");
+            FrameList = JsonUtility.FromJson<JsonListWrapper<int>>(sr.ReadToEnd()).list;
+            sr.Close();
+        }
+        else
+        {
+            FrameList = new List<int>();
+        }     
     }
 
 

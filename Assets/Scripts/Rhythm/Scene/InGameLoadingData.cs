@@ -74,6 +74,12 @@ namespace Artistar.Rhythm.Core
             public double badDerceaseHPRatio = 1d;
             public double missDecreaseHPRatio = 1d;
 
+            public bool perfectCombo = true;
+            public bool greatCombo = true;
+            public bool goodCombo = false;
+            public bool badCombo = false;
+            public bool missCombo = false;
+
             // 장착한 카드에 따른 스코어 등급 배율.
             public double scoreGradeRatio = 1d;
 

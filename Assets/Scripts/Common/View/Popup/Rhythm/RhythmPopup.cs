@@ -247,20 +247,26 @@ public class RhythmPopup : Popup
     
         DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
 
+        param.dummyHeaderText = LocaleController.GetBuiltInLocale(1); // 로케일 추가 필요.
         param.rhythmPopup = this;
         param.musicCode = pB.code;
         param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
 
         if (!GameStorage.RhythmGameStorage.StartStageInfo.IsCheckMusicVersion)
         {
+            LoadingIndicator.Show();
             this.CheckFileSize((isSuccess, text) =>
             {
                 param.isNeedDownload = true;
                 param.dummyContext = text;
+
                 Popup.Load("DownloadCheckPopup", param, (popup, result) =>
                 {
                     if(result.isOnOk) this.OnTriggerOk();
                     else this.OnTriggerX();
+                }, (popup) =>
+                {
+                    LoadingIndicator.Hide();
                 });
             });
         }

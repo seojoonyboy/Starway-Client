@@ -182,7 +182,17 @@ namespace Artistar.Rhythm.Core
 
                     int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
 
-                    if (frameRate > 60)
+                    for(int i = 0; i < SupportedRefreshRates.Length; i++)
+                    {
+                        if(SupportedRefreshRates[i] == 60)
+                        {
+                            VariableRefreshRate.Instance.SetRefreshRateByIndex(i);
+                            Application.targetFrameRate = 60;
+                            return;
+                        }
+                    }
+
+                    /*if (frameRate > 60)
                     {
                         VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
 
@@ -190,7 +200,7 @@ namespace Artistar.Rhythm.Core
 
                         Application.targetFrameRate = frameRate;
                         return;
-                    }
+                    }*/
                 }
             }
 #elif !UNITY_EDITOR && UNITY_IOS
@@ -1053,6 +1063,12 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.Variables.goodDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[3].LifeDisRatio;
             InGameLoadingScene.LoadDatas.Variables.badDerceaseHPRatio = SBDataSheet.Instance.RhythmHit[2].LifeDisRatio;
             InGameLoadingScene.LoadDatas.Variables.missDecreaseHPRatio = SBDataSheet.Instance.RhythmHit[1].LifeDisRatio;
+
+            InGameLoadingScene.LoadDatas.Variables.perfectCombo = SBDataSheet.Instance.RhythmHit[5].ComboCnt;
+            InGameLoadingScene.LoadDatas.Variables.greatCombo = SBDataSheet.Instance.RhythmHit[4].ComboCnt;
+            InGameLoadingScene.LoadDatas.Variables.goodCombo = SBDataSheet.Instance.RhythmHit[3].ComboCnt;
+            InGameLoadingScene.LoadDatas.Variables.badCombo = SBDataSheet.Instance.RhythmHit[2].ComboCnt;
+            InGameLoadingScene.LoadDatas.Variables.missCombo = SBDataSheet.Instance.RhythmHit[1].ComboCnt;
 
             InGameLoadingScene.LoadDatas.Variables.scoreGradeRatio = SBDataSheet.Instance.RhythmScoreRank[(int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade].ScoreRank;
 

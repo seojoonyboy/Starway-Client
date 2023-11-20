@@ -1499,6 +1499,7 @@ public static class ViewController
             //param.contextLocaleCode = data[0].DesLocale;
             param.dummyHeaderText = LocaleController.GetSystemLocale(12040);
             param.sideContextLocaleCode = data[1].DesLocale;
+            param.dummyContext = LocaleController.GetSystemLocale(15021);
 
             param.rewardParams = new List<RewardItemView.Param>();
 

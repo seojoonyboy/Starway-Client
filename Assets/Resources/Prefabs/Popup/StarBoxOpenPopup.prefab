@@ -1895,6 +1895,8 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   countText: {fileID: 0}
   tenButton: {fileID: 4239489488624773297}
+  oneText: {fileID: 5452878779825904452}
+  tenText: {fileID: 4138278483720211873}
 --- !u!1 &8481751834218154652
 GameObject:
   m_ObjectHideFlags: 0

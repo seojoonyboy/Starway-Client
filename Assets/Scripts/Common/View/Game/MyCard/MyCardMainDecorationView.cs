@@ -80,6 +80,7 @@ namespace Snowballs.Client.View
         public GameObject inventory => this.Inventory;
         
         [SerializeField] private GameObject arrowImage;
+        [SerializeField] private GameObject redDot;
 
         [SerializeField] private TMP_Dropdown dropdown;
         
@@ -185,6 +186,8 @@ namespace Snowballs.Client.View
             this.resetButtonText.text = LocaleController.GetSystemLocale(15005);
             this.selectButtonText.text = LocaleController.GetSystemLocale(15006);
             this.changeButtonText.text = LocaleController.GetSystemLocale(15007);
+            
+            this.redDot.SetActive(GameStorage.PlayerStorage.IsRedDot);
 
             this.enjoyButton.enabled = false;
             this.enjoyButton.gameObject.SetActive(false);
@@ -336,6 +339,11 @@ namespace Snowballs.Client.View
                 isClick
                     ? new Vector3(1.0f, 1.0f, 0.0f)
                     : new Vector3(-1.0f, 1.0f, 0.0f);
+        }
+        
+        public void RefreshDot(bool isRedDot)
+        {
+            this.redDot.SetActive(isRedDot);
         }
         
         public void OnClickReset(GameObject go)
