@@ -178,8 +178,8 @@ namespace Artistar.Rhythm.Core
                 this.touchWidth = 200f;//Constants.SCREEN_WIDTH / (Constants.MAX_CHANNEL);
                     this.sizeMargin = this.touchWidth * 2f;
 
-                    this.topMarginTick =  (1 / this.velocity) * 2f; // (3f * this.velocity * (height - Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height) * 1.5f;
-                    this.bottomMarginTick = 0.2f;//(Constants.BASE_HEIGHT/0.9f + Constants.NOTE_RADIOUS) / height;// (1 / this.velocity); // (this.velocity * (Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height) * 6f;
+                    this.topMarginTick =  (1 / this.velocity) * 2.5f; // (3f * this.velocity * (height - Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height) * 1.5f;
+                 //   this.bottomMarginTick = 0.2f;//(Constants.BASE_HEIGHT/0.9f + Constants.NOTE_RADIOUS) / height;// (1 / this.velocity); // (this.velocity * (Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height) * 6f;
                   //  this.topMarginTick = this.velocity * (height - Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height;
                   //  this.bottomMarginTick = this.velocity * (Constants.BASE_HEIGHT / 2f + Constants.NOTE_RADIOUS) / height;
 

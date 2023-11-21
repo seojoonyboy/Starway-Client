@@ -322,7 +322,7 @@ namespace Artistar.Rhythm.Controller
         #region Const Variables
 
         // 플릭노트 체크하기위한 거리 제곱값.
-        private const float FlickSqrMagnitude = 36f;
+        private float FlickSqrMagnitude = 20f;
 
         // 노트 체크하기위한 X값.
         private const float NoteCheckXVlaue = 180f;
@@ -331,19 +331,19 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckTimingTime = 0f;
 
         // 노트 판정 위한 허용 되는 +- 시간.
-        private const float NoteCheckTime = 0.2f;
+        private float NoteCheckTime = 0.2f;
 
         // 노트 Perfect 판정을 위한 허용 되는 시간.
-        private const float NoteCheckPerfectTime = 0.050f;
+        private float NoteCheckPerfectTime = 0.050f;
 
         // 노트 Great 판정을 위한 허용 되는 시간.
-        private const float NoteCheckGreatTime = 0.075f;
+        private float NoteCheckGreatTime = 0.075f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        private const float NoteCheckGoodTime = 0.100f;
+        private float NoteCheckGoodTime = 0.100f;
 
-        // 노트 Good 판정을 위한 허용 되는 시간.
-        private const float NoteCheckBadTime = 0.200f;
+        // 노트 Bad 판정을 위한 허용 되는 시간.
+        private float NoteCheckBadTime = 0.200f;
 
         // 노트 판정을 위한 뒤쪽에 대한 보정값. (원근감 때문에 기준선 위쪽 아래쪽 차이가 있어 보인다.)
         private const float NoteCheckInterpolationValue = 1.15f;
@@ -392,6 +392,14 @@ namespace Artistar.Rhythm.Controller
 
             this.InitValue();
             /// ... 추가로 초기화 필요한 부분 넣으면 된다.
+            /// 
+
+            stage.bottomMarginTick  = NoteCheckTime = NoteCheckBadTime = PlayerPrefs.GetFloat("noteCheckInput", 0.2f);
+            NoteCheckPerfectTime = PlayerPrefs.GetFloat("perfectInput", 0.05f);
+            NoteCheckGreatTime = PlayerPrefs.GetFloat("greatInput", 0.075f);
+            NoteCheckGoodTime = PlayerPrefs.GetFloat("goodInput", 0.1f);
+
+            FlickSqrMagnitude = PlayerPrefs.GetFloat("flickInput", 20);
         }
 
 
@@ -734,7 +742,7 @@ namespace Artistar.Rhythm.Controller
 
                     int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
 
-                    for (int i = 0; i < SupportedRefreshRates.Length; i++)
+                    /*for (int i = 0; i < SupportedRefreshRates.Length; i++)
                     {
                         if (SupportedRefreshRates[i] == 60)
                         {
@@ -742,9 +750,9 @@ namespace Artistar.Rhythm.Controller
                             Application.targetFrameRate = 60;
                             return;
                         }
-                    }
+                    }*/
 
-                    /*if (frameRate > 60)
+                    if (frameRate > 60)
                     {
                         VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
 
@@ -752,7 +760,7 @@ namespace Artistar.Rhythm.Controller
 
                         Application.targetFrameRate = frameRate;
                         return;
-                    }*/
+                    }
                 }
             }
 #elif !UNITY_EDITOR && UNITY_IOS

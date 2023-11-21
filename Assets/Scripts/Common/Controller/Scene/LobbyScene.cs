@@ -2566,6 +2566,12 @@ namespace Snowballs.Client.Scene
             });
         }
 
+        public void OnRhythmTimingSettingBtnClick()
+        {
+            RhythmTimingSettingPopup.Params p = new RhythmTimingSettingPopup.Params();
+            Popup.Load("RhythmTimingSettingPopup", p, (popup, result) => { });
+        }
+
         public void onMissionTest()
         {            
 

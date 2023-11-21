@@ -193,7 +193,7 @@ namespace Artistar.Rhythm.Core
 
                     int frameRate = SupportedRefreshRates[SupportedRefreshRates.Length - 1];
 
-                    for(int i = 0; i < SupportedRefreshRates.Length; i++)
+                    /*for(int i = 0; i < SupportedRefreshRates.Length; i++)
                     {
                         if(SupportedRefreshRates[i] == 60)
                         {
@@ -201,9 +201,9 @@ namespace Artistar.Rhythm.Core
                             Application.targetFrameRate = 60;
                             return;
                         }
-                    }
+                    }*/
 
-                    /*if (frameRate > 60)
+                    if (frameRate > 60)
                     {
                         VariableRefreshRate.Instance.SetRefreshRateByIndex(SupportedRefreshRates.Length - 1);
 
@@ -211,7 +211,7 @@ namespace Artistar.Rhythm.Core
 
                         Application.targetFrameRate = frameRate;
                         return;
-                    }*/
+                    }
                 }
             }
 #elif !UNITY_EDITOR && UNITY_IOS
