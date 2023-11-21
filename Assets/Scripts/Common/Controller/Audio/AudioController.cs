@@ -340,6 +340,10 @@ namespace Snowballs.Client.Controller
                         PreviewAudioData previewAudioData = new PreviewAudioData(musicCode, myClip);
                         previewAudioClips.Add(previewAudioData);
                     }
+                    else
+                    {
+                        SBDebug.Log(string.Format("<color=red>Preview 음원 설정 실패 {0} </color>", path));
+                    }
                 }
             }
         }
