@@ -197,6 +197,15 @@ namespace Snowballs.Client.View.Lobby
             this.DoEvent(EVENT.Click, go);
         }
 
+        public void OnReward()
+        {
+            RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
+            p.rhythmCode = GameStorage.RhythmCode;
+            Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
+            {                
+            });
+        }
+
         public void OnSongRanking(GameObject go)
         {                        
             LoadingIndicator.Show();
