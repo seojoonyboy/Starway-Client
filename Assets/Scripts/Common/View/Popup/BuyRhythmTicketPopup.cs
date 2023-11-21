@@ -121,7 +121,7 @@ public class BuyRhythmTicketPopup : Popup
                     break;
                     // 수정필요.
                 case PaymentItem.RhythmTicket:
-                    popupCode = 100;
+                    popupCode = 130;
                     break;
             }
             this.Hide();
