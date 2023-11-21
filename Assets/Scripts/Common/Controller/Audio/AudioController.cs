@@ -32,6 +32,20 @@ namespace Snowballs.Client.Controller
 
         private Dictionary<Channel, List<AudioSource>> audioSourcePool;
         private AndroidAudioController androidAudioController;
+
+        private bool _isPreviewOpened = false;
+        public bool IsPreviewOpened
+        {
+            get
+            {
+                return this._isPreviewOpened;
+            }
+            set
+            {
+                this._isPreviewOpened = value;
+            }
+        }
+        
         public enum Channel
         {
             Intro = 0,
@@ -311,6 +325,7 @@ namespace Snowballs.Client.Controller
                 }
                 
                 onFinished?.Invoke();
+                this.IsPreviewOpened = true;
             }
             
             IEnumerator _InitPreView(string path, int musicCode)
@@ -324,6 +339,10 @@ namespace Snowballs.Client.Controller
 
                         PreviewAudioData previewAudioData = new PreviewAudioData(musicCode, myClip);
                         previewAudioClips.Add(previewAudioData);
+                    }
+                    else
+                    {
+                        SBDebug.Log(string.Format("<color=red>Preview 음원 설정 실패 {0} </color>", path));
                     }
                 }
             }
@@ -365,6 +384,8 @@ namespace Snowballs.Client.Controller
             float volume = 1, 
             float intervalMillSec = 0)
         {
+            if(!this.IsPreviewOpened) return;
+            
             if(this.previewAudioClips == null || this.previewAudioClips.Count == 0) return;
 
             var targetAudioClip = this.previewAudioClips.Find(x => x.code == musicCode);
@@ -382,6 +403,8 @@ namespace Snowballs.Client.Controller
         /// </summary>
         public void StopPreviewMusic()
         {
+            if(!this.IsPreviewOpened) return;
+            
             if (this.previewAudioBGM.isPlaying)
             {
                 this.previewAudioBGM.Stop();

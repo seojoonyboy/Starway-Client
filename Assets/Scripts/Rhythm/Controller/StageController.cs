@@ -511,7 +511,7 @@ namespace Artistar.Rhythm.Controller
             {
                 if(isPaused)
                 {
-                    TestUIController.instance.OnClickPlayOrPause();
+                    TestUIController.instance.OnClickPause();
                 }
             }
         }

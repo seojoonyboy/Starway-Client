@@ -919,21 +919,21 @@ public class LocaleController : MonoBehaviour
     {
         string result = String.Empty;
 
-        if (SBDataSheet.Instance.RhythmPlayPreviewMusic.ContainsCode(musicCode)) return result;
+        if (!SBDataSheet.Instance.RhythmPlayPreviewMusic.ContainsCode(musicCode)) return result;
         
         var previewMusic = SBDataSheet.Instance.RhythmPlayPreviewMusic[musicCode];
         string locale = GameStorage.PlayerStorage.Locale;
         if (locale == "ko")
         {
-            result = previewMusic.KoKRAddress;
+            result = AssetPathController.PATH_FOLDER_ASSETS + previewMusic.KoKRAddress;
         }
         else if (locale == "en")
         {
-            result = previewMusic.EnUSAddress;
+            result = AssetPathController.PATH_FOLDER_ASSETS + previewMusic.EnUSAddress;
         }
         else
         {
-            result = previewMusic.EnUSAddress;
+            result = AssetPathController.PATH_FOLDER_ASSETS + previewMusic.EnUSAddress;
         }
 
         return result;
