@@ -67,9 +67,9 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   rhythmTicketImage: {fileID: 5220318271286672253}
   rhythmTicketCount: {fileID: 3760743915165719925}
-  buttonResourceIconImage: {fileID: 0}
-  buyButtonText: {fileID: 0}
-  price: {fileID: 0}
+  buttonResourceIconImage: {fileID: 5018443196703995981}
+  buyButtonText: {fileID: 514150237044717384}
+  price: {fileID: 5736829639161902594}
   packageItem: {fileID: 5597980387544934536}
   revokeText: {fileID: 170932538356674836}
 --- !u!1 &317665276612539803
@@ -1115,9 +1115,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BuyCloverPopup, Assembly-CSharp
-        m_MethodName: OnClickBuyClover
+      - m_Target: {fileID: 2875235780401636748}
+        m_TargetAssemblyTypeName: BuyRhythmTicketPopup, Assembly-CSharp
+        m_MethodName: OnClickBuyRhythmTicket
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1573,11 +1573,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1589,7 +1589,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463128126346810639, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -34.375
       objectReference: {fileID: 0}
     - target: {fileID: 5795095266057472559, guid: 6570c1c9093fe5449906adbbb5a40bb0, type: 3}
       propertyPath: m_Pivot.x

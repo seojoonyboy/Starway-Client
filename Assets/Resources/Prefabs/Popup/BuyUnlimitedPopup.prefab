@@ -131,9 +131,9 @@ MonoBehaviour:
   yesBtnText: {fileID: 0}
   noBtnText: {fileID: 0}
   item: {fileID: 5220318271286672253}
-  buttonIconImage: {fileID: 0}
-  buyButtonText: {fileID: 0}
-  price: {fileID: 0}
+  buttonIconImage: {fileID: 358079042065076315}
+  buyButtonText: {fileID: 5079938784166076254}
+  price: {fileID: 1062956899628228116}
   packageItem: {fileID: 2005769587221641387}
   revokeText: {fileID: 6069356326861316407}
 --- !u!1 &209031806393442814
@@ -1116,9 +1116,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BuyCloverPopup, Assembly-CSharp
-        m_MethodName: OnClickBuyClover
+      - m_Target: {fileID: 6242082304202943621}
+        m_TargetAssemblyTypeName: BuyUnlimitedPopup, Assembly-CSharp
+        m_MethodName: OnClickBuyUnlimited
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
