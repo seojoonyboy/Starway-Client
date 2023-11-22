@@ -112,6 +112,8 @@ namespace Snowballs.Client.View
             
             if(isScoeMode)
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
+                
                 GameScene.Instance.TutorialManager.PlayTutorial(9);
                 
                 if(GameStorage.ScoreModeStorage.NotExpiredSeasons.Count > 0)
@@ -154,6 +156,8 @@ namespace Snowballs.Client.View
             }
             else
             {
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                
                 GameScene.Instance.TutorialManager.PlayTutorial(12);
                 
                 scoreMode.transform.localPosition = new Vector3(10000, 0, 0);
