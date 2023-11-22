@@ -23427,6 +23427,8 @@ MonoBehaviour:
   videoLeft: {fileID: 2033792032}
   videoRight: {fileID: 1992116034}
   stageBackgroundImage: {fileID: 1047252393}
+  changeVideoPlayer: {fileID: 2146679738}
+  changeVideoTexture: {fileID: 8400000, guid: 27d559aa8f6e9a14499ae5f40f4fe2f1, type: 2}
   stageEffect: {fileID: 7049452341517759534}
   videoBorder: {fileID: 1245138469}
   lightSticks:
@@ -23484,6 +23486,7 @@ MonoBehaviour:
     - {fileID: 8512625946737941910}
     - {fileID: 8512625946737941909}
     - {fileID: 8512625946737941908}
+  glitchMaterial: {fileID: 2100000, guid: 2d146bb6eb83d6a44bcf455fa7ef6c32, type: 2}
   noteObjectPrefab: {fileID: 51250786603176181, guid: 5effa0e08bee44f1582e1b5c46d27b0a, type: 3}
   lineObjectPrefab: {fileID: 1544892147903939638, guid: b08ee8e1b74294a7d887b795c03ddde8, type: 3}
   touchObjectPrefab: {fileID: 1306844354395286097, guid: 3511fa475795c4b34a0945abc4d89416, type: 3}
@@ -26377,6 +26380,7 @@ RectTransform:
   - {fileID: 108970270}
   - {fileID: 1044738530}
   - {fileID: 1032034484}
+  - {fileID: 2146679737}
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -40069,6 +40073,79 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &2146679736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2146679737}
+  - component: {fileID: 2146679738}
+  m_Layer: 9
+  m_Name: ChangeVideoPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2146679737
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146679736}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1652994199}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!328 &2146679738
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146679736}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 32900000, guid: 132cf8a238f9c924b8b937df73f3713f, type: 3}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: 27d559aa8f6e9a14499ae5f40f4fe2f1, type: 2}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 2
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 0
+  m_TargetAudioSources:
+  - {fileID: 0}
+  m_DirectAudioVolumes:
+  - 1
+  m_Url: 
+  m_EnabledAudioTracks: 01
+  m_DirectAudioMutes: 00
+  m_ControlledAudioTrackCount: 1
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 0
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
 --- !u!1001 &259590641101957134
 PrefabInstance:
   m_ObjectHideFlags: 0

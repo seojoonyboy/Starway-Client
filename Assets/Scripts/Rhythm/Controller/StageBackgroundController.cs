@@ -5,6 +5,7 @@ using Artistar.Rhythm.Core;
 using System;
 using System.Collections;
 using Snowballs.Client.Scene;
+using Cysharp.Threading.Tasks;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -64,6 +65,12 @@ namespace Artistar.Rhythm.Controller
         private RawImage stageBackgroundImage;
 
         [SerializeField]
+        private VideoPlayer changeVideoPlayer;
+
+        [SerializeField]
+        private Texture changeVideoTexture;
+
+        [SerializeField]
         private GameObject stageEffect;
 
         [SerializeField]
@@ -80,6 +87,9 @@ namespace Artistar.Rhythm.Controller
             public GameObject parentObj;
             public ParticleSystem[] particles;
         }
+
+        [SerializeField]
+        private Material glitchMaterial;
 
         #endregion
 
@@ -147,6 +157,37 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+        public async UniTask ChangeVideo(int type, string name)
+        {
+       //     changeVideoPlayer.time = 0;
+        //    changeVideoPlayer.Play();
+
+            switch (type)
+            {
+                case 1:
+                    // videoLeft.texture = changeVideoTexture;
+                    // videoRight.texture = changeVideoTexture;
+                    videoLeft.material = glitchMaterial;
+                    videoRight.material = glitchMaterial;
+                    break;
+
+                case 2:
+                    // videoLeft.texture = changeVideoTexture;
+                    videoLeft.material = glitchMaterial;
+                    break;
+
+                case 3:
+                    // videoRight.texture = changeVideoTexture;
+                    videoRight.material = glitchMaterial;
+                    break;
+
+            }          
+
+            await UniTask.Delay(1000);
+
+            this.PlayBackgroundVideo(type, name);
+        }
+
 
         private void PlayBackgroundVideo(int type, string name)
         {
@@ -155,17 +196,21 @@ namespace Artistar.Rhythm.Controller
             switch(type)
             {
                 case 1:
+                    videoLeft.material = null;
+                    videoRight.material = null;
                     videoLeft.texture = videoPlayer.targetTexture;
                     videoRight.texture = videoPlayer.targetTexture;
 
                     break;
 
                 case 2:
+                    videoLeft.material = null;
                     videoLeft.texture = videoPlayer.targetTexture;
                 
                     break;
 
                 case 3:
+                    videoRight.material = null;
                     videoRight.texture = videoPlayer.targetTexture;
                     break;
 
