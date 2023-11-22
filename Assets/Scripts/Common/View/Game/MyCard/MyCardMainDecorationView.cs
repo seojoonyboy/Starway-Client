@@ -135,15 +135,6 @@ namespace Snowballs.Client.View
             this.scroller.Delegate = this;
             this.state = State.Init;
             
-            for (int i = 0; i < 3; i++)
-            {
-                this.dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
-            }
-            this.dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
-            this.dropdown.value = GameStorage.MyFrameSortType - 1;
-            
-            this.toggle.isOn = GameStorage.MyFrameOrderType == (int)OrderType.Asc;
-
             ChangeState(state);
         }
 
@@ -181,6 +172,15 @@ namespace Snowballs.Client.View
                 this.paramBuffer.selectedDecoCard = null;
             }
             
+            for (int i = 0; i < 3; i++)
+            {
+                this.dropdown.options[i].text = LocaleController.GetSystemLocale(15012 + i);
+            }
+            this.dropDownText.text = LocaleController.GetSystemLocale(15011 + GameStorage.MyFrameSortType);
+            this.dropdown.value = GameStorage.MyFrameSortType - 1;
+            
+            this.toggle.isOn = GameStorage.MyFrameOrderType == (int)OrderType.Asc;
+            
             this.selectFrameCode = -1;
             
             this.resetButtonText.text = LocaleController.GetSystemLocale(15005);
@@ -200,19 +200,14 @@ namespace Snowballs.Client.View
             this.changeButton.enabled = false;
             this.changeButton.GetComponent<Image>().sprite = this.changeSpriteMulti.GetSprite(0);
             
-            this.top.gameObject.SetActive(false);
-            this.emptyObj.SetActive(true);
-            this.borderNameBg.gameObject.SetActive(false); 
-            this.selectedCard.gameObject.SetActive(false);
+            this.RefreshObj(false);
         }
         
         private void SelectPreview(Params param)
         {
-            RefreshButton(true);
+            this.RefreshUI(true);
             
-            this.frameText.text = param.frameParams.name;
-            this.paramBuffer.selectedDecoCard.borderPath = param.frameParams.iconImageAddress;
-            this.selectedCard.Refresh(param.selectedDecoCard);
+            this.RefreshCard(param);
         }
         
         private void SelectCard(Params param)
@@ -223,7 +218,7 @@ namespace Snowballs.Client.View
             
             this.paramBuffer = param;
 
-            RefreshButton(false);
+            this.RefreshUI(false);
 
             this.memberText.text = param.memberText;
             this.shadowText.text = param.memberText;
@@ -231,43 +226,15 @@ namespace Snowballs.Client.View
             if (this.state == State.SelectCard_Base_Preview)
                 this.paramBuffer.equipPartsCode = 0;
 
-            this.paramBuffer.selectedDecoCard.borderPath = this.paramBuffer.equipPartsCode != 0
-                ? TextureController.GetTexturePath(SBDataSheet.Instance.CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource())
-                : null;
-            
-            this.frameText.text = this.paramBuffer.equipPartsCode == 0 ? this.paramBuffer.frameText :LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
-            
-            this.selectedCard.Refresh(param.selectedDecoCard);
+            this.RefreshCard(param,true);
         }
-        
-        private void RefreshButton(bool isPreview)
-        {
-            this.enjoyButton.enabled = true;
-            this.enjoyButton.gameObject.SetActive(true);
 
-            var activeReset = isPreview || this.state == State.SelectCard_Other;
-            
-            this.resetButton.enabled = activeReset;
-            this.resetButton.GetComponent<Image>().sprite = activeReset?
-                this.resetSpriteMulti.GetSprite(1):this.resetSpriteMulti.GetSprite(0);
-            this.resetButtonText.color = activeReset ?  Color.black : Color.white;
-            
-            this.changeButton.enabled = isPreview;
-            this.changeButton.GetComponent<Image>().sprite =
-                isPreview ? this.changeSpriteMulti.GetSprite(1) : this.changeSpriteMulti.GetSprite(0);
-            
-            this.top.gameObject.SetActive(true);
-            this.emptyObj.SetActive(false);
-            this.borderNameBg.gameObject.SetActive(true); 
-            this.selectedCard.gameObject.SetActive(true);
-        }
-        
+        #region EnhancedScroller
         public void SetData(MyCardBorderCellView.OnEventListener eventListener)
         {
             this.onEventListener = eventListener;
             this.scroller.ReloadData();
         }
-        
         public int GetNumberOfCells(EnhancedScroller scroller)
         {
             return GameStorage.PlayerStorage.myFrame.Count < 3 ? 1 : GameStorage.PlayerStorage.myFrame.Count / 3 + 1;
@@ -308,7 +275,58 @@ namespace Snowballs.Client.View
             });
             return cellView;
         }
+        #endregion
 
+        #region Refresh 
+        private void RefreshUI(bool isPreview)
+        {
+            this.RefreshButton(isPreview);
+            
+            this.RefreshObj(true);
+        }
+        
+        private void RefreshObj(bool isOn)
+        {
+            this.top.gameObject.SetActive(isOn);
+            this.emptyObj.SetActive(!isOn);
+            this.borderNameBg.gameObject.SetActive(isOn); 
+            this.selectedCard.gameObject.SetActive(isOn);
+        }
+
+        private void RefreshButton(bool isPreview)
+        {
+            this.enjoyButton.enabled = true;
+            this.enjoyButton.gameObject.SetActive(true);
+            
+            this.changeButton.enabled = isPreview;
+            this.changeButton.GetComponent<Image>().sprite = isPreview ? this.changeSpriteMulti.GetSprite(1) : this.changeSpriteMulti.GetSprite(0);
+            
+            var activeReset = isPreview || this.state == State.SelectCard_Other;
+            
+            this.resetButton.enabled = activeReset;
+            this.resetButton.GetComponent<Image>().sprite = activeReset? this.resetSpriteMulti.GetSprite(1) : this.resetSpriteMulti.GetSprite(0);
+            this.resetButtonText.color = activeReset ?  Color.black : Color.white;
+        }
+
+        private void RefreshCard(Params param,bool isSelectCard=false)
+        {
+            if (isSelectCard)
+            {
+                this.paramBuffer.selectedDecoCard.borderPath = this.paramBuffer.equipPartsCode != 0
+                    ? TextureController.GetTexturePath(SBDataSheet.Instance.CardFramePartsSon[this.paramBuffer.equipPartsCode].GetCardFrameResourceByResource())
+                    : null;
+            
+                this.frameText.text = this.paramBuffer.equipPartsCode == 0 ? this.paramBuffer.frameText :LocaleController.GetFrameLocale(this.paramBuffer.equipPartsCode);
+            }
+            else
+            {
+                this.frameText.text = param.frameParams.name;
+                this.paramBuffer.selectedDecoCard.borderPath = param.frameParams.iconImageAddress;
+            }
+            
+            this.selectedCard.Refresh(param.selectedDecoCard);
+        }
+        
         private void RefreshClick(State stateInfo, MyCardBorderRowCellView rowCellView)
         {
             if (this.selectFrameCode == rowCellView.Data.code)
@@ -342,7 +360,9 @@ namespace Snowballs.Client.View
             
             this.inventory.transform.DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic);
         }
-
+        #endregion
+        
+        #region Event
         public void SetDropDownText(TMP_Dropdown select)
         {
             this.dropDownText.text = select.options[select.value].text;
@@ -394,5 +414,6 @@ namespace Snowballs.Client.View
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Order, go);
         }
+        #endregion
     }
 }
