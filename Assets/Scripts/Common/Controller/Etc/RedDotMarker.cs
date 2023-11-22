@@ -1,12 +1,12 @@
 using Snowballs.Client.Ext.Event;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Snowballs.Client.Controller.Etc
 {
     public class RedDotMarker : MonoBehaviour
     {
-        [SerializeField] 
-        private GameObject redDotObj;
+        public GameObject redDotObj;
 
         public string[] args;
         
@@ -15,8 +15,9 @@ namespace Snowballs.Client.Controller.Etc
             BroadcastTunnel<string, string[]>.Add("Snowballs.Client.RefreshRedDot", OnRefresh);
         }
 
-        private void Start()
+        private void OnEnable()
         {
+            SBDebug.Log("RedDotMarker from : " + transform.name);
             this.OnRefresh();
         }
 
@@ -54,11 +55,13 @@ namespace Snowballs.Client.Controller.Etc
 
         private void DoActive()
         {
+            if(this.redDotObj == null) return;
             this.redDotObj.SetActive(true);
         }
 
         private void DoDeactive()
         {
+            if(this.redDotObj == null) return;
             this.redDotObj.SetActive(false);
         }
     }

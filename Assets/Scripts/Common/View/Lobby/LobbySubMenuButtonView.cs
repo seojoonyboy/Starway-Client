@@ -15,6 +15,8 @@ using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using Snowballs.Client.Scene;
 using Coffee.UIEffects;
+using Snowballs.Client.Controller.Etc;
+using Unity.VisualScripting;
 
 namespace Snowballs.Client.View
 {
@@ -302,8 +304,13 @@ namespace Snowballs.Client.View
                 //endAt = DateTime.Now.AddSeconds(30);
                 //end test code
             }
+            //팝업 상점 아이콘
             else if (this.lobbyIconData.LobbyIconType == 9)
             {
+                RedDotMarker redDotMarker = transform.AddComponent<RedDotMarker>();
+                redDotMarker.redDotObj = this.newMark;
+                redDotMarker.args = new[] { "Game", "MainMenu:SelectLobby", "NewPopupPackage" };
+                
                 var targetPackage = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
                 if (targetPackage == null)
                 {
