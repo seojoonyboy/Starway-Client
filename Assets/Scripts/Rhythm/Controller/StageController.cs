@@ -1590,16 +1590,16 @@ namespace Artistar.Rhythm.Controller
 
                             if (note.type == NoteType.A)
                             {
-                                CommonProcessController.PlayOneShotEffectSound("Ingame", 24);
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 24, 0.6f);
                             }
                             else if (note.type == NoteType.B)
                             {
                                 if (!IsTouchingLong())
-                                    CommonProcessController.PlayEffectSoundAtZeroIndex("Ingame", 23);
+                                    CommonProcessController.PlayEffectSoundAtZeroIndex("Ingame", 23, 0.6f);
                             }
                             else if(note.type == NoteType.D)
                             {
-                                CommonProcessController.PlayOneShotEffectSound("Ingame", 21);
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 21, 0.6f);
                             }
 
                             this.delegateNoteCheck?.Invoke();
@@ -1712,7 +1712,7 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
-                                        CommonProcessController.PlayOneShotEffectSound("Ingame", 22);
+                                        CommonProcessController.PlayOneShotEffectSound("Ingame", 22, 0.6f);
                                         this.NoteResultProcessing(controller, check);
                                     }
 
@@ -1932,7 +1932,7 @@ namespace Artistar.Rhythm.Controller
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
 
-                                CommonProcessController.PlayEffectSound("Ingame", 22);
+                                CommonProcessController.PlayEffectSound("Ingame", 22, 0.6f);
                                 this.NoteResultProcessing(controller, check);
                                 /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
