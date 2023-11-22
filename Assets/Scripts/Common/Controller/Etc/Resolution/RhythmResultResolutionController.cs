@@ -6,6 +6,6 @@ public class RhythmResultResolutionController : ResolutionControllerLandScapeBas
 {
     protected override void OnOpen()
     {
-        //base.OnOpen();
+        base.OnOpen();
     }
 }

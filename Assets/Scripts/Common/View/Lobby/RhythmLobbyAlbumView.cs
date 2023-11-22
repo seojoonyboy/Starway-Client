@@ -67,14 +67,17 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };
 
-            rhythmLobbyMusic.InitMusic();            
+            rhythmLobbyMusic.InitMusic();
 
             loopListView.mOnSnapItemFinished += (arg, _) => 
             { 
                 state = state == State.Idle ? State.Start : State.Stop;
                 //musicIndex = musicIndex + 1;
-                if(state == State.Stop)
-                rhythmLobbyMusic.MusicRefresh(musicIndex);
+                if (state == State.Stop)
+                {
+                    rhythmLobbyMusic.ismove = true;                    
+                    rhythmLobbyMusic.MusicRefresh(musicIndex);
+                }                    
             };
                                  
             StartSettingAlbum().Forget();
@@ -192,14 +195,16 @@ namespace Snowballs.Client.View.Lobby
 
                     if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
-                        albumTitleText.text = itemScript.title;
+                        albumTitleText.text = itemScript.title;                        
                     }
 
-                    
+                    itemScript.BG.SetActive(false);
+
                     if (loopListView.CurSnapNearestItemIndex == itemScript.di)
                     {
                         //state = State.Stop;
-                        musicIndex = itemScript.code;                        
+                        musicIndex = itemScript.code;
+                        itemScript.BG.SetActive(true);
                     }                   
                     switch (state)
                     {

@@ -26,6 +26,18 @@ namespace Snowballs.Client.View
 
         [SerializeField]
         private GameObject NewRecordTitle;
+
+        private bool isComplete;
+
+
+        public bool IsComplete
+        {
+            get
+            {
+               return this.isComplete;
+            }
+        }
+
         public class Param
         {
            // public string score;
@@ -56,6 +68,8 @@ namespace Snowballs.Client.View
             {
                 CommonProcessController.PlayEffectSound("Ingame", 28);
                 SBDebug.Log("DOVirtual OnComplete!");
+                isComplete = true;
+
             }).OnStart(() =>
             {
                 CommonProcessController.PlayEffectSound("Ingame", 26);

@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using E7.NotchSolution;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,21 +13,21 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
 
     [Header("Canvas 관련")]
     [SerializeField] protected Canvas _rootCanvas;               //최상단 Canvas
-    [SerializeField] protected Canvas _fullStretchCanvas;        //Width Height 모두 Stretch
-    [SerializeField] protected Canvas _wideStretchCanvas;        //Width Stretch (다시 상단, 하단 기준 나눌 예정)
+    [SerializeField] protected Canvas _rearCanvas;        //Width Height 모두 Stretch
+    [SerializeField] protected Canvas _frontCanvas;        //Width Stretch (다시 상단, 하단 기준 나눌 예정)
     [SerializeField] protected Canvas _standardRatioFixedCanvas; //기준 해상도로 크기 고정
     [SerializeField] protected Canvas _paddingCanvas;            //대응 해상도 이상 넘어갔을때 패딩용 캔버스
     [SerializeField] protected CanvasScaler _rootCanvasScaler;
-    
+
     [SerializeField] protected RectTransform uiRect;
     [SerializeField] protected RectTransform paddingBottom, paddingTop;
-    
+
     private float _uiRectHeight;
     private float _fullStretchCanvasHeight;
 
     public Canvas RootCanvas => this._rootCanvas;
-    public Canvas FullStretchCanvas => this._fullStretchCanvas;
-    public Canvas WideStretchCanvas => this._wideStretchCanvas;
+    public Canvas RearCanvas => this._rearCanvas;
+    public Canvas FrontCanvas => this._frontCanvas;
     public Canvas StandardRatioFixedCanvas => this._standardRatioFixedCanvas;
     public Canvas PaddingCanvas => this._paddingCanvas;
 
@@ -37,16 +35,24 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
 
 
     protected ScreenType _screenType;
+
+    public ScreenType GetScreenType()
+    {
+        return this._screenType;
+    }
+
     private void Start()
     {
-        
+
     }
 
     public void Open(Action onComplete = null)
     {
         this.CheckScreenType();
+        this.ResizeRearCanvas();
+        this.ResizeFrontCanvas();
+
         onComplete?.Invoke();
-        
         this.OnOpen();
     }
 
@@ -70,17 +76,16 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
         float screenRatio = (float)Screen.width / Screen.height;
         //세로로 긴 경우
         if (screenRatio > this.standardRatio)
-        {
-            //사이즈 조절 기준 비율보다 더 긴 경우
-            this._screenType = screenRatio > this.longSizeResizeLimitRatio ? 
-                ScreenType.ExtremeLong : ScreenType.LongType;
+        {    //상하단바 길이 조절 기준 비율보다 더 넓은 경우
+            this._screenType = screenRatio < this.wideSizeResizeLimitRatio ?
+                ScreenType.ExtremeWide : ScreenType.WideType;     
         }
         //가로로 넓은 경우
-        else if(screenRatio < this.standardRatio)
+        else if (screenRatio < this.standardRatio)
         {
-            //상하단바 길이 조절 기준 비율보다 더 넓은 경우
-            this._screenType = screenRatio < this.wideSizeResizeLimitRatio ? 
-                ScreenType.ExtremeWide : ScreenType.WideType;
+            //사이즈 조절 기준 비율보다 더 긴 경우
+            this._screenType = screenRatio > this.longSizeResizeLimitRatio ?
+                ScreenType.ExtremeLong : ScreenType.LongType;
         }
         //16:9 비율인 경우
         else
@@ -91,41 +96,66 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
 
     protected virtual void OnOpen()
     {
-        this.GetFullStretchCanvasHeight();
-        this.ResizeUICanvas();
-        this.ResizePaddingCanvas();
+        // this.ResizePaddingCanvas();
     }
 
-    private void GetFullStretchCanvasHeight()
+    private void ResizeRearCanvas()
     {
-        float refWidth = this._rootCanvasScaler.referenceResolution.x;
-        float targetHeight = (float)(Screen.width * refWidth) / Screen.height;
-        this._fullStretchCanvasHeight = targetHeight;
+        //1. Safe Padding이 있으면 Off 해주고
+        var safePadding = this._rearCanvas.GetComponent<SafePadding>();
+        if (safePadding != null) { safePadding.enabled = false; }
+
+        //세로로 긴 경우
+        if ((this._screenType == ScreenType.LongType) || (this._screenType == ScreenType.ExtremeLong))
+        {
+            RectTransform canvasRect = this._rearCanvas.GetComponent<RectTransform>();
+            float canvasWidth = Screen.width;
+            float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
+
+            if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
+                targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
+
+            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+            canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
+            canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
+            canvasRect.sizeDelta = new Vector2(0, targetHeight);
+        }
+        //가로로 긴 경우
+        else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide) { }
+        else { }
+
+        // float refWidth = this._rootCanvasScaler.referenceResolution.x;
+        // float targetHeight = (float)(Screen.height * refWidth) / Screen.width;
+
+        if (safePadding != null) { safePadding.enabled = true; }
     }
 
-    protected virtual void ResizeUICanvas()
+    private void ResizeFrontCanvas()
     {
+        //1. Safe Padding이 있으면 Off 해주고
+        var safePadding = this._frontCanvas.GetComponent<SafePadding>();
+        if (safePadding != null) { safePadding.enabled = false; }
+
         //세로로 긴 경우
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
-            if (this._screenType == ScreenType.LongType)
-            {
-                //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
-                float targetWidth = 0;
-                float targetHeight = 1152 * this.littleLongSizeLimitRatio;
-                this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
-            
-                this._uiRectHeight = targetHeight;
-            }
-            else if(this._screenType == ScreenType.ExtremeLong)
-            {
-                //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
-                float targetWidth = 0;
-                float targetHeight = 1152 * this.longSizeResizeLimitRatio;
-                this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
-            
-                this._uiRectHeight = targetHeight;
-            }
+            RectTransform canvasRect = this._frontCanvas.GetComponent<RectTransform>();
+
+            //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
+            float canvasWidth = Screen.width;
+            float targetHeight = canvasWidth * this.longSizeResizeLimitRatio;
+
+            if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
+                targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
+
+            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+            canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
+            canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
+            canvasRect.sizeDelta = new Vector2(0, targetHeight);
+
+            this._uiRectHeight = targetHeight;
+
+            this._rootCanvasScaler.matchWidthOrHeight = 0.0f;
         }
         //가로로 긴 경우
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide)
@@ -138,6 +168,8 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
             float targetHeight = Screen.height;
             this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
         }
+
+        if (safePadding != null) { safePadding.enabled = true; }
     }
 
     protected virtual void ResizePaddingCanvas()
@@ -146,7 +178,7 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
         if (this._screenType == ScreenType.LongType || this._screenType == ScreenType.ExtremeLong)
         {
             this._paddingCanvas.gameObject.SetActive(true);
-                
+
             //가로 세로 비율을 9:22(2.22) 비율에 맞춘다.
             float targetHeight = (float)(this._fullStretchCanvasHeight - this._uiRectHeight) / 2.0f;
             this.paddingBottom.sizeDelta = new Vector2(0, targetHeight);
@@ -158,7 +190,7 @@ public class ResolutionControllerLandScapeBase : MonoBehaviour
             this._paddingCanvas.gameObject.SetActive(false);
         }
     }
-    
+
     public enum ScreenType
     {
         StandardRatio = 0,      //기준 해상도 비율

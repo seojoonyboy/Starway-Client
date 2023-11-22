@@ -63,19 +63,16 @@ namespace Snowballs.Client.View
 
         public void OnBack(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Back, go);
         }
 
         public void OnRetry(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.Retry, go);
         }
 
         public void OnRhythmLobby(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.RhythmLobby, go);
         }
 

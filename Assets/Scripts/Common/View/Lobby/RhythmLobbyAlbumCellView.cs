@@ -31,6 +31,8 @@ namespace Snowballs.Client.View.Lobby
         // 데이터 인덱스 일단 더미
         private int mItemDataIndex = -1;
         public int di => mItemDataIndex;
+
+        public GameObject BG;
         
         public void SetData(Params data, int itemIndex)
         {

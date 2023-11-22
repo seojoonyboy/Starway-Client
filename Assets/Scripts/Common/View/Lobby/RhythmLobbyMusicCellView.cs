@@ -128,15 +128,15 @@ namespace Snowballs.Client.View.Lobby
                 initFavorite();
             }
 
-            if(data.highScore == 0)
-            {
-                highScorText.text = "-";
-            }
-            else
-            {
-                highScorText.text  = String.Format("{0: #,###0}", data.highScore);
+            //if(data.highScore == 0)
+            //{
+            //    highScorText.text = "-";
+            //}
+            //else
+            //{
+            //    highScorText.text  = String.Format("{0: #,###0}", data.highScore);
 
-            }
+            //}
                          
             mvImage.SetActive(isMv);
             isMv = data.MV;
@@ -164,7 +164,7 @@ namespace Snowballs.Client.View.Lobby
             //claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
             //claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
             //claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
-            //claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
+            //claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);            
         }
 
         public void SetRankImage(int count)
