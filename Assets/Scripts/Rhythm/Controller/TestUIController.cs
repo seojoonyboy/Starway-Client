@@ -548,7 +548,7 @@ namespace Artistar.Rhythm.Controller
             health -= damage;
             Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);            
 
-            if (health <= 0)
+            if (health <= 0d)
             {
                 health = 0;
                 Gauge.fillAmount = 0;
@@ -594,7 +594,7 @@ namespace Artistar.Rhythm.Controller
             health -= badDamage;
             Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);
 
-            if (health <= 0)
+            if (health <= 0d)
             {
                 health = 0;
                 Gauge.fillAmount = 0;
@@ -856,6 +856,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (BaseController.stageController.state == StageState.Play)
             {
+                CommonProcessController.PlayButtonSound();
                 OnClickPlayOrPause();
                 this.pausePopup.SetActive(true);
             }
@@ -863,6 +864,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickPausePopupResume()
         {
+            CommonProcessController.PlayButtonSound();
             this.pausePopup.SetActive(false);
             this.countPoup.SetActive(true);
 
@@ -886,6 +888,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickRetryConfirmPopupOK()
         {
+            CommonProcessController.PlayButtonSound();
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 
@@ -956,6 +959,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickRetryConfirmPopupCancel()
         {
+            CommonProcessController.PlayButtonSound();
             this.retryConfirmPopup.SetActive(false);
             if (isFail)
             {
@@ -968,12 +972,14 @@ namespace Artistar.Rhythm.Controller
         }
         public void OnClickPausePopupRetry()
         {
+            CommonProcessController.PlayButtonSound();
             this.pausePopup.SetActive(false);
             this.retryConfirmPopup.SetActive(true);
         }
 
         public void OnClickPausePopupQuit()
         {
+            CommonProcessController.PlayButtonSound();
             BaseController.stageController.RhythmCancel((isSuccess) =>
             {
                 if (isSuccess)
@@ -1017,6 +1023,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickFailPopupRetry()
         {
+            CommonProcessController.PlayButtonSound();
             this.failPopup.SetActive(false);
             this.retryConfirmPopup.SetActive(true);
             /*var data = SBDataSheet.Instance.RhythmHPInfo[1];
@@ -1078,6 +1085,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickFailPopupQuit()
         {
+            CommonProcessController.PlayButtonSound();
             BaseController.stageController.RhythmFail((isSuccess) =>
             {
                 if (isSuccess)
@@ -1122,7 +1130,7 @@ namespace Artistar.Rhythm.Controller
         public void OnClickFailPopupContinue()
         {
             // 버튼이나 타이틀 셋팅해줘야함.
-
+            CommonProcessController.PlayButtonSound();
             this.failPopup.SetActive(false);
             this.askContinuePopup.SetActive(true);
            // this.countPoup.SetActive(true);
@@ -1139,6 +1147,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickAskContinueOK()
         {
+            CommonProcessController.PlayButtonSound();
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
             PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmContinueItem].ConnectCode;
 
@@ -1188,12 +1197,14 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickAskContinueCancel()
         {
+            CommonProcessController.PlayButtonSound();
             this.failPopup.SetActive(true);
             this.askContinuePopup.SetActive(false);
         }
 
         public void OnClickNotEnoughOK()
         {
+            CommonProcessController.PlayButtonSound();
             BaseController.stageController.RhythmFail((isSuccess) =>
             {
                 if (isSuccess)
@@ -1223,7 +1234,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickNotEnoughCancel()
         {
-    
+            CommonProcessController.PlayButtonSound();
             this.notEnoughPopup.SetActive(false);
             this.buyTicketPopup.SetActive(true);
 
@@ -1241,6 +1252,7 @@ namespace Artistar.Rhythm.Controller
         {
             // 팝업 셋팅해야함?
 
+            CommonProcessController.PlayButtonSound();
 
             var data = SBDataSheet.Instance.StagePurchaseInfo[11];
 
@@ -1309,6 +1321,8 @@ namespace Artistar.Rhythm.Controller
 
         public void OnClickBuyTicketCancel()
         {
+            CommonProcessController.PlayButtonSound();
+
             if (isFail)
             {
                 this.buyTicketPopup.SetActive(false);

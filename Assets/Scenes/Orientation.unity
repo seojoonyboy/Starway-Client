@@ -328,7 +328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainSceneView: {fileID: 0}
-  resolutionController: {fileID: 7546153461448077680}
+  resolutionController: {fileID: 7546153461448077681}
 --- !u!1 &2120459424
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,31 +932,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2400803240302077974}
   m_CullTransparentMesh: 1
---- !u!114 &6609165599262085490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7546153461448077678}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc4ea3c61ea84f448bffda6caae2845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  standardRatio: 1.78
-  littleLongSizeLimitRatio: 2
-  longSizeResizeLimitRatio: 2.22
-  wideSizeResizeLimitRatio: 1.33
-  _rootCanvas: {fileID: 5715174087771619012}
-  _rearCanvas: {fileID: 0}
-  _frontCanvas: {fileID: 0}
-  _standardRatioFixedCanvas: {fileID: 4904864327602544647}
-  _paddingCanvas: {fileID: 8346732058880784187}
-  _rootCanvasScaler: {fileID: 1895086739767706037}
-  uiRect: {fileID: 1071420017992357710}
-  paddingBottom: {fileID: 2415504124167320773}
-  paddingTop: {fileID: 3810883560404507846}
 --- !u!224 &7079692882438345847
 RectTransform:
   m_ObjectHideFlags: 0
@@ -987,7 +962,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7546153461448077679}
-  - component: {fileID: 6609165599262085490}
+  - component: {fileID: 7546153461448077681}
   - component: {fileID: 7546153461448077680}
   m_Layer: 0
   m_Name: EntrySceneResizedCanvas
@@ -1024,7 +999,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7546153461448077678}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02961773314909942a5af8fb650cfd4e, type: 3}
   m_Name: 
@@ -1034,8 +1009,33 @@ MonoBehaviour:
   longSizeResizeLimitRatio: 2.22
   wideSizeResizeLimitRatio: 1.33
   _rootCanvas: {fileID: 5715174087771619012}
-  _fullStretchCanvas: {fileID: 0}
-  _wideStretchCanvas: {fileID: 0}
+  _rearCanvas: {fileID: 8210501656214551264}
+  _frontCanvas: {fileID: 5549680447465012289}
+  _standardRatioFixedCanvas: {fileID: 4904864327602544647}
+  _paddingCanvas: {fileID: 8346732058880784187}
+  _rootCanvasScaler: {fileID: 1895086739767706037}
+  uiRect: {fileID: 1071420017992357710}
+  paddingBottom: {fileID: 3810883560404507846}
+  paddingTop: {fileID: 2415504124167320773}
+--- !u!114 &7546153461448077681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7546153461448077678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 257aced5404181749970e7091d8a9b16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  standardRatio: 1.78
+  littleLongSizeLimitRatio: 2
+  longSizeResizeLimitRatio: 2.22
+  wideSizeResizeLimitRatio: 1.33
+  _rootCanvas: {fileID: 5715174087771619012}
+  _rearCanvas: {fileID: 8210501656214551264}
+  _frontCanvas: {fileID: 5549680447465012289}
   _standardRatioFixedCanvas: {fileID: 4904864327602544647}
   _paddingCanvas: {fileID: 8346732058880784187}
   _rootCanvasScaler: {fileID: 1895086739767706037}

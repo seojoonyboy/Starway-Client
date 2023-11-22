@@ -139,6 +139,11 @@ namespace Snowballs.Client.Scene
 
         private void OnMainBack(GameObject go)
         {
+            if (!this.rhythmResultView.ScoreView.IsComplete)
+                return;
+
+            CommonProcessController.PlayButtonSound();
+
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>
             {
@@ -153,6 +158,11 @@ namespace Snowballs.Client.Scene
 
         private void OnRetry(GameObject go)
         {
+            if (!this.rhythmResultView.ScoreView.IsComplete)
+                return;
+
+            CommonProcessController.PlayButtonSound();
+
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>
             {
@@ -167,6 +177,11 @@ namespace Snowballs.Client.Scene
 
         private void OnRhythmLobby(GameObject go)
         {
+            if (!this.rhythmResultView.ScoreView.IsComplete)
+                return;
+
+            CommonProcessController.PlayButtonSound();
+
             LoadingIndicator.Show();
             BlackNormalFade.FadeOut(() =>
             {

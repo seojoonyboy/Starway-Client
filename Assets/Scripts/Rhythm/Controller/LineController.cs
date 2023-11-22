@@ -145,7 +145,9 @@ namespace Artistar.Rhythm.Controller
             meshFilter.mesh.vertices = new Vector3[4];
 
             meshRenderer.enabled = true;
-            meshRenderer.sharedMaterial = lineEnable;
+         //   meshRenderer.sharedMaterial = lineEnable;
+
+            meshRenderer.material = lineEnable;
 
             this.line = line;
             this.fastStageController = BaseController.stageController;
@@ -163,7 +165,8 @@ namespace Artistar.Rhythm.Controller
 
         public void SetDisabled()
         {
-            this.meshRenderer.sharedMaterial = lineDisable;
+            //    this.meshRenderer.sharedMaterial = lineDisable;
+            this.meshRenderer.material = lineDisable;
         }
 
 

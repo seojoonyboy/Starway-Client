@@ -17,7 +17,7 @@ namespace Snowballs.Client.Scene
 {
     public class OrientationScene : Scene
     {
-        [SerializeField] private ResolutionControllerLandScapeBase resolutionController;
+        [SerializeField] private ResolutionControllerBase resolutionController;
         
         public enum STATE
         {
