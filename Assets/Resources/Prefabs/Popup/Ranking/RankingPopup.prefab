@@ -484,7 +484,7 @@ MonoBehaviour:
   cellViewSize: 144
   cellViewPrefab: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
   scroller: {fileID: 1819732464810251142}
-  myRankView: {fileID: 2645872139935856163}
+  myRankView: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
   sceneAppearEffectImage: {fileID: 0}
   blur: {fileID: 0}
   overallRanking: {fileID: 8612272594841861528}
