@@ -264,7 +264,7 @@ namespace Artistar.Rhythm.Core
             {
                 GameScene.Instance.HeartAutoCharger.StopTimer();
                 GameScene.Instance.CloverAutoCharger.StopTimer();
-                GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
+                GameScene.Instance.RhythmTicketAutoCharger.StopTimer();
                 SceneController.OpenScene(SceneController.Scene.RhythmInGame, () =>
                 {
 

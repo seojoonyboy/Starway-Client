@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Model;
+using TMPro;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -28,6 +29,8 @@ namespace Snowballs.Client.View.Lobby
         public Action onTutorialAction;
 
         [SerializeField] RhythmLobbyMusicView rhythmLobbyMusic;
+
+        [SerializeField] TextMeshProUGUI albumTitleText;
 
         // 지워야함
         public Texture2D testImage;
@@ -64,10 +67,13 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };
 
+            rhythmLobbyMusic.InitMusic();            
+
             loopListView.mOnSnapItemFinished += (arg, _) => 
             { 
                 state = state == State.Idle ? State.Start : State.Stop;
                 //musicIndex = musicIndex + 1;
+                if(state == State.Stop)
                 rhythmLobbyMusic.MusicRefresh(musicIndex);
             };
                                  
@@ -164,7 +170,7 @@ namespace Snowballs.Client.View.Lobby
                 {
                     // 선택된 셀 이외 나머지 스케일 + alpha값조정
                     float scale = 1 - Mathf.Abs(item.DistanceWithViewPortSnapCenter) / 400f;
-                    scale = Mathf.Clamp(scale, 0.7f, 1);                   
+                    scale = Mathf.Clamp(scale, 0.75f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
                     //if(itemScript.di == 1)
@@ -180,11 +186,14 @@ namespace Snowballs.Client.View.Lobby
                     //{
                     //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
                     //}                    
-                    itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    //itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    //itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    //itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
 
-
+                    if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    {
+                        albumTitleText.text = itemScript.title;
+                    }
 
                     
                     if (loopListView.CurSnapNearestItemIndex == itemScript.di)

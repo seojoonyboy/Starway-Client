@@ -401,7 +401,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (StageState.Pause == BaseController.stageController.state) 
             {
-                GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
+                GameScene.Instance.RhythmTicketAutoCharger.StopTimer();
                 BaseController.stageController.state = StageState.Play;
 
                 if (BaseController.stageController.PlayState == StagePlayState.Fever)
@@ -411,7 +411,7 @@ namespace Artistar.Rhythm.Controller
             } 
             else if (StageState.Play == BaseController.stageController.state) 
             {
-                GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
+                GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
                 BaseController.stageController.state = StageState.Pause;
 
                 BaseController.stageController.StopLongTouchSound();
@@ -859,14 +859,10 @@ namespace Artistar.Rhythm.Controller
                 OnClickPlayOrPause();
                 this.pausePopup.SetActive(true);
             }
-
-          //  GameScene.Instance.RhythmTicketAutoCharger.enabled = true;
         }
 
         public void OnClickPausePopupResume()
         {
-           // GameScene.Instance.RhythmTicketAutoCharger.enabled = false;
-
             this.pausePopup.SetActive(false);
             this.countPoup.SetActive(true);
 

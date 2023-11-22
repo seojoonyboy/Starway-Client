@@ -74,6 +74,8 @@ public class RhythmPopup : Popup
 
     [SerializeField] private GameObject startBtn;
 
+    [SerializeField] private FlowTitle flowTitle;
+
 
     private int songCode;
 
@@ -99,7 +101,7 @@ public class RhythmPopup : Popup
     void Start()
     {
         Params pB = this.paramBuffer as RhythmPopup.Params;
-        titleSong.text = pB.Title;
+        //titleSong.text = pB.Title;
         songCode = pB.code;
         songAlbum.text = pB.albumName;
         difficultyName.text = pB.difficultyLock;
@@ -137,11 +139,17 @@ public class RhythmPopup : Popup
         initLocale();
         InitLeaderCardsBuff();
         InitLeaderCards();
-
+        InitText(pB);
         var contentLink = GameScene.Instance.TutorialManager.GetContentLinkComponent("Game");
         contentLink.AddRuntimeTarget(23706, this.startBtn);
         
         GameScene.Instance.TutorialManager.PlayTutorial(13);
+    }
+
+
+    void InitText(Params pb)
+    {
+        this.flowTitle.SetText(pb.Title);
     }
 
     void InitLeaderCardsBuff()
@@ -149,7 +157,7 @@ public class RhythmPopup : Popup
         cardRank.text = GameStorage.MyCardStorage.RhythmLeaderCardsGrade.ToString();
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
-        leaderCardsRank.fillAmount = (vla / 5f);
+        leaderCardsRank.fillAmount = (vla / 5f) + 0.1f;
 
        
         var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
@@ -177,7 +185,7 @@ public class RhythmPopup : Popup
         headerAlbumText.text = LocaleController.GetSystemLocale(40113);
         headerDifficultyText.text = LocaleController.GetSystemLocale(40114);
         headerSpeedText.text = LocaleController.GetSystemLocale(40115);
-        headerSelectBGText.text = LocaleController.GetSystemLocale(40116);
+        //headerSelectBGText.text = LocaleController.GetSystemLocale(40116);
         headerHeighScroeText.text = LocaleController.GetSystemLocale(40117);
     }
 

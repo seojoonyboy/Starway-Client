@@ -21,13 +21,11 @@ namespace Snowballs.Client.View.Lobby
         }
 
         [SerializeField] private GameObject mainIcon;
-        public GameObject MainIcon => this.mainIcon;
-        public TextMeshProUGUI albumTitle;
-        public Image albumBG;
-        public Image albumTitleBG;
+        public GameObject MainIcon => this.mainIcon;        
 
         public int code = 0;
 
+        public string title = string.Empty;
         private Params albumData;
         
         // 데이터 인덱스 일단 더미
@@ -37,10 +35,10 @@ namespace Snowballs.Client.View.Lobby
         public void SetData(Params data, int itemIndex)
         {
             albumData = data;
-            mItemDataIndex = itemIndex;
-            albumTitle.text = data.albumTitle;
+            mItemDataIndex = itemIndex;            
             code = data.code;
             MainIcon.GetComponent<RawImage>().SetTexture(data.texture);
+            title = data.albumTitle;
         }
         
         public void OnClick(GameObject go)

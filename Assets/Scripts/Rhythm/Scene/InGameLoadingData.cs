@@ -157,12 +157,16 @@ namespace Artistar.Rhythm.Core
             this.Tempos.Clear();
             this.SortedKnots.Clear();
 
+            this.BoardVideoClips.Clear();
             this.BackgroundVideoClip.Clear();
-
+            this.BoardVideoDic.Clear();
 
             this.BackgroundVideoUrl = string.Empty;
 
-            //this.VideoPlayerType = VideoType.Background;
+            this.Variables = new GamePlayVariables();
+
+            this.bacgroundImage = null;
+
             this.StageBackgroundType = BackgroundType.BackgroundStage;
 
             this.VideoAlpha = 255f;
