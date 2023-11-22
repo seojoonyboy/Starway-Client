@@ -13,6 +13,7 @@ using Snowballs.Util;
 using Snowballs.Client.Controller;
 using System.Collections;
 using Snowballs.Client.Type;
+using Cysharp.Threading.Tasks;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -418,6 +419,7 @@ namespace Artistar.Rhythm.Controller
             // 프로토 타입. 응원봉 색상 초기화.
         //    this.SetLightStickColor(0);
         }
+
 
 
         void Update()
@@ -1356,9 +1358,9 @@ namespace Artistar.Rhythm.Controller
 
             if (!string.IsNullOrEmpty(controller.Note.effect.videoName))
             {
-                this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
+                this.ChangeVideo(controller.Note.effect.videoType, controller.Note.effect.videoName).Forget();
+              //  this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
             }
-
         }
 
         double noteScore = 0d;
@@ -1588,16 +1590,16 @@ namespace Artistar.Rhythm.Controller
 
                             if (note.type == NoteType.A)
                             {
-                                CommonProcessController.PlayOneShotEffectSound("Ingame", 24);
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 24, 0.6f);
                             }
                             else if (note.type == NoteType.B)
                             {
                                 if (!IsTouchingLong())
-                                    CommonProcessController.PlayEffectSoundAtZeroIndex("Ingame", 23);
+                                    CommonProcessController.PlayEffectSoundAtZeroIndex("Ingame", 23, 0.6f);
                             }
                             else if(note.type == NoteType.D)
                             {
-                                CommonProcessController.PlayOneShotEffectSound("Ingame", 21);
+                                CommonProcessController.PlayOneShotEffectSound("Ingame", 21, 0.6f);
                             }
 
                             this.delegateNoteCheck?.Invoke();
@@ -1710,7 +1712,7 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
-                                        CommonProcessController.PlayOneShotEffectSound("Ingame", 22);
+                                        CommonProcessController.PlayOneShotEffectSound("Ingame", 22, 0.6f);
                                         this.NoteResultProcessing(controller, check);
                                     }
 
@@ -1930,7 +1932,7 @@ namespace Artistar.Rhythm.Controller
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
 
-                                CommonProcessController.PlayEffectSound("Ingame", 22);
+                                CommonProcessController.PlayEffectSound("Ingame", 22, 0.6f);
                                 this.NoteResultProcessing(controller, check);
                                 /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
