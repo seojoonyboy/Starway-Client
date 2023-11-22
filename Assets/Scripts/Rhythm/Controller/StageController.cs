@@ -13,6 +13,7 @@ using Snowballs.Util;
 using Snowballs.Client.Controller;
 using System.Collections;
 using Snowballs.Client.Type;
+using Cysharp.Threading.Tasks;
 #if UNITY_ANDROID
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.AdaptivePerformance.Samsung.Android;
@@ -418,6 +419,7 @@ namespace Artistar.Rhythm.Controller
             // 프로토 타입. 응원봉 색상 초기화.
         //    this.SetLightStickColor(0);
         }
+
 
 
         void Update()
@@ -1356,9 +1358,9 @@ namespace Artistar.Rhythm.Controller
 
             if (!string.IsNullOrEmpty(controller.Note.effect.videoName))
             {
-                this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
+                this.ChangeVideo(controller.Note.effect.videoType, controller.Note.effect.videoName).Forget();
+              //  this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
             }
-
         }
 
         double noteScore = 0d;
