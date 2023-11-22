@@ -1439,6 +1439,9 @@ namespace Snowballs.Client.Scene
                     "<color=red>PopupStore 발생! invokeDto.resource : {0}</color>", 
                     invokeDto.resource)
                 );
+                
+                string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby", "NewPopupPackage" };
+                RedDotRecorder.Instance.AddRedDot(redDotArgs);
 
                 int.TryParse(invokeDto.resource, out var popupStoreCode);
                 

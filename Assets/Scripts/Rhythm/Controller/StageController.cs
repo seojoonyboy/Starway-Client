@@ -430,12 +430,15 @@ namespace Artistar.Rhythm.Controller
                 if (this.isFirstMusic && null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
                     /////////// 임시임. 나중에 따로 처리해야함. 개발일때만 필요. 라이브에서는 필요하지 않음.
-                    if (!isSetAudioSourceTime)
+                    /*if (!isSetAudioSourceTime)
                     {
                         this.SetAudioSourceTime();
-                    }
-
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue - 0.09f);
+                    }*/
+#if UNITY_EDITOR || UNITY_ANDROID
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
+#elif UNITY_IOS
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
+#endif
                     this.isFirstMusic = false;
                 }
                 else
@@ -466,7 +469,7 @@ namespace Artistar.Rhythm.Controller
                 // 업데이트된 Knots 들을 처리.
                 this.ProcessKnots();
 
-                #region TouchCheck
+#region TouchCheck
                 // 화면 터치를 콘트롤 한다.
 #if UNITY_EDITOR || UNITY_STANDALONE
 
@@ -477,7 +480,7 @@ namespace Artistar.Rhythm.Controller
                 this.ScreenTouchCheck();
 
 #endif
-                #endregion
+#endregion
 
                 // 데쉬보드를 업데이트 한다.
                 //if (isRefreshDashboard && null != this.delegateUpdateDashboard)
@@ -531,7 +534,7 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        #region Public Methods
+#region Public Methods
 
         // 다시하기 떄문에 초기화가 필요한 노트 정보를 초기화. 확인해보자. 필요없을 수도 있음.
         public void IntiKnot()
@@ -724,11 +727,11 @@ namespace Artistar.Rhythm.Controller
         }
 
 
-        #endregion
+#endregion
 
 
 
-        #region Private Methods
+#region Private Methods
 
         // 리듬 인게임 Framerate 설정.
         private void SetTargetFrameRate()
@@ -1543,11 +1546,11 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        #endregion
+#endregion
 
 
         // 코드 정리 필요.
-        #region TouchPhase Methods
+#region TouchPhase Methods
 
         void TouchPointBegin(Vector2 pos, ref bool isRefreshDashboard, TouchPhase touchPhase, int touchIndex)
         {
@@ -2048,7 +2051,7 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        #region Deprecated Methods
+#region Deprecated Methods
 
         // 입력값 Y에 걸쳐 있는 라인 목록을 리턴한다.
         /*private List<LineController> GetOverlayedLines(float y)
@@ -2111,7 +2114,7 @@ namespace Artistar.Rhythm.Controller
 
 
 
-        #region Object Pooling Methods
+#region Object Pooling Methods
 
         /// <summary>
         /// 노트 오브젝트 풀 관련 함수들.
@@ -2214,10 +2217,10 @@ namespace Artistar.Rhythm.Controller
             Destroy(touchEffect.gameObject);
         }
 
-        #endregion
+#endregion
 
 
-        #region Network
+#region Network
 
 
         public void OnRhythmReStart(Action<bool> callback)
@@ -2509,7 +2512,7 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
-        #endregion
+#endregion
 
     }
 }

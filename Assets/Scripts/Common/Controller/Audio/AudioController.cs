@@ -543,7 +543,8 @@ namespace Snowballs.Client.Controller
             {
                 try
                 {
-                    AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                    AudioSheetData targetAudioSheetData = this.audioDict[sheetName].Find(x => x.ID == id);
+                    AudioClip targetClip = targetAudioSheetData.audioClip;
                     if (muteAudioClip.Contains(targetClip)) { return; }
 
                     var SE_Type = this.GetTargetChannel(sheetName, id);
@@ -559,8 +560,9 @@ namespace Snowballs.Client.Controller
                     {
                         SBDebug.Log("OboeAudioClipPlayer is null");
                     }
-                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(targetClip);
-                    
+
+                    oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
+
                     SBDebug.Log(
                         "PlaySoundEffect OboeAudioClip name : " + 
                         oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
@@ -689,7 +691,8 @@ namespace Snowballs.Client.Controller
             {
                 try
                 {
-                    AudioClip targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+                    AudioSheetData targetAudioSheetData = this.audioDict[sheetName].Find(x => x.ID == id);
+                    AudioClip targetClip = targetAudioSheetData.audioClip;
                     if (muteAudioClip.Contains(targetClip)) { return; }
 
                     var SE_Type = this.GetTargetChannel(sheetName, id);
@@ -705,7 +708,7 @@ namespace Snowballs.Client.Controller
                         SBDebug.Log("OboeAudioClipPlayer is null");
                     }
 
-                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(targetClip);
+                    oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
                     
                     androidAudioController.AudioSource.PlayOneShot(oboeAudioClipPlayer.OboeAudioClip);
 #else
@@ -1165,7 +1168,8 @@ namespace Snowballs.Client.Controller
         public string path;
 
         public AudioClip audioClip;
-        
+        public OboeAudioClip oboeAudioClip;
+
         public AudioSheetData(string code, string keyName, string path)
         {
             Int32.TryParse(code, out this.ID);
@@ -1173,6 +1177,7 @@ namespace Snowballs.Client.Controller
             this.path = path;
                 
             this.audioClip = Resources.Load(this.path) as AudioClip;
+            this.oboeAudioClip = new OboeAudioClip(this.audioClip);
         }
     }
 
