@@ -74,7 +74,7 @@ namespace Snowballs.Client.Scene
             this.myLobbyView = (RhythmLoobyView)this.mainSceneView;
 
             instance = this;
-            this.lobbyBackground.texture = Resources.Load<Texture2D>("NewUI_StarWay/X.Background/Common_bg");
+            this.lobbyBackground.texture = Resources.Load<Texture2D>("NewUI_StarWay/X.Background/LobbyDefault_bg");
 
             SceneController.SetSceneInstance(this);
 
