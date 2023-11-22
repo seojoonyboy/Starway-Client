@@ -8414,7 +8414,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -30, y: -30}
+  m_AnchoredPosition: {x: -12, y: -12}
   m_SizeDelta: {x: 36, y: 36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &413036652
@@ -12497,7 +12497,6 @@ GameObject:
   - component: {fileID: 926901965}
   - component: {fileID: 926901964}
   - component: {fileID: 926901966}
-  - component: {fileID: 926901967}
   m_Layer: 7
   m_Name: Menu
   m_TagString: Untagged
@@ -12594,23 +12593,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &926901967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 926901963}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  redDotObj: {fileID: 619972375}
-  args:
-  - Game
-  - MainMenu:SelectLobby
-  - NewPopupPackage
 --- !u!1 &938350146
 GameObject:
   m_ObjectHideFlags: 0
@@ -21450,7 +21432,6 @@ GameObject:
   - component: {fileID: 1341796004}
   - component: {fileID: 1341796003}
   - component: {fileID: 1341796005}
-  - component: {fileID: 1341796006}
   m_Layer: 7
   m_Name: Home
   m_TagString: Untagged
@@ -21530,22 +21511,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &1341796006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1341796001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  redDotObj: {fileID: 413036650}
-  args:
-  - Game
-  - MainMenu
 --- !u!1 &1346791874
 GameObject:
   m_ObjectHideFlags: 0
@@ -35209,6 +35174,8 @@ GameObject:
   - component: {fileID: 5959366847878809963}
   - component: {fileID: 8658737040968644136}
   - component: {fileID: 8658737040968644137}
+  - component: {fileID: 8658737040968644138}
+  - component: {fileID: 8658737040968644139}
   m_Layer: 7
   m_Name: GameSceneCanvas
   m_TagString: Untagged
@@ -35510,6 +35477,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 355e99194d6821b42baf8eebea2e5614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8658737040968644138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965265907455694597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  redDotObj: {fileID: 619972375}
+  args:
+  - Game
+  - MainMenu:SelectLobby
+  - NewPopupPackage
+--- !u!114 &8658737040968644139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965265907455694597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  redDotObj: {fileID: 413036650}
+  args:
+  - Game
+  - MainMenu
 --- !u!223 &9106321555812206188
 Canvas:
   m_ObjectHideFlags: 0
