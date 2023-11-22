@@ -202,6 +202,7 @@ namespace Snowballs.Client.Scene
                 yield return new WaitForSeconds(0.5f);
 
                 yield return this.RedDotRecorderOpen();
+                GameScene.Instance.ActiveGameSceneNewMarks();
 
                 // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
                 PopupRoot.Instance.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;

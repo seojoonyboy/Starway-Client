@@ -723,6 +723,14 @@ namespace Snowballs.Client.Scene
             Snowballs.Network.SBHttp.RemoveInvokeListener(InvokeKind.POPUP_STORE);
         }
 
+        public void ActiveGameSceneNewMarks()
+        {
+            foreach (RedDotMarker redDotMarker in this.menuView.redDotMarkers)
+            {
+                redDotMarker.enabled = true;
+            }
+        }
+
         public void OnRestart()
         {
             Debug.Log("<color=#00FF22>========= R E S T A R T =========</color>");

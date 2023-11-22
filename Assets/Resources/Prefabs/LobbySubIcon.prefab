@@ -821,6 +821,7 @@ GameObject:
   - component: {fileID: 8725620016835217034}
   - component: {fileID: 3159476128969153406}
   - component: {fileID: 3407416225491833565}
+  - component: {fileID: 2633804804756441608}
   m_Layer: 0
   m_Name: LobbySubIcon
   m_TagString: Untagged
@@ -1116,6 +1117,23 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &2633804804756441608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8725620016835217031}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  redDotObj: {fileID: 8442399584068084067}
+  args:
+  - Game
+  - MainMenu:SelectLobby
+  - NewPopupPackage
 --- !u!1 &8725620016891186834
 GameObject:
   m_ObjectHideFlags: 0

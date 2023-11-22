@@ -202,8 +202,8 @@ namespace Snowballs.Client.Scene
             SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
             
             //test code
-            // string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" , "NewPopupPackage" };
-            // RedDotRecorder.Instance.AddRedDot(redDotArgs);
+            //string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" , "NewPopupPackage" };
+            //RedDotRecorder.Instance.AddRedDot(redDotArgs);
             // CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) => { });
             //RedDot 강제 활성화
         }
@@ -1733,6 +1733,7 @@ namespace Snowballs.Client.Scene
                 
                 PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
                 popupParams.packageDisplayList = packageDisplayList;
+                popupParams.isAutoOpened = true;
                 
                 eventStackStorage.RemoveEvent(popupStoreOpenEvents);
                 

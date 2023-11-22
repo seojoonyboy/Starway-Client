@@ -3,6 +3,7 @@ using System;
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using DG.Tweening;
+using Snowballs.Client.Controller.Etc;
 using Snowballs.Sheets;
 using UnityEngine.UI;
 
@@ -47,6 +48,8 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject rhythmLobbyButtonObj;
         
         [SerializeField] private Canvas canvas;
+
+        public RedDotMarker[] redDotMarkers;
         
         private const string menuSoundName = "menu_button";
 

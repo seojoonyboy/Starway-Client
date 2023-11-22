@@ -307,10 +307,6 @@ namespace Snowballs.Client.View
             //팝업 상점 아이콘
             else if (this.lobbyIconData.LobbyIconType == 9)
             {
-                RedDotMarker redDotMarker = transform.AddComponent<RedDotMarker>();
-                redDotMarker.redDotObj = this.newMark;
-                redDotMarker.args = new[] { "Game", "MainMenu:SelectLobby", "NewPopupPackage" };
-                
                 var targetPackage = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
                 if (targetPackage == null)
                 {
@@ -319,6 +315,7 @@ namespace Snowballs.Client.View
                 else
                 {
                     this.RefreshPopupStoreRemainTime(targetPackage.Code);
+                    this.GetComponent<RedDotMarker>().enabled = true;
                 }
             }
         }
