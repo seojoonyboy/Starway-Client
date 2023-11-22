@@ -550,7 +550,8 @@ namespace Snowballs.Client.Controller
 #if !UNITY_EDITOR && UNITY_ANDROID
                     OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
                         .GetAvailableAudioPlayer(SE_Type, id);
-                    
+                    oboeAudioClipPlayer.Volume = volume;
+
                     SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
                     SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
 
