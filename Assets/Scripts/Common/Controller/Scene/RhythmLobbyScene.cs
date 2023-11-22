@@ -63,6 +63,14 @@ namespace Snowballs.Client.Scene
 
         void Awake()
         {
+
+            LoadingIndicator.Show();
+
+            GameScene.Instance.AudioController.OpenPreviewBGM(() =>
+            {
+                //LoadingIndicator.Hide();
+            });
+
             this.myLobbyView = (RhythmLoobyView)this.mainSceneView;
 
             instance = this;
@@ -76,6 +84,8 @@ namespace Snowballs.Client.Scene
             volumSlider.value = GameStorage.RhythmBGM;
             vla = volumSlider.value;
             volumText.text = (vla * 100).ToString("F0") + " %";
+
+            
         }
 
         void Start()
@@ -125,7 +135,7 @@ namespace Snowballs.Client.Scene
                 vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
                 GameStorage.RhythmBGM = vla;
                 isClick = false;
-                musicView.PerviewVolume();
+                //musicView.PerviewVolume();
             }
 #endif
 
@@ -159,9 +169,9 @@ namespace Snowballs.Client.Scene
 
         private void BindMainViewEvents()
         {
-            this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
+            //this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
-            this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
+            //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
             this.mainSceneView.BindEvent(RhythmLoobyView.EVENT.ProfileBtnClicked, this.OnProfileBtnClicked);
             
@@ -169,44 +179,49 @@ namespace Snowballs.Client.Scene
             this.musicView.BindEvent(RhythmLobbyMusicView.Event.Order,(evt,arg) => { this.OnOrder((SwitchToggle)arg); });
         }
 
+        RhythmLobbyMusicCellView itemScript2 = null;
         public void OnClick(GameObject arg)
         {
-            // 클릭에 대한 처리
-            RhythmLobbyAlbumCellView itemScript = arg.GetComponent<RhythmLobbyAlbumCellView>();
-            RhythmLobbyMusicCellView itemScript2 = arg.GetComponent<RhythmLobbyMusicCellView>();
-            // 선택한 데이터 인덱스
-            //SBDebug.Log(itemScript.di);
-        }
 
-        public void OnSelectSong(GameObject arg)
-        {
-            var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
-            RhythmPopup.Params param = new RhythmPopup.Params();
-            param.Title = itemView.musicTitle.text;
-            param.code = itemView.idCode;
-            param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
-            param.difficultyLock = this.myLobbyView.MusicView.songLevelName;
-            param.rank = itemView.rankText.text;
-            param.score = itemView.highScorText.text;
-            param.albumCode = itemView.albumSong;
-            param.isMV = itemView.isMv;
-            param.isNormal = itemView.isNormal;
-            param.isStage = itemView.isStage;
-            param.albumCode = itemView.albumSong;
-            param.texture = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[itemView.albumSong]);
+            // 클릭에 대한 처리            
+            RhythmLobbyMusicCellView itemScript = arg.GetComponent<RhythmLobbyMusicCellView>();
 
-            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
-            pathList.Add(param.texture);
 
-            TextureController.PreloadTexture(pathList, (b =>
+            if (itemScript2 == null) 
             {
-                Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+                itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
+                itemScript.GetComponent<RectTransform>().localPosition = new Vector3(80f, itemScript.transform.localPosition.y + 50f, 0);
+                itemScript.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
+                itemScript.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
+                itemScript.selectSong.SetActive(true);
+                itemScript.ranking.SetActive(true);
+                GameScene.Instance.AudioController.GetRhythmPreviewAudioClip(itemScript.idCode);
+                itemScript.isSelect = true;
+                itemScript2 = itemScript;
+                GameStorage.RhythmSongPos = itemScript2.di;
+            }
+            else
+            {
+                if (itemScript2.di != itemScript.di)
                 {
-                    if (result.isOnOk) this.OnRhythmStart();
-                    else { }
-                });
-            }));             
-        }
+                    itemScript2.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
+                    itemScript2.GetComponent< RectTransform > ().localPosition = new Vector3(200f, itemScript2.transform.localPosition.y - 50f, 0);
+                    itemScript2.MainIcon.GetComponent<Image>().sprite = musicView.initImage;
+                    itemScript2.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
+                    itemScript2.selectSong.SetActive(false);
+                    itemScript2.ranking.SetActive(false);
+                    itemScript2 = null;
+                    itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
+                    itemScript.GetComponent<RectTransform>().localPosition = new Vector3(80f, itemScript.transform.localPosition.y + 50f, 0);
+                    itemScript.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
+                    itemScript.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
+                    itemScript.selectSong.SetActive(true);
+                    itemScript.ranking.SetActive(true);
+                    itemScript2 = itemScript;
+                    GameStorage.RhythmSongPos = itemScript2.di;
+                }
+            }            
+        }        
         
         private void CheckFileSize(string filePath, Action<bool, string> callback)
         {

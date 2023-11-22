@@ -20,6 +20,7 @@ namespace Snowballs.Client.View.Lobby
         {
             Click,
             Favorite,
+            Select,
         }
         
         // 더미..
@@ -45,24 +46,22 @@ namespace Snowballs.Client.View.Lobby
         }
 
         [SerializeField] private GameObject mainIcon;
-        public GameObject MainIcon => this.mainIcon;
-
-        public AudioSource preview;
+        public GameObject MainIcon => this.mainIcon;        
 
         public GameObject selectSong;
         public GameObject ranking;
 
-        public TextMeshProUGUI rankText;
+        //public TextMeshProUGUI rankText;
         public TextMeshProUGUI musicTitle;
         public TextMeshProUGUI highScorText;
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
 
-        [SerializeField] private Image[] claerDiffculty;
-        [SerializeField] private Sprite[] isClaer;
+        //[SerializeField] private Image[] claerDiffculty;
+        //[SerializeField] private Sprite[] isClaer;
 
-        [SerializeField] public GameObject songSelect;
+        //[SerializeField] public GameObject songSelect;
         [SerializeField] private FlowTitle flowTitle;
 
 
@@ -88,7 +87,7 @@ namespace Snowballs.Client.View.Lobby
 
         public string difficultyName;
 
-        public GameObject BG;
+        //public GameObject BG;
 
         public bool isMv;
         public bool isNormal;
@@ -96,17 +95,24 @@ namespace Snowballs.Client.View.Lobby
 
         public bool isFavorite;
 
-        public int[] clear;
+        public bool isSelect;
+
+        public string ranktext;
+        public int rank_count;
+
+        //public int[] clear;
 
         //Rhythm_bg_08
         public Sprite selectImage;
         public Sprite initImage;
 
+        [SerializeField] Sprite[] rankImages;
+        public Image rankImage;
+
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
-            mItemDataIndex = itemIndex;
-            preview.clip = data.previewMusic;            
+            mItemDataIndex = itemIndex;            
             MainIcon.GetComponent<Image>().sprite = data.image;
             InitTextUI(data);
             //musicTitle.text = data.title;
@@ -136,21 +142,35 @@ namespace Snowballs.Client.View.Lobby
             isMv = data.MV;
             isNormal = data.Normal;
             isStage = data.Stage;
-
+            rank_count = (int)data.songRrade;
             isFavorite = data.favorite;
-            if(data.songRrade == RhythmLeaderCardsGrade.None)
-            {
-                rankText.text = "-";
-            }
-            else rankText.text = data.songRrade.ToString();
+            //if (data.songRrade == RhythmLeaderCardsGrade.None)
+            //{
+            //    //rankText.text = "-";
+            //    rankImage.gameObject.SetActive(false);
+            //}
+            //else
+            //{
+            //    //rankText.text = data.songRrade.ToString();
+            //    rankImage.gameObject.SetActive(true);
+            //    rankImage.sprite = rankImages[rank_count - 1];
+            //}
 
-            initClaerDiffculty();
-            rhythmClaerDiffculty(data);
+            ranktext = data.songRrade.ToString();
 
-            claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
-            claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
-            claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
-            claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
+            //initClaerDiffculty();
+            //rhythmClaerDiffculty(data);
+
+            //claerDiffculty[0].gameObject.SetActive(0 <= difficulty - 1);
+            //claerDiffculty[1].gameObject.SetActive(1 <= difficulty - 1);
+            //claerDiffculty[2].gameObject.SetActive(2 <= difficulty - 1);
+            //claerDiffculty[3].gameObject.SetActive(3 <= difficulty - 1);                       
+        }
+
+        public void SetRankImage(int count)
+        {
+            rankImage.gameObject.SetActive(true);
+            rankImage.sprite = rankImages[count - 1];
         }
 
         private void InitTextUI(Params data)
@@ -158,44 +178,75 @@ namespace Snowballs.Client.View.Lobby
             this.flowTitle.SetText(data.title);
         }
 
-        void initClaerDiffculty()
-        {
-            claerDiffculty[0].sprite = isClaer[1];
-            claerDiffculty[1].sprite = isClaer[1];
-            claerDiffculty[2].sprite = isClaer[1];
-            claerDiffculty[3].sprite = isClaer[1];
-        }
+        //void initClaerDiffculty()
+        //{
+        //    claerDiffculty[0].sprite = isClaer[1];
+        //    claerDiffculty[1].sprite = isClaer[1];
+        //    claerDiffculty[2].sprite = isClaer[1];
+        //    claerDiffculty[3].sprite = isClaer[1];
+        //}
 
-        void rhythmClaerDiffculty(Params data)
-        {
-            for (int i = 0; i < data.clearCount.Count; i++)
-            {
-                if (data.clearCount.Count > 0)
-                {
-                    if (data.clearCount[i] == 1) claerDiffculty[0].sprite = isClaer[0];
-                    else if (data.clearCount[i] == 2) claerDiffculty[1].sprite = isClaer[0];
-                    else if (data.clearCount[i] == 3) claerDiffculty[2].sprite = isClaer[0];
-                    else if (data.clearCount[i] == 4) claerDiffculty[3].sprite = isClaer[0];
-                }
-                else
-                {
-                    claerDiffculty[0].sprite = isClaer[1];
-                    claerDiffculty[1].sprite = isClaer[1];
-                    claerDiffculty[2].sprite = isClaer[1];
-                    claerDiffculty[3].sprite = isClaer[1];
-                }
-            }
-        }
+        //void rhythmClaerDiffculty(Params data)
+        //{
+        //    for (int i = 0; i < data.clearCount.Count; i++)
+        //    {
+        //        if (data.clearCount.Count > 0)
+        //        {
+        //            if (data.clearCount[i] == 1) claerDiffculty[0].sprite = isClaer[0];
+        //            else if (data.clearCount[i] == 2) claerDiffculty[1].sprite = isClaer[0];
+        //            else if (data.clearCount[i] == 3) claerDiffculty[2].sprite = isClaer[0];
+        //            else if (data.clearCount[i] == 4) claerDiffculty[3].sprite = isClaer[0];
+        //        }
+        //        else
+        //        {
+        //            claerDiffculty[0].sprite = isClaer[1];
+        //            claerDiffculty[1].sprite = isClaer[1];
+        //            claerDiffculty[2].sprite = isClaer[1];
+        //            claerDiffculty[3].sprite = isClaer[1];
+        //        }
+        //    }
+        //}
               
         public void OnClick(GameObject go)
         {
             this.DoEvent(EVENT.Click, go);
         }
 
-        public void OnSelectSong(GameObject go)
+        //public void OnSelectSong(GameObject go)
+        //{
+        //    this.DoEvent(EVENT.Select, go);
+        //}
+
+        public void OnSelectSong(GameObject arg)
         {
-            this.DoEvent(EVENT.Click, go);
+            var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
+            RhythmPopup.Params param = new RhythmPopup.Params();
+            param.Title = itemView.musicTitle.text;
+            param.code = itemView.idCode;
+            param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
+            param.difficultyLock = musicView.songLevelName;
+            param.rank = itemView.ranktext;
+            param.score = itemView.highScorText.text;
+            param.albumCode = itemView.albumSong;
+            param.isMV = itemView.isMv;
+            param.isNormal = itemView.isNormal;
+            param.isStage = itemView.isStage;
+            param.albumCode = itemView.albumSong;
+            param.texture = TextureController.GetTexturePath(SBDataSheet.Instance.RhythmAlbumCoverResource[itemView.albumSong]);
+
+            List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+            pathList.Add(param.texture);
+
+            TextureController.PreloadTexture(pathList, (b =>
+            {
+                Popup.Load("Rhythm/RhythmPopup", param, (popup, result) =>
+                {
+                    if (result.isOnOk) RhythmLobbyScene.instance.OnRhythmStart();
+                    else { }
+                });
+            }));
         }
+
 
         public void OnReward()
         {
@@ -314,8 +365,7 @@ namespace Snowballs.Client.View.Lobby
         public void Refresh(Params data, int itemIndex)
         {
             musicData = data;
-            mItemDataIndex = itemIndex;
-            preview.clip = null;
-        }        
+            mItemDataIndex = itemIndex;            
+        }                
     }
 }

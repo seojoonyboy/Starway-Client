@@ -210,6 +210,8 @@ namespace Snowballs.Client.Controller
                         break;
                     case SceneController.Scene.Orientation:
                     case SceneController.Scene.RhythmLobby:
+                        audioBGM.volume = 0f;
+                        break;
                     case SceneController.Scene.RhythmInGameLoading:
                     case SceneController.Scene.RhythmInGame:
                         if (audioBGM.clip != audioBGMClips[(int)BGM.Game] || !audioBGM.isPlaying)
@@ -218,6 +220,8 @@ namespace Snowballs.Client.Controller
                             audioBGM.Stop();
                         }
                         audioBGM.volume = 0f;
+                        if(IsPreviewOpened)
+                        ClosePreviewBGM();
                         break;
                     case SceneController.Scene.MyCard:
                     case SceneController.Scene.ArtBook:
@@ -232,10 +236,14 @@ namespace Snowballs.Client.Controller
                             audioBGM.Play();
                         }
                         audioBGM.volume = 0.5f;
+                        if (IsPreviewOpened)
+                        ClosePreviewBGM();
                         break;
 
                     case SceneController.Scene.InGame:
                         StartCoroutine(LoadIngameBGM());
+                        if (IsPreviewOpened)
+                        ClosePreviewBGM();
                         audioBGM.volume = 0.7f;
                         break;
                 }
@@ -396,6 +404,7 @@ namespace Snowballs.Client.Controller
             previewAudioBGM.clip = targetAudioClip.audioClip;
             previewAudioBGM.volume = volume;
             previewAudioBGM.PlayDelayed(sec);
+            previewAudioBGM.loop = true;
         }
 
         /// <summary>

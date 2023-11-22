@@ -10342,7 +10342,7 @@ namespace Snowballs.Client.Model
 
                     for(int i = 0; i < rhythmDtos.Count; i++)
                     {
-                        if(rhythmDtos[i].code == musicCode)
+                        if(rhythmDtos[i].code == musicCode && rhythmDtos[i].mode == GameStorage.RhythmDifficulty)
                         {
                             grade = (RhythmLeaderCardsGrade)rhythmDtos[i].grade;
                         }
