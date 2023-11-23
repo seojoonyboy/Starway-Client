@@ -115,17 +115,17 @@ namespace Snowballs.Client.View.Lobby
                 //ismove = true;                
                 if (ismove)
                 {
-                    StartCoroutine(abc());
+                    StartCoroutine(DefaultSelect());
                 }
             };
         }
 
-        IEnumerator abc()
+        IEnumerator DefaultSelect()
         {
             yield return new WaitForEndOfFrame();
-            test();
+            DefaultSong();
         }
-        void test()
+        void DefaultSong()
         {
             LoopListViewItem2 item = null;
             item = loopListView.GetShownItemByIndex(1);
@@ -551,10 +551,10 @@ namespace Snowballs.Client.View.Lobby
                 //    this.dropdown.options[i].text = "즐겨찾기";
                 //}
                 //else
-                this.dropdown.options[i].text = LocaleController.GetSystemLocale(40527 + i);
+                this.dropdown.options[i].text = LocaleController.GetSystemLocale(40528 + i);
                 
             }
-            this.dropDownText.text = LocaleController.GetSystemLocale(40527 + GameStorage.MyFrameSortType);
+            this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MyFrameSortType);
             this.dropdown.value = GameStorage.MyFrameSortType - 1;
 
             //priveViewMusic.Clear();
@@ -752,6 +752,14 @@ namespace Snowballs.Client.View.Lobby
                     rhythmSongList.RemoveAt(i);
                 }
             }
+
+            loopListView.UpdateAllShownItemSnapData();
+            loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
+            loopListView.MovePanelToItemIndex(0, 0);
+            loopListView.FinishSnapImmediately();
+
+            StartCoroutine(DefaultSelect());
+
         }
         
         public void SetDropDownText(TMP_Dropdown select)

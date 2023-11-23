@@ -733,7 +733,7 @@ namespace Snowballs.Client.Scene
         void RefreshDropDownFavorate()
         {
             this.musicView.Favort();
-            this.musicView.listView.RefreshAllShownItem();
+            //this.musicView.listView.RefreshAllShownItem();
         }
     }
 }
