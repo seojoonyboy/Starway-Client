@@ -37,16 +37,11 @@ namespace Snowballs.Client.Scene
 
         public static bool lobbySceneGoldEffect = false;
 
-        [SerializeField] private Slider volumSlider;
-        [SerializeField] private TextMeshProUGUI volumText;
-
         [SerializeField] private RhythmLobbyMusicView musicView;
 
         private List<RhythmGameStorage.SongData> songData = new (); 
-
-        float vla = 0;
-
-        bool isClick = false;
+        
+        
 
         public enum STATE
         {
@@ -79,13 +74,7 @@ namespace Snowballs.Client.Scene
             SceneController.SetSceneInstance(this);
 
             this.StateChange(STATE.ResizingCanvas);
-            Application.targetFrameRate = 60;
-
-            volumSlider.value = GameStorage.RhythmBGM;
-            vla = volumSlider.value;
-            volumText.text = (vla * 100).ToString("F0") + " %";
-
-            
+            Application.targetFrameRate = 60;                        
         }
 
         void Start()
@@ -118,53 +107,7 @@ namespace Snowballs.Client.Scene
         void Update()
         {
 
-#if UNITY_EDITOR
-            if (Input.GetMouseButtonDown(0))
-            {
-                isClick = true;
-            }
 
-            if (isClick)
-            {
-                vla = volumSlider.value;
-                volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
-            }
-
-            if (Input.GetMouseButtonUp(0))
-            {
-                vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
-                GameStorage.RhythmBGM = vla;
-                isClick = false;
-                //musicView.PerviewVolume();
-            }
-#endif
-
-#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(Input.touchCount > 0)
-            {
-                Touch touch = Input.GetTouch(0);
-
-                switch (touch.phase)
-                {
-                    case TouchPhase.Began:
-                        isClick = true;
-                        break;
-                    case TouchPhase.Ended:
-                        vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
-                        GameStorage.RhythmBGM = vla;
-                        isClick = false;
-                        musicView.PerviewVolume();
-                        break;
-                }
-
-
-                if (isClick)
-                {
-                    vla = volumSlider.value;
-                    volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
-                }
-            }
-#endif
         }
 
         private void BindMainViewEvents()
@@ -553,83 +496,83 @@ namespace Snowballs.Client.Scene
 
 
         //��Ʈ ȹ�� ����Ʈ
-        IEnumerator ShowHeartIngameGainEffect()
-        {
-            yield return new WaitForSeconds(1.0f);
-            while (true)
-            {
-                if (!PopupRoot.Instance.IsPopupExist())
-                {
-                    break;
-                }
+        //IEnumerator ShowHeartIngameGainEffect()
+        //{
+        //    yield return new WaitForSeconds(1.0f);
+        //    while (true)
+        //    {
+        //        if (!PopupRoot.Instance.IsPopupExist())
+        //        {
+        //            break;
+        //        }
 
-                yield return new WaitForSeconds(0.2f);
-            }
+        //        yield return new WaitForSeconds(0.2f);
+        //    }
 
-            int amount = GameStorage.PlayerStorage.StageClearHeartCount;
-            if (amount <= 0) yield break;
+        //    int amount = GameStorage.PlayerStorage.StageClearHeartCount;
+        //    if (amount <= 0) yield break;
 
-            string countString = string.Format("+{0}", amount);
+        //    string countString = string.Format("+{0}", amount);
 
-            // GameScene.Instance.GoodsView.ShowGetHeart(countString);
+        //    // GameScene.Instance.GoodsView.ShowGetHeart(countString);
 
-            Transform from = GameScene.Instance.GoodsView.NormalButtonPos;
-            Transform to = GameScene.Instance.GoodsView.HeartIconPos;
+        //    Transform from = GameScene.Instance.GoodsView.NormalButtonPos;
+        //    Transform to = GameScene.Instance.GoodsView.HeartIconPos;
 
-            SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
-            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+        //    SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
+        //    GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
 
-            goodsEffects.GoodsAnimate(
-                1,
-                TailEffectType.Heart,
-                2.0f,
-                from,
-                to,
-                () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
-        }
+        //    goodsEffects.GoodsAnimate(
+        //        1,
+        //        TailEffectType.Heart,
+        //        2.0f,
+        //        from,
+        //        to,
+        //        () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
+        //}
 
         // ��� ȹ�� ����Ʈ
-        IEnumerator ShowCoinEffect()
-        {
-            yield return new WaitForSeconds(1.0f);
-            while (true)
-            {
-                if (!PopupRoot.Instance.IsPopupExist())
-                {
-                    break;
-                }
+        //IEnumerator ShowCoinEffect()
+        //{
+        //    yield return new WaitForSeconds(1.0f);
+        //    while (true)
+        //    {
+        //        if (!PopupRoot.Instance.IsPopupExist())
+        //        {
+        //            break;
+        //        }
 
-                yield return new WaitForSeconds(0.2f);
-            }
+        //        yield return new WaitForSeconds(0.2f);
+        //    }
 
-            string countString =
-                string.Format("+{0}", GameStorage.PlayerStorage.StageClearGoldCount.ConvertCommaString());
+        //    string countString =
+        //        string.Format("+{0}", GameStorage.PlayerStorage.StageClearGoldCount.ConvertCommaString());
 
-            GameScene.Instance.GoodsView.ShowGetGold(countString);
+        //    GameScene.Instance.GoodsView.ShowGetGold(countString);
 
-            int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;
+        //    int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;
 
-            if (GameStorage.PlayerStorage.StageClearGoldCount < 1000 &&
-                GameStorage.PlayerStorage.StageClearGoldCount > 0)
-            {
-                count = 5;
-            }
-            else if (GameStorage.PlayerStorage.StageClearGoldCount < 10000 &&
-                     GameStorage.PlayerStorage.StageClearGoldCount > 1000)
-            {
-                count = 10;
-            }
+        //    if (GameStorage.PlayerStorage.StageClearGoldCount < 1000 &&
+        //        GameStorage.PlayerStorage.StageClearGoldCount > 0)
+        //    {
+        //        count = 5;
+        //    }
+        //    else if (GameStorage.PlayerStorage.StageClearGoldCount < 10000 &&
+        //             GameStorage.PlayerStorage.StageClearGoldCount > 1000)
+        //    {
+        //        count = 10;
+        //    }
 
-            GameScene.Instance.GoodsEffects.GoodsAnimate(
-                count,
-                TailEffectType.Gold,
-                2.0f,
-                GameScene.Instance.GoodsView.NormalButtonPos,
-                GameScene.Instance.GoodsView.GoldIconPos,
-                () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
-            );
-            GameStorage.PlayerStorage.StageClearGoldCount = 0;
-        }
+        //    GameScene.Instance.GoodsEffects.GoodsAnimate(
+        //        count,
+        //        TailEffectType.Gold,
+        //        2.0f,
+        //        GameScene.Instance.GoodsView.NormalButtonPos,
+        //        GameScene.Instance.GoodsView.GoldIconPos,
+        //        () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
+        //    );
+        //    GameStorage.PlayerStorage.StageClearGoldCount = 0;
+        //}
 
         private void OnProfileBtnClicked(int evt, object go)
         {
