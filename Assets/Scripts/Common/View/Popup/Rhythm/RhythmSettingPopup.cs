@@ -17,6 +17,16 @@ public class RhythmSettingPopup : Popup
     
     [SerializeField] private RectTransform note;
 
+    [SerializeField] private GameObject[] btnLeft;
+    [SerializeField] private GameObject settingNote;
+
+    [SerializeField] private GameObject[] btnRight;
+    [SerializeField] private GameObject settingSound;
+
+    [SerializeField] private Sprite[] effectOnOff;
+
+    [SerializeField] private Image[] settingSoundEffect;
+
     public float velocty = 0;
     
 
@@ -34,6 +44,10 @@ public class RhythmSettingPopup : Popup
     float timing = 0;
     // 노트 속도 최대
     float max = 0;
+
+    //사운드 이펙트 상태
+    int effect = 0;
+
     public override void OnOpen()
     {
         if(GameStorage.RhythmNoteSpeed == 0)
@@ -63,13 +77,17 @@ public class RhythmSettingPopup : Popup
         this.noteSpeed.text = pB.noteSpeedText;
         this.noteTiming.text = pB.noteTimingText;
 
-        max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;                 
+        max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;
+
+        OnSwich(true);
+        OnEffect(true);        
     }
 
     public void SettingSave()
     {
         GameStorage.RhythmNoteSpeed = float.Parse(speedValue.text);        
-        GameStorage.RhythmNoteTiming = float.Parse(timingValue.text);       
+        GameStorage.RhythmNoteTiming = float.Parse(timingValue.text);
+        GameStorage.RhythmSoundEffect = effect;
         this.OnTriggerOk();
     }
 
@@ -91,6 +109,44 @@ public class RhythmSettingPopup : Popup
         else if(timing < (-5.0f)) timing = -5.0f;
         timingValue.text = timing.ToString("F1");
 
+    }
+
+    public void OnSwich(bool isSelect)
+    {
+        if(isSelect)
+        {
+            btnLeft[0].SetActive(true);
+            btnLeft[1].SetActive(false);
+            settingNote.SetActive(true);
+            btnRight[0].SetActive(false);
+            btnRight[1].SetActive(true);
+            settingSound.SetActive(false);
+        }
+        else
+        {
+            btnLeft[0].SetActive(false);
+            btnLeft[1].SetActive(true);
+            settingNote.SetActive(false);
+            btnRight[0].SetActive(true);
+            btnRight[1].SetActive(false);
+            settingSound.SetActive(true);
+        }
+    }
+
+    public void OnEffect(bool isEffect)
+    {
+        if(isEffect)
+        {
+            effect = 1;
+            settingSoundEffect[0].sprite = effectOnOff[0];
+            settingSoundEffect[1].sprite = effectOnOff[1];
+        }
+        else
+        {
+            effect = 0;
+            settingSoundEffect[0].sprite = effectOnOff[1];
+            settingSoundEffect[1].sprite = effectOnOff[0];
+        }
     }
 
     private void Update()

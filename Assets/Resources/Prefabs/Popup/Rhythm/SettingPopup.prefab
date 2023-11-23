@@ -1404,6 +1404,20 @@ MonoBehaviour:
   noteSpeed: {fileID: 4416464072452947449}
   noteTiming: {fileID: 5460765561112274060}
   note: {fileID: 8539506603736389705}
+  btnLeft:
+  - {fileID: 6448503803287066647}
+  - {fileID: 1429064366808318238}
+  settingNote: {fileID: 6702520279644908892}
+  btnRight:
+  - {fileID: 9006165835797391140}
+  - {fileID: 1666840993097076437}
+  settingSound: {fileID: 8005430427689894015}
+  effectOnOff:
+  - {fileID: 21300000, guid: 5354680692c0acf4dac0eae8178df4ae, type: 3}
+  - {fileID: 21300000, guid: 57f3a4964b35a6c45b9587de42f9c367, type: 3}
+  settingSoundEffect:
+  - {fileID: 1897918486023072846}
+  - {fileID: 2091033012231120978}
   velocty: 0.7
 --- !u!1 &1961739376740863908
 GameObject:
@@ -1864,7 +1878,7 @@ RectTransform:
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.464, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2622,10 +2636,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 4186440614785613544}
         m_TargetAssemblyTypeName: RhythmSettingPopup, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 5
+        m_MethodName: OnEffect
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3555,7 +3569,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4186440614785613544}
+        m_TargetAssemblyTypeName: RhythmSettingPopup, Assembly-CSharp
+        m_MethodName: OnSwich
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4742751891323071402
 GameObject:
   m_ObjectHideFlags: 0
@@ -5454,7 +5480,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3540388775400598997
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5735,17 +5761,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 4186440614785613544}
         m_TargetAssemblyTypeName: RhythmSettingPopup, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 5
+        m_MethodName: OnEffect
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: -1.0
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1 &6997889125862954387
 GameObject:
@@ -6336,7 +6362,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4261427358372817553
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6392,8 +6418,8 @@ RectTransform:
   m_Father: {fileID: 8513178701706008470}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.464, y: 0}
-  m_AnchorMax: {x: 0.464, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 55, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7623,7 +7649,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4186440614785613544}
+        m_TargetAssemblyTypeName: RhythmSettingPopup, Assembly-CSharp
+        m_MethodName: OnSwich
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1001 &3735677221043988764
 PrefabInstance:
   m_ObjectHideFlags: 0
