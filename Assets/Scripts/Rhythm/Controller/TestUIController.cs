@@ -240,6 +240,8 @@ namespace Artistar.Rhythm.Controller
 
         private bool isFail = false;
 
+        private bool isTutorialDamageStop = false;
+
         void Awake()
         {
             float aspectRatio = (float)Screen.width / (float)Screen.height;
@@ -514,7 +516,10 @@ namespace Artistar.Rhythm.Controller
 
         public void CheckMiss(NoteController note)
         {
-            if(this.beforeMaxCombo < this.comboScore)
+            if (this.isTutorialDamageStop)
+                return;
+
+            if (this.beforeMaxCombo < this.comboScore)
             {
                 beforeMaxCombo = this.comboScore;
             }
@@ -543,6 +548,7 @@ namespace Artistar.Rhythm.Controller
                     break;
             }
 
+
             damage = damage - (damage * (BaseController.stageController.lifeDecreaseRatio * 0.01d));
 
             health -= damage;
@@ -561,11 +567,28 @@ namespace Artistar.Rhythm.Controller
                 }                
             }
             LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
+
+             this.CheckTutorialHealth();
+           
+        }
+
+
+        public void CheckTutorialHealth()
+        {
+            if(GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial() &&  health <= BaseController.stageController.InitialHP * 0.5d)
+            {
+                isTutorialDamageStop = true;
+                Gauge.fillAmount = 0.5f;
+                LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP * 0.5d, BaseController.stageController.InitialHP);
+            }
         }
 
         public void JudgmentDamage(double judgmentRatio, NoteController note)
         {
-            if(judgmentRatio == 0)
+            if (this.isTutorialDamageStop)
+                return;
+
+            if (judgmentRatio == 0)
             {
                 return;
             }
@@ -606,6 +629,10 @@ namespace Artistar.Rhythm.Controller
             }
 
             LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
+
+
+            this.CheckTutorialHealth();
+
         }
 
         public void ComboReset()
@@ -694,25 +721,43 @@ namespace Artistar.Rhythm.Controller
 
             yield return new WaitForSeconds(4.0f);
 
-            BaseController.stageController.RhythmSubmit((isSuccess) =>
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
             {
-                if (isSuccess)
-                {
-                    GameScene.Instance.enabled = true;
-                    GameScene.Instance.sceneCam.enabled = true;
+                GameScene.Instance.enabled = true;
+                GameScene.Instance.sceneCam.enabled = true;
 
-                    BlackNormalFade.FadeOut(() =>
-                    {
-                        SceneController.OpenScene(SceneController.Scene.RhythmResult);
-                    });
-                }
-                else
+                LoadingIndicator.Show();
+                BlackNormalFade.FadeOut(() =>
                 {
-                    GameScene.Instance.enabled = true;
-                    GameScene.Instance.sceneCam.enabled = true;
+                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmLobby;
+                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                    {
+                        LoadingIndicator.Hide();
+                    });
+                });
+            }
+            else
+            {
+                BaseController.stageController.RhythmSubmit((isSuccess) =>
+                {
+                    if (isSuccess)
+                    {
+                        GameScene.Instance.enabled = true;
+                        GameScene.Instance.sceneCam.enabled = true;
+
+                        BlackNormalFade.FadeOut(() =>
+                        {
+                            SceneController.OpenScene(SceneController.Scene.RhythmResult);
+                        });
+                    }
+                    else
+                    {
+                        GameScene.Instance.enabled = true;
+                        GameScene.Instance.sceneCam.enabled = true;
                     // 에러 팝업 띄우거나 재실행.
                 }
-            });
+                });
+            }
         }
 
         IEnumerator loadScene()
