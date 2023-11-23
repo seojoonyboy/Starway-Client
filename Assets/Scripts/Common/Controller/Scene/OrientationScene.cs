@@ -78,6 +78,8 @@ namespace Snowballs.Client.Scene
                     UnityEngine.Screen.orientation = ScreenOrientation.LandscapeLeft;
                     UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
 
+                    GameScene.Instance.RefreshPopupResolutionController(false);
+
                     break;
 
                 case SceneController.Scene.Orientation:
@@ -95,6 +97,7 @@ namespace Snowballs.Client.Scene
                     Screen.orientation = ScreenOrientation.Portrait;
                     UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
 
+                    GameScene.Instance.RefreshPopupResolutionController(true);
 
                     break;
             }

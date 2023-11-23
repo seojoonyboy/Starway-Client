@@ -444,6 +444,11 @@ namespace Snowballs.Client.Scene
             touchEffect.SetActive(true);
         }
        
+        public void RefreshPopupResolutionController(bool isPortrait)
+        {
+            this.popupResolutionController.ChangeMatchDependOnOrientation(isPortrait);
+        }
+
         private void Update()
         {
             if(Input.GetMouseButtonDown(0))
