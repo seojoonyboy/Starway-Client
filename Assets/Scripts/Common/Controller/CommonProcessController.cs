@@ -666,14 +666,14 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
     }
 
-    public static void PlayEffectSoundAtZeroIndex(string sheetName, int id, float volume = 1.0f)
+    public static void PlayLongNoteEffectSound(float volume = 1.0f)
     {
-        GameScene.Instance.PlaySoundEffectAtZeroIndex(sheetName, id, volume);
+        GameScene.Instance.PlayLongNoteEffectSound(volume);
     }
 
-    public static void PlayOneShotEffectSound(string sheetName, int id, float volume = 1.0f)
+    public static void PlayRhythmIngameSoundEffect(int id, float volume = 1.0f)
     {
-        GameScene.Instance.PlayOneShotSoundEffect(sheetName, id, volume);
+        GameScene.Instance.PlayRhythmIngameSoundEffect(id, volume);
     }
 
     public static void FadeInOutBGM(float duration, float startVolume, float minVolume)

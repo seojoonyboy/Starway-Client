@@ -90,9 +90,7 @@ namespace Snowballs.Client.View.Lobby
             Instance = this;
 
             //state = State.Idle;
-
-            //Debug.Log("Nearest : " + loopListView.CurSnapNearestItemIndex);
-            //Debug.Log("Move : " + loopListView.SnapMoveDefaultMaxAbsVec);
+            
             //loopListView.SetSnapTargetItemIndex(GameStorage.RhythmSongPos);
             //loopListView.SetSnapTargetItemIndex(3, 3400);
             // 기존 데이터 갯수 + 4 무조건
@@ -105,8 +103,7 @@ namespace Snowballs.Client.View.Lobby
             //loopListView.mOnDragingAction += () => 
             //{
             //if (loopListView.CurSnapNearestItemIndex == 1) songpos = 1; 
-            //else if (loopListView.CurSnapNearestItemIndex == rhythmSongList.Count) songpos = rhythmSongList.Count;
-            //Debug.Log("index : " + loopListView.CurSnapNearestItemIndex);                  
+            //else if (loopListView.CurSnapNearestItemIndex == rhythmSongList.Count) songpos = rhythmSongList.Count;                     
             //};
             //loopListView.mOnSnapNearestChanged = SetMusicGraphics;
             //loopListView.MovePanelToItemIndex(0, 0);
@@ -115,8 +112,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnSnapItemFinished += (arg, _) =>
             {
                 //state = state == State.Idle ? State.Start : State.Stop;
-                //ismove = true;
-                //Debug.Log("Move : " + loopListView.SnapMoveDefaultMaxAbsVec);
+                //ismove = true;                
                 if (ismove)
                 {
                     LoopListViewItem2 item = null;
@@ -581,7 +577,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.UpdateAllShownItemSnapData();
             //if(GameStorage.RhythmSongPos == 0) loopListView.MovePanelToItemIndex(0, 0);
             //else loopListView.MovePanelToItemIndex(GameStorage.RhythmSongPos, 0);
-            loopListView.MovePanelToItemIndex(0, 1);
+            //loopListView.MovePanelToItemIndex(0, 1);
             int count = loopListView.ShownItemCount;
             state = State.Idle;
             for (int i = 0; i < count; ++i)
