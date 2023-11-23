@@ -688,7 +688,7 @@ namespace Artistar.Rhythm.Controller
                 this.clearPoup.gameObject.SetActive(true);
             }
 
-            CommonProcessController.PlayOneShotEffectSound("Ingame", 27);
+            CommonProcessController.PlayRhythmIngameSoundEffect( 27);
 
             stage.Restart();
 
@@ -873,13 +873,13 @@ namespace Artistar.Rhythm.Controller
 
         IEnumerator ResumeCount()
         {
-            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+            CommonProcessController.PlayRhythmIngameSoundEffect(25);
             yield return new WaitForSeconds(1.0f);
 
-            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+            CommonProcessController.PlayRhythmIngameSoundEffect(25);
             yield return new WaitForSeconds(1.0f);
 
-            CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+            CommonProcessController.PlayRhythmIngameSoundEffect(25);
             yield return new WaitForSeconds(1.0f);
 
             this.countPoup.SetActive(false);
