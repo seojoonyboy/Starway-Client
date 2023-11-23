@@ -520,6 +520,17 @@ namespace Artistar.Rhythm.Controller
                 if (null != this.delegateCompleted)
                     this.delegateCompleted();
             }
+
+            if (Input.GetKeyDown(KeyCode.F3))
+            {
+                StartCoroutine(MusicFadeOut());
+            }
+
+            if (Input.GetKeyDown(KeyCode.F4))
+            {
+                StartCoroutine(MusicFadeIn());
+            }
+
 #endif
         }
 
