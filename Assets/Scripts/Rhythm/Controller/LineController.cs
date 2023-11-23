@@ -132,7 +132,6 @@ namespace Artistar.Rhythm.Controller
             lineManagedPool = pool;
         }
 
-
         public void SetLine(Line line)
         {
 
@@ -141,16 +140,17 @@ namespace Artistar.Rhythm.Controller
             this.gameObject.name = string.Format("L-{0}", line.fromNote.uniq);
 #endif
 
-            meshFilter.mesh = new Mesh();
-            meshFilter.mesh.vertices = new Vector3[4];
+           meshFilter.mesh = new Mesh();
+           meshFilter.mesh.vertices = new Vector3[4];
+
 
             meshRenderer.enabled = true;
-         //   meshRenderer.sharedMaterial = lineEnable;
-
-            meshRenderer.material = lineEnable;
+            meshRenderer.sharedMaterial = lineEnable;
 
             this.line = line;
-            this.fastStageController = BaseController.stageController;
+
+            if(this.fastStageController == null)
+                this.fastStageController = BaseController.stageController;
 
             this.gameObject.transform.localPosition = Vector3.zero;
 
@@ -159,14 +159,20 @@ namespace Artistar.Rhythm.Controller
 
             this.SetIsAlive(true);
 
+           // if (meshRenderer.material == lineDisable)
+           // {
+            //    meshRenderer.material = lineEnable;
+           // }
+
             StartCoroutine(UpdateMe());
         }
 
 
         public void SetDisabled()
         {
-            //    this.meshRenderer.sharedMaterial = lineDisable;
-            this.meshRenderer.material = lineDisable;
+            SBDebug.Log("SetDisabled !!!!");
+                this.meshRenderer.sharedMaterial = lineDisable;
+           // this.meshRenderer.material = lineDisable;
         }
 
 
@@ -181,6 +187,7 @@ namespace Artistar.Rhythm.Controller
 
         public void DestroyLine()
         {
+            meshRenderer.sharedMaterial = lineEnable;
             StopCoroutine(UpdateMe());
             this.lineManagedPool.Release(this);
         }
@@ -313,6 +320,8 @@ namespace Artistar.Rhythm.Controller
 
                 yield return null;
             }
+
+            meshRenderer.sharedMaterial = lineEnable;
         }
 
         #endregion

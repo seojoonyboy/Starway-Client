@@ -316,6 +316,9 @@ namespace Artistar.Rhythm.Controller
         public NoteType boosterCountNoteType = NoteType.D;
         public int boosterActiveCount = 0;
 
+
+        public bool isNoteSoundPlay = true;
+
         #endregion
 
 
@@ -359,6 +362,8 @@ namespace Artistar.Rhythm.Controller
         private const float LongEndInterpolationValue = 1.15f;
 
         private bool AccurateFlick = false;
+
+        private const string Ingame = "Ingame";
 
         #endregion
 
@@ -520,6 +525,17 @@ namespace Artistar.Rhythm.Controller
                 if (null != this.delegateCompleted)
                     this.delegateCompleted();
             }
+
+            if (Input.GetKeyDown(KeyCode.F3))
+            {
+                StartCoroutine(MusicFadeOut());
+            }
+
+            if (Input.GetKeyDown(KeyCode.F4))
+            {
+                StartCoroutine(MusicFadeIn());
+            }
+
 #endif
         }
 
@@ -729,7 +745,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (this.IsTouchingLong())
             {
-                CommonProcessController.MuteEffectSound("Ingame", 23);
+                CommonProcessController.MuteEffectSound(Ingame, 23);
             }
         }
 
@@ -1551,6 +1567,32 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        private void PlayNoteTouchSound(Note note)
+        {
+            if (!isNoteSoundPlay)
+                return;
+
+            switch(note.type)
+            {
+                case NoteType.A:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(24, 0.6f);
+                    break;
+
+                case NoteType.B:
+                    if (!IsTouchingLong())
+                        CommonProcessController.PlayLongNoteEffectSound(1.0f);
+                    break;
+
+                case NoteType.C:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(22, 0.6f);
+                    break;
+
+                case NoteType.D:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(21, 0.6f);
+                    break;
+            }
+        }
+
 
 
 #endregion
@@ -1598,19 +1640,7 @@ namespace Artistar.Rhythm.Controller
 
                             this.NoteResultProcessing(controller, check);
 
-                            if (note.type == NoteType.A)
-                            {
-                                CommonProcessController.PlayRhythmIngameSoundEffect(24, 0.6f);
-                            }
-                            else if (note.type == NoteType.B)
-                            {
-                                if (!IsTouchingLong())
-                                    CommonProcessController.PlayLongNoteEffectSound(1.0f);
-                            }
-                            else if(note.type == NoteType.D)
-                            {
-                                CommonProcessController.PlayRhythmIngameSoundEffect(21, 0.6f);
-                            }
+                            this.PlayNoteTouchSound(controller.Note);
 
                             this.delegateNoteCheck?.Invoke();
                         }
@@ -1722,7 +1752,7 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
-                                        CommonProcessController.PlayRhythmIngameSoundEffect(22, 0.6f);
+                                        this.PlayNoteTouchSound(note);
                                         this.NoteResultProcessing(controller, check);
                                     }
 
@@ -1875,7 +1905,7 @@ namespace Artistar.Rhythm.Controller
 
                                         if (!IsTouchingLong())
                                         {
-                                            CommonProcessController.MuteEffectSound("Ingame", 23);
+                                            CommonProcessController.MuteEffectSound(Ingame, 23);
                                         }
 
                                     }
@@ -1942,7 +1972,8 @@ namespace Artistar.Rhythm.Controller
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
 
-                                CommonProcessController.PlayEffectSound("Ingame", 22, 0.6f);
+                                this.PlayNoteTouchSound(controller.Note);
+
                                 this.NoteResultProcessing(controller, check);
                                 /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
@@ -2043,7 +2074,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (!IsTouchingLong())
                 {
-                    CommonProcessController.MuteEffectSound("Ingame", 23);
+                    CommonProcessController.MuteEffectSound(Ingame, 23);
                 }
 
                 touchInfos[fingerId].Clear();
