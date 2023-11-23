@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Model;
 using TMPro;
+using System.Collections;
 
 namespace Snowballs.Client.View.Lobby
 {
@@ -57,8 +58,7 @@ namespace Snowballs.Client.View.Lobby
             //    rhythmAlbumTheme.Add(rhythmAlbum);
             //}
 
-            //dataMaxCount = rhythmAlbumTheme.Count;
-            Debug.Log("RhythmAlbumTheme : " + rhythmAlbumTheme.Count);
+            //dataMaxCount = rhythmAlbumTheme.Count;            
             //dataMaxCount = dataMaxCount - 2;
             // 기존 데이터 갯수 + 4 무조건
             loopListView.InitListView((rhythmAlbumTheme.Count) + 2, OnGetItemByIndex);
@@ -79,8 +79,16 @@ namespace Snowballs.Client.View.Lobby
                     rhythmLobbyMusic.MusicRefresh(musicIndex);
                 }                    
             };
+
+            StartCoroutine(SelectMusic());
                                  
             StartSettingAlbum().Forget();
+        }
+
+        IEnumerator SelectMusic()
+        {
+            yield return new WaitForEndOfFrame();
+            rhythmLobbyMusic.listView.MovePanelToItemIndex(0, 0);
         }
         
         // SuperScroll 기본함수
@@ -141,8 +149,7 @@ namespace Snowballs.Client.View.Lobby
 
             data.code = SBDataSheet.Instance.RhythmAlbumTheme[index].RhythmAlbumOder;
             data.data = "비버";
-            index = index - 1;
-            Debug.Log("앨범 이름 : " + LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale()));
+            index = index - 1;            
             data.albumTitle = LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale());
             data.texture = TextureController.GetTexturePath(GameStorage.RhythmGameStorage.rhythmSong.AlbumCover);
             //musicIndex = index;
