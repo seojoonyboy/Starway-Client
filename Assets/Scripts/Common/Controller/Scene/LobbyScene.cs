@@ -2567,6 +2567,28 @@ namespace Snowballs.Client.Scene
             });
         }
 
+        public void OnRhythmTestTutorialBtnClick()
+        {
+            if(!GameStorage.RhythmGameStorage.IsTutorialSongMusicFileExist()) return;
+            
+            LoadingIndicator.Show();
+            
+            GoodsView.Instance.canChangeView = true;
+            
+            TextureController.ClearTextures();
+            Resources.UnloadUnusedAssets();
+            GC.Collect();
+            
+            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
+            GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
+            
+            GameStorage.RhythmGameStorage.StartStageInfo.isTutorial = true;
+            
+            SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+            SceneController.OpenScene(SceneController.Scene.Orientation, () => { LoadingIndicator.Hide(); });
+        }
+
         public void OnRhythmTimingSettingBtnClick()
         {
             RhythmTimingSettingPopup.Params p = new RhythmTimingSettingPopup.Params();

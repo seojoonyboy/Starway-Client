@@ -927,8 +927,8 @@ namespace Artistar.Rhythm.Controller
                            {
                                GameScene.Instance.enabled = true;
                                GameScene.Instance.sceneCam.enabled = true;
-                           // 에러 팝업 띄우거나 재실행.
-                       }
+                               // 에러 팝업 띄우거나 재실행.
+                           }
                        });
                    }
                    else
@@ -936,8 +936,8 @@ namespace Artistar.Rhythm.Controller
 
                        GameScene.Instance.enabled = true;
                        GameScene.Instance.sceneCam.enabled = true;
-                   // 에러 팝업 띄우거나 재실행.
-               }
+                       // 에러 팝업 띄우거나 재실행.
+                   }
                });
            }
            else
