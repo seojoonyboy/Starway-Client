@@ -91,6 +91,8 @@ namespace Artistar.Rhythm.Controller
 
         private void InitSoundController()
         {
+            this.isNoteSoundPlay = (GameStorage.RhythmSoundEffect == 0) ? false : true;
+
             this.audioSyncValue = GameStorage.RhythmNoteTiming * 0.1f;
             this.audioControlValue = PlayerPrefs.GetInt("control", 1);
 
