@@ -176,7 +176,7 @@ namespace Snowballs.Client.View.Lobby
             param.code = itemView.idCode;
             param.albumName = LocaleController.GetLocale(SBDataSheet.Instance.RhythmAlbumLocale[itemView.albumSong]);
             param.difficultyLock = musicView.songLevelName;
-            param.rank = itemView.ranktext;
+            param.rank = itemView.rank_count;
             param.score = itemView.highScorText.text;
             param.albumCode = itemView.albumSong;
             param.isMV = itemView.isMv;

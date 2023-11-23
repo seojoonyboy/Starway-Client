@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using Artistar.Rhythm.Core;
 using Snowballs.Client.Model;
+using System.Collections;
+using Snowballs.Client.Scene;
+using Snowballs.Client.Controller;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -37,6 +40,12 @@ namespace Artistar.Rhythm.Controller
         // 오디오 컨트롤. (스타트 시작을 조작하기 위한 변수)
         float audioControlValue = 0;
 
+
+        float normalVolume = 1.0f;
+        float minVolume = 0.2f;
+        float fadeTime = 0.5f;
+
+        float currentTime = 0;
         #endregion
 
 
@@ -48,13 +57,46 @@ namespace Artistar.Rhythm.Controller
         #endregion
 
 
+        #region Public Methods
+
+        public IEnumerator MusicFadeOut()
+        {
+            currentTime = 0;
+            while (currentTime < fadeTime)
+            {
+                currentTime += Time.deltaTime;
+                musicAudioSource.volume = Mathf.Lerp(normalVolume, minVolume, currentTime);
+
+                yield return null;
+            }
+            musicAudioSource.volume = minVolume;
+        }
+
+        public IEnumerator MusicFadeIn()
+        {
+            currentTime = 0;
+            while (currentTime < fadeTime)
+            {
+                currentTime += Time.deltaTime;
+                musicAudioSource.volume = Mathf.Lerp(minVolume, normalVolume, currentTime);
+
+                yield return null;
+            }
+            musicAudioSource.volume = normalVolume;
+        }
+        #endregion
+
 
         #region Private Methods
 
         private void InitSoundController()
         {
+            this.isNoteSoundPlay = (GameStorage.RhythmSoundEffect == 0) ? false : true;
+
             this.audioSyncValue = GameStorage.RhythmNoteTiming * 0.1f;
             this.audioControlValue = PlayerPrefs.GetInt("control", 1);
+
+            this.normalVolume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
         }
 
         // 첫 시작 시간을 임의로 바꾸기 위해 만들어진 함수. 개발을 위해 사용하는 함수다. 라이브에서는 호출 될 일이 없음.

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 1aa8c1c1c47c6d74592e1f4630625e7c
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - LINE Seed JP_TTF
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: d760b4c406d04584790b06124d416198, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

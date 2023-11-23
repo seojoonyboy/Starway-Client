@@ -786,20 +786,20 @@ namespace Snowballs.Network.Dto
 		EmptyParameters = 1924,
 
 		/// <summary>
-		/// <para>ServerMaintenance</para>
-		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
-		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
-		/// <para>* 결과 내용 화면 표시 여부: true</para>
-		/// </summary>
-		ServerMaintenance = 1925,
-
-		/// <summary>
 		/// <para>UndefinedException</para>
 		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
 		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
 		/// <para>* 결과 내용 화면 표시 여부: true</para>
 		/// </summary>
 		UndefinedException = 1999,
+
+		/// <summary>
+		/// <para>AccessDenied</para>
+		/// <para>* 애플리케이션 재시작 필요 여부: true</para>
+		/// <para>* 패킷 서버 재전송 가능 여부: false</para>
+		/// <para>* 결과 내용 화면 표시 여부: true</para>
+		/// </summary>
+		AccessDenied = 2000,
 
 		/// <summary>
 		/// <para>SSOInvalidHeader</para>

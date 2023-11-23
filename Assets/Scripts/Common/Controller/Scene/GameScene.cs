@@ -1331,14 +1331,9 @@ namespace Snowballs.Client.Scene
             this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
-        public void PlayRhythmIngameSoundEffect(int id, float volume = 1.0f)
+        public void PlaySoundEffectAtZeroIndex(string sheetName, int id, float volume = 1.0f)
         {
-            this.audioController.PlayRhythmIngameSoundEffect(id, volume);
-        }
-
-        public void PlayLongNoteEffectSound(float volume)
-        {
-            this.audioController.PlayRhythmLongNoteSoundEffect(volume);
+            this.audioController.PlaySoundEffect(sheetName, id, null, volume, true);
         }
 
         public void PlayOneShotSoundEffect(string sheetName, int id, float volume = 1.0f)

@@ -76,6 +76,10 @@ public class RhythmPopup : Popup
 
     [SerializeField] private FlowTitle flowTitle;
 
+    [SerializeField] private Image rankImage;
+    [SerializeField] private Sprite[] rankImages;
+
+
 
     private int songCode;
 
@@ -87,7 +91,7 @@ public class RhythmPopup : Popup
         public int code;
         public string albumName;        
         public string difficultyLock;
-        public string rank;
+        public int rank;
         public string score;
         public int albumCode;        
         public bool isMV;
@@ -106,8 +110,17 @@ public class RhythmPopup : Popup
         songAlbum.text = pB.albumName;
         difficultyName.text = pB.difficultyLock;
         songSpeed.text = GameStorage.RhythmNoteSpeed.ToString("F1");
-        if(pB.rank != null) claerRank.text = pB.rank;
-        else claerRank.text = "-";
+        //if(pB.rank != null) claerRank.text = pB.rank;
+        //else claerRank.text = "-";
+        if(pB.rank != 0)
+        {
+            rankImage.gameObject.SetActive(true);
+            rankImage.sprite = rankImages[pB.rank - 1];
+        }
+        else
+        {
+            rankImage.gameObject.SetActive(false);
+        }
         if (pB.score != null) heighScore.text = pB.score;
         else heighScore.text = "-";
         

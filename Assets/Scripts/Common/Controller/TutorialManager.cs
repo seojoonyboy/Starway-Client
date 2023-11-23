@@ -221,21 +221,10 @@ namespace Snowballs.Client.Controller.Tutorial
                     if (row.TargetObject != -1)
                     {
                         //튜토리얼 등장까지 대기
-                        if (this._stageController.state == StageState.Pause)
-                        {
-                            //일시정지 상태이면 게임은 재계시킨다.
-                            _testUIController.OnClickPlayOrPause();
-                            this.gameSceneCam.enabled = false;
-                        }
-                        
+                        this.gameSceneCam.enabled = false;
                         await UniTask.WaitUntil(() => this._stageController.newTick >= row.TargetObject);
-
-                        if (this._stageController.state == StageState.Play)
-                        {
-                            //게임을 일시정지 시킨다.
-                            _testUIController.OnClickPlayOrPause();
-                            this.gameSceneCam.enabled = true;
-                        }
+                        CoroutineTaskManager.AddTask(this._stageController.MusicFadeOut());
+                        this.gameSceneCam.enabled = true;
                     }
                     
                     this.ingameDimmedObj.SetActive(true);
@@ -244,13 +233,14 @@ namespace Snowballs.Client.Controller.Tutorial
                     
                     //텍스트 유지 시간동안 대기
                     await WaitSeconds(row);
+                    CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 }
             }
             catch (OperationCanceledException e)
             {
                 SBDebug.Log("튜토리얼 취소됨");
                 this.CloseTutorial();
-                
+                CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 onFinished?.Invoke();
                 return;
             }
@@ -258,12 +248,7 @@ namespace Snowballs.Client.Controller.Tutorial
 
         if (isRhythmIngame)
         {
-            //게임을 다시 재계시킨다.
-            if (this._stageController.state == StageState.Pause)
-            {
-                this.gameSceneCam.enabled = false;
-                _testUIController.OnClickPlayOrPause();
-            }
+            this.gameSceneCam.enabled = false;
         }
         
         onFinished?.Invoke();

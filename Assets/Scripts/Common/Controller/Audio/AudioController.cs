@@ -526,164 +526,170 @@ namespace Snowballs.Client.Controller
                 yield return new WaitForSeconds(duration);
                 if (audioBGM != null) { audioBGM.volume = startVolume; }
                 
+                // float startVal = startVolume;
+                // float currVal = startVal;
+                // while (currVal > minVolume)
+                // {
+                //     currVal -= startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+                //     if (audioBGM != null) { audioBGM.volume = currVal; }
+                //     yield return null;
+                // }
+                //
+                // while (currVal < startVal)
+                // {
+                //     currVal += startVal * 0.1f * Time.deltaTime / (duration * 0.5f);
+                //     if (audioBGM != null) { audioBGM.volume = currVal; }
+                //     yield return null;
+                // }
+                //
                 fadeInOutCor = null;
             }
         }
 
-        public void PlayRhythmIngameSoundEffect(int id, float volume = 1.0f,  bool isZeroIndex = false)
-        {
-            var isOnOption = GameStorage.RhythmSoundEffect;
-            if (isOnOption == 0) return;
-            
-            _PlaySound("Ingame", id, null, volume, isZeroIndex);
-        }
-
-        public void PlayRhythmLongNoteSoundEffect(float volume = 1.0f)
-        {
-            this.PlayRhythmIngameSoundEffect(23, volume, true);
-        }
-
-        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f, bool isZeroIndex = false)
+        public void PlaySoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f, bool isZeroIndex= false)
         {
             if (SoundEffectAvailable)
             {
-                _PlaySound(sheetName, id, onFinished, volume, isZeroIndex);
+                try
+                {
+                    AudioSheetData targetAudioSheetData = this.audioDict[sheetName].Find(x => x.ID == id);
+                    AudioClip targetClip = targetAudioSheetData.audioClip;
+                    if (muteAudioClip.Contains(targetClip)) { return; }
+
+                    var SE_Type = this.GetTargetChannel(sheetName, id);
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
+                        .GetAvailableAudioPlayer(SE_Type, id);
+                    oboeAudioClipPlayer.Volume = volume;
+
+                    SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
+
+                    if (oboeAudioClipPlayer == null)
+                    {
+                        SBDebug.Log("OboeAudioClipPlayer is null");
+                    }
+
+                    oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
+
+                    SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip name : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
+                    );
+                    SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip length : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.Length
+                    );
+                    
+                    oboeAudioClipPlayer.Play();
+#else
+                    AudioSource audioSource;
+                    if (isZeroIndex)
+                    {
+                        audioSource = this.GetAudioSourceZeroIndex(SE_Type);
+                    }
+                    else
+                    {
+                        audioSource = this.GetAvailableAudioSource(SE_Type);
+                        if (audioSource == null) return;
+                    }        
+                    
+                    //Note. Android Oboe Asset 연동 예정
+                    audioSource.clip = targetClip;
+                    audioSource.volume = volume;
+                    audioSource.Play();
+#endif
+                    if (isZeroIndex)
+                        return;
+
+                    //Sound 중첩에 따른 증폭음 밸런싱...
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    androidAudioController.NormalizeSounds(SE_Type, id);
+#else
+                    this.NormalizeSounds(SE_Type);
+                    
+                    if (IsSpecialBlockSE(sheetName, id))
+                    {
+                        this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
+                    }
+                    else if (IsNormalBlockExplodeSE(sheetName, id))
+                    {
+                        this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
+                    }
+#endif
+
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
+                        onFinished,
+                        oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
+                        oboeAudioClipPlayer,
+                        sheetName,
+                        id)
+                    );
+#else
+                    CoroutineTaskManager.AddTask(_InvokeAfter(
+                        onFinished, 
+                        audioSource.clip.length + 1.0f, 
+                        audioSource, 
+                        sheetName, 
+                        id)
+                    );
+#endif
+                    
+                }
+                catch (Exception ex)
+                {
+                    SBDebug.Log(
+                        string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
+                    );
+                    
+                    SBDebug.Log("PlaySoundEffect Exception : " + ex.Message);
+                    
+                    onFinished?.Invoke();
+                }
+
+                IEnumerator _InvokeAndroidAfter(
+                    Action cb, 
+                    float sec, 
+                    OboeAudioClipPlayer audioClipPlayer,
+                    string sheetName, 
+                    int id)
+                {
+                    yield return new WaitForSeconds(sec);
+                    audioClipPlayer.Stop();
+                    
+                    // if (this.IsSpecialBlockSE(sheetName, id))
+                    // {
+                    //     var targetItem = this.ingameAudioClipInfos.Find(
+                    //         x => x.clip == audioSource.clip
+                    //     );
+                    //     
+                    //     if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    // }
+                    cb?.Invoke();
+                }
+                
+                IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
+                {
+                    yield return new WaitForSeconds(sec);
+                    audioSource.Stop();
+                    audioSource.volume = 1.0f;
+                    audioSource.clip = null;
+
+                    if (this.IsSpecialBlockSE(sheetName, id))
+                    {
+                        var targetItem = this.ingameAudioClipInfos.Find(
+                            x => x.clip == audioSource.clip
+                        );
+                        
+                        if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    }
+                    cb?.Invoke();
+                }
             }
             else
             {
                 onFinished?.Invoke();
-            }
-        }
-
-        private void _PlaySound(string sheetName, int id, Action onFinished, float volume = 1.0f, bool isZeroIndex= false)
-        {
-            try
-            {
-                AudioSheetData targetAudioSheetData = this.audioDict[sheetName].Find(x => x.ID == id);
-                AudioClip targetClip = targetAudioSheetData.audioClip;
-                if (muteAudioClip.Contains(targetClip)) { return; }
-
-                var SE_Type = this.GetTargetChannel(sheetName, id);
-#if !UNITY_EDITOR && UNITY_ANDROID
-                OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
-                    .GetAvailableAudioPlayer(SE_Type, id);
-                oboeAudioClipPlayer.Volume = volume;
-
-                SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
-                SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
-
-                if (oboeAudioClipPlayer == null)
-                {
-                    SBDebug.Log("OboeAudioClipPlayer is null");
-                }
-
-                oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
-
-                SBDebug.Log(
-                    "PlaySoundEffect OboeAudioClip name : " + 
-                    oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
-                );
-                SBDebug.Log(
-                    "PlaySoundEffect OboeAudioClip length : " + 
-                    oboeAudioClipPlayer.OboeAudioClip.Length
-                );
-                
-                oboeAudioClipPlayer.Play();
-#else
-                AudioSource audioSource;
-                if (isZeroIndex)
-                {
-                    audioSource = this.GetAudioSourceZeroIndex(SE_Type);
-                }
-                else
-                {
-                    audioSource = this.GetAvailableAudioSource(SE_Type);
-                    if (audioSource == null) return;
-                }        
-                
-                //Note. Android Oboe Asset 연동 예정
-                audioSource.clip = targetClip;
-                audioSource.volume = volume;
-                audioSource.Play();
-#endif
-                if (isZeroIndex)
-                    return;
-
-                //Sound 중첩에 따른 증폭음 밸런싱...
-#if !UNITY_EDITOR && UNITY_ANDROID
-                androidAudioController.NormalizeSounds(SE_Type, id);
-#else
-                this.NormalizeSounds(SE_Type);
-                
-                if (IsSpecialBlockSE(sheetName, id))
-                {
-                    this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
-                }
-                else if (IsNormalBlockExplodeSE(sheetName, id))
-                {
-                    this.ingameAudioClipInfos.Add(new AudioClipInfo(audioSource, audioSource.clip));
-                }
-#endif
-
-#if !UNITY_EDITOR && UNITY_ANDROID
-                CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
-                    onFinished,
-                    oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
-                    oboeAudioClipPlayer,
-                    sheetName,
-                    id)
-                );
-#else
-                CoroutineTaskManager.AddTask(_InvokeEditorAfter(
-                    onFinished, 
-                    audioSource.clip.length + 1.0f, 
-                    audioSource, 
-                    sheetName, 
-                    id)
-                );
-#endif
-                
-            }
-            catch (Exception ex)
-            {
-                SBDebug.Log(
-                    string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
-                );
-                
-                SBDebug.Log("PlaySoundEffect Exception : " + ex.Message);
-                
-                onFinished?.Invoke();
-            }
-
-            IEnumerator _InvokeAndroidAfter(
-                Action cb, 
-                float sec, 
-                OboeAudioClipPlayer audioClipPlayer,
-                string sheetName, 
-                int id)
-            {
-                yield return new WaitForSeconds(sec);
-                audioClipPlayer.Stop();
-                
-                cb?.Invoke();
-            }
-            
-            IEnumerator _InvokeEditorAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
-            {
-                yield return new WaitForSeconds(sec);
-                audioSource.Stop();
-                audioSource.volume = 1.0f;
-                audioSource.clip = null;
-
-                if (this.IsSpecialBlockSE(sheetName, id))
-                {
-                    var targetItem = this.ingameAudioClipInfos.Find(
-                        x => x.clip == audioSource.clip
-                    );
-                    
-                    if(targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
-                }
-                cb?.Invoke();
             }
         }
 
