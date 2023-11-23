@@ -1243,7 +1243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rewardScroller: {fileID: 1093780271763189087}
-  activatedHeaderText: {fileID: 0}
+  activatedHeaderText: {fileID: 2294031134189592127}
 --- !u!1 &8960363526262578110
 GameObject:
   m_ObjectHideFlags: 0

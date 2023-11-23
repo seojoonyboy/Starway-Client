@@ -239,6 +239,15 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetFloat("RhythmBGM", value); }
         }
 
+        //사운드 이펙트 On/Off
+        //1 : On
+        //0 : Off
+        public static int RhythmSoundEffect
+        {
+            get { return PlayerPrefs.GetInt("RhythmSoundEffect", 1); }
+            set { PlayerPrefs.SetInt("RhythmSoundEffect", value); }
+        }
+
         public static int SelectedTutorialVoiceCode
         {
             get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", -1); }

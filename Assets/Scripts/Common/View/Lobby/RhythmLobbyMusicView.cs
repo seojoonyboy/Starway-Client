@@ -117,15 +117,15 @@ namespace Snowballs.Client.View.Lobby
                 //state = state == State.Idle ? State.Start : State.Stop;
                 //ismove = true;
                 //Debug.Log("Move : " + loopListView.SnapMoveDefaultMaxAbsVec);
-                if(ismove)
-                {                    
-                    LoopListViewItem2 item = null;                    
+                if (ismove)
+                {
+                    LoopListViewItem2 item = null;
                     item = loopListView.GetShownItemByIndex(1);
-                    RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();                    
+                    RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                     RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
                     Volume(itemScript);
                     ismove = false;
-                }                
+                }
             };
         }
 
@@ -495,11 +495,36 @@ namespace Snowballs.Client.View.Lobby
             loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
 
 
-            loopListView.MovePanelToItemIndex(0, 0);
+            loopListView.MovePanelToItemIndex(0, -1);
 
             //inIt();
 
-            loopListView.FinishSnapImmediately();            
+            loopListView.FinishSnapImmediately();
+
+            int count = loopListView.ShownItemCount;
+
+            if(count < 5)
+            {
+                if (ismove)
+                {
+                    LoopListViewItem2 item = null;
+                    item = loopListView.GetShownItemByIndex(1);
+                    RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                    RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
+                    Volume(itemScript);
+                    ismove = false;
+                }
+            }
+        }
+
+        public void OnReward()
+        {
+            CommonProcessController.PlayEffectSound("Common", 1);
+            RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
+            p.rhythmCode = GameStorage.RhythmCode;
+            Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
+            {
+            });
         }
 
         public void InitMusic()
@@ -554,8 +579,9 @@ namespace Snowballs.Client.View.Lobby
         void inIt()
         {
             loopListView.UpdateAllShownItemSnapData();
-            if(GameStorage.RhythmSongPos == 0) loopListView.MovePanelToItemIndex(0, 0);
-            else loopListView.MovePanelToItemIndex(GameStorage.RhythmSongPos, 0);
+            //if(GameStorage.RhythmSongPos == 0) loopListView.MovePanelToItemIndex(0, 0);
+            //else loopListView.MovePanelToItemIndex(GameStorage.RhythmSongPos, 0);
+            loopListView.MovePanelToItemIndex(0, 1);
             int count = loopListView.ShownItemCount;
             state = State.Idle;
             for (int i = 0; i < count; ++i)
@@ -598,6 +624,7 @@ namespace Snowballs.Client.View.Lobby
 
         public void OnSetting()
         {
+            CommonProcessController.PlayEffectSound("Common", 1);
             RhythmSettingPopup.Params setting = new RhythmSettingPopup.Params();
             setting.headerText = "옵션 설정";
             setting.noteSettingText = "노트 설정";
