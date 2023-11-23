@@ -1593,20 +1593,20 @@ namespace Artistar.Rhythm.Controller
             switch(note.type)
             {
                 case NoteType.A:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+                    CommonProcessController.PlayOneShotEffectSound("Ingame", 24, 0.6f);
                     break;
 
                 case NoteType.B:
                     if (!IsTouchingLong())
-                        CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+                        CommonProcessController.PlayOneShotEffectSound("Ingame", 23);
                     break;
 
                 case NoteType.C:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+                    CommonProcessController.PlayOneShotEffectSound("Ingame", 22, 0.6f);
                     break;
 
                 case NoteType.D:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 25);
+                    CommonProcessController.PlayOneShotEffectSound("Ingame", 21, 0.6f);
                     break;
             }
         }
