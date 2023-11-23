@@ -567,9 +567,15 @@ namespace Snowballs.Client.View.Lobby
             loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
             //loopListView.MovePanelToItemIndex(0, 0);
             //LoadingIndicator.Hide();
-            inIt();
+            StartCoroutine(Init());
 
             //OnDifficulty(GameStorage.RhythmDifficulty - 1);
+        }
+
+        IEnumerator Init()
+        {
+            yield return new WaitForEndOfFrame();
+            inIt();
         }
 
         void inIt()
