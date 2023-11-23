@@ -223,7 +223,7 @@ namespace Snowballs.Client.Model
 
         public static int RhythmDifficulty
         {
-            get { return PlayerPrefs.GetInt("RhtymDifficulty", 0); }
+            get { return PlayerPrefs.GetInt("RhtymDifficulty", 1); }
             set { PlayerPrefs.SetInt("RhtymDifficulty", value); }
         }
 
