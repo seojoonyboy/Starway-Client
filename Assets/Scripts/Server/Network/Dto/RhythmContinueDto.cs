@@ -24,6 +24,8 @@ namespace Snowballs.Network.Dto
 		public Int32 bad;
 		/// <summary>이어하기 전 미스 수</summary>
 		public Int32 miss;
+		/// <summary>이어하기 전 피버 수</summary>
+		public Int32 fever;
 		/// <summary>이어하기 전 최대 콤보 수</summary>
 		public Int32 maxCombo;
 		/// <summary>이어하기가 시작되는 곡 시간</summary>

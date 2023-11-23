@@ -30,6 +30,8 @@ namespace Snowballs.Network.Dto
 		public Int32 bad;
 		/// <summary>미스 수</summary>
 		public Int32 miss;
+		/// <summary>피버 수</summary>
+		public Int32 fever;
 		/// <summary>최대 콤보 수</summary>
 		public Int32 maxCombo;
 		/// <summary>곡 플레이 타임</summary>
