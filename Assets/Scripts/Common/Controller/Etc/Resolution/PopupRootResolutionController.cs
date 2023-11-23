@@ -97,7 +97,26 @@ public class PopupRootResolutionController : MonoBehaviour
             this._screenType = ScreenType.StandardRatio;
         }
     }
-    
+
+    public void ChangeMatchDependOnOrientation(bool isPortrait)
+    {
+        if (!isPortrait)
+        {
+            if (this.canvasScaler.matchWidthOrHeight == 1f)
+            {
+                this.canvasScaler.matchWidthOrHeight = 0.6f;
+            }
+        }
+        else
+        {
+            if (this.canvasScaler.matchWidthOrHeight == 0.6f)
+            {
+                this.canvasScaler.matchWidthOrHeight = 1.0f;
+            }
+        }
+    }
+
+
     public enum ScreenType
     {
         StandardRatio = 0,      //기준 해상도 비율
