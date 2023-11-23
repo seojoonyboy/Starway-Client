@@ -189,14 +189,16 @@ namespace Snowballs.Client.Scene
 
             if (itemScript2 == null) 
             {
-                itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
-                itemScript.GetComponent<RectTransform>().localPosition = new Vector3(80f, itemScript.transform.localPosition.y + 50f, 0);
-                itemScript.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
-                itemScript.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
-                itemScript.selectSong.SetActive(true);
-                itemScript.ranking.SetActive(true);
+                //itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
+                //itemScript.GetComponent<RectTransform>().localPosition = new Vector3(80f, itemScript.transform.localPosition.y + 50f, 0);
+                //itemScript.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
+                //itemScript.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
+                //itemScript.selectSong.SetActive(true);
+                //itemScript.ranking.SetActive(true);
                 GameScene.Instance.AudioController.GetRhythmPreviewAudioClip(itemScript.idCode);
+                GameStorage.RhythmCode = itemScript.idCode;
                 itemScript.isSelect = true;
+                itemScript.SetSelect(true);
                 itemScript2 = itemScript;
                 GameStorage.RhythmSongPos = itemScript2.di;
             }
@@ -204,8 +206,31 @@ namespace Snowballs.Client.Scene
             {
                 if (itemScript2.di != itemScript.di)
                 {
+                    //itemScript2.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
+                    //itemScript2.GetComponent<RectTransform>().localPosition = new Vector3(200f, itemScript2.transform.localPosition.y - 50f, 0);
+                    //itemScript2.MainIcon.GetComponent<Image>().sprite = musicView.initImage;
+                    //itemScript2.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
+                    //itemScript2.selectSong.SetActive(false);
+                    //itemScript2.ranking.SetActive(false);
+                    itemScript2.isSelect = false;
+                    itemScript2.SetSelect(false);
+                    itemScript2 = null;
+                    //itemScript.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
+                    //itemScript.GetComponent<RectTransform>().localPosition = new Vector3(80f, itemScript.transform.localPosition.y + 50f, 0);
+                    //itemScript.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
+                    //itemScript.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
+                    //itemScript.selectSong.SetActive(true);
+                    //itemScript.ranking.SetActive(true);
+                    itemScript.isSelect = true;
+                    itemScript.SetSelect(true);
+                    GameStorage.RhythmCode = itemScript.idCode;
+                    itemScript2 = itemScript;
+                    GameStorage.RhythmSongPos = itemScript2.di;
+                }
+                else if(musicView.ismove)
+                {
                     itemScript2.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
-                    itemScript2.GetComponent< RectTransform > ().localPosition = new Vector3(200f, itemScript2.transform.localPosition.y - 50f, 0);
+                    itemScript2.GetComponent<RectTransform>().localPosition = new Vector3(200f, itemScript2.transform.localPosition.y - 50f, 0);
                     itemScript2.MainIcon.GetComponent<Image>().sprite = musicView.initImage;
                     itemScript2.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
                     itemScript2.selectSong.SetActive(false);
@@ -219,6 +244,10 @@ namespace Snowballs.Client.Scene
                     itemScript.ranking.SetActive(true);
                     itemScript2 = itemScript;
                     GameStorage.RhythmSongPos = itemScript2.di;
+                }
+                else
+                {
+                    SBDebug.Log(string.Format("<color=red>오류</color>"));
                 }
             }            
         }        
@@ -381,7 +410,7 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
                     this.StateChange(STATE.UpdatePlayerInfo);
-
+                    this.StateChange(STATE.Done);
                     BlackNormalFade.FadeIn(() =>
                     {
 
@@ -424,30 +453,30 @@ namespace Snowballs.Client.Scene
 
                     //lobbyView.ShowUI();
 
-                    if (SceneController.previousSceneId == SceneController.Scene.Login)
-                    {
-                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
-                    }
+                    //if (SceneController.previousSceneId == SceneController.Scene.Login)
+                    //{
+                    //    CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
+                    //}
 
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-                    GameScene.Instance.UnLockBackButton();
+                    //GameScene.Instance.UnLockBackButton();
 
 
-                    lobbySceneGoldEffect =
-                        SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
+                    //lobbySceneGoldEffect =
+                    //    SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
                     //GoodsView ����
                     this.ResourceChanged();
 
                     GameScene.Instance.GoodsView.gameObject.SetActive(true);
 
-                    if (GameStorage.PlayerStorage.StageClearHeartCount > 0)
-                        StartCoroutine(ShowHeartIngameGainEffect());
+                    //if (GameStorage.PlayerStorage.StageClearHeartCount > 0)
+                    //    StartCoroutine(ShowHeartIngameGainEffect());
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
-                    {
-                        StartCoroutine(ShowCoinEffect());
-                    }
+                    //if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    //{
+                    //    StartCoroutine(ShowCoinEffect());
+                    //}
 
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
@@ -462,7 +491,7 @@ namespace Snowballs.Client.Scene
                     //    }
                     //}
 
-                    lobbySceneGoldEffect = true;
+                    //lobbySceneGoldEffect = true;
                     break;
             }
         }

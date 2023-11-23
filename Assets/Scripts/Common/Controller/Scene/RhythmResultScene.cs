@@ -49,6 +49,8 @@ namespace Snowballs.Client.Scene
             this.StateChange(STATE.ResizingCanvas);
 
             Application.targetFrameRate = 60;
+
+           
         }
 
         private void Start()
@@ -163,14 +165,73 @@ namespace Snowballs.Client.Scene
 
             CommonProcessController.PlayButtonSound();
 
-            LoadingIndicator.Show();
-            BlackNormalFade.FadeOut(() =>
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+
+            RhythmRetryConfirmPopup.Params param = new RhythmRetryConfirmPopup.Params();
+
+            param.dummyHeaderText = LocaleController.GetSystemLocale(40522);
+            param.dummyContext = string.Format(LocaleController.GetSystemLocale(40523), data.RhythmRestartItemCnt);
+
+            param.dummyYesBtnContext = LocaleController.GetSystemLocale(40522);
+            param.dummyNoBtnContext = LocaleController.GetSystemLocale(40527);
+
+            param.needTitle = LocaleController.GetSystemLocale(40524);
+            param.needValue = data.RhythmRestartItemCnt.ToString();
+
+            param.haveTitle = LocaleController.GetSystemLocale(40525);
+            param.haveValue = GameStorage.PlayerStorage.RhythmTicket.ToString();
+
+            param.isRetryAvaliable = GameStorage.PlayerStorage.RhythmTicket >= data.RhythmRestartItemCnt;
+
+            Popup.Load("RhythmRetryConfirmPopup", param, (popup, result) =>
             {
-                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                if (result.isOnOk)
                 {
-                    LoadingIndicator.Hide();
-                });
+                    var networkManager = GameScene.Instance.NetworkManager;
+
+                    RhythmStartDto dto = new RhythmStartDto(
+                        GameStorage.RhythmGameStorage.StartStageInfo.musicCode,
+                        (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty,
+                        false,
+                        (int)GameStorage.PlayerStorage.RhythmTicket,
+                        GameStorage.RhythmNoteSpeed);
+
+                    RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                    LoadingIndicator.Show();
+
+                    networkManager.RhythmStart(requestDto, (response) =>
+                    {
+                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        {
+                            GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
+                            TextureController.ClearTextures();
+                            Resources.UnloadUnusedAssets();
+                            GC.Collect();
+
+                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+
+                            BlackNormalFade.FadeOut(() =>
+                            {
+                                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                {
+                                    LoadingIndicator.Hide();
+                                });
+                            });
+                        }
+                        else
+                        {
+                            LoadingIndicator.Hide();
+                            // 실패.
+                        }
+                    });
+                }
+                else
+                {
+
+                }
             });
         }
 
