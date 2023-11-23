@@ -410,7 +410,7 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
                     this.StateChange(STATE.UpdatePlayerInfo);
-
+                    this.StateChange(STATE.Done);
                     BlackNormalFade.FadeIn(() =>
                     {
 
@@ -453,30 +453,30 @@ namespace Snowballs.Client.Scene
 
                     //lobbyView.ShowUI();
 
-                    if (SceneController.previousSceneId == SceneController.Scene.Login)
-                    {
-                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
-                    }
+                    //if (SceneController.previousSceneId == SceneController.Scene.Login)
+                    //{
+                    //    CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
+                    //}
 
-                    PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+                    //PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-                    GameScene.Instance.UnLockBackButton();
+                    //GameScene.Instance.UnLockBackButton();
 
 
-                    lobbySceneGoldEffect =
-                        SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
+                    //lobbySceneGoldEffect =
+                    //    SceneController.previousSceneId == SceneController.Scene.InGame ? false : true;
                     //GoodsView ����
                     this.ResourceChanged();
 
                     GameScene.Instance.GoodsView.gameObject.SetActive(true);
 
-                    if (GameStorage.PlayerStorage.StageClearHeartCount > 0)
-                        StartCoroutine(ShowHeartIngameGainEffect());
+                    //if (GameStorage.PlayerStorage.StageClearHeartCount > 0)
+                    //    StartCoroutine(ShowHeartIngameGainEffect());
 
-                    if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
-                    {
-                        StartCoroutine(ShowCoinEffect());
-                    }
+                    //if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
+                    //{
+                    //    StartCoroutine(ShowCoinEffect());
+                    //}
 
 
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
@@ -491,7 +491,7 @@ namespace Snowballs.Client.Scene
                     //    }
                     //}
 
-                    lobbySceneGoldEffect = true;
+                    //lobbySceneGoldEffect = true;
                     break;
             }
         }
