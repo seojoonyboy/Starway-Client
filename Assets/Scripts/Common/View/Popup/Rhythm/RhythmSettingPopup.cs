@@ -28,7 +28,12 @@ public class RhythmSettingPopup : Popup
     [SerializeField] private Image[] settingSoundEffect;
 
     public float velocty = 0;
-    
+
+    bool isClick = false;
+    float vla = 0;
+
+    [SerializeField] private Slider volumSlider;
+    [SerializeField] private TextMeshProUGUI volumText;
 
     public new class Params : Popup.Params
     {
@@ -80,7 +85,11 @@ public class RhythmSettingPopup : Popup
         max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;
 
         OnSwich(true);
-        OnEffect(true);        
+        OnEffect(true);
+        
+        volumSlider.value = GameStorage.RhythmBGM;
+        vla = volumSlider.value;
+        volumText.text = (vla * 100).ToString("F0") + " %";
     }
 
     public void SettingSave()
@@ -88,6 +97,11 @@ public class RhythmSettingPopup : Popup
         GameStorage.RhythmNoteSpeed = float.Parse(speedValue.text);        
         GameStorage.RhythmNoteTiming = float.Parse(timingValue.text);
         GameStorage.RhythmSoundEffect = effect;
+
+        vla = Mathf.Floor(volumSlider.value * 100f) / 100f;
+        GameStorage.RhythmBGM = vla;
+        isClick = false;
+
         this.OnTriggerOk();
     }
 
@@ -176,5 +190,41 @@ public class RhythmSettingPopup : Popup
             
             //note.transform.localScale = Vector3.Lerp(note.transform.localScale, Vector3.one, (Time.deltaTime * speed) * 0.2f);
         }
+
+        // 볼륨 조절
+#if UNITY_EDITOR
+        if (Input.GetMouseButtonDown(0))
+        {
+            isClick = true;
+        }
+
+        if (isClick)
+        {
+            vla = volumSlider.value;
+            volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
+        }       
+#endif
+
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+            if(Input.touchCount > 0)
+            {
+                Touch touch = Input.GetTouch(0);
+
+                switch (touch.phase)
+                {
+                    case TouchPhase.Began:
+                        isClick = true;
+                        break;                    
+                }
+
+
+                if (isClick)
+                {
+                    vla = volumSlider.value;
+                    volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
+                }
+            }
+#endif
+
     }
 }

@@ -1419,6 +1419,8 @@ MonoBehaviour:
   - {fileID: 1897918486023072846}
   - {fileID: 2091033012231120978}
   velocty: 0.7
+  volumSlider: {fileID: 7566349716831014657}
+  volumText: {fileID: 8446702423909085558}
 --- !u!1 &1961739376740863908
 GameObject:
   m_ObjectHideFlags: 0
