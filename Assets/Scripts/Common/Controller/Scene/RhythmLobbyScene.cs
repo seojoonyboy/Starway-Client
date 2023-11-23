@@ -699,6 +699,9 @@ namespace Snowballs.Client.Scene
                 case 2:
                     GameStorage.MySongSortType = (int)SongSortType.Grade;
                     break;
+                case 3:
+                    GameStorage.MySongSortType = (int)SongSortType.Favor;
+                    break;
             }
 
             this.musicView.SetDropDownText(select);

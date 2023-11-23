@@ -602,7 +602,8 @@ namespace Snowballs.Client.View.Lobby
                         difficultyLock[1].gameObject.SetActive((1 <= itemScript.difficulty - 1));
                         difficultyLock[2].gameObject.SetActive((2 <= itemScript.difficulty - 1));
                         difficultyLock[3].gameObject.SetActive((3 <= itemScript.difficulty - 1));                        
-                        OnDifficulty(GameStorage.RhythmDifficulty - 1);                       
+                        OnDifficulty(GameStorage.RhythmDifficulty - 1);
+                        albumcode = itemScript.albumSong;
                     }                    
                 }
             }            
