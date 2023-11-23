@@ -140,6 +140,7 @@ public class ProbabilityPopup : Popup
             var item = Instantiate(cardInfoItem, cardInfoItem.transform.parent);
             
             param.cardInfoList[i].color = (i % 2 == 0) ? oddColor : evenColor;
+            param.cardInfoList[i].color.a = (i % 2 == 0) ? 255.0f : 0.0f;
             
             switch (CommonProcessController.GetNameString())
             {

@@ -46,7 +46,7 @@ namespace Snowballs.Client.View
 
                         RectTransform rect = this.background_roundedObj.GetComponent<RectTransform>();
                         rect.localScale = new Vector3(1, -1, 1);
-                        rect.localPosition = new Vector2(5.2f, 0.0f);
+                        rect.localPosition = new Vector2(0.0f, 0.0f);
                         this.backgroundRoundedImage.color = param.color;
                     }
                     else
