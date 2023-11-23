@@ -217,6 +217,7 @@ namespace Snowballs.Client.Type
 		Word = 1,
 		Score = 2,
 		Grade = 3,
+		Favor = 4,
 	}
 
 	public enum FilterType
