@@ -980,6 +980,8 @@ namespace Artistar.Rhythm.Controller
         public void OnClickPausePopupQuit()
         {
             CommonProcessController.PlayButtonSound();
+
+            LoadingIndicator.Show();
             BaseController.stageController.RhythmCancel((isSuccess) =>
             {
                 if (isSuccess)
