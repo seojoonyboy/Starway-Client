@@ -15,6 +15,7 @@ namespace Snowballs.Sheets.Data
 		public Boolean PopUpStoreRepeat;
 		public Int32 LimitedPurchase;
 		public Int32 PopUpStoreTime;
+		public Int32 PopupDailyReset;
 		public Int32 PopUpStoreBundle;
 		public Int32 PopUpStoreUseItem;
 		public Int32 BuyItemCnt;
