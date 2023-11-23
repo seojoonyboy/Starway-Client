@@ -688,25 +688,26 @@ namespace Snowballs.Client.Scene
 
         public void OnFilter(TMP_Dropdown select)
         {
+            this.musicView.SetDropDownText(select);
             switch (select.value)
             {
                 case 0:
                     GameStorage.MySongSortType = (int)SongSortType.Word;
+                    RefreshDropDown();
                     break;
                 case 1:
                     GameStorage.MySongSortType = (int)SongSortType.Score;
+                    RefreshDropDown();
                     break;
                 case 2:
                     GameStorage.MySongSortType = (int)SongSortType.Grade;
+                    RefreshDropDown();
                     break;
                 case 3:
                     GameStorage.MySongSortType = (int)SongSortType.Favor;
+                    RefreshDropDownFavorate();
                     break;
-            }
-
-            this.musicView.SetDropDownText(select);
-            
-            RefreshDropDown();
+            }            
         }
         
         public void OnOrder(SwitchToggle go)
@@ -727,6 +728,12 @@ namespace Snowballs.Client.Scene
             this.musicView.RefreshSongList(songData);
             
             this.musicView.listView.RefreshAllShownItem();
+        }
+
+        void RefreshDropDownFavorate()
+        {
+            this.musicView.Favort();
+            //this.musicView.listView.RefreshAllShownItem();
         }
     }
 }

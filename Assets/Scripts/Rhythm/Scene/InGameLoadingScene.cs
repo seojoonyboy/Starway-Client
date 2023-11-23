@@ -1058,6 +1058,11 @@ namespace Artistar.Rhythm.Core
             InGameLoadingScene.LoadDatas.Variables.flickNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.C].NoteBasicScore;
             InGameLoadingScene.LoadDatas.Variables.boosterNoteHitScore = SBDataSheet.Instance.RhythmNoteInfo[7].NoteBasicScore;
 
+            InGameLoadingScene.LoadDatas.Variables.normalNoteHitFeverScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.A].FeverNoteScore;
+            InGameLoadingScene.LoadDatas.Variables.longNoteHitFeverScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.B].FeverNoteScore;
+            InGameLoadingScene.LoadDatas.Variables.flickNoteHitFeverScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.C].FeverNoteScore;
+            InGameLoadingScene.LoadDatas.Variables.boosterNoteHitFeverScore = SBDataSheet.Instance.RhythmNoteInfo[7].FeverNoteScore;
+
             InGameLoadingScene.LoadDatas.Variables.normalNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.A].NoteBasicDisScore;
             InGameLoadingScene.LoadDatas.Variables.longNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.B].NoteBasicDisScore;
             InGameLoadingScene.LoadDatas.Variables.flickNoteMissScore = SBDataSheet.Instance.RhythmNoteInfo[(int)NoteType.C].NoteBasicDisScore;

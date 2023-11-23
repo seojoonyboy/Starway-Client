@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 NoteBasicScore;
+		public Int32 FeverNoteScore;
 		public Int32 NoteBasicDisScore;
 	}
 }

@@ -254,6 +254,13 @@ namespace Artistar.Rhythm.Controller
         private int flickNoteHitScore = 0;
         private int boosterNoteHitScore = 0;
 
+        //노트별 피버 점수
+        private int normalNoteHitFeverScore = 0;
+        private int longNoteHitFeverScore = 0;
+        private int flickNoteHitFeverScore = 0;
+        private int boosterNoteHitFeverScore = 0;
+
+
         // 노트별 미스 차감 점수.
         public double normalNoteMissScore = 0;
         public double longNoteMissScore = 0;
@@ -316,6 +323,9 @@ namespace Artistar.Rhythm.Controller
         public NoteType boosterCountNoteType = NoteType.D;
         public int boosterActiveCount = 0;
 
+
+        public bool isNoteSoundPlay = true;
+
         #endregion
 
 
@@ -359,6 +369,8 @@ namespace Artistar.Rhythm.Controller
         private const float LongEndInterpolationValue = 1.15f;
 
         private bool AccurateFlick = false;
+
+        private const string Ingame = "Ingame";
 
         #endregion
 
@@ -520,6 +532,17 @@ namespace Artistar.Rhythm.Controller
                 if (null != this.delegateCompleted)
                     this.delegateCompleted();
             }
+
+            if (Input.GetKeyDown(KeyCode.F3))
+            {
+                StartCoroutine(MusicFadeOut());
+            }
+
+            if (Input.GetKeyDown(KeyCode.F4))
+            {
+                StartCoroutine(MusicFadeIn());
+            }
+
 #endif
         }
 
@@ -729,7 +752,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (this.IsTouchingLong())
             {
-                CommonProcessController.MuteEffectSound("Ingame", 23);
+                CommonProcessController.MuteEffectSound(Ingame, 23);
             }
         }
 
@@ -810,6 +833,12 @@ namespace Artistar.Rhythm.Controller
             this.longNoteHitScore = InGameLoadingScene.LoadDatas.Variables.longNoteHitScore;
             this.flickNoteHitScore = InGameLoadingScene.LoadDatas.Variables.flickNoteHitScore;
             this.boosterNoteHitScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteHitScore;
+
+            //노트별 피버 점수
+            this.normalNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.normalNoteHitFeverScore;
+            this.longNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.longNoteHitFeverScore;
+            this.flickNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.flickNoteHitFeverScore;
+            this.boosterNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteHitFeverScore;
 
             // 노트별 미스 차감 점수.
             this.normalNoteMissScore = InGameLoadingScene.LoadDatas.Variables.normalNoteMissScore;
@@ -1377,6 +1406,7 @@ namespace Artistar.Rhythm.Controller
         double judgmentValue = 1d;
         double allScore = 0;
         double scoreGradeAllScore = 0;
+        double weightRatio = 0;
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
@@ -1388,16 +1418,16 @@ namespace Artistar.Rhythm.Controller
             switch (note.Note.type)
             {
                 case NoteType.A:
-                    noteScore = normalNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.normalNoteHitFeverScore : this.normalNoteHitScore;
                     break;
                 case NoteType.B:
-                    noteScore = longNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.longNoteHitFeverScore : this.longNoteHitScore;
                     break;
                 case NoteType.C:
-                    noteScore = flickNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.flickNoteHitFeverScore : this.flickNoteHitScore;
                     break;
                 case NoteType.D:
-                    noteScore = boosterNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.boosterNoteHitFeverScore : this.boosterNoteHitScore;
                     break;
             }
 
@@ -1440,10 +1470,14 @@ namespace Artistar.Rhythm.Controller
 
 
             // 스코어 등급 점수 계산 
-            double weightRatio = this.defaultWeightRatio;
+          
             if (playState == StagePlayState.Fever)
             {
                 weightRatio = this.feverWeightRatio;
+            }
+            else
+            {
+                weightRatio = this.defaultWeightRatio;
             }
 
             scoreGradeAllScore =(((double)gradeGaugeMaxValue / 100d * weightRatio) + (noteScore / 10d * (judgmentValue * 0.01d))) * this.comboRatio;
@@ -1551,6 +1585,32 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        private void PlayNoteTouchSound(Note note)
+        {
+            if (!this.isNoteSoundPlay)
+                return;
+
+            switch(note.type)
+            {
+                case NoteType.A:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(24, 0.6f);
+                    break;
+
+                case NoteType.B:
+                    if (!IsTouchingLong())
+                        CommonProcessController.PlayLongNoteEffectSound(1.0f);
+                    break;
+
+                case NoteType.C:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(22, 0.6f);
+                    break;
+
+                case NoteType.D:
+                    CommonProcessController.PlayRhythmIngameSoundEffect(21, 0.6f);
+                    break;
+            }
+        }
+
 
 
 #endregion
@@ -1598,19 +1658,7 @@ namespace Artistar.Rhythm.Controller
 
                             this.NoteResultProcessing(controller, check);
 
-                            if (note.type == NoteType.A)
-                            {
-                                CommonProcessController.PlayRhythmIngameSoundEffect(24, 0.6f);
-                            }
-                            else if (note.type == NoteType.B)
-                            {
-                                if (!IsTouchingLong())
-                                    CommonProcessController.PlayLongNoteEffectSound(1.0f);
-                            }
-                            else if(note.type == NoteType.D)
-                            {
-                                CommonProcessController.PlayRhythmIngameSoundEffect(21, 0.6f);
-                            }
+                            this.PlayNoteTouchSound(controller.Note);
 
                             this.delegateNoteCheck?.Invoke();
                         }
@@ -1722,7 +1770,7 @@ namespace Artistar.Rhythm.Controller
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
                                     {
-                                        CommonProcessController.PlayRhythmIngameSoundEffect(22, 0.6f);
+                                        this.PlayNoteTouchSound(note);
                                         this.NoteResultProcessing(controller, check);
                                     }
 
@@ -1875,7 +1923,7 @@ namespace Artistar.Rhythm.Controller
 
                                         if (!IsTouchingLong())
                                         {
-                                            CommonProcessController.MuteEffectSound("Ingame", 23);
+                                            CommonProcessController.MuteEffectSound(Ingame, 23);
                                         }
 
                                     }
@@ -1942,7 +1990,8 @@ namespace Artistar.Rhythm.Controller
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;
 
-                                CommonProcessController.PlayEffectSound("Ingame", 22, 0.6f);
+                                this.PlayNoteTouchSound(controller.Note);
+
                                 this.NoteResultProcessing(controller, check);
                                 /*controller.Note.SetNoteCheckBy(check);
                                 controller.Note.isCount = true;
@@ -2043,7 +2092,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (!IsTouchingLong())
                 {
-                    CommonProcessController.MuteEffectSound("Ingame", 23);
+                    CommonProcessController.MuteEffectSound(Ingame, 23);
                 }
 
                 touchInfos[fingerId].Clear();
