@@ -76,6 +76,10 @@ public class RhythmPopup : Popup
 
     [SerializeField] private FlowTitle flowTitle;
 
+    [SerializeField] private Image rankImage;
+    [SerializeField] private Sprite[] rankImages;
+
+
 
     private int songCode;
 

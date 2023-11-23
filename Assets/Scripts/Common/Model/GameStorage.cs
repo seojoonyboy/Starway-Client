@@ -199,7 +199,7 @@ namespace Snowballs.Client.Model
 
         public static int RhythmSongPos
         {
-            get { return PlayerPrefs.GetInt("RhythmSongPos", 0); }
+            get { return PlayerPrefs.GetInt("RhythmSongPos", 1); }
             set { PlayerPrefs.SetInt("RhythmSongPos", value); }
         }
 

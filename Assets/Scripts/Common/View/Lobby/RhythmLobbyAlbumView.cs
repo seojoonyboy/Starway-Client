@@ -80,7 +80,7 @@ namespace Snowballs.Client.View.Lobby
                 }                    
             };
 
-            StartCoroutine(SelectMusic());
+            //StartCoroutine(SelectMusic());
                                  
             StartSettingAlbum().Forget();
         }
