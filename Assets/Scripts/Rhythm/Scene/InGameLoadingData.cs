@@ -54,6 +54,12 @@ namespace Artistar.Rhythm.Core
             public int flickNoteHitScore = 0;
             public int boosterNoteHitScore = 0;
 
+            //노트별 피버 점수
+            public int normalNoteHitFeverScore = 0;
+            public int longNoteHitFeverScore = 0;
+            public int flickNoteHitFeverScore = 0;
+            public int boosterNoteHitFeverScore = 0;
+
             // 노트별 미스 차감 점수.
             public int normalNoteMissScore = 0;
             public int longNoteMissScore = 0;

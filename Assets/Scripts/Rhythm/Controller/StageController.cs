@@ -254,6 +254,13 @@ namespace Artistar.Rhythm.Controller
         private int flickNoteHitScore = 0;
         private int boosterNoteHitScore = 0;
 
+        //노트별 피버 점수
+        private int normalNoteHitFeverScore = 0;
+        private int longNoteHitFeverScore = 0;
+        private int flickNoteHitFeverScore = 0;
+        private int boosterNoteHitFeverScore = 0;
+
+
         // 노트별 미스 차감 점수.
         public double normalNoteMissScore = 0;
         public double longNoteMissScore = 0;
@@ -827,6 +834,12 @@ namespace Artistar.Rhythm.Controller
             this.flickNoteHitScore = InGameLoadingScene.LoadDatas.Variables.flickNoteHitScore;
             this.boosterNoteHitScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteHitScore;
 
+            //노트별 피버 점수
+            this.normalNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.normalNoteHitFeverScore;
+            this.longNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.longNoteHitFeverScore;
+            this.flickNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.flickNoteHitFeverScore;
+            this.boosterNoteHitFeverScore = InGameLoadingScene.LoadDatas.Variables.boosterNoteHitFeverScore;
+
             // 노트별 미스 차감 점수.
             this.normalNoteMissScore = InGameLoadingScene.LoadDatas.Variables.normalNoteMissScore;
             this.longNoteMissScore = InGameLoadingScene.LoadDatas.Variables.longNoteMissScore;
@@ -1393,6 +1406,7 @@ namespace Artistar.Rhythm.Controller
         double judgmentValue = 1d;
         double allScore = 0;
         double scoreGradeAllScore = 0;
+        double weightRatio = 0;
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
@@ -1404,16 +1418,16 @@ namespace Artistar.Rhythm.Controller
             switch (note.Note.type)
             {
                 case NoteType.A:
-                    noteScore = normalNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.normalNoteHitFeverScore : this.normalNoteHitScore;
                     break;
                 case NoteType.B:
-                    noteScore = longNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.longNoteHitFeverScore : this.longNoteHitScore;
                     break;
                 case NoteType.C:
-                    noteScore = flickNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.flickNoteHitFeverScore : this.flickNoteHitScore;
                     break;
                 case NoteType.D:
-                    noteScore = boosterNoteHitScore;
+                    noteScore = (playState == StagePlayState.Fever) ? this.boosterNoteHitFeverScore : this.boosterNoteHitScore;
                     break;
             }
 
@@ -1456,10 +1470,14 @@ namespace Artistar.Rhythm.Controller
 
 
             // 스코어 등급 점수 계산 
-            double weightRatio = this.defaultWeightRatio;
+          
             if (playState == StagePlayState.Fever)
             {
                 weightRatio = this.feverWeightRatio;
+            }
+            else
+            {
+                weightRatio = this.defaultWeightRatio;
             }
 
             scoreGradeAllScore =(((double)gradeGaugeMaxValue / 100d * weightRatio) + (noteScore / 10d * (judgmentValue * 0.01d))) * this.comboRatio;
@@ -1569,7 +1587,7 @@ namespace Artistar.Rhythm.Controller
 
         private void PlayNoteTouchSound(Note note)
         {
-            if (!isNoteSoundPlay)
+            if (!this.isNoteSoundPlay)
                 return;
 
             switch(note.type)
