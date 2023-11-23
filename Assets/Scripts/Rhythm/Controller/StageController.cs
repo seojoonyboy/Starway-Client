@@ -325,6 +325,9 @@ namespace Artistar.Rhythm.Controller
         // 플릭노트 체크하기위한 거리 제곱값.
         private float FlickSqrMagnitude = 20f;
 
+        // 롱 플릭노트 체크하기위한 거리 제곱값.
+        private float LongFlickSqrMagnitude = 4f;
+
         // 노트 체크하기위한 X값.
         private const float NoteCheckXVlaue = 180f;
 
@@ -355,6 +358,7 @@ namespace Artistar.Rhythm.Controller
         // 롱노트 떼기를 좀 더 여유롭게 주기위한 보정 값.
         private const float LongEndInterpolationValue = 1.15f;
 
+        private bool AccurateFlick = false;
 
         #endregion
 
@@ -400,7 +404,10 @@ namespace Artistar.Rhythm.Controller
             NoteCheckGreatTime = PlayerPrefs.GetFloat("greatInput", 0.075f);
             NoteCheckGoodTime = PlayerPrefs.GetFloat("goodInput", 0.1f);
 
-            FlickSqrMagnitude = PlayerPrefs.GetFloat("flickInput", 20);
+            FlickSqrMagnitude = PlayerPrefs.GetFloat("flickInput", 20f);
+            LongFlickSqrMagnitude = PlayerPrefs.GetFloat("longFlickInput", 4f);
+
+            AccurateFlick = (PlayerPrefs.GetInt("accurateFlickToggle", 0) != 0);
         }
 
 
@@ -1708,7 +1715,7 @@ namespace Artistar.Rhythm.Controller
                             if (touchPhase == TouchPhase.Moved && controller.IsFlickBeginTouch)
                             {
                                 var offset = controller.FlickBeginTouchPos - pos;
-                                float sqrLen = offset.sqrMagnitude;
+                                float sqrLen = (AccurateFlick) ? offset.magnitude : offset.sqrMagnitude;
 
                                 if (sqrLen >= FlickSqrMagnitude)
                                 {        
@@ -1928,9 +1935,9 @@ namespace Artistar.Rhythm.Controller
                         if (controller.IsFlickBeginTouch)
                         {
                             var offset = pos - controller.FlickBeginTouchPos;
-                            float sqrLen = offset.sqrMagnitude;
+                            float sqrLen = (AccurateFlick) ? offset.magnitude : offset.sqrMagnitude;
 
-                            if (sqrLen >= 4f)
+                            if (sqrLen >= LongFlickSqrMagnitude)
                             {
                                 GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                 controller.Note.jUDGMENT = check;

@@ -31,6 +31,9 @@ public class RhythmTimingSettingPopup : Popup
     [SerializeField] private TMP_InputField greatInput;
     [SerializeField] private TMP_InputField goodInput;
     [SerializeField] private TMP_InputField flickInput;
+    [SerializeField] private TMP_InputField longFlickInput;
+
+    [SerializeField] private Toggle accurateFlickToggle;
     //   [SerializeField] private InputField badInput;
 
     public new class Params : Popup.Params
@@ -56,6 +59,9 @@ public class RhythmTimingSettingPopup : Popup
         greatInput.text = PlayerPrefs.GetFloat("greatInput", 0.075f).ToString();
         goodInput.text = PlayerPrefs.GetFloat("goodInput", 0.1f).ToString();
         flickInput.text = PlayerPrefs.GetFloat("flickInput", 20f).ToString();
+        longFlickInput.text = PlayerPrefs.GetFloat("longFlickInput", 4f).ToString();
+
+        accurateFlickToggle.isOn = (PlayerPrefs.GetInt("accurateFlickToggle", 0) != 0);
         //  badInput.text = PlayerPrefs.GetFloat("badInput", 0.2f).ToString();
     }
 
@@ -79,6 +85,15 @@ public class RhythmTimingSettingPopup : Popup
     {
         PlayerPrefs.SetInt("goodToggle", (this.goodToggle.isOn) ? 1 : 0);
     }
+
+
+
+
+    public void OnvalueChangedAccurateFlickToggle()
+    {
+        PlayerPrefs.SetInt("accurateFlickToggle", (this.accurateFlickToggle.isOn) ? 1 : 0);
+    }
+
 
     public override void OnTriggerX()
     {
@@ -171,6 +186,25 @@ public class RhythmTimingSettingPopup : Popup
         else
         {
             PlayerPrefs.SetFloat("flickInput", 20f);
+        }
+
+
+
+        if (!string.IsNullOrEmpty(longFlickInput.text))
+        {
+            float value = 0f;
+            if (float.TryParse(longFlickInput.text, out value))
+            {
+                PlayerPrefs.SetFloat("longFlickInput", value);
+            }
+            else
+            {
+                PlayerPrefs.SetFloat("longFlickInput", 4f);
+            }
+        }
+        else
+        {
+            PlayerPrefs.SetFloat("longFlickInput", 4f);
         }
     }
 }
