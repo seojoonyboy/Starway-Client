@@ -84,8 +84,7 @@ public class RhythmSettingPopup : Popup
 
         max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;
 
-        OnSwich(true);
-        OnEffect(true);
+        OnSwich(true);        
         
         volumSlider.value = GameStorage.RhythmBGM;
         vla = volumSlider.value;
