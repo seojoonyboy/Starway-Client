@@ -1990,7 +1990,7 @@ namespace Snowballs.Client.Scene
                     {
                         itemParam.isCount = true;
                         int count = GameStorage.PlayerStorage.GetPlayerItemCount(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].CardData.StarUpItem);
-                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), (int)GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade + count);
+                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490),count);
                     }
                     else
                     {
@@ -2132,7 +2132,7 @@ namespace Snowballs.Client.Scene
                         itemParam.isCount = true;
 
                         int count = GameStorage.PlayerStorage.GetPlayerItemCount(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].CardData.StarUpItem);
-                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), (int)GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].grade + count);
+                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), count);
                     }
                     else
                     {
