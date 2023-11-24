@@ -1385,7 +1385,7 @@ MonoBehaviour:
   firstText: {fileID: 8746772202889162703}
   secondText: {fileID: 1394794344456706274}
   limitWidth: 200
-  textDistance: 200
+  textDistance: 300
   textManualDistance: 0
   waitTime: 0.5
   movespeed: 1
@@ -3984,7 +3984,7 @@ MonoBehaviour:
   firstText: {fileID: 1394794344456706274}
   secondText: {fileID: 0}
   limitWidth: 200
-  textDistance: 200
+  textDistance: 300
   textManualDistance: 0
   waitTime: 0.5
   movespeed: 5
