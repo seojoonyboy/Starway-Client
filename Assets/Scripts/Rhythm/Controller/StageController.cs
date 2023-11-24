@@ -370,7 +370,7 @@ namespace Artistar.Rhythm.Controller
 
         private bool AccurateFlick = false;
 
-        private const string Ingame = "Ingame";
+        private const string INGAME_CONST = "Ingame";
 
         #endregion
 
@@ -752,7 +752,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (this.IsTouchingLong())
             {
-                CommonProcessController.MuteEffectSound(Ingame, 23);
+                CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
             }
         }
 
@@ -1593,20 +1593,20 @@ namespace Artistar.Rhythm.Controller
             switch(note.type)
             {
                 case NoteType.A:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 24, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
                     break;
 
                 case NoteType.B:
                     if (!IsTouchingLong())
-                        CommonProcessController.PlayOneShotEffectSound("Ingame", 23);
+                        CommonProcessController.PlayEffectSoundAtZeroIndex(INGAME_CONST, 23);
                     break;
 
                 case NoteType.C:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 22, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 22, 0.6f);
                     break;
 
                 case NoteType.D:
-                    CommonProcessController.PlayOneShotEffectSound("Ingame", 21, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 0.6f);
                     break;
             }
         }
@@ -1923,7 +1923,7 @@ namespace Artistar.Rhythm.Controller
 
                                         if (!IsTouchingLong())
                                         {
-                                            CommonProcessController.MuteEffectSound(Ingame, 23);
+                                            CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
                                         }
 
                                     }
@@ -2092,7 +2092,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (!IsTouchingLong())
                 {
-                    CommonProcessController.MuteEffectSound(Ingame, 23);
+                    CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
                 }
 
                 touchInfos[fingerId].Clear();
