@@ -10,6 +10,7 @@ namespace Snowballs.Sheets.Data
 	{
 		public Int32 Code;
 		public Int32 PopUpType;
+		public Int32 ExposurePos;
 		public Int32 PopUpStoreTypeConnectCode;
 		public Int32 PopUpStoreTypeCnt;
 		public Boolean PopUpStoreRepeat;
