@@ -17,10 +17,16 @@ namespace Snowballs.Sheets.Data
 		public Boolean RhythmRankingWeeklyReset;
 		public Boolean RhythmRankingDailyReset;
 		public Int32 RhythmRankingResetDay;
-		public UInt64 RhythmRankingResetTime;
-		public DateTime DT_RhythmRankingResetTime
+		public String RhythmRankingResetTime;
+		public UInt64 StartAt;
+		public DateTime DT_StartAt
 		{
-			get { return SBTime.Instance.ecma262ToServerTime(RhythmRankingResetTime); }
+			get { return SBTime.Instance.ecma262ToServerTime(StartAt); }
+		}
+		public UInt64 EndAt;
+		public DateTime DT_EndAt
+		{
+			get { return SBTime.Instance.ecma262ToServerTime(EndAt); }
 		}
 		public Int32 RhythmRankingResetLocale;
 		public Int32 RhythmRankingReward;
