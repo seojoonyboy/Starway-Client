@@ -6301,7 +6301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb7087d4d4073eb4ba574932dd7d01fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiHandleRectTransform: {fileID: 7321118161197252410}
+  uiHandleRectTransform: {fileID: 0}
   backgroundActiveColor: {r: 0.6313726, g: 0.21176471, b: 1, a: 1}
   handleActiveColor: {r: 1, g: 1, b: 1, a: 1}
   descText: {fileID: 0}
