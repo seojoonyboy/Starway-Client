@@ -173,6 +173,9 @@ namespace Artistar.Rhythm.Controller
         public float velocity = 0.0f;
 
 
+        double trackStartTime;
+        double trackPauseTime;
+        float trackTotalPauseTime;
 
         private StageState _state = StageState.Init;
         [HideInInspector]
@@ -191,11 +194,13 @@ namespace Artistar.Rhythm.Controller
                         if (StageState.Play == value)
                         {
                             this.musicAudioSource.Play();
-                            this.isFirstMusic = true;
-                            musicAudioSource.volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+                           // this.isFirstMusic = true;
                         }
                         else
+                        {
                             this.musicAudioSource.Pause();
+                            trackPauseTime = AudioSettings.dspTime;
+                        }
                     }
                 }
             }
@@ -382,7 +387,7 @@ namespace Artistar.Rhythm.Controller
 
         private bool isRefreshDashboard; // 대쉬보드 업데이트를 해야하는지 판별하는 변수. (좀 더 확인 필요.)
 
-        private bool isFirstMusic = true; // 처음만 음악 씽크를 맞추기위한 변수.
+      //  private bool isFirstMusic = true; // 처음만 음악 씽크를 맞추기위한 변수.
 
         private Dictionary<NoteType, NoteProcessInfo> noteProcessInfo = new Dictionary<NoteType, NoteProcessInfo>();
 
@@ -445,23 +450,27 @@ namespace Artistar.Rhythm.Controller
         {
             if (StageState.Play == this._state)
             {
-                delta = Time.deltaTime;
-                if (this.isFirstMusic && null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
+                
+                if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
                     /////////// 임시임. 나중에 따로 처리해야함. 개발일때만 필요. 라이브에서는 필요하지 않음.
                     /*if (!isSetAudioSourceTime)
                     {
                         this.SetAudioSourceTime();
                     }*/
-#if UNITY_EDITOR || UNITY_ANDROID
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
-#elif UNITY_IOS
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
-#endif
-                    this.isFirstMusic = false;
+
+                    /*#if UNITY_EDITOR || UNITY_ANDROID
+                                        this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
+                    #elif UNITY_IOS
+                                        this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
+                    #endif
+                                        this.isFirstMusic = false;*/
+                   // Debug.Log(AudioSettings.dspTime);
+                    this.SetNewTick(this.musicAudioWave.beginTime + (float)GetTrackTime() - this.audioSyncValue - this.trackTotalPauseTime);
                 }
                 else
                 {
+                    delta = Time.deltaTime;
                     this.SetNewTick(this.oldTick + delta);
                 }
 
@@ -750,18 +759,27 @@ namespace Artistar.Rhythm.Controller
 
         public void StopLongTouchSound()
         {
-            if (this.IsTouchingLong())
+            if (this.IsTouchingLong() && this.isNoteSoundPlay)
             {
                 CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
             }
         }
 
 
-#endregion
+        public void AddPauseTotalTime()
+        {
+            if (this.trackPauseTime > 0d)
+            {
+                this.trackTotalPauseTime += (float)(AudioSettings.dspTime - this.trackPauseTime);
+                this.trackPauseTime = 0;
+            }
+        }
+
+        #endregion
 
 
 
-#region Private Methods
+        #region Private Methods
 
         // 리듬 인게임 Framerate 설정.
         private void SetTargetFrameRate()
@@ -888,9 +906,9 @@ namespace Artistar.Rhythm.Controller
             this.boosterActiveCount = InGameLoadingScene.LoadDatas.Variables.boosterActiveCount;
         }
 
-        private void SetScoreGradeMaxValue(RhythmScoreGradeType type)
+        double GetTrackTime()
         {
-
+            return AudioSettings.dspTime - this.trackStartTime;
         }
 
 
@@ -959,10 +977,9 @@ namespace Artistar.Rhythm.Controller
                         if (!this.musicAudioSource.isPlaying)
                         {
                             // wave.Play(this.musicAudioSource);
-                            this.musicAudioSource.clip = InGameLoadingScene.LoadDatas.AudioClips[audioIndex];
-                            this.musicAudioSource.Play();
+                            this.StartMusic();
                             this.musicAudioWave = wave;
-                            this.isFirstMusic = true;
+                          //  this.isFirstMusic = true;
                             audioIndex++;
                         }
                         break;
@@ -978,6 +995,14 @@ namespace Artistar.Rhythm.Controller
                         break;
                 }
             }
+        }
+
+        void StartMusic()
+        {
+            this.musicAudioSource.clip = InGameLoadingScene.LoadDatas.AudioClips[audioIndex];
+            this.musicAudioSource.Play();
+            this.trackStartTime = AudioSettings.dspTime;
+            this.musicAudioSource.PlayScheduled(this.trackStartTime);
         }
 
 
@@ -1590,7 +1615,11 @@ namespace Artistar.Rhythm.Controller
             if (!this.isNoteSoundPlay)
                 return;
 
-            switch(note.type)
+            if (note.jUDGMENT >= JUDGMENT.Bad)
+                return;
+
+
+            switch (note.type)
             {
                 case NoteType.A:
                     CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
@@ -1598,7 +1627,10 @@ namespace Artistar.Rhythm.Controller
 
                 case NoteType.B:
                     if (!IsTouchingLong())
+                    {
+                        CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
                         CommonProcessController.PlayEffectSoundAtZeroIndex(INGAME_CONST, 23);
+                    }
                     break;
 
                 case NoteType.C:
@@ -1769,9 +1801,9 @@ namespace Artistar.Rhythm.Controller
                                 {        
                                     GameEffectController.PlayChannelTouchEffect(note.NoteChannel, note.type);
                                     if (!controller.Note.isCount)
-                                    {
-                                        this.PlayNoteTouchSound(note);
+                                    {                          
                                         this.NoteResultProcessing(controller, check);
+                                        this.PlayNoteTouchSound(note);
                                     }
 
                                     controller.Explode(true);
@@ -1921,7 +1953,7 @@ namespace Artistar.Rhythm.Controller
                                         // GetTouchInfos(touchIndex).IsTouchEffect = false;
                                         StopTouchEffect(touchIndex);
 
-                                        if (!IsTouchingLong())
+                                        if (!IsTouchingLong() && this.isNoteSoundPlay)
                                         {
                                             CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
                                         }
@@ -2014,7 +2046,11 @@ namespace Artistar.Rhythm.Controller
                             controller.Note.jUDGMENT = check;
 
                             this.NoteResultProcessing(controller, check);
-                         
+
+                            if (this.isNoteSoundPlay && controller.Note.jUDGMENT < JUDGMENT.Bad)
+                            {
+                                CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                            }
                             controller.Explode(true);
 
                             this.delegateNoteCheck?.Invoke();
@@ -2090,7 +2126,7 @@ namespace Artistar.Rhythm.Controller
 
                 StopTouchEffect(fingerId);
 
-                if (!IsTouchingLong())
+                if (!IsTouchingLong() && this.isNoteSoundPlay)
                 {
                     CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
                 }

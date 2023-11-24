@@ -64,7 +64,7 @@ namespace Snowballs.Client.Scene
                 case SceneController.Scene.RhythmInGameLoading:
                 case SceneController.Scene.RhythmInGame:
                 case SceneController.Scene.RhythmResult:
-
+      
 #if UNITY_EDITOR
                     GameViewUtils.ChangeGameViewLandscape();
 #endif
@@ -78,7 +78,10 @@ namespace Snowballs.Client.Scene
                     UnityEngine.Screen.orientation = ScreenOrientation.LandscapeLeft;
                     UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
 
-                    GameScene.Instance.RefreshPopupResolutionController(false);
+                    if (scene == SceneController.Scene.RhythmResult)
+                    {
+                        GameScene.Instance.RefreshPopupResolutionController(false);
+                    }
 
                     break;
 
@@ -97,7 +100,10 @@ namespace Snowballs.Client.Scene
                     Screen.orientation = ScreenOrientation.Portrait;
                     UnityEngine.Screen.orientation = ScreenOrientation.AutoRotation;
 
-                    GameScene.Instance.RefreshPopupResolutionController(true);
+                    if (scene == SceneController.Scene.RhythmResult)
+                    {
+                        GameScene.Instance.RefreshPopupResolutionController(true);
+                    }
 
                     break;
             }
