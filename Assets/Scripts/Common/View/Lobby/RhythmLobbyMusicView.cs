@@ -146,7 +146,10 @@ namespace Snowballs.Client.View.Lobby
         void DefaultSong()
         {
             LoopListViewItem2 item = null;
+            int count = loopListView.ShownItemCount;
+            if(count > 0 && count < 4)
             item = loopListView.GetShownItemByIndex(1);
+            else item = loopListView.GetShownItemByIndex(2);
             RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
             RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
             Volume(itemScript);

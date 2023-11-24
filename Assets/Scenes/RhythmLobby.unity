@@ -9744,7 +9744,7 @@ MonoBehaviour:
   mSupportScrollBar: 1
   mItemSnapEnable: 1
   mViewPortSnapPivot: {x: 0.5, y: 0.5}
-  mItemSnapPivot: {x: 0.5, y: 0.5}
+  mItemSnapPivot: {x: 0.665, y: 0.5}
 --- !u!114 &475101313
 MonoBehaviour:
   m_ObjectHideFlags: 0
