@@ -113,20 +113,20 @@ namespace Snowballs.Client.View.Lobby
             albumSong = data.alumCode;
             if(data.isfavorite == 1) action = true;
             else action = false;
-            musicView = data.view;
-            if(musicView != null)
-            {
-                initFavorite();
-            }
-             
-            mvImage.SetActive(isMv);
+            musicView = data.view;            
+                         
             isMv = data.MV;
             isNormal = data.Normal;
             isStage = data.Stage;
             rank_count = (int)data.songRrade;
             isFavorite = data.favorite;
-            
-            ranktext = data.songRrade.ToString();            
+            ranktext = data.songRrade.ToString();
+
+            if (musicView != null)
+            {
+                initFavorite();
+            }
+            mvImage.SetActive(isMv);                
         }
 
         public void SetRankImage(int count)

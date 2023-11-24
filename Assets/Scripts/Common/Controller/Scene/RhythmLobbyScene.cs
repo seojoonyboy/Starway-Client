@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using Snowballs.Util;
 using TMPro;
 using UnityEngine.Networking;
+using System.Linq;
 
 namespace Snowballs.Client.Scene
 {
@@ -39,8 +40,9 @@ namespace Snowballs.Client.Scene
 
         [SerializeField] private RhythmLobbyMusicView musicView;
 
-        private List<RhythmGameStorage.SongData> songData = new (); 
-        
+        private List<RhythmGameStorage.SongData> songData = new ();
+
+        private List<RhythmSongList> favorateData = new List<RhythmSongList>();
         
 
         public enum STATE
@@ -727,12 +729,18 @@ namespace Snowballs.Client.Scene
                 
             this.musicView.RefreshSongList(songData);
             
-            this.musicView.listView.RefreshAllShownItem();
+            //this.musicView.listView.RefreshAllShownItem();            
         }
 
         void RefreshDropDownFavorate()
         {
-            this.musicView.Favort();
+            //this.musicView.Favort();
+            GameStorage.RhythmGameStorage.AddFavorate(this.musicView.AlbumCode);            
+            
+            this.favorateData = GameStorage.RhythmGameStorage.rhythmSong.FavorateList;            
+
+            this.musicView.RefreshFavorate(favorateData);
+
             //this.musicView.listView.RefreshAllShownItem();
         }
     }
