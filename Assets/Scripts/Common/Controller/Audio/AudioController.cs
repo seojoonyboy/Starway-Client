@@ -726,7 +726,10 @@ namespace Snowballs.Client.Controller
 
                     //Note. Android Oboe Asset 연동 예정
                     audioSource.clip = targetClip;
-                    audioSource.volume = volume;
+                    if (audioSource.volume != volume)
+                    {
+                        audioSource.volume = volume;
+                    }
                     audioSource.PlayOneShot(targetClip);
 #endif
                 }

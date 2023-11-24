@@ -1606,16 +1606,21 @@ public static class ViewController
 
             cardItem.artistNamePath = TextureController.GetTexturePath(card.ArtistData.GetArtistResourceSonByNameImage());
             cardItem.itemName = card.CardName;
-
+            
             int plusValue = (cardGetList.ContainsKey(rewardCardData.CardData.Code)) ? cardGetList[rewardCardData.CardData.Code] : 0;
-            int gradeUpItemValue = GameStorage.PlayerStorage.GetPlayerItemCount(rewardCardData.CardData.StarUpItem);
-            if (((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue)) == CardGradeType.Rank4)
+            int playerItemCount = GameStorage.PlayerStorage.GetPlayerItemCount(rewardCardData.CardData.StarUpItem);
+
+            var grade = (CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade);
+
+            var toReachGradeCnt = GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].GetTotalRankUpItemToReachGrade(grade);
+                        
+            if (toReachGradeCnt + playerItemCount + plusValue >= GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].GetTotalRankUpItemCnt())
             {
                 cardItem.openType = GachaPopup.CardGachaOpenType.Max;
                 cardItem.count = string.Format("x{0}", SBDataSheet.Instance.GameConfig[15].integerValue);
-                // 추가 필요.
             }
-            else if ((CardGradeType)((int)GameStorage.MyCardStorage.MyCardDictionary[rewardCardData.CardData.Code].grade + plusValue + gradeUpItemValue) > CardGradeType.None)
+                        
+            else if (grade + toReachGradeCnt + playerItemCount + plusValue > 0)
             {
                 cardItem.openType = GachaPopup.CardGachaOpenType.Duplication;
                 cardItem.itemPath = TextureController.GetTexturePath(rewardCardData.CardData.GetItemProductionByStarUpItem().GetItemResourceByIconImage());

@@ -208,6 +208,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 
                 if (!isRhythmIngame)
                 {
+                    this.portraitImage.SetActive(true);
                     this.ingameDimmedObj.SetActive(false);
                     this.softMask.SetActive(true);
                     
@@ -218,6 +219,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 //리듬 인게임에 대한 처리
                 else
                 {
+                    this.portraitImage.SetActive(false);
                     if (row.TargetObject != -1)
                     {
                         //튜토리얼 등장까지 대기
@@ -240,7 +242,8 @@ namespace Snowballs.Client.Controller.Tutorial
             {
                 SBDebug.Log("튜토리얼 취소됨");
                 this.CloseTutorial();
-                CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
+                
+                if(_isRhythmIngame) CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 onFinished?.Invoke();
                 return;
             }
@@ -551,7 +554,8 @@ namespace Snowballs.Client.Controller.Tutorial
             subText = string.Empty;
         }
         this.IsTypingText = false;
-        this.toNextTextObj.SetActive(true);
+        
+        if(!_isRhythmIngame) this.toNextTextObj.SetActive(true);
     }
 
     private void CloseTutorial()

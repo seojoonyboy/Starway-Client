@@ -43,10 +43,10 @@ namespace Snowballs.Sheets.Data
 			if (NameLocale == default) return null;
 			return SBDataSheet.Instance.ProductLocale[NameLocale];
 		}
-		public ProductLocale GetProductLocaleByDesLocale()
+		public List<PopupDes> GetDesLocale()
 		{
 			if (DesLocale == default) return null;
-			return SBDataSheet.Instance.ProductLocale[DesLocale];
+			return SBDataSheet.Instance.GetPopupDesListByBundle(DesLocale);
 		}
 		public List<CardGachaLvUpPackageSon> GetLvUpPackageCode()
 		{
