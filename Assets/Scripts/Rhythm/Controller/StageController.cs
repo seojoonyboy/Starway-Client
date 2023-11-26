@@ -172,7 +172,7 @@ namespace Artistar.Rhythm.Controller
         [HideInInspector]
         public float velocity = 0.0f;
 
-
+        float trackCurrentTime;
         double trackStartTime;
         double trackPauseTime;
         float trackTotalPauseTime;
@@ -445,7 +445,19 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        private float previousFrameTime;                // 이전 프레임 시간
+        private double lastReportedPlayheadPosition;    // 이전 dspTime
+                                            
+        public double interpolatedDspTime { get; private set; }
 
+        // 노트, 판정 등에 사용되는 실제 시간 (0초부터)
+        public double gameTime { get; private set; }
+
+        public double gameTimeOffset                    // 게임시간 오프셋
+        {
+            get;
+            private set;
+        }
         void Update()
         {
             if (StageState.Play == this._state)
@@ -465,8 +477,34 @@ namespace Artistar.Rhythm.Controller
                                         this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
                     #endif
                                         this.isFirstMusic = false;*/
-                   // Debug.Log(AudioSettings.dspTime);
-                    this.SetNewTick(this.musicAudioWave.beginTime + (float)GetTrackTime() - this.audioSyncValue - this.trackTotalPauseTime);
+                    // Debug.Log(AudioSettings.dspTime);
+
+                  /*  float unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
+                    if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
+                    {
+                    //    Debug.Log("11111111");
+                        interpolatedDspTime += unscaledDeltaTime;
+                    }
+                   // Debug.Log("2222222");
+                    previousFrameTime = Time.unscaledTime;
+
+                    // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
+                    if (AudioSettings.dspTime != lastReportedPlayheadPosition)
+                    {
+                      //  Debug.Log("3333333");
+                        lastReportedPlayheadPosition = AudioSettings.dspTime;
+                        interpolatedDspTime = AudioSettings.dspTime;
+                    }
+                   // Debug.Log("444444");
+                    // 게임 시간 = (보간된 시간) - (게임시간 오프셋)
+                    gameTime = interpolatedDspTime - gameTimeOffset;
+                    Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
+                  */
+                    SetTrackCurrentTime();
+
+                 //   Debug.Log(trackCurrentTime);
+
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime - this.audioSyncValue - this.trackTotalPauseTime);
                 }
                 else
                 {
@@ -906,9 +944,27 @@ namespace Artistar.Rhythm.Controller
             this.boosterActiveCount = InGameLoadingScene.LoadDatas.Variables.boosterActiveCount;
         }
 
-        double GetTrackTime()
+        float unscaledDeltaTime;
+        void SetTrackCurrentTime()
         {
-            return AudioSettings.dspTime - this.trackStartTime;
+        //    this.trackCurrentTime = (float)(AudioSettings.dspTime - this.trackStartTime);
+
+            unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
+            if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
+            {
+                interpolatedDspTime += unscaledDeltaTime;
+            }
+            previousFrameTime = Time.unscaledTime;
+
+            // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
+            if (AudioSettings.dspTime != lastReportedPlayheadPosition)
+            {
+                lastReportedPlayheadPosition = AudioSettings.dspTime;
+                interpolatedDspTime = AudioSettings.dspTime;
+            }
+
+            this.trackCurrentTime = (float)(interpolatedDspTime - gameTimeOffset - this.trackStartTime);
+           // Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
         }
 
 
