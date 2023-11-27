@@ -445,6 +445,12 @@ namespace Artistar.Rhythm.Controller
            }
         }
 
+        public void OnClickClear()
+        {
+            BaseController.stageController.CheatClear();
+        }
+
+
         public void OnClickContinuePlay()
         {
             bool isFailPopup = InGameLoadingScene.LoadDatas.IsSceneStatus;
