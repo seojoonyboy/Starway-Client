@@ -24,6 +24,7 @@ namespace Snowballs.Client.Scene
 
         SelectCardView selectCardView;
 
+        private List<EventStackStorage.OpenPopupStoreEventInfo> _newOpenedPopupStoreEventInfos;
 
         // 현재 선택된 가챠 패키지 Index.
         int selectedGachaIndex = 0;
@@ -129,6 +130,13 @@ namespace Snowballs.Client.Scene
         private void Start()
         {
             this.BindMainViewEvents();
+            this.BindGlobalEvents();
+        }
+
+        private void OnDisable()
+        {
+            this.RemoveMainViewEvents();
+            this.RemoveGlobalEvents();
         }
 
         private void BindMainViewEvents()
@@ -145,9 +153,76 @@ namespace Snowballs.Client.Scene
             this.selectCardView.BindEvent(SelectCardView.EVENT.ADGacha, (evt, arg) => { this.OnADGacha((GameObject)arg); });
         }
 
+        private void BindGlobalEvents()
+        {
+            BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>.Add("Snowballs.Client.NewPopupStoreOpen", OnNewPopupEvent);
+        }
+
         private void RemoveMainViewEvents()
         {
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.Back);
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.Help);
 
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.GachaBasic);
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.GachaPremium);
+
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.Probability);
+
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.SubscriptionGacha);
+            this.selectCardView.RemoveEvent(SelectCardView.EVENT.ADGacha);
+        }
+
+        private void RemoveGlobalEvents()
+        {
+            BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>.Remove("Snowballs.Client.NewPopupStoreOpen", OnNewPopupEvent);
+        }
+
+        private void OnNewPopupEvent(EventStackStorage.OpenPopupStoreEventInfo popupStoreEventInfo)
+        {
+            if(popupStoreEventInfo.exposurePos != 5) return;
+            this.AddPopupStoreOpenedEvent(popupStoreEventInfo);
+        }
+        
+        private void AddPopupStoreOpenedEvent(EventStackStorage.OpenPopupStoreEventInfo popupStoreEventInfo)
+        {
+            if (this._newOpenedPopupStoreEventInfos == null)
+                this._newOpenedPopupStoreEventInfos = new List<EventStackStorage.OpenPopupStoreEventInfo>();
+            
+            this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
+        }
+
+        public void OpenPopupStorePopup(Action cb)
+        {
+            if (this._newOpenedPopupStoreEventInfos == null || this._newOpenedPopupStoreEventInfos.Count == 0)
+            {
+                cb?.Invoke();
+                return;
+            }
+            
+            List<PopupStoreStorage.PopupStoreData>
+                packageDisplayList = new List<PopupStoreStorage.PopupStoreData>();
+
+            foreach (EventStackStorage.OpenPopupStoreEventInfo eventInfo in this._newOpenedPopupStoreEventInfos)
+            {
+                var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[eventInfo.popupStoreCode];
+                    
+                PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(
+                    popupStoreSheetData,
+                    eventInfo.endAt
+                );
+                
+                packageDisplayList.Add(popupStoreData);
+            }
+            
+            PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+            popupParams.packageDisplayList = packageDisplayList;
+            popupParams.isAutoOpened = true;
+            
+            Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+            {
+                this._newOpenedPopupStoreEventInfos.Clear();
+                cb?.Invoke();
+            });
         }
 
         public void OnMainBack(GameObject go)
@@ -792,12 +867,14 @@ namespace Snowballs.Client.Scene
                                     {
                                         ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
-                                            // 얻은 상품을 셋팅한다.
-                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                            this.OpenPopupStorePopup(() =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
-                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
-
-                                            this.CheckEventState();
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                this.CheckEventState();
+                                            });
 
                                         }, true, LocaleController.GetSystemLocale(613));
                                     });
@@ -814,13 +891,15 @@ namespace Snowballs.Client.Scene
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
-                                                // 얻은 상품을 셋팅한다.
-                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                                this.OpenPopupStorePopup(() =>
+                                                {
+                                                    // 얻은 상품을 셋팅한다.
+                                                    GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
-                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                    this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
-                                                this.CheckEventState();
-
+                                                    this.CheckEventState();
+                                                });
                                             }, true, LocaleController.GetSystemLocale(613));
                                         });
 
@@ -1460,13 +1539,14 @@ namespace Snowballs.Client.Scene
                                     {
                                         ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
-                                            // 얻은 상품을 셋팅한다.
-                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                            this.OpenPopupStorePopup(() =>
+                                            {
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
-                                            this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
-
-                                            this.CheckEventState();
-
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                this.CheckEventState();
+                                            });
                                         }, true, LocaleController.GetSystemLocale(613));
                                     });
                                 }
@@ -1482,19 +1562,16 @@ namespace Snowballs.Client.Scene
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                             {
-                                                // 얻은 상품을 셋팅한다.
-                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+                                                this.OpenPopupStorePopup(() =>
+                                                {
+                                                    // 얻은 상품을 셋팅한다.
+                                                    GameStorage.ItemStorage.GetReward(gachaResponse.data);
 
-                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
-
-                                                this.CheckEventState();
-
+                                                    this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                    this.CheckEventState();
+                                                });
                                             }, true, "보상 획득");
                                         });
-                                        //   LoadingIndicator.Hide();
-                                        //  this.action = action;
-                                        //    this.selectCardView.VideoPlayer.Prepare();
-
                                     }));
                                 }
                             }

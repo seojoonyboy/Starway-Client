@@ -773,10 +773,13 @@ namespace Snowballs.Client.Model
         {
             public DateTime endAt;
             public int popupStoreCode;
-            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt)
+            public int exposurePos;
+            
+            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt, int exposurePos)
             {
                 this.popupStoreCode = popupStoreCode;
                 this.endAt = endAt;
+                this.exposurePos = exposurePos;
             }
         }
 
@@ -3763,7 +3766,7 @@ namespace Snowballs.Client.Model
         {
             if (this.BattleLeaderCards == null)
             {
-                this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+                this.BattleLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
             }
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard != null)
@@ -3781,11 +3784,11 @@ namespace Snowballs.Client.Model
 
         public void SetBestLeaderCard()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
 
             if (this.BestLeaderCards == null)
             {
-                this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+                this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
             }
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards != null)
@@ -4628,12 +4631,12 @@ namespace Snowballs.Client.Model
 
         public void ReleaseAllBattleLeader()
         {
-            this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            this.BattleLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
         }
 
         public void ReleaseAllBestLeader()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
         }
         
         public void ReleaseAllRhythmLeader()
@@ -9653,6 +9656,9 @@ namespace Snowballs.Client.Model
 
     public class PopupStoreStorage : Storage
     {
+        public delegate void delegateOnPopupStoreChanged();
+        public delegateOnPopupStoreChanged OnPopupStoreChanged;
+
         public PopupStoreStorage()
         {
             this.UpdateAvailablePopupStoreList();
@@ -9717,6 +9723,7 @@ namespace Snowballs.Client.Model
             DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
             
             this.AddAvailablePopupStore(popupStoreCode, serverTime);
+            this.OnPopupStoreChanged?.Invoke();
         }
 
         public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)
@@ -9727,7 +9734,9 @@ namespace Snowballs.Client.Model
             
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
+            
             this.availablePopupStoreList.Add(popupStoreData);
+            this.OnPopupStoreChanged?.Invoke();
             
             //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
             this.availablePopupStoreList.Sort(
@@ -9748,6 +9757,7 @@ namespace Snowballs.Client.Model
             if(targetItem == null) return;
 
             this.availablePopupStoreList.Remove(targetItem);
+            this.OnPopupStoreChanged?.Invoke();
         }
 
         private void AddDummyPopupStoreData()
@@ -9757,7 +9767,7 @@ namespace Snowballs.Client.Model
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
                 //종료시간은 임의로 1분씩 늘어나게 설정한다.
-                remainTime = remainTime.AddSeconds(240);
+                remainTime = remainTime.AddSeconds(30);
                 PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }

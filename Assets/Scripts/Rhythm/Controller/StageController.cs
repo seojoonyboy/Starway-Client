@@ -2640,7 +2640,7 @@ namespace Artistar.Rhythm.Controller
                   RhythmState.CANCEL,
                   continueTryCount,
                   (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
-                  1,
+                  (int)currentScoreGrade,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,

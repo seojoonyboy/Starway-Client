@@ -1457,12 +1457,13 @@ namespace Snowballs.Client.Scene
                 RedDotRecorder.Instance.AddRedDot(redDotArgs);
 
                 int.TryParse(invokeDto.resource, out var popupStoreCode);
-                
+                int exposurePos = SBDataSheet.Instance.PopUpStore[popupStoreCode].ExposurePos;
+
                 //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
                 ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
                 DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
                 EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
-                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime);
+                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime, exposurePos);
 
                 var currentAvailablePopupStore = GameStorage.PopupStoreStorage
                     .GetAvailablePopupStore();
@@ -1474,6 +1475,10 @@ namespace Snowballs.Client.Scene
                     {
                         GameStorage.EventStackStorage.AddEvent(openPopupStoreEventInfo);
                         GameStorage.PopupStoreStorage.AddAvailablePopupStore(invokeDto);
+                        
+                        //exposurePos 값에 따라서 즉시 띄워야 하는 경우 BroadcastTunnel을 통해서 글로벌 이벤트를 받아 띄운다.
+                        BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>
+                            .Notify("Snowballs.Client.NewPopupStoreOpen", openPopupStoreEventInfo);
                     }
                 }
             }
