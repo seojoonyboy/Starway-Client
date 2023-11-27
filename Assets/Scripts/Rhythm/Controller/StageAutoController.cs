@@ -72,14 +72,15 @@ namespace Artistar.Rhythm.Controller
                         controller.Note.jUDGMENT = check;
 
                         this.NoteResultProcessing(controller, check);
+                        this.PlayNoteTouchSound(controller.Note);
 
                         /*
                         controller.Note.SetNoteCheckBy(check);
                         this.ComboPlus(controller.Note.jUDGMENT);
                         this.ScoreCalculator(controller);*/
 
-                      //  if (null != this.delegateUpdateDashboard)
-                       //     isRefreshDashboard = true;
+                        //  if (null != this.delegateUpdateDashboard)
+                        //     isRefreshDashboard = true;
 
                         this.delegateNoteCheck?.Invoke();
                     }
@@ -99,6 +100,9 @@ namespace Artistar.Rhythm.Controller
                                 controller.Note.jUDGMENT = check;
 
                                 this.NoteResultProcessing(controller, check);
+
+
+                                this.PlayNoteTouchSound(controller.Note);
                                 /*
                                 controller.Note.SetNoteCheckBy(check);
                                 this.ComboPlus(controller.Note.jUDGMENT);
@@ -253,6 +257,12 @@ namespace Artistar.Rhythm.Controller
                                 }
 
                                 this.NoteResultProcessing(controller, check);
+                                this.PlayNoteTouchSound(controller.Note);
+
+                                if (!IsTouchingLong() && this.isNoteSoundPlay)
+                                {
+                                    CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                                }
 
                                 /*controller.Note.SetNoteCheckBy(check);
                                 this.ComboPlus(controller.Note.jUDGMENT);

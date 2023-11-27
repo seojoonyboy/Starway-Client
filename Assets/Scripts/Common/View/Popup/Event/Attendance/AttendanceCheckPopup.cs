@@ -37,16 +37,24 @@ public class AttendanceCheckPopup : Popup
     [Space(20)]
     #endregion
     
-    [SerializeField] private AttendanceItem[] gridItems;
+    [SerializeField] private AttendanceItem attendanceItem;
     [SerializeField] private TextMeshProUGUI remainingTime;
     [SerializeField] private Image background;
     [SerializeField] private AccumulateRewardItemView[] accumulateRewardItemViews;
 
+    [SerializeField] private TextMeshProUGUI totalRewardReceivedHeaderText;
     [SerializeField] private TextMeshProUGUI totalRewardReceivedCount;
+    
     [SerializeField] private TextMeshProUGUI bottomHeaderText, bottomContext;
 
     [SerializeField] private AttendanceRewardDescriptionModal descriptionModal;
     [SerializeField] private GameObject rewardPopupDimmedObj;
+
+    [SerializeField] private TextMeshProUGUI availableRewardItemExHeaderText;
+    [SerializeField] private GameObject availableRewardItemExObj;
+    [SerializeField] private Transform availableRewardItemExObjParent;
+    
+    
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
@@ -129,6 +137,7 @@ public class AttendanceCheckPopup : Popup
 
         this.InitBackground(bgLocaleAddress);
         this.InitAccumulateRewardImage(pB.dailyCumRewardData, playerStorage.Locale);
+        this.InitAvailableRewardExList(pB.dailyBonusInfoData);
 
         //Note. Server에서 하루가 지나면 todayReceivedPos 값, todayReceivedReward 값이 초기화 될 것이다.
         int receivedPos = dailyDto.todayReceivedPos;
@@ -151,59 +160,35 @@ public class AttendanceCheckPopup : Popup
         string cardFrontImagePath = AssetPathController.PATH_FOLDER_ASSETS + cardFrontImageLocaleAddress;
         string cardBackImagePath = AssetPathController.PATH_FOLDER_ASSETS + cardBackImageLocaleAddress;
         
-        for (int i = 0; i < this.gridItems.Length; i++)
-        {
-            AttendanceItem attendanceItem = this.gridItems[i];
-            var copiedIndex = i + 1;
-            CoroutineTaskManager.AddTask(
-                DownloadCardImages(
-                    (cardFrontTexture, cardBackTexture) =>
-                    {
-                        AttendanceItem.Param itemParam = new AttendanceItem.Param();
-                        itemParam.frontCardImageTexture = cardFrontTexture;
-                        itemParam.backCardImageTexture = cardBackTexture;
-                        itemParam.itemIndex = copiedIndex;
+        var copiedIndex = 1;
+        CoroutineTaskManager.AddTask(
+            DownloadCardImages(
+                (cardFrontTexture, cardBackTexture) =>
+                {
+                    AttendanceItem.Param itemParam = new AttendanceItem.Param();
+                    itemParam.frontCardImageTexture = cardFrontTexture;
+                    itemParam.backCardImageTexture = cardBackTexture;
+                    itemParam.itemIndex = copiedIndex;
 
-                        if (copiedIndex == receivedPos)
-                        {
-                            itemParam.isOpened = true;
+                    if (copiedIndex == receivedPos)
+                    {
+                        itemParam.isOpened = true;
                             
-                            if(this.todayReceivedReward != 0)
-                                itemParam.todayReceivedReward = this.todayReceivedReward;
-                        }
-                        else
-                        {
-                            itemParam.isOpened = false;
-                        }
+                        if(this.todayReceivedReward != 0)
+                            itemParam.todayReceivedReward = this.todayReceivedReward;
+                    }
+                    else
+                    {
+                        itemParam.isOpened = false;
+                    }
                         
-                        attendanceItem.Init(itemParam);
-                    }, cardFrontImagePath, cardBackImagePath
-                )
-            );
-        }
+                    attendanceItem.Init(itemParam);
+                }, cardFrontImagePath, cardBackImagePath
+            )
+        );
         
         //오늘 이미 보상을 받은 상태인 경우 하루가 지나기 전까지는 보상 요청을 할 수 없음
-        if (todayReceivedReward != 0)
-        {
-            foreach (AttendanceItem attendanceItem in this.gridItems)
-            {
-                attendanceItem.canOpen = false;
-            }
-        }
-        else
-        {
-            foreach (AttendanceItem attendanceItem in this.gridItems)
-            {
-                attendanceItem.canOpen = true;
-            }
-        }
-        
-        // RectTransform closeBtnRect = this.closeBtn.GetComponent<RectTransform>();
-        // float posY = closeBtnRect.localPosition.y;
-        // closeBtnRect.localPosition = new Vector3(470f, 760f);
-
-        // this.OpenDummyAccumReceivedPopup();
-        // this.OnDayChanged();
+        attendanceItem.canOpen = todayReceivedReward == 0;
 
         IEnumerator DownloadCardImages(Action<Texture2D, Texture2D> cb, string cardFrontPath, string cardBackPath)
         {
@@ -245,24 +230,6 @@ public class AttendanceCheckPopup : Popup
             cb?.Invoke(cardFrontTexture, cardBackTexture);
         }
     }
-
-    // private void Update()
-    // {
-    //     if (Input.GetKeyDown(KeyCode.L))
-    //     {
-    //         SBDebug.Log("Test Day Changed");
-    //             
-    //         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-    //         var dailyDto = eventStorage.GetDailyEventData(this.eventCode).dailyDto;
-    //         dailyDto.todayReceivedPos = 0;
-    //         dailyDto.todayReceivedReward = 0;
-    //             
-    //         PopupRoot.Instance.CloseForcedAllPopup(this.gameObject, this);
-    //         this.rewardPopupDimmedObj.SetActive(false);
-    //             
-    //         this.OnDayChanged();
-    //     }
-    // }
 
     private Func<DateTime> timeFunc = () => { return SBTime.Instance.ServerTime; };
 
@@ -443,13 +410,9 @@ public class AttendanceCheckPopup : Popup
     }
 
     //보상 획득시 다른 슬롯 모두 잠금
-    private void LockAllItemViews()
+    private void LockItemView()
     {
-        for (int i = 0; i < this.gridItems.Length; i++)
-        {
-            AttendanceItem attendanceItem = this.gridItems[i];
-            attendanceItem.canOpen = false;
-        }
+        attendanceItem.canOpen = false;
     }
 
     private void UpdateSeasonRemainingTime(TimeSpan time)
@@ -596,6 +559,64 @@ public class AttendanceCheckPopup : Popup
         
     }
 
+    //획득 가능 보상 목록
+    private void InitAvailableRewardExList(DailyBonusInfo dailyBonusInfo)
+    {
+        var dailyRewardList = dailyBonusInfo.GetDailyReward();
+        foreach (DailyReward dailyReward in dailyRewardList)
+        {
+            ItemProduction itemProduction = dailyReward.GetItemProductionByItem();
+            var itemImagePath = TextureController.GetTexturePath(itemProduction.GetItemResourceByIconImage());
+            var availableItemObj = Instantiate(this.availableRewardItemExObj, this.availableRewardItemExObjParent);
+
+            AvailableAttendanceItemView itemView = availableItemObj.GetComponent<AvailableAttendanceItemView>();
+            AvailableAttendanceItemView.Param itemViewParam = new AvailableAttendanceItemView.Param();
+            itemViewParam.imagePath = itemImagePath;
+            itemViewParam.amount = dailyReward.Value;
+            itemViewParam.dailyReward = dailyReward;
+            itemViewParam.OnClickAction = OnClickAvailableRewardItem;
+            itemView.Refresh(itemViewParam);
+        }
+    }
+
+    private void OnClickAvailableRewardItem(DailyReward dailyReward)
+    {
+        bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyReward.Item].ItemType == 3;
+        if(!isBoxItem) return;
+     
+        AttendanceRewardDescriptionModal.Params modalParam = new AttendanceRewardDescriptionModal.Params();
+        modalParam.rewardItems = new List<AttendanceRewardDescriptionModal.Item>();
+        
+        CoroutineTaskManager.AddTask(_DownloadTextures(() =>
+        {
+            this.descriptionModal.OnOpen(modalParam);
+        }));
+
+        IEnumerator _DownloadTextures(Action cb)
+        {
+            var boxItems = SBDataSheet.Instance.ItemProduction[dailyReward.Item].GetBoxBundle();
+            foreach (ItemBox boxItem in boxItems)
+            {
+                bool isFinished = false;
+                
+                ItemResource iconImage = SBDataSheet.Instance.ItemProduction[boxItem.ItemProduction].GetItemResourceByIconImage();
+                var downloadPath = TextureController.GetTexturePath(iconImage);
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    modalParam.rewardItems.Add(
+                        new AttendanceRewardDescriptionModal.Item(texture, boxItem.ItemQuantity)
+                    );
+
+                    isFinished = true;
+                });
+                
+                yield return new WaitUntil(() => isFinished);
+            }
+            
+            cb?.Invoke();
+        }
+    }
+
     private void InitBackground(string localeAddress)
     {
         string filePath = AssetPathController.PATH_FOLDER_ASSETS + localeAddress;
@@ -676,7 +697,7 @@ public class AttendanceCheckPopup : Popup
         
         this.isRewardTask = true;
 
-        this.LockAllItemViews();
+        this.LockItemView();
         
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
@@ -885,76 +906,6 @@ public class AttendanceCheckPopup : Popup
                 SBDebug.Log("Reward Receive Request Error In AttendanceCheckPopup");
                 cb?.Invoke(responseDto);
             }
-        });
-    }
-
-    public void OpenDummyAccumReceivedPopup()
-    {
-        VariationItemDto[] acquiredItems = new[] { new VariationItemDto(1, 100), new VariationItemDto(4, 100) };
-        VariationItemDto[] notReceivedItems = null;
-        AcquiredItemDto dummyRewards = new AcquiredItemDto(acquiredItems, notReceivedItems);
-
-        string dummyHeaderText = String.Empty;
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-
-        if (playerStorage.Locale == "ko")
-        {
-            dummyHeaderText = SBDataSheet.Instance.EventLocale[9998].KoKR;
-        }
-        else
-        {
-            dummyHeaderText = SBDataSheet.Instance.EventLocale[9998].EnUS;
-        }
-        
-        ViewController.OpenRewardPopup(dummyHeaderText, dummyRewards, () => { });
-    }
-    
-    /// <summary>
-    /// 누적 보상 획득 연출
-    /// </summary>
-    /// <param name="cb">완료 콜백</param>
-    private void OpenAccumReceivedPopup(Action cb)
-    {
-        DailyCumReward dailyCumReward = null;
-        
-        Params pB = this.paramBuffer as Params;
-        var accumRewards = pB.dailyCumRewardData;
-        
-        for (int i=0; i<accumRewards.Count; i++)
-        {
-            if (this.totalAccumulateCount >= accumRewards[i].DailyCumCount)
-                dailyCumReward = accumRewards[i];
-        }
-
-        if (dailyCumReward == null)
-        {
-            //누적 보상 받을게 없는 경우 콜백만 호출하고 종료한다.
-            cb?.Invoke();
-            return;
-        }
-
-        VariationItemDto[] acquiredItems = new[]
-        {
-            new VariationItemDto(dailyCumReward.Item, dailyCumReward.Value)
-        };
-        VariationItemDto[] notReceivedItems = null;
-        AcquiredItemDto rewards = new AcquiredItemDto(acquiredItems, notReceivedItems);
-        
-        string headerText = String.Empty;
-        
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        if (playerStorage.Locale == "ko")
-        {
-            headerText = SBDataSheet.Instance.EventLocale[9998].KoKR;
-        }
-        else
-        {
-            headerText = SBDataSheet.Instance.EventLocale[9998].EnUS;
-        }
-        
-        ViewController.OpenRewardPopup(headerText, rewards, () =>
-        {
-            cb?.Invoke();
         });
     }
 

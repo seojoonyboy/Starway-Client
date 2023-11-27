@@ -355,7 +355,7 @@ namespace Snowballs.Client.View
                     : new Vector3(-1.0f, 1.0f, 0.0f);
             
             var offSet = isClick
-                ? 700.0f + offset
+                ? 725.0f + offset
                 : 70.0f + offset;
             
             this.inventory.transform.DOLocalMove(new Vector3(offSet, 200, 0), 0.5f).SetEase(Ease.OutCubic);
@@ -370,7 +370,7 @@ namespace Snowballs.Client.View
         
         public void SetInventoryButtonPos(float offset)
         {
-            this.inventory.transform.localPosition = new Vector3(700.0f + offset, 200.0f, 0.0f);
+            this.inventory.transform.localPosition = new Vector3(725.0f + offset, 200.0f, 0.0f);
         }
         
         public void OnClickReset(GameObject go)
