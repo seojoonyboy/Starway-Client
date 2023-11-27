@@ -3766,7 +3766,7 @@ namespace Snowballs.Client.Model
         {
             if (this.BattleLeaderCards == null)
             {
-                this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+                this.BattleLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
             }
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.scoreModeCard != null)
@@ -3784,11 +3784,11 @@ namespace Snowballs.Client.Model
 
         public void SetBestLeaderCard()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
 
             if (this.BestLeaderCards == null)
             {
-                this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+                this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
             }
 
             if (GameStorage.Instance.GetStorage<PlayerStorage>().PlayerDto.bestSonCards != null)
@@ -4631,12 +4631,12 @@ namespace Snowballs.Client.Model
 
         public void ReleaseAllBattleLeader()
         {
-            this.BattleLeaderCards = new List<CardItem>(new CardItem[8]); // 바꿔야함. 8
+            this.BattleLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
         }
 
         public void ReleaseAllBestLeader()
         {
-            this.BestLeaderCards = new List<CardItem>(new CardItem[9]); // 바꿔야함. 8
+            this.BestLeaderCards = new List<CardItem>(new CardItem[6]); // 바꿔야함. 8
         }
         
         public void ReleaseAllRhythmLeader()

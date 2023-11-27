@@ -142,7 +142,7 @@ public class LanguageSettingsPopup : Popup
                         btnComp
                             .transform
                             .Find("Text")
-                            .GetComponent<TMP_Text>().color = Color.black;
+                            .GetComponent<TMP_Text>().color = Color.white;
                         btnComp.transform.Find("Image").gameObject.SetActive(true);
                         btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(0);
                         break;

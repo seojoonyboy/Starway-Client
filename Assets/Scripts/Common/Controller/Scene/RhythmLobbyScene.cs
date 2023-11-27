@@ -124,7 +124,7 @@ namespace Snowballs.Client.Scene
             this.musicView.BindEvent(RhythmLobbyMusicView.Event.Order,(evt,arg) => { this.OnOrder((SwitchToggle)arg); });
         }
 
-        RhythmLobbyMusicCellView itemScript2 = null;
+        public RhythmLobbyMusicCellView itemScript2 = null;
         public void OnClick(GameObject arg)
         {
 

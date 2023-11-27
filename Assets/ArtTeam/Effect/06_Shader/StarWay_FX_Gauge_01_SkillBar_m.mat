@@ -100,7 +100,7 @@ Material:
     - _ZWrite: 1
     - __dirty: 0
     - _lerp: 0
-    - _main_wave_high: 0.757
+    - _main_wave_high: 0.42000002
     - _main_wave_power: 0.075
     - _particle_switch: 0
     - _sub_wave_power: 0.1
