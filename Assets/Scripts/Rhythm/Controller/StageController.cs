@@ -468,14 +468,17 @@ namespace Artistar.Rhythm.Controller
             get;
             private set;
         }
+
         private float oldDeltaTimeTick = 0;
         private float deltaTimeTick = 0;
+        private bool isFirstMusic = true;
 
         void Update()
         {
             if (StageState.Play == this._state)
             {
-                
+                delta = Time.deltaTime;
+
                 if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
 
@@ -516,25 +519,30 @@ namespace Artistar.Rhythm.Controller
                       Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
                     */
                     #endregion
-
-                    delta = Time.deltaTime;
                     deltaTimeTick = delta + oldDeltaTimeTick;
 #if UNITY_EDITOR || UNITY_ANDROID
                     this.SetTrackCurrentTime();
-
+                    
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
-                    this.SetNewTick(this.oldTick + delta + DeviceSyncInterpolationTime);
+                    if(isFirstMusic)
+                    {
+                        this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+                        isFirstMusic = false;
+                    }
+                    else
+                    {
+                        this.SetNewTick(this.oldTick + delta);
+                    }          
 #endif
 
                 }
                 else
                 {
-                    delta = Time.deltaTime;
-                    this.SetNewTick(this.oldTick + delta);
                     deltaTimeTick = this.oldTick + delta;
+                    this.SetNewTick(this.oldTick + delta);                 
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
