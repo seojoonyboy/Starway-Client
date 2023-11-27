@@ -108,6 +108,16 @@ public class PopupStorePopup : Popup
         
         this.loopListView.mOnBeginDragAction = OnBeginDrag;
         this.loopListView.mOnEndDragAction = OnEndDrag;
+
+        GameStorage.PopupStoreStorage.OnPopupStoreChanged += OnPopupStoreChanged;
+    }
+
+    private void OnPopupStoreChanged()
+    {
+        this.result = new Result();
+        this.result.args = true;
+        
+        this.OnTriggerX();
     }
 
     private void OnEndDrag()
@@ -258,6 +268,7 @@ public class PopupStorePopup : Popup
     private void OnDisable()
     {
         StopAllCoroutines();
+        GameStorage.PopupStoreStorage.OnPopupStoreChanged -= OnPopupStoreChanged;
     }
 
     private void UpdateRemainingTime(int dataIndex, TimeSpan timeSpan)
@@ -284,21 +295,12 @@ public class PopupStorePopup : Popup
         }
         else
         {
-            BroadcastTunnel<string, int>.Notify(
-                "Snowballs.Client.RefreshPopupStore", 
-                this.availablePopupStoreList[dataIndex].StoreData.Code
-            );
-
             yield return new WaitForSeconds(0.2f);
-            if(this == null) yield break;
-        
-            this.result = new Result();
-            this.result.args = true;
             
             GameStorage.PopupStoreStorage
                 .RemoveAvailablePopupStore(this.availablePopupStoreList[dataIndex].Code);
             
-            this.OnTriggerX();
+            this.availablePopupStoreList.RemoveAt(dataIndex);
         }
     }
 
@@ -502,12 +504,6 @@ public class PopupStorePopup : Popup
                             if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                             {
                                 GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
-                                
-                                //로비 아이콘 갱신
-                                BroadcastTunnel<string, int>.Notify(
-                                    "Snowballs.Client.RefreshPopupStore", 
-                                    0
-                                );
                                 
                                 CommonProcessController.Ack(CommonProcessController.AckType.PopupStore, buyNo, dataCode, (ackResponse) =>
                                 {

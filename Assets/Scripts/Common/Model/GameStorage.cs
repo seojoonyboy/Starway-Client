@@ -9656,6 +9656,9 @@ namespace Snowballs.Client.Model
 
     public class PopupStoreStorage : Storage
     {
+        public delegate void delegateOnPopupStoreChanged();
+        public delegateOnPopupStoreChanged OnPopupStoreChanged;
+
         public PopupStoreStorage()
         {
             this.UpdateAvailablePopupStoreList();
@@ -9720,6 +9723,7 @@ namespace Snowballs.Client.Model
             DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
             
             this.AddAvailablePopupStore(popupStoreCode, serverTime);
+            this.OnPopupStoreChanged?.Invoke();
         }
 
         public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)
@@ -9730,7 +9734,9 @@ namespace Snowballs.Client.Model
             
             PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
+            
             this.availablePopupStoreList.Add(popupStoreData);
+            this.OnPopupStoreChanged?.Invoke();
             
             //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
             this.availablePopupStoreList.Sort(
@@ -9751,6 +9757,7 @@ namespace Snowballs.Client.Model
             if(targetItem == null) return;
 
             this.availablePopupStoreList.Remove(targetItem);
+            this.OnPopupStoreChanged?.Invoke();
         }
 
         private void AddDummyPopupStoreData()
@@ -9760,7 +9767,7 @@ namespace Snowballs.Client.Model
             foreach (PopUpStore popUpStore in SBDataSheet.Instance.PopUpStore.Values)
             {
                 //종료시간은 임의로 1분씩 늘어나게 설정한다.
-                remainTime = remainTime.AddSeconds(240);
+                remainTime = remainTime.AddSeconds(30);
                 PopupStoreData storeData = new PopupStoreData(popUpStore, remainTime);
                 this.availablePopupStoreList.Add(storeData);
             }
