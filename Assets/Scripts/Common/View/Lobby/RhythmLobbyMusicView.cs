@@ -95,7 +95,7 @@ namespace Snowballs.Client.View.Lobby
             if (Screen.height > 2048)
             {
                 Debug.Log("dddd");
-                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1170f);
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
             }
             else
             {
