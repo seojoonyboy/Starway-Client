@@ -86,9 +86,23 @@ namespace Snowballs.Client.View.Lobby
 
         int songpos;
 
+        public GameObject musicMask;
+
         private void Start()
         {            
             Instance = this;
+
+            if (Screen.height > 2048)
+            {
+                Debug.Log("dddd");
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1170f);
+            }
+            else
+            {
+                Debug.Log("height : " + Screen.height);
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 820f);
+            }
+
 
 
             GameStorage.MySongSortType = 3;
@@ -111,7 +125,8 @@ namespace Snowballs.Client.View.Lobby
             //};
             //loopListView.mOnSnapNearestChanged = SetMusicGraphics;
             //loopListView.MovePanelToItemIndex(0, 0);
-            //loopListView.FinishSnapImmediately();
+            //loopListView.FinishSnapImmediately();           
+
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
             loopListView.mOnSnapItemFinished += (arg, _) =>
             {
@@ -120,7 +135,16 @@ namespace Snowballs.Client.View.Lobby
                 if (ismove)
                 {
                     StartCoroutine(DefaultSelect());
-                }
+                }                
+            };
+
+            loopListView.mOnDragingAction += () =>
+            {
+                Debug.Log("index : " + loopListView.CurSnapNearestItemIndex);
+                //if (loopListView.CurSnapNearestItemIndex > rhythmSongList.Count)
+                //{
+                //    Release();
+                //}
             };
 
 
@@ -135,9 +159,7 @@ namespace Snowballs.Client.View.Lobby
 
             }
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
-            this.dropdown.value = GameStorage.MySongSortType - 1;
-
-            Debug.Log("height : " + Screen.height);
+            this.dropdown.value = GameStorage.MySongSortType - 1;                  
         }
 
         IEnumerator DefaultSelect()
@@ -153,11 +175,31 @@ namespace Snowballs.Client.View.Lobby
             int count = loopListView.ShownItemCount;
             if(count > 0 && count < 4)
             item = loopListView.GetShownItemByIndex(1);
-            else item = loopListView.GetShownItemByIndex(2);
+            else item = loopListView.GetShownItemByIndex(1);
             RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
             RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
+            loopListView.SetSnapTargetItemIndex(itemScript.di);
             Volume(itemScript);
             ismove = false;
+        }
+
+        void Release()
+        {
+            int count = loopListView.ShownItemCount;
+            LoopListViewItem2 item = null;
+            for(int i = 0; i < count; i++)
+            {
+                item = loopListView.GetShownItemByIndex(i);
+                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                if(itemScript != null)
+                {
+                    if(itemScript.isSelect)
+                    {
+                        itemScript.SongRelease();
+                        //GameScene.Instance.AudioController.StopPreviewMusic();                        
+                    }                    
+                }                
+            }
         }
 
         int val = 0;
@@ -222,17 +264,32 @@ namespace Snowballs.Client.View.Lobby
                     clickAction((GameObject)arg);
                     cellView = ((GameObject)arg).GetComponent<RhythmLobbyMusicCellView>();
                     //Difficulty();
+                    loopListView.SetSnapTargetItemIndex(cellView.di);
                     Volume(cellView);
                 });                                
             }            
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
             //cellView = itemScript;
-            itemScript2.SetAnimationType(mAnimaionType);                        
+            itemScript2.SetAnimationType(mAnimaionType);
+
+            if (RhythmLobbyScene.instance.itemScript2 != null)
+            {
+                StartCoroutine(InitItem());
+            }
 
             return item;
         }
-        
+
+        IEnumerator InitItem()
+        {            
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForSeconds(0.3f);
+            RhythmLobbyScene.instance.itemScript2.SongRelease();
+            yield return new WaitForEndOfFrame();
+            RhythmLobbyScene.instance.itemScript2.SetSelect(true);
+        }
+
         // 더미데이터..
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
@@ -638,7 +695,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.UpdateAllShownItemSnapData();
             //if(GameStorage.RhythmSongPos == 0) loopListView.MovePanelToItemIndex(0, 0);
             //else loopListView.MovePanelToItemIndex(GameStorage.RhythmSongPos, 0);
-            //loopListView.MovePanelToItemIndex(0, 1);
+            loopListView.MovePanelToItemIndex(0, 0);
             int count = loopListView.ShownItemCount;
             state = State.Idle;
             for (int i = 0; i < count; ++i)

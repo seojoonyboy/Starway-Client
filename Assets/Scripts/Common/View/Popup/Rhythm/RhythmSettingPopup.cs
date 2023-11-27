@@ -1,4 +1,5 @@
 ﻿using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
 using Snowballs.Sheets;
 using System.Collections;
 using System.Collections.Generic;
@@ -200,8 +201,12 @@ public class RhythmSettingPopup : Popup
         if (isClick)
         {
             vla = volumSlider.value;
-            volumText.text = (volumSlider.value * 100).ToString("F0") + " %";
+            volumText.text = (volumSlider.value * 100).ToString("F0") + " %";            
         }       
+        if(Input.GetMouseButtonUp(0))
+        {
+            GameScene.Instance.AudioController.PlayRhythmPreviewBGM(GameStorage.RhythmCode, vla, 100f);            
+        }
 #endif
 
 #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
@@ -213,7 +218,10 @@ public class RhythmSettingPopup : Popup
                 {
                     case TouchPhase.Began:
                         isClick = true;
-                        break;                    
+                        break;              
+                        case TouchPhase.Ended
+                        GameScene.Instance.AudioController.PlayRhythmPreviewBGM(GameStorage.RhythmCode, vla, 100f);
+                        break;
                 }
 
 
