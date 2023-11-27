@@ -484,10 +484,10 @@ MonoBehaviour:
   cellViewSize: 150
   cellViewPrefab: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
   scroller: {fileID: 1819732464810251142}
-  myRankView: {fileID: 2639206733836052207, guid: 55959c0295bd4df40aaebf2c781c08d2, type: 3}
+  myRankView: {fileID: 2645872139935856163}
   sceneAppearEffectImage: {fileID: 0}
   blur: {fileID: 0}
-  overallRanking: {fileID: 0}
+  overallRanking: {fileID: 5945360923949591339}
 --- !u!1 &2117625575546299752
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,7 +2469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cellIdentifier: 
   nickNameText: {fileID: 2663272086046113239}
-  portraitView: {fileID: 0}
+  portraitView: {fileID: 8076020131413081815}
   top1Icon: {fileID: 4171939425506805912}
   top2Icon: {fileID: 751663939598498318}
   top3Icon: {fileID: 7906203091544546301}
