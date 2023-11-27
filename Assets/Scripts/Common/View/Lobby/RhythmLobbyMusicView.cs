@@ -136,12 +136,16 @@ namespace Snowballs.Client.View.Lobby
             }
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
             this.dropdown.value = GameStorage.MySongSortType - 1;
+
+            Debug.Log("height : " + Screen.height);
         }
 
         IEnumerator DefaultSelect()
         {
             yield return new WaitForEndOfFrame();
+            yield return new WaitForSeconds(0.2f);
             DefaultSong();
+            Grad();
         }
         void DefaultSong()
         {
@@ -491,30 +495,31 @@ namespace Snowballs.Client.View.Lobby
         {
             albumcode = index;
             
-            rhythmSongList.Clear();            
+            rhythmSongList.Clear();
 
-            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            {
-                if (albumcode == rhythmSong.RhythmAlbumSong)
-                {
-                    rhythmSongList.Add(rhythmSong);
-                }
-            }
+            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            //{
+            //    if (albumcode == rhythmSong.RhythmAlbumSong)
+            //    {
+            //        rhythmSongList.Add(rhythmSong);
+            //    }
+            //}
 
 
-            if (on.activeSelf)
-            {
-                for(int i = rhythmSongList.Count - 1; i >= 0; i--)
-                {                    
-                    //GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
-                    GameStorage.RhythmGameStorage.rhythmSong.musicCode = rhythmSongList[i].Code;
-                    if (!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
-                    {
-                        rhythmSongList.RemoveAt(i);
-                    }
-                }
-            }            
-              
+            //if (on.activeSelf)
+            //{
+            //    for(int i = rhythmSongList.Count - 1; i >= 0; i--)
+            //    {                    
+            //        //GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
+            //        GameStorage.RhythmGameStorage.rhythmSong.musicCode = rhythmSongList[i].Code;
+            //        if (!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
+            //        {
+            //            rhythmSongList.RemoveAt(i);
+            //        }
+            //    }
+            //}            
+
+            InitFilter();
 
             loopListView.UpdateAllShownItemSnapData();
 
@@ -594,15 +599,8 @@ namespace Snowballs.Client.View.Lobby
                 }
             }
 
-            GameStorage.RhythmGameStorage.AddSongData(GameStorage.RhythmAlbum);
-            
 
-            ViewController.GetMusicListSorting(GameStorage.RhythmGameStorage.songData, (SongSortType)GameStorage.MySongSortType, (OrderType)GameStorage.MySongOrderType);
-
-            foreach (var song in GameStorage.RhythmGameStorage.songData)
-            {
-                this.rhythmSongList.Add(song.songData);
-            }
+            InitFilter();
 
             loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
 
@@ -611,6 +609,22 @@ namespace Snowballs.Client.View.Lobby
             StartCoroutine(Init());
 
             //OnDifficulty(GameStorage.RhythmDifficulty - 1);
+        }
+
+        void InitFilter()
+        {
+
+            GameStorage.MySongSortType = 3;
+
+            GameStorage.RhythmGameStorage.AddSongData(GameStorage.RhythmAlbum);
+
+
+            ViewController.GetMusicListSorting(GameStorage.RhythmGameStorage.songData, (SongSortType)GameStorage.MySongSortType, (OrderType)GameStorage.MySongOrderType);
+
+            foreach (var song in GameStorage.RhythmGameStorage.songData)
+            {
+                this.rhythmSongList.Add(song.songData);
+            }
         }
 
         IEnumerator Init()

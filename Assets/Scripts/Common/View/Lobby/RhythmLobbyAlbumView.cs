@@ -75,9 +75,9 @@ namespace Snowballs.Client.View.Lobby
                 //musicIndex = musicIndex + 1;
                 if (state == State.Stop)
                 {
-                    rhythmLobbyMusic.ismove = true;                    
-                    rhythmLobbyMusic.MusicRefresh(musicIndex);
+                    rhythmLobbyMusic.ismove = true;
                     GameStorage.RhythmAlbum = musicIndex;
+                    rhythmLobbyMusic.MusicRefresh(musicIndex);                    
                 }                    
             };
 
