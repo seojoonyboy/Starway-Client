@@ -824,7 +824,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (this.IsTouchingLong() && this.isNoteSoundPlay)
             {
-                CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
             }
         }
 
@@ -1705,23 +1705,23 @@ namespace Artistar.Rhythm.Controller
             switch (note.type)
             {
                 case NoteType.A:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                     break;
 
                 case NoteType.B:
                     if (!IsTouchingLong())
                     {
-                        CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                        CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                         CommonProcessController.PlayEffectSoundAtZeroIndex(INGAME_CONST, 23);
                     }
                     break;
 
                 case NoteType.C:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 22, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 22, 2, 0.6f);
                     break;
 
                 case NoteType.D:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 3, 0.6f);
                     break;
             }
         }
@@ -2038,7 +2038,7 @@ namespace Artistar.Rhythm.Controller
 
                                         if (!IsTouchingLong() && this.isNoteSoundPlay)
                                         {
-                                            CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                                            CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
                                         }
 
                                     }
@@ -2132,7 +2132,7 @@ namespace Artistar.Rhythm.Controller
 
                             if (this.isNoteSoundPlay && controller.Note.jUDGMENT < JUDGMENT.Bad)
                             {
-                                CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                                CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                             }
                             controller.Explode(true);
 
@@ -2211,7 +2211,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (!IsTouchingLong() && this.isNoteSoundPlay)
                 {
-                    CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                    CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
                 }
 
                 touchInfos[fingerId].Clear();

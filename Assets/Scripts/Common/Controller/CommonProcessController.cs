@@ -656,6 +656,11 @@ public static class CommonProcessController
         GameScene.Instance.MuteSoundEffect(sheetName, id);
     }
 
+    public static void MuteEffectSoundNoneNull(string sheetName, int id)
+    {
+        GameScene.Instance.MuteSoundEffectNoneNull(sheetName, id);
+    }
+
     public static void ResetEffectSound()
     {
         GameScene.Instance.ResetSoundEffect();
@@ -671,9 +676,9 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffectAtZeroIndex(sheetName, id, volume);
     }
 
-    public static void PlayOneShotEffectSound(string sheetName, int id, float volume = 1.0f)
+    public static void PlayOneShotEffectSound(string sheetName, int id, int index,  float volume = 1.0f)
     {
-        GameScene.Instance.PlayOneShotSoundEffect(sheetName, id, volume);
+        GameScene.Instance.PlayOneShotSoundEffect(sheetName, id, index, volume);
     }
 
     public static void FadeInOutBGM(float duration, float startVolume, float minVolume)

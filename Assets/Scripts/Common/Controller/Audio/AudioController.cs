@@ -464,14 +464,14 @@ namespace Snowballs.Client.Controller
         }
 
         private List<AudioClip> muteAudioClip = new List<AudioClip>();
-        
+
         public void MuteSoundEffect(string sheetName, int id, float duration = 0.3f)
         {
             var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
-            if(targetClip == null) return;
-            
+            if (targetClip == null) return;
+
             var SE_Type = this.GetTargetChannel(sheetName, id);
-            if(!this.audioSourcePool.ContainsKey(SE_Type)) return;
+            if (!this.audioSourcePool.ContainsKey(SE_Type)) return;
 
             var targetAudioSources = this.audioSourcePool[SE_Type]
                 .FindAll(x => x.clip != null && x.isPlaying);
@@ -482,6 +482,25 @@ namespace Snowballs.Client.Controller
                     audioSource.volume = 1.0f;
                     audioSource.Stop();
                     audioSource.clip = null;
+                }
+            }
+        }
+
+        public void MuteSoundEffectNoneNull(string sheetName, int id, float duration = 0.3f)
+        {
+            var targetClip = this.audioDict[sheetName].Find(x => x.ID == id).audioClip;
+            if (targetClip == null) return;
+
+            var SE_Type = this.GetTargetChannel(sheetName, id);
+            if (!this.audioSourcePool.ContainsKey(SE_Type)) return;
+
+            var targetAudioSources = this.audioSourcePool[SE_Type]
+                .FindAll(x => x.clip != null && x.isPlaying);
+            foreach (AudioSource audioSource in targetAudioSources)
+            {
+                if (audioSource.clip == targetClip)
+                {
+                    audioSource.Stop();
                 }
             }
         }
@@ -586,7 +605,7 @@ namespace Snowballs.Client.Controller
                     AudioSource audioSource;
                     if (isZeroIndex)
                     {
-                        audioSource = this.GetAudioSourceZeroIndex(SE_Type);
+                        audioSource = this.GetAudioSourceZeroIndex(SE_Type, 1);
                     }
                     else
                     {
@@ -694,7 +713,7 @@ namespace Snowballs.Client.Controller
         }
 
 
-        public void PlayOneShotSoundEffect(string sheetName, int id, Action onFinished, float volume = 1.0f)
+        public void PlayOneShotSoundEffect(string sheetName, int id, Action onFinished, int index, float volume = 1.0f)
         {
             if (SoundEffectAvailable)
             {
@@ -721,7 +740,7 @@ namespace Snowballs.Client.Controller
                     
                     androidAudioController.AudioSource.PlayOneShot(oboeAudioClipPlayer.OboeAudioClip);
 #else
-                    AudioSource audioSource = this.GetAudioSourceZeroIndex(SE_Type);
+                    AudioSource audioSource = this.GetAudioSourceZeroIndex(SE_Type, index);
                 //     if (audioSource == null) return;
 
                     //Note. Android Oboe Asset 연동 예정
@@ -835,9 +854,9 @@ namespace Snowballs.Client.Controller
             return this.audioSourcePool[channel].Find(x => x.clip == null);
         }
 
-        private AudioSource GetAudioSourceZeroIndex(Channel channel)
+        private AudioSource GetAudioSourceZeroIndex(Channel channel, int index)
         {
-            return this.audioSourcePool[channel][0];
+            return this.audioSourcePool[channel][index];
         }
 
         //음원이 중첩되었을 때 처리를 위한 기존 음원 FadeOut 처리 
