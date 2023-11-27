@@ -51,6 +51,8 @@ public class AttendanceCheckPopup : Popup
     [SerializeField] private GameObject rewardPopupDimmedObj;
 
     [SerializeField] private TextMeshProUGUI availableRewardItemExHeaderText;
+    [SerializeField] private TextMeshProUGUI rewardCountHeaderText;
+    
     [SerializeField] private GameObject availableRewardItemExObj;
     [SerializeField] private Transform availableRewardItemExObjParent;
     
@@ -473,75 +475,10 @@ public class AttendanceCheckPopup : Popup
         Params pB = this.paramBuffer as Params;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        if (pB.notReceiveRewardCommentLocale.HasValue)
-        {
-            if (playerStorage.Locale == "ko")
-            {
-                if (this.todayReceivedReward == 0) this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].KoKR;
-                else
-                {
-                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
-                    {
-                        this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].KoKR;
-                    }
-                    else
-                    {
-                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
-                    }
-                }
-            }
-            else if (playerStorage.Locale == "en")
-            {
-                if(this.todayReceivedReward == 0) this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].EnUS;
-                else
-                {
-                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
-                    {
-                        this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].EnUS;
-                    }
-                    else
-                    {
-                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
-                    }
-                }
-            }
-            else if(playerStorage.Locale=="jp")
-            {
-                if(this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].JaJP;
-                else
-                {
-                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
-                    {
-                        this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].JaJP;
-                    }
-                    else
-                    {
-                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
-                    }
-                }
-            }
-            else
-            {
-                if (this.todayReceivedReward == 0)
-                    this.headerText.text = SBDataSheet.Instance.EventLocale[pB.notReceiveRewardCommentLocale.Value].ThTH;
-                else
-                {
-                    if (pB.alreadyReceiveRewardCommentLocale.HasValue)
-                    {
-                        this.headerText.text = SBDataSheet.Instance
-                            .EventLocale[pB.alreadyReceiveRewardCommentLocale.Value].ThTH;
-                    }
-                    else
-                    {
-                        this.headerText.text = "금일 보상을 이미 획득하였습니다.";
-                    }
-                }
-            }
-        }
+        if (this.todayReceivedReward == 0) this.headerText.text = LocaleController.GetEventLocale(9990);
+        else { this.headerText.text = LocaleController.GetEventLocale(9997); }
+
+        rewardCountHeaderText.text = LocaleController.GetEventLocale(9991);
         
         if (pB.bottomHeaderLocale.HasValue)
         {
