@@ -1720,6 +1720,9 @@ namespace Snowballs.Client.Scene
                     var popupStoreOpenEventInfo = popupStoreOpenEvents[i] as EventStackStorage.OpenPopupStoreEventInfo;
                     if(popupStoreOpenEventInfo == null) continue;
                     
+                    //exposurePos가 3인 경우에만 팝업 목록에 보여준다.
+                    if(popupStoreOpenEventInfo.exposurePos != 3) continue;
+                    
                     var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[popupStoreOpenEventInfo.popupStoreCode];
                     
                     PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(
@@ -1731,6 +1734,8 @@ namespace Snowballs.Client.Scene
                         packageDisplayList.Add(popupStoreData);
                 }
                 
+                if(packageDisplayList.Count == 0) return;
+                
                 PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
                 popupParams.packageDisplayList = packageDisplayList;
                 popupParams.isAutoOpened = true;
@@ -1741,7 +1746,7 @@ namespace Snowballs.Client.Scene
                 {
                     if(popup == null || result == null) return;
                 
-                    if (result.args != null)
+                    if (result.args  != null)
                     {
                         bool isReOpen = (bool)result.args;
                         if (isReOpen)

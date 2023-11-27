@@ -773,10 +773,13 @@ namespace Snowballs.Client.Model
         {
             public DateTime endAt;
             public int popupStoreCode;
-            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt)
+            public int exposurePos;
+            
+            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt, int exposurePos)
             {
                 this.popupStoreCode = popupStoreCode;
                 this.endAt = endAt;
+                this.exposurePos = exposurePos;
             }
         }
 
