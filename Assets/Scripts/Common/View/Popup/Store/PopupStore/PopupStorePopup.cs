@@ -41,8 +41,8 @@ public class PopupStorePopup : Popup
     private GameObject rightArrowObj;
 
     [SerializeField] 
-    private PaginationDotController paginationDotController;
-
+    private TextMeshProUGUI arrowLeftText, arrowRightText;
+    
     [Space(10)] 
     [SerializeField] private GameObject purchaseButton;
     [SerializeField] private Button purchaseButtonComp;
@@ -176,9 +176,8 @@ public class PopupStorePopup : Popup
 
     private void InitPagination()
     {
-        PaginationDotController.Param paginationParm = new PaginationDotController.Param();
-        paginationParm.itemCount = this.availablePopupStoreList.Count;
-        this.paginationDotController.OnOpen(paginationParm);
+        this.arrowLeftText.text = (this.selectedIndex + 1).ToString();
+        this.arrowRightText.text = this.availablePopupStoreList.Count.ToString();
     }
 
     private void InitArrowState()
@@ -202,7 +201,6 @@ public class PopupStorePopup : Popup
         this.currentItemView = arg2.GetComponent<PopupStorePackageView>();
         
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
-        this.paginationDotController.OnIndexChanged(dataIndex);
 
         this.leftArrowObj.SetActive(dataIndex > 0);
         this.rightArrowObj.SetActive(dataIndex < this.availablePopupStoreList.Count - 1);
@@ -559,12 +557,22 @@ public class PopupStorePopup : Popup
     public void OnClickLeftArrowButton()
     {
         var itemIndex = this.loopListView.CurSnapNearestItemIndex;
-        this.loopListView.SetSnapTargetItemIndex(itemIndex - 1);
+        itemIndex -= 1;
+        if (itemIndex < 0) itemIndex = 0;
+        this.loopListView.SetSnapTargetItemIndex(itemIndex, 0);
+        this.loopListView.FinishSnapImmediately();
+        
+        this.arrowLeftText.text = (itemIndex + 1).ToString();
     }
 
     public void OnClickRightArrowButton()
     {
         var itemIndex = this.loopListView.CurSnapNearestItemIndex;
-        this.loopListView.SetSnapTargetItemIndex(itemIndex + 1);
+        itemIndex += 1;
+        if (itemIndex > this.availablePopupStoreList.Count - 1) itemIndex = this.availablePopupStoreList.Count;
+        this.loopListView.SetSnapTargetItemIndex(itemIndex, 0);
+        this.loopListView.FinishSnapImmediately();
+        
+        this.arrowLeftText.text = (itemIndex + 1).ToString();
     }
 }
