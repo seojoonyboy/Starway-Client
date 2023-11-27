@@ -342,9 +342,9 @@ namespace Artistar.Rhythm.Controller
         // 노트 체크하기위한 X값.
         private const float DeviceSyncInterpolationTime = -0.01f;
 #elif UNITY_IOS
-        private const float DeviceSyncInterpolationTime = -0.01f;
+        private const float DeviceSyncInterpolationTime = 0.03f;
 #else
-        private const float DeviceSyncInterpolationTime = -0.01f;
+        private const float DeviceSyncInterpolationTime = 0f;
 #endif
 
         // 플릭노트 체크하기위한 거리 제곱값.
@@ -478,6 +478,8 @@ namespace Artistar.Rhythm.Controller
                 
                 if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
+
+                    #region Deprecated
                     /////////// 임시임. 나중에 따로 처리해야함. 개발일때만 필요. 라이브에서는 필요하지 않음.
                     /*if (!isSetAudioSourceTime)
                     {
@@ -492,34 +494,41 @@ namespace Artistar.Rhythm.Controller
                                         this.isFirstMusic = false;*/
                     // Debug.Log(AudioSettings.dspTime);
 
-                  /*  float unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
-                    if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
-                    {
-                    //    Debug.Log("11111111");
-                        interpolatedDspTime += unscaledDeltaTime;
-                    }
-                   // Debug.Log("2222222");
-                    previousFrameTime = Time.unscaledTime;
+                    /*  float unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
+                      if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
+                      {
+                      //    Debug.Log("11111111");
+                          interpolatedDspTime += unscaledDeltaTime;
+                      }
+                     // Debug.Log("2222222");
+                      previousFrameTime = Time.unscaledTime;
 
-                    // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
-                    if (AudioSettings.dspTime != lastReportedPlayheadPosition)
-                    {
-                      //  Debug.Log("3333333");
-                        lastReportedPlayheadPosition = AudioSettings.dspTime;
-                        interpolatedDspTime = AudioSettings.dspTime;
-                    }
-                   // Debug.Log("444444");
-                    // 게임 시간 = (보간된 시간) - (게임시간 오프셋)
-                    gameTime = interpolatedDspTime - gameTimeOffset;
-                    Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
-                  */
-                    SetTrackCurrentTime();
+                      // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
+                      if (AudioSettings.dspTime != lastReportedPlayheadPosition)
+                      {
+                        //  Debug.Log("3333333");
+                          lastReportedPlayheadPosition = AudioSettings.dspTime;
+                          interpolatedDspTime = AudioSettings.dspTime;
+                      }
+                     // Debug.Log("444444");
+                      // 게임 시간 = (보간된 시간) - (게임시간 오프셋)
+                      gameTime = interpolatedDspTime - gameTimeOffset;
+                      Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
+                    */
+                    #endregion
+
                     delta = Time.deltaTime;
                     deltaTimeTick = delta + oldDeltaTimeTick;
-                    //   Debug.Log(trackCurrentTime + " / "+ deltaTimeTick);          
+#if UNITY_EDITOR || UNITY_ANDROID
+                    this.SetTrackCurrentTime();
+
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
-               //     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
+#elif UNITY_IOS
+                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
+                    this.SetNewTick(this.oldTick + delta + DeviceSyncInterpolationTime);
+#endif
+
                 }
                 else
                 {
