@@ -149,6 +149,9 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Skill, (evt, arg) => { this.OnSelectCardSkill((GameObject)arg); });
             this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.Reward, (evt, arg) => { this.OnSelectCardReward((GameObject)arg); });
             
+            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.PuzzleInfo, (evt, arg) => { this.OnSelectCardPuzzleInfo((GameObject)arg); });
+            this.myCardView.MyCardSelectView.BindEvent(MyCardSelectView.EVENT.RhythmInfo, (evt, arg) => { this.OnSelectCardRhythmInfo((GameObject)arg); });
+            
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Plus, (evt, arg) => { this.OnSelectCardLevelPlusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.Minus, (evt, arg) => { this.OnSelectCardLevelMinusItem((GameObject)arg); });
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.BindEvent(MyCardSelectLevelView.EVENT.AutoExp, (evt, arg) => { this.OnSelectCardAutoExp((GameObject)arg); });
@@ -726,6 +729,16 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.Reward);
 
             this.myCardView.MyCardSelectView.MyCardSelectRewardView.Refresh(this.GetMyCardSelectRewardView());
+        }
+        
+        public void OnSelectCardPuzzleInfo(GameObject go)
+        {
+            this.myCardView.MyCardSelectView.ChangeTopInfoView(MyCardSelectView.TopInfoState.Puzzle);
+        }
+        
+        public void OnSelectCardRhythmInfo(GameObject go)
+        {
+            this.myCardView.MyCardSelectView.ChangeTopInfoView(MyCardSelectView.TopInfoState.Rhythm);
         }
         
         ////////////////////////////////////////////////////////////////////////////////////  임시.
@@ -3420,6 +3433,26 @@ namespace Snowballs.Client.Scene
                 param.equipButtonText = LocaleController.GetSystemLocale(56);
                 param.releaseButtonText = LocaleController.GetSystemLocale(57);
 
+                var shieldPercent = this.selectedCard.GetShieldRatio();
+                param.shieldText = LocaleController.GetSystemLocale(40103);
+                
+                var shield = LocaleController.GetSystemLocale(40104);
+                param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
+                
+                
+                var criticalPercent = this.selectedCard.GetCriticalRatio();
+                param.criticalText = LocaleController.GetSystemLocale(40105);
+                
+                var critical = LocaleController.GetSystemLocale(40106);
+                param.criticalScoreText = critical.Replace("{c}", criticalPercent.ToString());
+
+                
+                var levelPerNoteScore = this.selectedCard.GetLevelPerNoteScore;
+                param.noteLevelText = LocaleController.GetSystemLocale(40107);
+                
+                var noteScore = LocaleController.GetSystemLocale(40108);
+                param.noteLevelScoreText = noteScore.Replace("{v}", levelPerNoteScore.ToString());
+                
                 if (this.selectedCard.grade != CardGradeType.None)
                 {
                     // param.gradeText = this.selectedCard.GradeText;

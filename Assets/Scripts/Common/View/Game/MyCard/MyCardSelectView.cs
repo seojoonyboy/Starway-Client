@@ -20,7 +20,7 @@ namespace Snowballs.Client.View
             Enable,
             Disable,
         }
-
+        
 
         public enum ViewState
         {
@@ -28,6 +28,12 @@ namespace Snowballs.Client.View
             Skill,
             Reward,
             Decorate,
+        }
+        
+        public enum TopInfoState
+        {
+            Puzzle,
+            Rhythm,
         }
 
         [SerializeField] private MyCardSelectLevelView myCardSelectLevelView;
@@ -152,6 +158,16 @@ namespace Snowballs.Client.View
             public string equipButtonText;
             public string releaseButtonText;
 
+            // 리듬 정보
+            public string shieldText;
+            public string shieldScoreText;
+            
+            public string criticalText;
+            public string criticalScoreText;
+            
+            public string noteLevelText;
+            public string noteLevelScoreText;
+            
             /// <summary>
             /// 
             /// </summary>
@@ -252,14 +268,8 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject blockScoreGroup;
         [SerializeField] private TMP_Text scoreModeTitle;
-        [SerializeField] private TMP_Text levelScoreTitle;
-        [SerializeField] private TMP_Text levelScore;
 
-        [SerializeField] private TMP_Text gradeValueTitle;
-        [SerializeField] private TMP_Text gradeValue;
 
-        [SerializeField] private TMP_Text totalTitle;
-        [SerializeField] private TMP_Text totalScore;
 
         [SerializeField] private TMP_Text scoreModeBonusTitle;
         [SerializeField] private TMP_Text decoBonusTitle;
@@ -307,6 +317,45 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject bottom2CardSkillOff;
         [SerializeField] private GameObject bottom2RewardOff;
+
+        [Header("TopInfoTap")] 
+        [Space]
+        [SerializeField] private Button puzzleOff;
+        [SerializeField] private Button rhythmOff;
+        [SerializeField] private GameObject puzzleOn;
+        [SerializeField] private GameObject rhythmOn;
+        
+        [Header("TopInfoTap_Text")]
+        [Space]
+        [SerializeField] private TMP_Text puzzleOffText;
+        [SerializeField] private TMP_Text rhythmOffText;
+        [SerializeField] private TMP_Text puzzleOnText;
+        [SerializeField] private TMP_Text rhythmOnText;
+        
+        [Header("TopInfo_Text")]
+        [Space]
+        [SerializeField] private TMP_Text levelScoreTitle;
+        [SerializeField] private TMP_Text levelScore;
+        [SerializeField] private TMP_Text gradeValueTitle;
+        [SerializeField] private TMP_Text gradeValue;
+        [SerializeField] private TMP_Text totalTitle;
+        [SerializeField] private TMP_Text totalScore;
+        
+        [SerializeField] private TMP_Text shieldTitle;
+        [SerializeField] private TMP_Text shieldScore;
+        [SerializeField] private TMP_Text criticalTitle;
+        [SerializeField] private TMP_Text criticalScore;
+        [SerializeField] private TMP_Text noteScoreTitle;
+        [SerializeField] private TMP_Text noteScore;
+        
+        [Header("TopInfoObj")]
+        [Space]
+        [SerializeField] private GameObject puzzleLevelObj;
+        [SerializeField] private GameObject rhythmShieldObj;
+        [SerializeField] private GameObject puzzleGradeObj;
+        [SerializeField] private GameObject rhythmCriticalObj;
+        [SerializeField] private GameObject puzzleTotalObj;
+        [SerializeField] private GameObject rhythmNoteScoreObj;
         
         bool isSetScrollPosition;
         public enum EVENT
@@ -335,6 +384,9 @@ namespace Snowballs.Client.View
             Skill,
             Reward,
             Decorate,
+            
+            PuzzleInfo,
+            RhythmInfo,
         }
 
         /// <summary>
@@ -709,6 +761,35 @@ namespace Snowballs.Client.View
         }
 
 
+        public void ChangeTopInfoView(TopInfoState state)
+        {
+            switch (state)
+            {
+                case TopInfoState.Puzzle:
+                    this.RefreshTap(true);
+                    break;
+                case TopInfoState.Rhythm:
+                    this.RefreshTap(false);
+                    break;
+            }
+        }
+
+        public void RefreshTap(bool isPuzzle)
+        {
+            this.puzzleOn.SetActive(isPuzzle);
+            this.puzzleOff.gameObject.SetActive(!isPuzzle);
+                    
+            this.rhythmOn.SetActive(!isPuzzle);
+            this.rhythmOff.gameObject.SetActive(isPuzzle);
+            
+            this.puzzleLevelObj.SetActive(isPuzzle);
+            this.puzzleGradeObj.SetActive(isPuzzle);
+            this.puzzleTotalObj.SetActive(isPuzzle);
+            
+            this.rhythmShieldObj.SetActive(!isPuzzle);
+            this.rhythmCriticalObj.SetActive(!isPuzzle);
+            this.rhythmNoteScoreObj.SetActive(!isPuzzle);
+        }
         private float GetTransformY
         {
             get
@@ -737,9 +818,7 @@ namespace Snowballs.Client.View
 
             this.levelTitle.text = param.levelTitle;
             this.levelText.text = param.levelText;
-
-
-
+            
             for (int i = 0; i < this.stars.Length; i++)
             {
                 if (i < (int)param.grade)
@@ -765,6 +844,8 @@ namespace Snowballs.Client.View
                     break;
 
                 case CardState.Enable:
+                    this.ChangeTopInfoView(TopInfoState.Puzzle);
+                    
                     this.gradeUpButton.gameObject.SetActive(true);
                     this.levelSectionObj.gameObject.SetActive(true);
                     this.levelHelpButton.gameObject.SetActive(true);
@@ -791,6 +872,15 @@ namespace Snowballs.Client.View
                     this.decoBonusScore.text = param.decoBonusScore;
 
                     this.levelSection.text = param.levelSectionText;
+                    
+                    this.shieldTitle.text = param.shieldText;
+                    this.shieldScore.text = param.shieldScoreText;
+
+                    this.criticalTitle.text = param.criticalText;
+                    this.criticalScore.text = param.criticalScoreText;
+
+                    this.noteScoreTitle.text = param.noteLevelText;
+                    this.noteScore.text = param.noteLevelScoreText;
 
                     for (int i = 0; i < this.levelIcons.Length; i++)
                     {
@@ -955,6 +1045,19 @@ namespace Snowballs.Client.View
             this.DoEvent(EVENT.Message, go);
         }
         */
+
+        public void OnClickPuzzleInfo(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.PuzzleInfo, go);
+        }
+        
+        public void OnClickRhythmInfo(GameObject go)
+        {
+            CommonProcessController.PlayButtonSound();
+            this.DoEvent(EVENT.RhythmInfo, go);
+        }
+        
         public void OnClickBack(GameObject go)
         {
             CommonProcessController.PlayButtonSound();
