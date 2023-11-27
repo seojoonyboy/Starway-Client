@@ -119,8 +119,6 @@ namespace Snowballs.Client.View
 
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
-            
-            BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshPopupStore", this.RefreshPopupStoreRemainTime);
         }
 
         public void RemoveListener()
@@ -133,8 +131,6 @@ namespace Snowballs.Client.View
 
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
-            
-            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshPopupStore", this.RefreshPopupStoreRemainTime);
         }
         public void Refresh(Params p)
         {
@@ -314,10 +310,16 @@ namespace Snowballs.Client.View
                 }
                 else
                 {
-                    this.RefreshPopupStoreRemainTime(targetPackage.Code);
+                    this.SetPopupStoreTimerTask();
+                    GameStorage.PopupStoreStorage.OnPopupStoreChanged += OnPopupStoreChanged;
                     this.GetComponent<RedDotMarker>().enabled = true;
                 }
             }
+        }
+
+        private void OnPopupStoreChanged()
+        {
+            this.SetPopupStoreTimerTask();
         }
 
         private IEnumerator PopupStoreRemainTimeTask(int popupStoreCode, CancellableSignal signal, DateTime endAt)
@@ -347,10 +349,6 @@ namespace Snowballs.Client.View
                     {
                         this.gameObject.SetActive(false);
                     }
-                    else
-                    {
-                        this.RefreshPopupStoreRemainTime(0);
-                    }
                 }
                 yield return wfef;
                 if (CancellableSignal.IsCanceled(signal)) { yield break; }
@@ -359,7 +357,7 @@ namespace Snowballs.Client.View
         }
 
         private Coroutine popupStoreRemainTimeTask;
-        private void RefreshPopupStoreRemainTime(int arg1)
+        private void SetPopupStoreTimerTask()
         {
             var targetStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
             if (targetStoreData != null)
@@ -574,6 +572,7 @@ namespace Snowballs.Client.View
 
         private void OnDisable()
         {
+            GameStorage.PopupStoreStorage.OnPopupStoreChanged -= OnPopupStoreChanged;
             DOTween.Kill(this);
         }
     }

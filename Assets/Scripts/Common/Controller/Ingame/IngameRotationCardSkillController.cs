@@ -26,7 +26,7 @@ namespace Snowballs.Client.Controller
         [SerializeField] private GameObject[] cardObjs;
         
         private int[] cardDeck;
-        private int MAX_SLOT_NUM = 8;
+        private int MAX_SLOT_NUM = 6;
         
         public override void Init(Params p)
         {
