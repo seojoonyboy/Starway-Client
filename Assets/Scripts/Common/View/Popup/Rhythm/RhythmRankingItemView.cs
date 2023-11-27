@@ -122,18 +122,18 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
 
         MyRank();
 
-        if (this.normalRankNumText.gameObject.activeSelf)
-        {
-            this.normalRankNumText.text = rankNum.ToString();
-            if (this.Data.myRankNum)
-            {
-                this.normalRankNumText.color = Color.white;
-            }
-            else
-            {
-                this.normalRankNumText.color = Color.black;
-            }
-        }
+        //if (this.normalRankNumText.gameObject.activeSelf)
+        //{
+        //    this.normalRankNumText.text = rankNum.ToString();
+        //    if (this.Data.myRankNum)
+        //    {
+        //        this.normalRankNumText.color = Color.white;
+        //    }
+        //    else
+        //    {
+        //        this.normalRankNumText.color = Color.black;
+        //    }
+        //}
     }
 
     public void MyRank()
@@ -155,13 +155,13 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
         {
             this.BG.gameObject.SetActive(true);
             this.BG2.gameObject.SetActive(false);
-            this.nickNameText.color = Color.white;
+            //this.nickNameText.color = Color.white;
         }
         else
         {
             this.BG.gameObject.SetActive(false);
             this.BG2.gameObject.SetActive(true);
-            this.nickNameText.color = Color.black;
+            //this.nickNameText.color = Color.black;
         }
     }
 

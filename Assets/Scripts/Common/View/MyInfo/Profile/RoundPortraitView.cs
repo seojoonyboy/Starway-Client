@@ -36,7 +36,7 @@ namespace Snowballs.Client.View
                         break;
                     
                     default:
-                        this.mainImage.texture = Resources.Load("New_UI/10.lobby/dummy_profile") as Texture2D;
+                        this.mainImage.texture = Resources.Load("NewUI_StarWay/X.LobbyUI/00") as Texture2D;
                         break;
                 }
             }

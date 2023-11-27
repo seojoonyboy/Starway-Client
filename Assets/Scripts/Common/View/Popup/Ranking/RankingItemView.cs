@@ -83,7 +83,7 @@ public class RankingItemView : EnhancedScrollerCellView
 
         MyRank();
 
-        if(this.normalRankNumText.gameObject.active)
+        if(this.normalRankNumText.gameObject.activeSelf)
         {
             this.normalRankNumText.text = rankNum.ToString();
             if (this.Data.myRankNum)
