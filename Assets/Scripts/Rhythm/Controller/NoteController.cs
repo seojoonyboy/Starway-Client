@@ -305,7 +305,7 @@ namespace Artistar.Rhythm.Controller
             scaleY = (this.gap - this.offsetY * (0.01f - this.scale * 0.5f)) / this.gap;
 
             this.p.x = this.scale * (this.stage.touchWidth + 2.5f) * ((this.note.position.startChannel - 3f));
-            this.p.y = -this.screenHeight / 2f + Constants.BASE_HEIGHT / 2f + this.offsetY;
+            this.p.y = -this.screenHeight * 0.5f + Constants.BASE_HEIGHT * 0.5f + this.offsetY;
             this.p.z = 10f;
 
 

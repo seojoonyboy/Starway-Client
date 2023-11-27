@@ -2784,6 +2784,42 @@ namespace Snowballs.Client.Model
 
             public List<ArtistLevelUpInfoSon> ArtistLevelUpInfoData { get; private set; }
 
+            public double GetShieldRatio()
+            {
+                int frameCode = this.GetPartPackageId((CardPartsType)0);
+                if (frameCode < 0) return 0;
+        
+                double value = SBDataSheet.Instance.CardFramePartsSon[frameCode].FrameShieldRatio;
+                return value;
+            }
+
+            public double GetCriticalRatio()
+            {
+                var themeBonusBundleCode = SBDataSheet.Instance.ThemeInfoSon[CardData.ThemeCode].ThemeBonusCount;
+                var themeBonusSon = SBDataSheet.Instance.ThemeBonusSon.Values
+                .Where(x => x.Bundle == themeBonusBundleCode)
+                .ToList()
+                .FirstOrDefault();
+                
+                return themeBonusSon.ThemeCriticalRatio;
+            }
+            
+            public double GetLevelPerNoteScore
+            {
+                get
+                {
+                    var dataList = SBDataSheet.Instance.CardExpSon.Values.ToList();
+
+                    return dataList.Find(x => x.Code == this.Level).CardNoteScore;
+                }
+            }
+            
+            public int GetMaxLevelPerNoteScore()
+            {
+                var maxCardNoteScore = SBDataSheet.Instance.CardExpSon.Values.Last().CardNoteScore;
+                return maxCardNoteScore;
+            }
+            
             public double LvScoreRate
             {
                 get
