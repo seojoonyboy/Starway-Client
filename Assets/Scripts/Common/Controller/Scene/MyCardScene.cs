@@ -17,6 +17,7 @@ using Snowballs.Client.View;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.View.MyCard;
 using TMPro;
 
@@ -212,12 +213,67 @@ namespace Snowballs.Client.Scene
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Equip, (evt, arg) => { this.OnRhythmDeckEquip((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.AutoEquip, (evt, arg) => { this.OnRhythmDeckAutoEquip((GameObject)arg); });
             this.myCardView.MyCardRhythmDeckView.MyCardRhythmDeckNormalView.BindEvent(MyCardRhythmDeckNormalView.EVENT.Release, (evt, arg) => { this.OnRhythmDeckRelease((GameObject)arg); });
+            
+            BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>.Add("Snowballs.Client.NewPopupStoreOpen", OnNewPopupEvent);
         }
 
+        private void OnNewPopupEvent(EventStackStorage.OpenPopupStoreEventInfo popupStoreEventInfo)
+        {
+            if(popupStoreEventInfo.exposurePos != 4) return;
+            this.AddPopupStoreOpenedEvent(popupStoreEventInfo);
+            
+            SBDebug.Log(
+                "<color=red>내카드 화면의 PopupStore Invoke 처리 PopupStoreCode : " + 
+                popupStoreEventInfo.popupStoreCode + "</color>"
+            );
+        }
+        
+        private List<EventStackStorage.OpenPopupStoreEventInfo> _newOpenedPopupStoreEventInfos;
+        private void AddPopupStoreOpenedEvent(EventStackStorage.OpenPopupStoreEventInfo popupStoreEventInfo)
+        {
+            if (this._newOpenedPopupStoreEventInfos == null)
+                this._newOpenedPopupStoreEventInfos = new List<EventStackStorage.OpenPopupStoreEventInfo>();
+            
+            this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
+        }
+        
+        public void OpenPopupStorePopup(Action cb)
+        {
+            if (this._newOpenedPopupStoreEventInfos == null || this._newOpenedPopupStoreEventInfos.Count == 0)
+            {
+                cb?.Invoke();
+                return;
+            }
+            
+            List<PopupStoreStorage.PopupStoreData>
+                packageDisplayList = new List<PopupStoreStorage.PopupStoreData>();
+
+            foreach (EventStackStorage.OpenPopupStoreEventInfo eventInfo in this._newOpenedPopupStoreEventInfos)
+            {
+                var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[eventInfo.popupStoreCode];
+                    
+                PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(
+                    popupStoreSheetData,
+                    eventInfo.endAt
+                );
+                
+                packageDisplayList.Add(popupStoreData);
+            }
+            
+            PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+            popupParams.packageDisplayList = packageDisplayList;
+            popupParams.isAutoOpened = true;
+            
+            Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+            {
+                this._newOpenedPopupStoreEventInfos.Clear();
+                cb?.Invoke();
+            });
+        }
 
         private void RemoveMainViewEvents()
         {
-
+            BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>.Remove("Snowballs.Client.NewPopupStoreOpen", OnNewPopupEvent);
         }
         
         private void ChangeStartView()
@@ -536,6 +592,8 @@ namespace Snowballs.Client.Scene
                 this.myCardView.MyCardSelectView.ChangeView(MyCardSelectView.ViewState.LevelUp, true);
                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                
+                this.OpenPopupStorePopup(() => { });
             });
         }
 
@@ -1021,6 +1079,8 @@ namespace Snowballs.Client.Scene
                             {
                                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                                
+                                this.OpenPopupStorePopup(() => { });
                             });
                         }
                         else
@@ -1039,6 +1099,8 @@ namespace Snowballs.Client.Scene
                             {
                                 this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
                                 this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
+                                
+                                this.OpenPopupStorePopup(() => { });
                             });
                         }
 
