@@ -182,7 +182,7 @@ namespace Artistar.Rhythm.Controller
             this.SetFlickNote();
 
             // 행동 Coroutine 시작.
-            StartCoroutine(this.UpdateMe());
+           // StartCoroutine(this.UpdateMe());
         }
 
 
@@ -244,7 +244,7 @@ namespace Artistar.Rhythm.Controller
                 this.fastStageController.EndNoteParticle();
             }
 
-            StopCoroutine(this.UpdateMe());
+         //   StopCoroutine(this.UpdateMe());
             this.noteManagedPool.Release(this);
         }
 
@@ -580,14 +580,13 @@ namespace Artistar.Rhythm.Controller
 
         #region IEnumerator
 
-        private IEnumerator UpdateMe()
+        private void Update()
         {
-            while (this.IsAlive)
+            if (this.IsAlive)
             {
                 if (this.IsDestroyed())
                 {
                     this.DestroyNote();
-                    break;
                 }
 
                 this.nowTickNumber = BaseController.stageController.tickNumber;
@@ -644,15 +643,13 @@ namespace Artistar.Rhythm.Controller
                         }
                     }
                 }
-
-                yield return null;
             }
 
-            if (this.note != null)
+          /*  if (this.note != null)
             {
                 this.fastStageController.delegateNoteCheck?.Invoke();
                 this.DestroyNote();
-            }
+            }*/
         }
 
         #endregion
