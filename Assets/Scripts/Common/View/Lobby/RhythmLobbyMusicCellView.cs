@@ -140,7 +140,7 @@ namespace Snowballs.Client.View.Lobby
             if(select)
             {
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
-                this.GetComponent<RectTransform>().localPosition = new Vector3(80f, this.transform.localPosition.y + 50f, 0);
+                this.GetComponent<RectTransform>().localPosition = new Vector3(10f, this.transform.localPosition.y + 50f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
                 this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
                 this.selectSong.SetActive(true);

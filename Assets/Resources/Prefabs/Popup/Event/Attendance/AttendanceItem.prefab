@@ -224,7 +224,7 @@ GameObject:
   - component: {fileID: 9155848778082545698}
   - component: {fileID: 166532899431453179}
   m_Layer: 5
-  m_Name: CardImage
+  m_Name: MainImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -278,8 +278,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 4e3463179fa683044802a59c0675754f, type: 3}
+  m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
@@ -301,7 +301,7 @@ GameObject:
   - component: {fileID: 8425119782827098803}
   - component: {fileID: 5394922818303374380}
   m_Layer: 5
-  m_Name: AttendenceItem
+  m_Name: AttendanceItem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -323,7 +323,7 @@ RectTransform:
   - {fileID: 5332894019853116069}
   - {fileID: 1356187597296849342}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -341,6 +341,7 @@ SortingGroup:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 300
+  m_SortAtRoot: 0
 --- !u!114 &8425119782827098803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,6 +410,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 5295304212553423109}
     m_Modifications:
     - target: {fileID: 1445740716011011634, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
@@ -495,6 +497,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1738917546210769641, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2977990700669549194, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177903585821855955, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3673853745051027103, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4919969213978884130, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5147297427487032138, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
       propertyPath: m_Name
       value: Fx_Attendance_AT
@@ -503,7 +525,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5301822474689772403, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6642778030871922003, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7905246547250700283, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8197551163333781985, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762909637444358656, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: efedf046da4c4634c899bfde6ea5546b, type: 3}
 --- !u!224 &3611977933800220619 stripped
 RectTransform:

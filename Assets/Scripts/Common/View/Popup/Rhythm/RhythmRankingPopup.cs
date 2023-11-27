@@ -36,8 +36,9 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TextMeshProUGUI songTitle;
     [SerializeField] private RawImage albumImage;
-    [SerializeField] private Image[] difficulty;
-    [SerializeField] private Sprite[] difficultyBG;
+    [SerializeField] private GameObject[] normalOnOff;
+    [SerializeField] private GameObject[] hardOnOff;
+    [SerializeField] private GameObject[] veryHardOnOff;
     [SerializeField] private TextMeshProUGUI overallRanking;
     
     //[SerializeField] private Sprite[] albumBG;
@@ -62,7 +63,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         albumImage.SetTexture(pB.texture,true);
         code = pB.musicCode;
 
-        InitDifficulty(pB);
+        //InitDifficulty(pB);
         scroller.Delegate = this;
         LoadData(pB);
         InitLocalizeTextSettings();
@@ -87,40 +88,48 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         Params pB = (Params)this.paramBuffer;
         switch (number)
         {
-            case 0:
-                difficulty[0].sprite = difficultyBG[0];
-                difficulty[1].sprite = difficultyBG[1];
-                difficulty[2].sprite = difficultyBG[1];
-                difficulty[3].sprite = difficultyBG[1];
+            case 0:               
                 GameStorage.RhythmCode = code;
                 GameStorage.RhythmDifficulty = 1;
+                normalOnOff[0].SetActive(true);
+                normalOnOff[1].SetActive(false);
+                hardOnOff[0].SetActive(false);
+                hardOnOff[1].SetActive(true);
+                veryHardOnOff[0].SetActive(false);
+                veryHardOnOff[1].SetActive(true);
                 LoadData(pB);
                 break;
-            case 1:
-                difficulty[0].sprite = difficultyBG[1];
-                difficulty[1].sprite = difficultyBG[0];
-                difficulty[2].sprite = difficultyBG[1];
-                difficulty[3].sprite = difficultyBG[1];
+            case 1:               
                 GameStorage.RhythmCode = code;
                 GameStorage.RhythmDifficulty = 2;
+                normalOnOff[0].SetActive(false);
+                normalOnOff[1].SetActive(true);
+                hardOnOff[0].SetActive(true);
+                hardOnOff[1].SetActive(false);
+                veryHardOnOff[0].SetActive(false);
+                veryHardOnOff[1].SetActive(true);
                 LoadData(pB);
                 break;
-            case 2:
-                difficulty[0].sprite = difficultyBG[1];
-                difficulty[1].sprite = difficultyBG[1];
-                difficulty[2].sprite = difficultyBG[0];
-                difficulty[3].sprite = difficultyBG[1];
+            case 2:               
                 GameStorage.RhythmCode = code;
                 GameStorage.RhythmDifficulty = 3;
+                normalOnOff[0].SetActive(false);
+                normalOnOff[1].SetActive(true);
+                hardOnOff[0].SetActive(false);
+                hardOnOff[1].SetActive(true);
+                veryHardOnOff[0].SetActive(true);
+                veryHardOnOff[1].SetActive(false);
                 LoadData(pB);
                 break;
-            case 3:
-                difficulty[0].sprite = difficultyBG[1];
-                difficulty[1].sprite = difficultyBG[1];
-                difficulty[2].sprite = difficultyBG[1];
-                difficulty[3].sprite = difficultyBG[0];
+            case 3:                
                 GameStorage.RhythmCode = code;
                 GameStorage.RhythmDifficulty = 4;
+                normalOnOff[0].SetActive(false);
+                normalOnOff[1].SetActive(true);
+                hardOnOff[0].SetActive(false);
+                hardOnOff[1].SetActive(true);
+                veryHardOnOff[0].SetActive(false);
+                veryHardOnOff[1].SetActive(true);
                 LoadData(pB);
                 break;
         }
@@ -200,18 +209,10 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
-    void InitDifficulty(Params pB)
-    {
-        difficulty[0].gameObject.SetActive((0 <= pB.difficultyLock - 1));
-        difficulty[1].gameObject.SetActive((1 <= pB.difficultyLock - 1));
-        difficulty[2].gameObject.SetActive((2 <= pB.difficultyLock - 1));
-        difficulty[3].gameObject.SetActive((3 <= pB.difficultyLock - 1));
-
-        difficulty[0].sprite = difficultyBG[0];
-        difficulty[1].sprite = difficultyBG[1];
-        difficulty[2].sprite = difficultyBG[1];
-        difficulty[3].sprite = difficultyBG[1];
-    }
+    //void InitDifficulty(Params pB)
+    //{
+    //    //difficulty[0].gameObject.SetActive((0 <= pB.difficultyLock - 1));                
+    //}
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
