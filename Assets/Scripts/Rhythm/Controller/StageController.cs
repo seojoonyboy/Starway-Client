@@ -337,6 +337,16 @@ namespace Artistar.Rhythm.Controller
 
         #region Const Variables
 
+
+#if UNITY_EDITOR || UNITY_ANDROID
+        // 노트 체크하기위한 X값.
+        private const float DeviceSyncInterpolationTime = -0.01f;
+#elif UNITY_IOS
+        private const float DeviceSyncInterpolationTime = -0.01f;
+#else
+        private const float DeviceSyncInterpolationTime = -0.01f;
+#endif
+
         // 플릭노트 체크하기위한 거리 제곱값.
         private float FlickSqrMagnitude = 20f;
 
@@ -377,11 +387,11 @@ namespace Artistar.Rhythm.Controller
 
         private const string INGAME_CONST = "Ingame";
 
-        #endregion
+#endregion
 
 
 
-        #region Private Variables
+#region Private Variables
 
         private float delta; // Time.deltaTime 을 담는 변수.
 
@@ -397,11 +407,11 @@ namespace Artistar.Rhythm.Controller
             public int noteBasicDisScore; // 노트 기본 차감 점수.
         }
 
-        #endregion
+#endregion
 
 
 
-        #region MonoBehaviour Methods
+#region MonoBehaviour Methods
 
         void Awake()
         {
@@ -458,6 +468,9 @@ namespace Artistar.Rhythm.Controller
             get;
             private set;
         }
+        private float oldDeltaTimeTick = 0;
+        private float deltaTimeTick = 0;
+
         void Update()
         {
             if (StageState.Play == this._state)
@@ -473,9 +486,9 @@ namespace Artistar.Rhythm.Controller
 
                     /*#if UNITY_EDITOR || UNITY_ANDROID
                                         this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
-                    #elif UNITY_IOS
+#elif UNITY_IOS
                                         this.SetNewTick(this.musicAudioWave.beginTime + this.musicAudioSource.time - this.audioSyncValue);
-                    #endif
+#endif
                                         this.isFirstMusic = false;*/
                     // Debug.Log(AudioSettings.dspTime);
 
@@ -501,15 +514,18 @@ namespace Artistar.Rhythm.Controller
                     Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
                   */
                     SetTrackCurrentTime();
-
-                 //   Debug.Log(trackCurrentTime);
-
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime - this.audioSyncValue - this.trackTotalPauseTime);
+                    delta = Time.deltaTime;
+                    deltaTimeTick = delta + oldDeltaTimeTick;
+                    //   Debug.Log(trackCurrentTime + " / "+ deltaTimeTick);          
+                    this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+               //     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                 }
                 else
                 {
                     delta = Time.deltaTime;
                     this.SetNewTick(this.oldTick + delta);
+                    deltaTimeTick = this.oldTick + delta;
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
@@ -553,7 +569,7 @@ namespace Artistar.Rhythm.Controller
                 //   this.delegateUpdateDashboard();
 
                 this.oldTick = this.newTick;
-
+                this.oldDeltaTimeTick = this.deltaTimeTick;
                 // 스테이지의 종료를 체크.
                 this.CheckStageComplete();
 
@@ -810,14 +826,16 @@ namespace Artistar.Rhythm.Controller
             {
                 this.trackTotalPauseTime += (float)(AudioSettings.dspTime - this.trackPauseTime);
                 this.trackPauseTime = 0;
+
+                this.oldDeltaTimeTick = this.trackCurrentTime;
             }
         }
 
-        #endregion
+#endregion
 
 
 
-        #region Private Methods
+#region Private Methods
 
         // 리듬 인게임 Framerate 설정.
         private void SetTargetFrameRate()
@@ -963,7 +981,7 @@ namespace Artistar.Rhythm.Controller
                 interpolatedDspTime = AudioSettings.dspTime;
             }
 
-            this.trackCurrentTime = (float)(interpolatedDspTime - gameTimeOffset - this.trackStartTime);
+            this.trackCurrentTime = (float)(interpolatedDspTime - gameTimeOffset - this.trackStartTime - this.trackTotalPauseTime);
            // Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
         }
 

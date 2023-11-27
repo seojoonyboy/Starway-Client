@@ -164,7 +164,7 @@ namespace Artistar.Rhythm.Controller
             //    meshRenderer.material = lineEnable;
            // }
 
-            StartCoroutine(UpdateMe());
+        //    StartCoroutine(UpdateMe());
         }
 
 
@@ -188,7 +188,7 @@ namespace Artistar.Rhythm.Controller
         public void DestroyLine()
         {
             meshRenderer.sharedMaterial = lineEnable;
-            StopCoroutine(UpdateMe());
+        //    StopCoroutine(UpdateMe());
             this.lineManagedPool.Release(this);
         }
 
@@ -283,9 +283,9 @@ namespace Artistar.Rhythm.Controller
 
         #region IEnumerator
 
-        private IEnumerator UpdateMe()
+        private void Update()
         {
-            while (this.IsAlive)
+            if (this.IsAlive)
             {
                 this.newTick = this.fastStageController.newTick;
 
@@ -318,10 +318,10 @@ namespace Artistar.Rhythm.Controller
                     }
                 }
 
-                yield return null;
+             
             }
 
-            meshRenderer.sharedMaterial = lineEnable;
+           // meshRenderer.sharedMaterial = lineEnable;
         }
 
         #endregion
