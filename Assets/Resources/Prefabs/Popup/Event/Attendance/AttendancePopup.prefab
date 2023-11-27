@@ -1094,6 +1094,7 @@ MonoBehaviour:
   descriptionModal: {fileID: 2471184274992246401}
   rewardPopupDimmedObj: {fileID: 3742878107072916612}
   availableRewardItemExHeaderText: {fileID: 8086259665982783253}
+  rewardCountHeaderText: {fileID: 2719811546118637544}
   availableRewardItemExObj: {fileID: 598724027412634710, guid: 034e2918e70565741b0b87153d2ad2c3, type: 3}
   availableRewardItemExObjParent: {fileID: 6800813988570523368}
   lobbyIconCode: 0

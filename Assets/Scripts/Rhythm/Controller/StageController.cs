@@ -342,9 +342,9 @@ namespace Artistar.Rhythm.Controller
         // 노트 체크하기위한 X값.
         private const float DeviceSyncInterpolationTime = -0.01f;
 #elif UNITY_IOS
-        private const float DeviceSyncInterpolationTime = -0.01f;
+        private const float DeviceSyncInterpolationTime = 0.03f;
 #else
-        private const float DeviceSyncInterpolationTime = -0.01f;
+        private const float DeviceSyncInterpolationTime = 0f;
 #endif
 
         // 플릭노트 체크하기위한 거리 제곱값.
@@ -468,16 +468,21 @@ namespace Artistar.Rhythm.Controller
             get;
             private set;
         }
+
         private float oldDeltaTimeTick = 0;
         private float deltaTimeTick = 0;
+        private bool isFirstMusic = true;
 
         void Update()
         {
             if (StageState.Play == this._state)
             {
-                
+                delta = Time.deltaTime;
+
                 if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
+
+                    #region Deprecated
                     /////////// 임시임. 나중에 따로 처리해야함. 개발일때만 필요. 라이브에서는 필요하지 않음.
                     /*if (!isSetAudioSourceTime)
                     {
@@ -492,40 +497,52 @@ namespace Artistar.Rhythm.Controller
                                         this.isFirstMusic = false;*/
                     // Debug.Log(AudioSettings.dspTime);
 
-                  /*  float unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
-                    if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
-                    {
-                    //    Debug.Log("11111111");
-                        interpolatedDspTime += unscaledDeltaTime;
-                    }
-                   // Debug.Log("2222222");
-                    previousFrameTime = Time.unscaledTime;
+                    /*  float unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
+                      if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
+                      {
+                      //    Debug.Log("11111111");
+                          interpolatedDspTime += unscaledDeltaTime;
+                      }
+                     // Debug.Log("2222222");
+                      previousFrameTime = Time.unscaledTime;
 
-                    // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
-                    if (AudioSettings.dspTime != lastReportedPlayheadPosition)
-                    {
-                      //  Debug.Log("3333333");
-                        lastReportedPlayheadPosition = AudioSettings.dspTime;
-                        interpolatedDspTime = AudioSettings.dspTime;
-                    }
-                   // Debug.Log("444444");
-                    // 게임 시간 = (보간된 시간) - (게임시간 오프셋)
-                    gameTime = interpolatedDspTime - gameTimeOffset;
-                    Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
-                  */
-                    SetTrackCurrentTime();
-                    delta = Time.deltaTime;
+                      // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
+                      if (AudioSettings.dspTime != lastReportedPlayheadPosition)
+                      {
+                        //  Debug.Log("3333333");
+                          lastReportedPlayheadPosition = AudioSettings.dspTime;
+                          interpolatedDspTime = AudioSettings.dspTime;
+                      }
+                     // Debug.Log("444444");
+                      // 게임 시간 = (보간된 시간) - (게임시간 오프셋)
+                      gameTime = interpolatedDspTime - gameTimeOffset;
+                      Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
+                    */
+                    #endregion
                     deltaTimeTick = delta + oldDeltaTimeTick;
-                    //   Debug.Log(trackCurrentTime + " / "+ deltaTimeTick);          
+#if UNITY_EDITOR || UNITY_ANDROID
+                    this.SetTrackCurrentTime();
+                    
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
-               //     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
+#elif UNITY_IOS
+                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
+                    if(isFirstMusic)
+                    {
+                        this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+                        isFirstMusic = false;
+                    }
+                    else
+                    {
+                        this.SetNewTick(this.oldTick + delta);
+                    }          
+#endif
+
                 }
                 else
                 {
-                    delta = Time.deltaTime;
-                    this.SetNewTick(this.oldTick + delta);
                     deltaTimeTick = this.oldTick + delta;
+                    this.SetNewTick(this.oldTick + delta);                 
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
@@ -815,7 +832,7 @@ namespace Artistar.Rhythm.Controller
         {
             if (this.IsTouchingLong() && this.isNoteSoundPlay)
             {
-                CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
             }
         }
 
@@ -1696,23 +1713,23 @@ namespace Artistar.Rhythm.Controller
             switch (note.type)
             {
                 case NoteType.A:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                     break;
 
                 case NoteType.B:
                     if (!IsTouchingLong())
                     {
-                        CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                        CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                         CommonProcessController.PlayEffectSoundAtZeroIndex(INGAME_CONST, 23);
                     }
                     break;
 
                 case NoteType.C:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 22, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 22, 2, 0.6f);
                     break;
 
                 case NoteType.D:
-                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 0.6f);
+                    CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 3, 0.6f);
                     break;
             }
         }
@@ -2029,7 +2046,7 @@ namespace Artistar.Rhythm.Controller
 
                                         if (!IsTouchingLong() && this.isNoteSoundPlay)
                                         {
-                                            CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                                            CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
                                         }
 
                                     }
@@ -2123,7 +2140,7 @@ namespace Artistar.Rhythm.Controller
 
                             if (this.isNoteSoundPlay && controller.Note.jUDGMENT < JUDGMENT.Bad)
                             {
-                                CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0.6f);
+                                CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 24, 0, 0.6f);
                             }
                             controller.Explode(true);
 
@@ -2202,7 +2219,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (!IsTouchingLong() && this.isNoteSoundPlay)
                 {
-                    CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                    CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
                 }
 
                 touchInfos[fingerId].Clear();
