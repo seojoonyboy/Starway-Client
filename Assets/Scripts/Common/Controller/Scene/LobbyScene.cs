@@ -1746,13 +1746,10 @@ namespace Snowballs.Client.Scene
                 {
                     if(popup == null || result == null) return;
                 
-                    if (result.args  != null)
+                    if (result.args != null)
                     {
                         bool isReOpen = (bool)result.args;
-                        if (isReOpen)
-                        {
-                            
-                        }
+                        if (isReOpen) { }
                     }
                 });
             }
