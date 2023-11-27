@@ -63,7 +63,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         albumImage.SetTexture(pB.texture,true);
         code = pB.musicCode;
 
-        InitDifficulty(pB);
+        //InitDifficulty(pB);
         scroller.Delegate = this;
         LoadData(pB);
         InitLocalizeTextSettings();
@@ -209,10 +209,10 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
         }
     }
 
-    void InitDifficulty(Params pB)
-    {
-        //difficulty[0].gameObject.SetActive((0 <= pB.difficultyLock - 1));                
-    }
+    //void InitDifficulty(Params pB)
+    //{
+    //    //difficulty[0].gameObject.SetActive((0 <= pB.difficultyLock - 1));                
+    //}
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {
