@@ -179,6 +179,7 @@ namespace Snowballs.Client.Scene
 
         private void OnNewPopupEvent(EventStackStorage.OpenPopupStoreEventInfo popupStoreEventInfo)
         {
+            //5번 유형의 팝업상점 Invoke 정보만 담는다.
             if(popupStoreEventInfo.exposurePos != 5) return;
             this.AddPopupStoreOpenedEvent(popupStoreEventInfo);
         }
