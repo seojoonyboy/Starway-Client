@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,8 +12,17 @@ public class AvailableAttendanceItemView : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI amountText;
 
+    private int count = 0;
+    private Coroutine downloadCoroutine;
+    
+    private Action<DailyReward> onClickAction;
+    private DailyReward dailyReward;
+    
     public class Param
     {
+        public Action<DailyReward> OnClickAction;
+        
+        public DailyReward dailyReward;
         public WWWFile.DownloadPath imagePath;
         public int amount;
     }
@@ -27,5 +39,13 @@ public class AvailableAttendanceItemView : MonoBehaviour
 
             this.amountText.text = "x " + p.amount;
         }));
+
+        this.dailyReward = p.dailyReward;
+        this.onClickAction = p.OnClickAction;
+    }
+
+    public void OnClick()
+    {
+        this.onClickAction?.Invoke(this.dailyReward);
     }
 }
