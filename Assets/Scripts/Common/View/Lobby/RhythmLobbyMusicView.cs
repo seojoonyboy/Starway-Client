@@ -87,6 +87,7 @@ namespace Snowballs.Client.View.Lobby
         int songpos;
 
         public GameObject musicMask;
+        public GameObject viewPort;
 
         private void Start()
         {            
@@ -96,67 +97,35 @@ namespace Snowballs.Client.View.Lobby
             {
                 Debug.Log("dddd");
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
+                var viewRect = viewPort.GetComponent<RectTransform>();
+                viewRect.offsetMin = new Vector2(0, (-200));
+                viewRect.offsetMax = new Vector2(-(0), -(-150));
             }
             else
             {
                 Debug.Log("height : " + Screen.height);
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 820f);
+                var viewRect = viewPort.GetComponent<RectTransform>();
+                viewRect.offsetMin = new Vector2(0, (-100));
+                viewRect.offsetMax = new Vector2(-(0), -(-70));
             }
 
-
-
             GameStorage.MySongSortType = 3;
-
-            //state = State.Idle;
-
-            //loopListView.SetSnapTargetItemIndex(GameStorage.RhythmSongPos);
-            //loopListView.SetSnapTargetItemIndex(3, 3400);
-            // 기존 데이터 갯수 + 4 무조건
-            //loopListView.InitListView(-1, OnGetItemByIndex);
-            //loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
-
-
-            //loopListView.mOnEndDragAction += () => { state = State.Move; };
-            //loopListView.mOnBeginDragAction += () => { state = State.Move; };
-            //loopListView.mOnDragingAction += () => 
-            //{
-            //if (loopListView.CurSnapNearestItemIndex == 1) songpos = 1; 
-            //else if (loopListView.CurSnapNearestItemIndex == rhythmSongList.Count) songpos = rhythmSongList.Count;                     
-            //};
-            //loopListView.mOnSnapNearestChanged = SetMusicGraphics;
-            //loopListView.MovePanelToItemIndex(0, 0);
-            //loopListView.FinishSnapImmediately();           
 
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
             loopListView.mOnSnapItemFinished += (arg, _) =>
             {
-                //state = state == State.Idle ? State.Start : State.Stop;
-                //ismove = true;                
+                               
                 if (ismove)
                 {
                     StartCoroutine(DefaultSelect());
                 }                
             };
 
-            loopListView.mOnDragingAction += () =>
-            {
-                Debug.Log("index : " + loopListView.CurSnapNearestItemIndex);
-                //if (loopListView.CurSnapNearestItemIndex > rhythmSongList.Count)
-                //{
-                //    Release();
-                //}
-            };
-
-
+            
             for (int i = 0; i < 4; i++)
-            {
-                //if (i == 3)
-                //{
-                //    this.dropdown.options[i].text = "즐겨찾기";
-                //}
-                //else
+            {                
                 this.dropdown.options[i].text = LocaleController.GetSystemLocale(40528 + i);
-
             }
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
             this.dropdown.value = GameStorage.MySongSortType - 1;                  
