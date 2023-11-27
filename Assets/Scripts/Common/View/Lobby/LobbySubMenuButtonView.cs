@@ -310,7 +310,7 @@ namespace Snowballs.Client.View
                 }
                 else
                 {
-                    this.RefreshPopupStoreRemainTime();
+                    this.SetPopupStoreTimerTask();
                     GameStorage.PopupStoreStorage.OnPopupStoreChanged += OnPopupStoreChanged;
                     this.GetComponent<RedDotMarker>().enabled = true;
                 }
@@ -319,7 +319,7 @@ namespace Snowballs.Client.View
 
         private void OnPopupStoreChanged()
         {
-            this.RefreshPopupStoreRemainTime();
+            this.SetPopupStoreTimerTask();
         }
 
         private IEnumerator PopupStoreRemainTimeTask(int popupStoreCode, CancellableSignal signal, DateTime endAt)
@@ -357,7 +357,7 @@ namespace Snowballs.Client.View
         }
 
         private Coroutine popupStoreRemainTimeTask;
-        private void RefreshPopupStoreRemainTime()
+        private void SetPopupStoreTimerTask()
         {
             var targetStoreData = GameStorage.PopupStoreStorage.GetMinimumRemainTimeStoreData();
             if (targetStoreData != null)
