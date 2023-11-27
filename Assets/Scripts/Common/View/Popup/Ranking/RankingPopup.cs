@@ -50,7 +50,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
                 break;
             
             default:
-                MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
+                //MoveEffect.PopupFadeEffect(sceneAppearEffectImage,1f);
                 break;
         }
     }
@@ -62,10 +62,12 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
             case CommonProcessController.KWONEUNBIINFO:
                 this.InitLocalizeTextSettings();
                 break;
-            
+
             default:
+                this.InitLocalizeTextSettings();
                 break;
         }
+
 
         base.OnOpen();
         
@@ -153,18 +155,19 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void InitLocalizeTextSettings()
     {
-        switch (CommonProcessController.GetNameString())
+        //switch (CommonProcessController.GetNameString())
+        //{
+        //    case CommonProcessController.KWONEUNBIINFO:
+
+        //        break;
+        //}
+        if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
         {
-            case CommonProcessController.KWONEUNBIINFO:
-                if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
-                {
-                    this.overallRanking.fontSize = 30;
-                }
-                else
-                {
-                    this.overallRanking.fontSize = 46;
-                }
-                break;
+            this.overallRanking.fontSize = 30;
+        }
+        else
+        {
+            this.overallRanking.fontSize = 46;
         }
     }
 

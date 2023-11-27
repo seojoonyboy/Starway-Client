@@ -573,7 +573,47 @@ public class AttendanceCheckPopup : Popup
             AvailableAttendanceItemView.Param itemViewParam = new AvailableAttendanceItemView.Param();
             itemViewParam.imagePath = itemImagePath;
             itemViewParam.amount = dailyReward.Value;
+            itemViewParam.dailyReward = dailyReward;
+            itemViewParam.OnClickAction = OnClickAvailableRewardItem;
             itemView.Refresh(itemViewParam);
+        }
+    }
+
+    private void OnClickAvailableRewardItem(DailyReward dailyReward)
+    {
+        bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyReward.Item].ItemType == 3;
+        if(!isBoxItem) return;
+     
+        AttendanceRewardDescriptionModal.Params modalParam = new AttendanceRewardDescriptionModal.Params();
+        modalParam.rewardItems = new List<AttendanceRewardDescriptionModal.Item>();
+        
+        CoroutineTaskManager.AddTask(_DownloadTextures(() =>
+        {
+            this.descriptionModal.OnOpen(modalParam);
+        }));
+
+        IEnumerator _DownloadTextures(Action cb)
+        {
+            var boxItems = SBDataSheet.Instance.ItemProduction[dailyReward.Item].GetBoxBundle();
+            foreach (ItemBox boxItem in boxItems)
+            {
+                bool isFinished = false;
+                
+                ItemResource iconImage = SBDataSheet.Instance.ItemProduction[boxItem.ItemProduction].GetItemResourceByIconImage();
+                var downloadPath = TextureController.GetTexturePath(iconImage);
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    modalParam.rewardItems.Add(
+                        new AttendanceRewardDescriptionModal.Item(texture, boxItem.ItemQuantity)
+                    );
+
+                    isFinished = true;
+                });
+                
+                yield return new WaitUntil(() => isFinished);
+            }
+            
+            cb?.Invoke();
         }
     }
 
