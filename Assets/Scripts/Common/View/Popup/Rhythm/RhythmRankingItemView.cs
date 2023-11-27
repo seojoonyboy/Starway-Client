@@ -247,7 +247,7 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
                     this.ranking.Show();
                     if (result.isOnX)
                     {
-                        // killÀ» µû·Î ÇØÁÖ°íÀÖ¾î¼­ ..
+                        // killì„ ë”°ë¡œ í•´ì£¼ê³ ìˆì–´ì„œ ..
                         //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
                     }
                 });
