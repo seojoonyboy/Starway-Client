@@ -259,9 +259,9 @@ namespace Artistar.Rhythm.Controller
                                 this.NoteResultProcessing(controller, check);
                                 this.PlayNoteTouchSound(controller.Note);
 
-                                if (!IsTouchingLong() && this.isNoteSoundPlay)
+                                if (IsCheckAutoLong() && this.isNoteSoundPlay)
                                 {
-                                    CommonProcessController.MuteEffectSound(INGAME_CONST, 23);
+                                    CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
                                 }
 
                                 /*controller.Note.SetNoteCheckBy(check);
@@ -277,6 +277,14 @@ namespace Artistar.Rhythm.Controller
                     }
                 }
             }
+        }
+
+
+
+
+        private bool IsCheckAutoLong()
+        {
+            return TouchObjectPool.CountInactive == touchEffectCreateCount;
         }
 
 
