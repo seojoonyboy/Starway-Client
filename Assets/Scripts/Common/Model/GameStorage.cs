@@ -221,6 +221,12 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetString("" + RhythmGameStorage.rhythmSong.SongList.Code, value); }
         }
 
+        public static int RhythmAlbum
+        {
+            get { return PlayerPrefs.GetInt("RhythmAlbum", 1); }
+            set { PlayerPrefs.SetInt("RhythmAlbum", value); }
+        }
+
         public static int RhythmDifficulty
         {
             get { return PlayerPrefs.GetInt("RhtymDifficulty", 1); }
@@ -10235,7 +10241,24 @@ namespace Snowballs.Client.Model
                 this.songData.Add(newSongData);
             }
         }
-        
+ 
+        public void AddFavorate(int code)
+        {                      
+            rhythmSong.FavorateList.Clear();
+
+            var musicList = GameStorage.RhythmGameStorage.songLists.ToList().FindAll(x => x.RhythmAlbumSong == code);
+
+            for(int i = 0; i < musicList.Count; i++)
+            {
+                rhythmSong.musicCode = musicList[i].Code;
+                if(rhythmSong.Favorate)
+                {
+                    var songlist = musicList[i];                    
+                    rhythmSong.FavorateList.Add(songlist);
+                }
+            }
+        }
+
 
         //public RhythmGameStorage(long[] rhythmFavorite)
         //{
@@ -10260,6 +10283,8 @@ namespace Snowballs.Client.Model
             public Dictionary<int, AudioClip> musicPreview = new Dictionary<int, AudioClip>();
 
             public List<int> favorite = new List<int>();
+
+            public List<RhythmSongList> FavorateList = new List<RhythmSongList>();
 
             public int musicCode;
 

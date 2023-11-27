@@ -6,6 +6,7 @@ using Snowballs.Client.Controller;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
+using Snowballs.Client.Type;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using SuperScrollView;
@@ -89,8 +90,11 @@ namespace Snowballs.Client.View.Lobby
         {            
             Instance = this;
 
+
+            GameStorage.MySongSortType = 3;
+
             //state = State.Idle;
-            
+
             //loopListView.SetSnapTargetItemIndex(GameStorage.RhythmSongPos);
             //loopListView.SetSnapTargetItemIndex(3, 3400);
             // 기존 데이터 갯수 + 4 무조건
@@ -118,17 +122,38 @@ namespace Snowballs.Client.View.Lobby
                     StartCoroutine(DefaultSelect());
                 }
             };
+
+
+            for (int i = 0; i < 4; i++)
+            {
+                //if (i == 3)
+                //{
+                //    this.dropdown.options[i].text = "즐겨찾기";
+                //}
+                //else
+                this.dropdown.options[i].text = LocaleController.GetSystemLocale(40528 + i);
+
+            }
+            this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
+            this.dropdown.value = GameStorage.MySongSortType - 1;
+
+            Debug.Log("height : " + Screen.height);
         }
 
         IEnumerator DefaultSelect()
         {
             yield return new WaitForEndOfFrame();
+            yield return new WaitForSeconds(0.2f);
             DefaultSong();
+            Grad();
         }
         void DefaultSong()
         {
             LoopListViewItem2 item = null;
+            int count = loopListView.ShownItemCount;
+            if(count > 0 && count < 4)
             item = loopListView.GetShownItemByIndex(1);
+            else item = loopListView.GetShownItemByIndex(2);
             RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
             RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
             Volume(itemScript);
@@ -174,7 +199,7 @@ namespace Snowballs.Client.View.Lobby
             //}
             //if (index > 0 && index <= rhythmSongList.Count)
             //    itemData = GetData(index);
-            if (index != 0 && index != rhythmSongList.Count + 1)
+            if (index != 0 && index < rhythmSongList.Count + 1)
             {
                 // 데이터 추가!
                 itemData = GetData(index);
@@ -212,7 +237,7 @@ namespace Snowballs.Client.View.Lobby
         private RhythmLobbyMusicCellView.Params GetData(int index)
         {
             RhythmLobbyMusicCellView.Params data = new();
-            if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];
+            if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index - 1];            
             //if (rhythmSongList.Count > 0) GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[index];
             //LoadAudioPriveTask().Forget();
             data.code = GameStorage.RhythmGameStorage.rhythmSong.SongList.Code;            
@@ -470,30 +495,31 @@ namespace Snowballs.Client.View.Lobby
         {
             albumcode = index;
             
-            rhythmSongList.Clear();            
+            rhythmSongList.Clear();
 
-            foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
-            {
-                if (albumcode == rhythmSong.RhythmAlbumSong)
-                {
-                    rhythmSongList.Add(rhythmSong);
-                }
-            }
+            //foreach (RhythmSongList rhythmSong in SBDataSheet.Instance.RhythmSongList.Values)
+            //{
+            //    if (albumcode == rhythmSong.RhythmAlbumSong)
+            //    {
+            //        rhythmSongList.Add(rhythmSong);
+            //    }
+            //}
 
 
-            if (on.activeSelf)
-            {
-                for(int i = rhythmSongList.Count - 1; i >= 0; i--)
-                {                    
-                    //GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
-                    GameStorage.RhythmGameStorage.rhythmSong.musicCode = rhythmSongList[i].Code;
-                    if (!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
-                    {
-                        rhythmSongList.RemoveAt(i);
-                    }
-                }
-            }            
-              
+            //if (on.activeSelf)
+            //{
+            //    for(int i = rhythmSongList.Count - 1; i >= 0; i--)
+            //    {                    
+            //        //GameStorage.RhythmGameStorage.rhythmSong.SongList = rhythmSongList[i];
+            //        GameStorage.RhythmGameStorage.rhythmSong.musicCode = rhythmSongList[i].Code;
+            //        if (!GameStorage.RhythmGameStorage.rhythmSong.Favorate)
+            //        {
+            //            rhythmSongList.RemoveAt(i);
+            //        }
+            //    }
+            //}            
+
+            InitFilter();
 
             loopListView.UpdateAllShownItemSnapData();
 
@@ -504,6 +530,8 @@ namespace Snowballs.Client.View.Lobby
             loopListView.MovePanelToItemIndex(0, -1);
 
             //inIt();
+
+            StartCoroutine(Init());
 
             loopListView.FinishSnapImmediately();
 
@@ -536,26 +564,17 @@ namespace Snowballs.Client.View.Lobby
         public void InitMusic()
         {
 
-            for (int i = 0; i < GameStorage.RhythmGameStorage.songLists.Count; i++)
-            {
-                if(GameStorage.RhythmGameStorage.songLists[i].RhythmAlbumSong == 1)
-                rhythmSongList.Add(GameStorage.RhythmGameStorage.songLists[i]);
-            }
+            //for (int i = 0; i < GameStorage.RhythmGameStorage.songLists.Count; i++)
+            //{
+            //    if(GameStorage.RhythmGameStorage.songLists[i].RhythmAlbumSong == 1)
+            //    rhythmSongList.Add(GameStorage.RhythmGameStorage.songLists[i]);
+            //}
             previewMusics = GameStorage.RhythmGameStorage.rhythmSong.previewMusics;
 
+            
+
             albumcode = 1;
-            for (int i = 0; i < 4; i++)
-            {
-                //if (i == 3)
-                //{
-                //    this.dropdown.options[i].text = "즐겨찾기";
-                //}
-                //else
-                this.dropdown.options[i].text = LocaleController.GetSystemLocale(40528 + i);
-                
-            }
-            this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MyFrameSortType);
-            this.dropdown.value = GameStorage.MyFrameSortType - 1;
+           
 
             //priveViewMusic.Clear();
 
@@ -580,12 +599,32 @@ namespace Snowballs.Client.View.Lobby
                 }
             }
 
+
+            InitFilter();
+
             loopListView.InitListView((rhythmSongList.Count) + 2, OnGetItemByIndex);
+
             //loopListView.MovePanelToItemIndex(0, 0);
             //LoadingIndicator.Hide();
             StartCoroutine(Init());
 
             //OnDifficulty(GameStorage.RhythmDifficulty - 1);
+        }
+
+        void InitFilter()
+        {
+
+            GameStorage.MySongSortType = 3;
+
+            GameStorage.RhythmGameStorage.AddSongData(GameStorage.RhythmAlbum);
+
+
+            ViewController.GetMusicListSorting(GameStorage.RhythmGameStorage.songData, (SongSortType)GameStorage.MySongSortType, (OrderType)GameStorage.MySongOrderType);
+
+            foreach (var song in GameStorage.RhythmGameStorage.songData)
+            {
+                this.rhythmSongList.Add(song.songData);
+            }
         }
 
         IEnumerator Init()
@@ -721,14 +760,33 @@ namespace Snowballs.Client.View.Lobby
 
         public void RefreshSongList(List<RhythmGameStorage.SongData> songDataList)
         {
-            this.rhythmSongList.Clear();
+            this.rhythmSongList = null;
+            this.rhythmSongList = new();
 
             foreach (var song in songDataList)
             {
                 this.rhythmSongList.Add(song.songData);
             }
 
+            //loopListView.UpdateAllShownItemSnapData();
+            loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
+            loopListView.RefreshAllShownItem();
             //inIt();
+        }
+
+        public void RefreshFavorate(List<RhythmSongList> favorateSongList)
+        {
+            this.rhythmSongList = null;
+            this.rhythmSongList = new();
+            //this.rhythmSongList.Clear();
+            foreach (var song in favorateSongList)
+            {
+                this.rhythmSongList.Add(song);
+            }
+
+            loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
+
+            loopListView.RefreshAllShownItem();
         }
 
         public void Favort()

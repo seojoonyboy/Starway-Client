@@ -113,20 +113,20 @@ namespace Snowballs.Client.View.Lobby
             albumSong = data.alumCode;
             if(data.isfavorite == 1) action = true;
             else action = false;
-            musicView = data.view;
-            if(musicView != null)
-            {
-                initFavorite();
-            }
-             
-            mvImage.SetActive(isMv);
+            musicView = data.view;            
+                         
             isMv = data.MV;
             isNormal = data.Normal;
             isStage = data.Stage;
             rank_count = (int)data.songRrade;
             isFavorite = data.favorite;
-            
-            ranktext = data.songRrade.ToString();            
+            ranktext = data.songRrade.ToString();
+
+            if (musicView != null)
+            {
+                initFavorite();
+            }
+            mvImage.SetActive(isMv);                
         }
 
         public void SetRankImage(int count)
@@ -140,7 +140,7 @@ namespace Snowballs.Client.View.Lobby
             if(select)
             {
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
-                this.GetComponent<RectTransform>().localPosition = new Vector3(80f, this.transform.localPosition.y + 50f, 0);
+                this.GetComponent<RectTransform>().localPosition = new Vector3(10f, this.transform.localPosition.y + 50f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
                 this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
                 this.selectSong.SetActive(true);

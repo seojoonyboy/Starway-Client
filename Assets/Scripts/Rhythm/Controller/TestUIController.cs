@@ -928,7 +928,9 @@ namespace Artistar.Rhythm.Controller
             yield return new WaitForSeconds(1.0f);
 
             this.countPoup.SetActive(false);
+        
             OnClickPlayOrPause();
+            BaseController.stageController.AddPauseTotalTime();
         }
 
         public void OnClickRetryConfirmPopupOK()
@@ -1047,6 +1049,7 @@ namespace Artistar.Rhythm.Controller
                 }
                 else
                 {
+                    LoadingIndicator.Hide();
                     GameScene.Instance.enabled = true;
                     GameScene.Instance.sceneCam.enabled = true;
                     // 에러 팝업 띄우거나 재실행.
