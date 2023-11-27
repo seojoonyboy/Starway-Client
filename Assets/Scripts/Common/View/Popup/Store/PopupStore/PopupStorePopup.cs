@@ -42,6 +42,9 @@ public class PopupStorePopup : Popup
 
     [SerializeField] 
     private TextMeshProUGUI arrowLeftText, arrowRightText;
+
+    [SerializeField] 
+    private ContentSizeFitter textAreaSizeFitter;
     
     [Space(10)] 
     [SerializeField] private GameObject purchaseButton;
@@ -188,6 +191,15 @@ public class PopupStorePopup : Popup
     {
         this.arrowLeftText.text = (this.selectedIndex + 1).ToString();
         this.arrowRightText.text = this.availablePopupStoreList.Count.ToString();
+
+        CoroutineTaskManager.AddTask(UpdateSizeFitter());
+        
+        IEnumerator UpdateSizeFitter()
+        {
+            this.textAreaSizeFitter.enabled = false;
+            yield return new WaitForEndOfFrame();
+            this.textAreaSizeFitter.enabled = true;   
+        }
     }
 
     private void InitArrowState()
