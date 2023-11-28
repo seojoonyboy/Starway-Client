@@ -64,11 +64,11 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private RawImage stageBackgroundImage;
 
-        [SerializeField]
-        private VideoPlayer changeVideoPlayer;
+     //   [SerializeField]
+     //   private VideoPlayer changeVideoPlayer;
 
-        [SerializeField]
-        private Texture changeVideoTexture;
+     //   [SerializeField]
+     //   private Texture changeVideoTexture;
 
         [SerializeField]
         private GameObject stageEffect;
@@ -159,25 +159,18 @@ namespace Artistar.Rhythm.Controller
 
         public async UniTask ChangeVideo(int type, string name)
         {
-       //     changeVideoPlayer.time = 0;
-        //    changeVideoPlayer.Play();
-
             switch (type)
             {
                 case 1:
-                    // videoLeft.texture = changeVideoTexture;
-                    // videoRight.texture = changeVideoTexture;
                     videoLeft.material = glitchMaterial;
                     videoRight.material = glitchMaterial;
                     break;
 
                 case 2:
-                    // videoLeft.texture = changeVideoTexture;
                     videoLeft.material = glitchMaterial;
                     break;
 
                 case 3:
-                    // videoRight.texture = changeVideoTexture;
                     videoRight.material = glitchMaterial;
                     break;
 
