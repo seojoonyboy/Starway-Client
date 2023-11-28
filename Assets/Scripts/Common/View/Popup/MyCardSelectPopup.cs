@@ -510,60 +510,15 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         switch (popupType)
         {
             case PopupType.NoramlMode:
-
-                if (this.normalLeaderList.Contains(Cards[dataIndex]))
-                {
-                    for (int i = 0; i < this.normalLeaderList.Count; i++)
-                    {
-                        if (this.normalLeaderList[i] == Cards[dataIndex])
-                        {
-                            this.normalLeaderList[i] = null;
-                            break;
-                        }
-                    }
-                }
-                else
-                {
-                    for (int i = 0; i < this.normalLeaderList.Count; i++)
-                    {
-                        if (this.normalLeaderList[i] == null)
-                        {
-                            this.normalLeaderList[i] = Cards[dataIndex];
-                            break;
-                        }
-                    }
-                }
-
+                this.AddLeaderCard(this.normalLeaderList, Cards, dataIndex);
+                this.SetTotalInfo(this.normalLeaderList);
                 break;
 
             case PopupType.BattleMode:
-
-                if (this.battleLeaderList.Contains(Cards[dataIndex]))
-                {
-                    for (int i = 0; i < this.battleLeaderList.Count; i++)
-                    {
-                        if (this.battleLeaderList[i] == Cards[dataIndex])
-                        {
-                            this.battleLeaderList[i] = null;
-                            break;
-                        }
-                    }
-                }
-                else
-                {
-                    for (int i = 0; i < this.battleLeaderList.Count; i++)
-                    {
-                        if (this.battleLeaderList[i] == null)
-                        {
-                            this.battleLeaderList[i] = Cards[dataIndex];
-                            break;
-                        }
-                    }
-                }
-
+                this.AddLeaderCard(this.battleLeaderList, Cards, dataIndex);
+                this.SetTotalInfo(this.battleLeaderList);
                 break;
-
-
+            
             case PopupType.Decoration:
 
                 if (this.decoCard == null)
@@ -614,36 +569,51 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 break;
             
             case PopupType.RhythmMode:
-
-                if (this.rhythmLeaderList.Contains(Cards[dataIndex]))
-                {
-                    for (int i = 0; i < this.rhythmLeaderList.Count; i++)
-                    {
-                        if (this.rhythmLeaderList[i] == Cards[dataIndex])
-                        {
-                            this.rhythmLeaderList[i] = null;
-                            break;
-                        }
-                    }
-                }
-                else
-                {
-                    for (int i = 0; i < this.rhythmLeaderList.Count; i++)
-                    {
-                        if (this.rhythmLeaderList[i] == null)
-                        {
-                            this.rhythmLeaderList[i] = Cards[dataIndex];
-                            break;
-                        }
-                    }
-                }
-
+                this.AddLeaderCard(this.rhythmLeaderList, Cards, dataIndex);
+                this.SetTotalInfo(this.rhythmLeaderList);
                 break;
         }
 
         this.scroller.RefreshActiveCellViews();
     }
 
+    private void AddLeaderCard(List<MyCardStorage.CardItem> list, List<MyCardStorage.CardItem> Cards, int dataIndex)
+    {
+        if (list.Contains(Cards[dataIndex]))
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == Cards[dataIndex])
+                {
+                    list[i] = null;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == null)
+                {
+                    list[i] = Cards[dataIndex];
+                    break;
+                }
+            }
+        }
+        
+    }
+    
+    private void SetTotalInfo(List<MyCardStorage.CardItem> leaderList)
+    {
+        var totalThemeScore = GameStorage.MyCardStorage.GetThemeBounsScore(leaderList);
+        int totalDecoScore = GameStorage.MyCardStorage.GetDecoScore(leaderList);
+        double totalLevelScore = GameStorage.MyCardStorage.GetLevelScore(leaderList);
+
+        double totalShieldScore = GameStorage.MyCardStorage.GetShieldScore(leaderList);
+        double totalLevelPerNoteScore = GameStorage.MyCardStorage.GetNoteLevelScore(leaderList);
+        double totalCriticalScore = GameStorage.MyCardStorage.GetCriticalScore(leaderList);
+    }
 
     public void OnMyCardFilter(GameObject go)
     {
