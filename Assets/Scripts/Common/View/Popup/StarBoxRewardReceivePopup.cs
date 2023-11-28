@@ -40,6 +40,9 @@ public class StarBoxRewardReceivePopup : Popup
 
         base.OnOpen();
 
+        this.contextObj.SetActive(false);
+        this.confirmBtn.gameObject.SetActive(false);
+
         switch (param.rewardParams.Count)
         {
             case 1:
@@ -90,5 +93,13 @@ public class StarBoxRewardReceivePopup : Popup
                 this.itemAnims[i].Play();
             }
         }
+
+        float waitTime = 0.3f * param.rewardParams.Count;
+
+        yield return new WaitForSeconds(waitTime);
+
+        this.contextObj.SetActive(true);
+        this.confirmBtn.gameObject.SetActive(true);
+
     }
 }
