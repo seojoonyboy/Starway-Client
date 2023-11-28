@@ -55,6 +55,18 @@ namespace Snowballs.Client.View
 
         [SerializeField] private Ease ease;
 
+        [Header("리듬 스탯 관련")] 
+        [SerializeField] private GameObject statObj;
+
+        [SerializeField] private TMP_Text decrease;
+        [SerializeField] private TMP_Text decreaseScore;
+        
+        [SerializeField] private TMP_Text bouns;
+        [SerializeField] private TMP_Text bounsScore;
+        
+        [SerializeField] private TMP_Text total;
+        [SerializeField] private TMP_Text totalScore;
+
         Sequence cardSequence;
 
         public class Params
@@ -75,9 +87,30 @@ namespace Snowballs.Client.View
             public bool isRed;
 
             public InfoType infoType;
+            public MyCardSelectPopup.PopupType popupType;
 
             public string levelText;
             public string nameText;
+
+
+            public string decoText;
+            public string decoScoreText;
+            
+            public string themeText;
+            public string themeScoreText;
+            
+            public string levelInfoText;
+            public string levelInfoScoreText;
+            
+            
+            public string shieldText;
+            public string shieldScoreText;
+            
+            public string criticalText;
+            public string criticalScoreText;
+            
+            public string noteLevelText;
+            public string noteLevelScoreText;
 
         }
         private void Awake()
@@ -151,9 +184,21 @@ namespace Snowballs.Client.View
                     {
                         this.equip.gameObject.SetActive(true);
                         this.equipIndex.text = (param.equipIndex + 1).ToString();
+
+                        if (statObj != null && param.popupType == MyCardSelectPopup.PopupType.RhythmMode)
+                        {
+                            this.statObj.SetActive(true);
+
+                            this.SetStatsInfo(param);
+                        }
                     }
                     else
                     {
+                        if (statObj != null)
+                        {
+                            this.statObj.SetActive(false);
+                        }
+
                         this.equip.gameObject.SetActive(false);
                     }
 
@@ -226,6 +271,25 @@ namespace Snowballs.Client.View
             }
         }
 
+        private void SetStatsInfo(MyCardRowCellView.Params param)
+        {
+            this.decrease.text = param?.shieldText;
+            this.bouns.text = param?.criticalText;
+            this.total.text = param?.levelInfoText;
+
+            var lifeDecrease = param?.shieldScoreText;
+            var decreaseScoreLocale = LocaleController.GetSystemLocale(40104);
+            this.decreaseScore.text = decreaseScoreLocale.Replace("{s}", lifeDecrease?.ToString());
+
+            var cardCritical = param?.criticalScoreText;
+            var plusScoreLocale = LocaleController.GetSystemLocale(40106);
+            this.bounsScore.text = plusScoreLocale.Replace("{c}", cardCritical?.ToString());
+
+            var cardBonus = param?.levelInfoScoreText;
+            var totalLevelLocale = LocaleController.GetSystemLocale(40108);
+            this.totalScore.text = totalLevelLocale.Replace("{v}", cardBonus?.ToString());
+        }
+        
         public void OnCard(GameObject go)
         {
             Debug.Log("######### OnCard #########");

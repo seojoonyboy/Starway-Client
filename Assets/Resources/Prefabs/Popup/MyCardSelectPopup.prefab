@@ -3378,6 +3378,14 @@ MonoBehaviour:
   cardView: {fileID: 8044452644509559147}
   noneText: {fileID: 7041743510430569154}
   filterText: {fileID: 6386873461465116308}
+  statObj: {fileID: 6516297045186586231}
+  cardRect: {fileID: 6957496121320901123}
+  shieldText: {fileID: 3928655409184771373}
+  shieldScoreText: {fileID: 3382887580286229374}
+  criticalText: {fileID: 8737490320186626949}
+  criticalScoreText: {fileID: 3952185398975268666}
+  levelPerNoteText: {fileID: 845153877749778666}
+  levelPerNoteScoreText: {fileID: 6090731068271054625}
 --- !u!1 &1933908315015709079
 GameObject:
   m_ObjectHideFlags: 0

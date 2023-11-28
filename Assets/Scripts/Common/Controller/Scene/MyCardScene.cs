@@ -2022,7 +2022,7 @@ namespace Snowballs.Client.Scene
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
             param.type = MyCardSelectPopup.PopupType.BattleMode;
-            param.artistCount = 8; // 임시임.
+            param.artistCount = 6; // 임시임.
 
             param.noneText = LocaleController.GetSystemLocale(511);
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();

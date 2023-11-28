@@ -504,6 +504,13 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 4094446961608033159}
+  decrease: {fileID: 7899888125256788392}
+  decreaseScore: {fileID: 551896181159177974}
+  bouns: {fileID: 8655721776969266479}
+  bounsScore: {fileID: 8501537497242679279}
+  total: {fileID: 2024856243112529167}
+  totalScore: {fileID: 4003032264120217278}
 --- !u!114 &68279025548821304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7132,6 +7139,13 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 5133082138580770171}
+  decrease: {fileID: 3941051095941332942}
+  decreaseScore: {fileID: 7584639672736493366}
+  bouns: {fileID: 6572029379610284654}
+  bounsScore: {fileID: 4763822265470514027}
+  total: {fileID: 1802293002190200829}
+  totalScore: {fileID: 7037748791082118968}
 --- !u!114 &8384080150301952177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14708,6 +14722,13 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 5507441261497241334}
+  decrease: {fileID: 3124243082687963194}
+  decreaseScore: {fileID: 2007401671232556194}
+  bouns: {fileID: 7061870501685000489}
+  bounsScore: {fileID: 5448775545550787860}
+  total: {fileID: 3923472373376278027}
+  totalScore: {fileID: 4716222432673948661}
 --- !u!114 &8853350563731133813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16408,6 +16429,13 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 8858546451373684441}
+  decrease: {fileID: 5377746621567123984}
+  decreaseScore: {fileID: 1097611399358316367}
+  bouns: {fileID: 7061072774055913433}
+  bounsScore: {fileID: 5951488232328212036}
+  total: {fileID: 5821112312811686178}
+  totalScore: {fileID: 6429922568331472123}
 --- !u!114 &3884825394981687817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16571,6 +16599,13 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 8619579407404738267}
+  decrease: {fileID: 3109369947586320646}
+  decreaseScore: {fileID: 7219390748381418287}
+  bouns: {fileID: 1912582962539162777}
+  bounsScore: {fileID: 7192422576213859074}
+  total: {fileID: 7405572272748963451}
+  totalScore: {fileID: 6687270596017373346}
 --- !u!114 &5284335882355030513
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3613,7 +3613,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5252,7 +5252,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000011444092}
+  m_AnchoredPosition: {x: 0, y: 0.000015258789}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &134615784
@@ -5718,7 +5718,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6576,7 +6576,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -16515,7 +16515,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -43458,6 +43458,12 @@ MonoBehaviour:
   scoreButtonOn: {fileID: 253792101}
   normalButtonOff: {fileID: 2070404016}
   scoreButtonOff: {fileID: 2007432374}
+  decrease: {fileID: 1393722643}
+  decreaseScore: {fileID: 328258763}
+  plus: {fileID: 1808198865}
+  plusScore: {fileID: 1041222077}
+  totalLevel: {fileID: 207373748}
+  totalLevelScore: {fileID: 908883485}
 --- !u!1 &953696572
 GameObject:
   m_ObjectHideFlags: 0
@@ -56207,8 +56213,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 360}
-  m_SizeDelta: {x: 1080, y: 680}
+  m_AnchoredPosition: {x: 0, y: 410}
+  m_SizeDelta: {x: 1080, y: 780}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1250831066
 GameObject:
@@ -92681,7 +92687,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -93870,14 +93876,12 @@ MonoBehaviour:
   scoreModeSubTitle: {fileID: 55889814}
   blockScoreTitle: {fileID: 109193425}
   blockScoreSubTitle: {fileID: 1974014012}
-  cardDecoTitle: {fileID: 0}
-  cardDecoScore: {fileID: 0}
-  themeTitle: {fileID: 0}
-  themeScore: {fileID: 0}
-  totalTitle: {fileID: 0}
-  totalScore: {fileID: 0}
-  levelUpScoreTitle: {fileID: 0}
-  levelUpScore: {fileID: 0}
+  cardDecoTitle: {fileID: 2011451786}
+  cardDecoScore: {fileID: 349631519}
+  themeTitle: {fileID: 1420646866}
+  themeScore: {fileID: 1981988475}
+  levelUpScoreTitle: {fileID: 1350691118}
+  levelUpScore: {fileID: 1657281723}
   autoText: {fileID: 2054425530}
   releaseText: {fileID: 2037673815}
   scoreModeButtonOn: {fileID: 1480166877}
@@ -93942,7 +93946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 066820afa7352854bb19f7a109808449, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ecc459438e2f5846b64fef0aea977b7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

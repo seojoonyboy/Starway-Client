@@ -118,6 +118,23 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     [SerializeField] private TMP_Text filterText;
 
+    [Header("리듬팝업 관련 오브젝트")] [Space(10)] 
+    
+    [SerializeField] private GameObject statObj;
+    [SerializeField] private RectTransform cardRect;
+    
+    [Header("리듬팝업 관련 수치 데이터")] [Space(10)] 
+    
+    [SerializeField] private TMP_Text shieldText;
+    [SerializeField] private TMP_Text shieldScoreText;
+    
+    [SerializeField] private TMP_Text criticalText;
+    [SerializeField] private TMP_Text criticalScoreText;
+    
+    [SerializeField] private TMP_Text levelPerNoteText;
+    [SerializeField] private TMP_Text levelPerNoteScoreText;
+
+
     MyCardCellView.OnEventListener onEventListener;
 
     PopupType popupType = PopupType.NoramlMode;
@@ -214,6 +231,8 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
     void InitLeader(Params param)
     {
+        this.OffRhythmData();
+        
         switch (param.type)
         {
             case PopupType.NoramlMode:
@@ -231,7 +250,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 break;
 
             case PopupType.BattleMode:
-
                 // 초기화.
                 for (int i = 0; i < param.artistCount; i++)
                 {
@@ -259,7 +277,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
 
 
             case PopupType.BestCard:
-
                 // bestCardList 초기화 코드 추가 필요.
 
                 for (int i = 0; i < param.artistCount; i++)
@@ -281,6 +298,9 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 
                 break;
             case PopupType.RhythmMode:
+                this.statObj.SetActive(true);
+                cardRect.offsetMax = new Vector2(514, -620); 
+                
                 for (int i = 0; i < GameStorage.MyCardStorage.RhythmLeaderCards.Count; i++)
                 {
                     if (GameStorage.MyCardStorage.RhythmLeaderCards[i] != null)
@@ -292,8 +312,17 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                         rhythmLeaderList[i] = null;
                     }
                 }
+
+                this.SetTotalInfo(rhythmLeaderList);
+                
                 break;
         }
+    }
+
+    private void OffRhythmData()
+    {
+        this.statObj.SetActive(false);
+        cardRect.offsetMax = new Vector2(514, -330); 
     }
 
     MyCardRowCellView.Params GetCardParam(int dataIndex, PopupType type)
@@ -348,7 +377,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
             switch (type)
             {
                 case PopupType.NoramlMode:
-
+                    param.popupType = PopupType.NoramlMode;
                     param.isEquip = normalLeaderList.Contains(Cards[dataIndex]);
 
                     if (param.isEquip)
@@ -368,7 +397,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     break;
 
                 case PopupType.BattleMode:
-
+                    param.popupType = PopupType.BattleMode;
                     param.isEquip = battleLeaderList.Contains(Cards[dataIndex]);
 
                     if (param.isEquip)
@@ -388,7 +417,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     break;
 
                 case PopupType.Decoration:
-
+                    param.popupType = PopupType.Decoration;
                     if (Cards[dataIndex].CardData.IsFullPartsCard)
                     {
                         param.isFullDecoCard = true;
@@ -403,7 +432,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     break;
 
                 case PopupType.BestCard:
-
+                    param.popupType = PopupType.BestCard;
                     // 베스트 카드 장비 여부 데이터 셋팅 필요.
                     param.isEquip = bestLeaderList.Contains(Cards[dataIndex]);
 
@@ -424,7 +453,7 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                     break;
                 
                 case PopupType.RhythmMode:
-
+                    param.popupType = PopupType.RhythmMode;
                     param.isEquip = rhythmLeaderList.Contains(Cards[dataIndex]);
 
                     if (param.isEquip)
@@ -436,6 +465,15 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                                 if (rhythmLeaderList[i] == Cards[dataIndex])
                                 {
                                     param.equipIndex = i;
+                                    
+                                    param.shieldText = LocaleController.GetSystemLocale(40103);
+                                    param.shieldScoreText = rhythmLeaderList[i].GetShieldRatio().ToString();
+                                    
+                                    param.criticalText = LocaleController.GetSystemLocale(40105);
+                                    param.criticalScoreText = rhythmLeaderList[i].GetCriticalRatio().ToString();
+                                    
+                                    param.levelInfoText = LocaleController.GetSystemLocale(40107);
+                                    param.levelInfoScoreText = rhythmLeaderList[i].GetLevelPerNoteScore.ToString();
                                 }
                             }
                         }
@@ -601,7 +639,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                 }
             }
         }
-        
     }
     
     private void SetTotalInfo(List<MyCardStorage.CardItem> leaderList)
@@ -613,6 +650,24 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         double totalShieldScore = GameStorage.MyCardStorage.GetShieldScore(leaderList);
         double totalLevelPerNoteScore = GameStorage.MyCardStorage.GetNoteLevelScore(leaderList);
         double totalCriticalScore = GameStorage.MyCardStorage.GetCriticalScore(leaderList);
+
+        this.shieldText.text = LocaleController.GetSystemLocale(40103);
+        this.criticalText.text = LocaleController.GetSystemLocale(40105);
+        this.levelPerNoteText.text = LocaleController.GetSystemLocale(40107);
+
+        var shield = LocaleController.GetSystemLocale(40104);
+        this.shieldScoreText.text = shield.Replace("{s}", totalShieldScore.ToString());
+        
+        var crits = LocaleController.GetSystemLocale(40106);
+        this.criticalScoreText.text = crits.Replace("{c}", totalCriticalScore.ToString());
+        
+        var average = LocaleController.GetSystemLocale(40108);
+        this.levelPerNoteScoreText.text = average.Replace("{v}", totalLevelPerNoteScore.ToString());
+    }
+
+    private void SetCardInfo(MyCardStorage.CardItem equipCard,ref Params param)
+    {
+        
     }
 
     public void OnMyCardFilter(GameObject go)

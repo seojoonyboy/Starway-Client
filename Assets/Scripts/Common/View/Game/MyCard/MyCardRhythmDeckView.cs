@@ -30,6 +30,17 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject normalButtonOff;
         [SerializeField] private GameObject scoreButtonOff;
 
+        [Header("리듬 하단부 정보 관련 텍스트")] [Space(10)] 
+        
+        [SerializeField] private TMP_Text decrease;
+        [SerializeField] private TMP_Text decreaseScore;
+        
+        [SerializeField] private TMP_Text plus;
+        [SerializeField] private TMP_Text plusScore;
+        
+        [SerializeField] private TMP_Text totalLevel;
+        [SerializeField] private TMP_Text totalLevelScore;
+        
         ViewState state = ViewState.Normal;
 
         public enum EVENT
@@ -94,7 +105,6 @@ namespace Snowballs.Client.View
 
             switch (state)
             {
-
                 case ViewState.Normal:
                     this.myCardRhythmDeckNormalView.gameObject.SetActive(true);
                     this.battleObj.SetActive(false);
@@ -106,6 +116,8 @@ namespace Snowballs.Client.View
 
                     this.scoreText.gameObject.SetActive(false);
                     this.scoreSubText.gameObject.SetActive(true);
+                    
+                    this.SetBottomInfo();
                     break;
                 case ViewState.Battle:
                     this.normalText.gameObject.SetActive(false);
@@ -151,6 +163,25 @@ namespace Snowballs.Client.View
                    
                     break;
             }
+        }
+        
+        private void SetBottomInfo()
+        {
+            this.decrease.text = LocaleController.GetSystemLocale(40103);
+            this.plus.text = LocaleController.GetSystemLocale(40105);
+            this.totalLevel.text = LocaleController.GetSystemLocale(40107);
+            
+            var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
+            var decreaseScoreLocale = LocaleController.GetSystemLocale(40104);
+            decreaseScore.text = decreaseScoreLocale.Replace("{s}", lifeDecrease.ToString());
+
+            var cardCritical = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
+            var plusScoreLocale = LocaleController.GetSystemLocale(40106);
+            plusScore.text = plusScoreLocale.Replace("{c}", cardCritical.ToString());
+
+            var cardBonus = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
+            var totalLevelLocale = LocaleController.GetSystemLocale(40108);
+            totalLevelScore.text = totalLevelLocale.Replace("{v}", cardBonus.ToString());
         }
 
         public void OnBack(GameObject go)
