@@ -153,77 +153,20 @@ public class DownloadCheckPopup : Popup
 
             if (uwr.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError(uwr.error);
+                SBDebug.LogError(uwr.error);
             }
             else
             {
-                Debug.Log("File successfully downloaded and saved to " + path);
+                SBDebug.Log("File successfully downloaded and saved to " + path);
                 this.gaugeValue.fillAmount = 1f;
                 this.gaugePercent.text = String.Format("{0}%", 100);
                 SaveVersionTextData();
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.5f);
                 LoadingIndicator.Show();
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.5f);
 
                 this.OnTriggerOk();
             }
         }
-    }
-
-    public void RhythmStart()
-    {
-        this.Hide();
-
-        var networkManager = GameScene.Instance.NetworkManager;
-
-        RhythmStartDto dto = new RhythmStartDto(GameStorage.RhythmGameStorage.StartStageInfo.musicCode, (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty, false, (int)GameStorage.PlayerStorage.RhythmTicket, 1);
-
-        RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-        networkManager.RhythmStart(requestDto, (response) =>
-        {
-            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
-            {
-                BlackNormalFade.FadeOut(() =>
-                {
-                    Params param = this.paramBuffer as DownloadCheckPopup.Params;
-
-                    // 이거때문에 안됨. 공용으로 호출하게 수정필요.
-                    GoodsView.Instance.canChangeView = true;
-
-                    TextureController.ClearTextures();
-                    Resources.UnloadUnusedAssets();
-                    GC.Collect();
-
-                    /*GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
-                    GameStorage.RhythmGameStorage.StartStageInfo.difficulty = Artistar.Rhythm.Core.InGameLoadingData.DifficultyType.Normal;
-                    GameStorage.RhythmGameStorage.StartStageInfo.type = Artistar.Rhythm.Core.InGameLoadingData.BackgroundType.BackgroundStage;
-                    GameStorage.RhythmGameStorage.StartStageInfo.musicCode = 11;*/
-                    GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
-
-                    SBDebug.Log("------------------------------------------------------------------");
-                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.difficulty);
-                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.type);
-                    SBDebug.Log(GameStorage.RhythmGameStorage.StartStageInfo.musicCode);
-                    SBDebug.Log("------------------------------------------------------------------");
-
-                    Artistar.Rhythm.Core.InGameLoadingScene.IsTestPlay = false;
-
-                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
-                    {
-                        this.result.isOnOk = true;
-                        param.rhythmPopup.Close();
-                        this.Close();
-                        LoadingIndicator.Hide();
-                    });
-                });
-
-            }
-            else
-            {
-              
-            }
-        });
     }
 }
