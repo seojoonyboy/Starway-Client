@@ -902,16 +902,16 @@ namespace Snowballs.Client.Controller
             {
                 string path = AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.VoiceResource[data.VoiceRes].Address;
 
-                if (VoiceMap.ContainsKey(data.VoiceBundle))
+                if (VoiceMap.TryGetValue(data.Bundle, out var value))
                 {
-                    VoiceMap[data.VoiceBundle].Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+                    value.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
                 }
                 else
                 {
                     List<VoiceInfo> pathList = new List<VoiceInfo>();
                     pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
 
-                    VoiceMap.Add(data.VoiceBundle, pathList);
+                    VoiceMap.Add(data.Bundle, pathList);
                 }
 
                 count++;

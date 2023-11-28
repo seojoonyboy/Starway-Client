@@ -11,6 +11,8 @@ namespace Snowballs.Sheets.Data
 		public Int32 Code;
 		public Int32 TutorialType;
 		public Int32 TutorialText;
+		public Boolean TutoVoiceActive;
+		public Int32 TutoVoiceResource;
 		public Boolean TutorialSkip;
 		public Int32 NextTutorial;
 		public Boolean TutorialReward;
@@ -35,6 +37,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (TutorialText == default) return null;
 			return SBDataSheet.Instance.TutorialLocale[TutorialText];
+		}
+		public List<ArtistVoice> GetTutoVoiceResource()
+		{
+			if (TutoVoiceResource == default) return null;
+			return SBDataSheet.Instance.GetArtistVoiceListByBundle(TutoVoiceResource);
 		}
 		public TutorialCommon GetTutorialCommonByNextTutorial()
 		{

@@ -1001,7 +1001,7 @@ namespace Snowballs.Client.Scene
             popupParam.stageJsonData = data.stageJsonText;
             popupParam.myHighestScoreStrValue = data.myScoreText;
             popupParam.rank1HighestScoreStrValue = data.rank1ScoreText;
-
+            popupParam.missionValue = data.missionValueText;
             //popupParam.parentPopup = this;
 
             Popup.Load("Ingame/BeforeScoreMode/BeforeStartScoreModeDetailPopup", popupParam, (popup, result) =>

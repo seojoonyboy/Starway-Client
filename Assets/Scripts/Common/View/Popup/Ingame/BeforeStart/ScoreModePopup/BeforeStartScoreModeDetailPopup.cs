@@ -83,6 +83,7 @@ public class BeforeStartScoreModeDetailPopup : Popup
         
         public string stageJsonData;
         public Texture2D thumbnailTexure;
+        public string missionValue;
 
         public Popup parentPopup;
     }
@@ -97,7 +98,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.stageCode = pB.scoreModeStageSon.Code;
         this.stageJsonData = pB.stageJsonData;
         this.parentPopup = pB.parentPopup;
-        
+        this.totalTimeMissionHeaderText.text = pB.missionValue;
+        this.totalTimeHeaderText.text = LocaleController.GetSystemLocale(458);
         this.InitThumbnailImage(pB);
         this.InitLocales(pB);
         this.InitDashBoard(pB);
