@@ -604,7 +604,7 @@ public class RenewMyinfoPopup : Popup
                 break;
             
             default:
-                param.artistCount = 8;
+                param.artistCount = 6;
                 break;
         }
         param.noneText = LocaleController.GetSystemLocale(511);

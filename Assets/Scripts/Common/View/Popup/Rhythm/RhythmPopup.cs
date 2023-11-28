@@ -439,8 +439,8 @@ public class RhythmPopup : Popup
             var shieldLocaleText = LocaleController.GetSystemLocale(40073);
             shieldLocaleText = shieldLocaleText.Replace("{s}", shieldPercentage.ToString());
 
-            var criticalLocaleText = LocaleController.GetSystemLocale(40074);
-            criticalLocaleText = criticalLocaleText.Replace("{c}", criticalPercentage.ToString());
+            // var criticalLocaleText = LocaleController.GetSystemLocale(40074);
+            // criticalLocaleText = criticalLocaleText.Replace("{c}", criticalPercentage.ToString());
 
             var levelScoreLocaleText = LocaleController.GetSystemLocale(40075);
             levelScoreLocaleText = levelScoreLocaleText
@@ -449,8 +449,6 @@ public class RhythmPopup : Popup
             
             message
                 .Append(shieldLocaleText)
-                .Append("\n \n")
-                .Append(criticalLocaleText)
                 .Append("\n \n")
                 .Append(levelScoreLocaleText);
             

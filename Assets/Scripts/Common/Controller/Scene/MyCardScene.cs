@@ -3338,8 +3338,23 @@ namespace Snowballs.Client.Scene
             }
 
             param.items = cardParams;
+            
+            param.shieldText = LocaleController.GetSystemLocale(40103);
+            param.criticalText = LocaleController.GetSystemLocale(40105);
+            param.noteLevelText = LocaleController.GetSystemLocale(40107);
+            
+            var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
+            var decreaseScoreLocale = LocaleController.GetSystemLocale(40104);
+            param.shieldScoreText = decreaseScoreLocale.Replace("{s}", lifeDecrease.ToString());
 
+            var cardCritical = GameStorage.MyCardStorage.RhythmLeaderCardsAllCriticalPercent;
+            var plusScoreLocale = LocaleController.GetSystemLocale(40106);
+            param.criticalScoreText = plusScoreLocale.Replace("{c}", cardCritical.ToString());
 
+            var cardBonus = GameStorage.MyCardStorage.RhythmLeaderCardsAllBonusScore;
+            var totalLevelLocale = LocaleController.GetSystemLocale(40108);
+            param.noteLevelScoreText = totalLevelLocale.Replace("{v}", cardBonus.ToString());
+            
             return param;
         }
         
@@ -3500,14 +3515,6 @@ namespace Snowballs.Client.Scene
                 
                 var shield = LocaleController.GetSystemLocale(40104);
                 param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
-                
-                
-                var criticalPercent = this.selectedCard.GetCriticalRatio();
-                param.criticalText = LocaleController.GetSystemLocale(40105);
-                
-                var critical = LocaleController.GetSystemLocale(40106);
-                param.criticalScoreText = critical.Replace("{c}", criticalPercent.ToString());
-
                 
                 var levelPerNoteScore = this.selectedCard.GetLevelPerNoteScore;
                 param.noteLevelText = LocaleController.GetSystemLocale(40107);
