@@ -351,6 +351,19 @@ namespace Snowballs.Client.Scene
                         }
                     }
 
+                    var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisiblePuzzleLobbyPopupStoreList();
+                    if (visiblePopupStoreList != null && visiblePopupStoreList.Count > 0)
+                    {
+                        PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+                        popupParams.packageDisplayList = visiblePopupStoreList;
+                        popupParams.isAutoOpened = true;
+                        
+                        Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+                        {
+                            GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInPuzzleLobby();
+                        });
+                    }
+
                     lobbySceneGoldEffect = true;
                     break;
             }

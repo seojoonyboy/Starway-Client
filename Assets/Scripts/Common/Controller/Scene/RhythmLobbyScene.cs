@@ -427,16 +427,20 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
                     GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
-
-                    //if (SceneController.previousSceneId == SceneController.Scene.InGame)
-                    //{
-                    //    if (InGameController.isScoreModeSelected)
-                    //    {
-                    //        lobbyView.OnScoreModeBtn();
-                    //    }
-                    //}
-
-                    //lobbySceneGoldEffect = true;
+                    
+                    var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisibleRhythmLobbyPopupStoreList();
+                    if (visiblePopupStoreList != null && visiblePopupStoreList.Count > 0)
+                    {
+                        PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+                        popupParams.packageDisplayList = visiblePopupStoreList;
+                        popupParams.isAutoOpened = true;
+                        
+                        Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+                        {
+                            GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInRhythmLobby();
+                        });
+                    }
+                    
                     break;
             }
         }

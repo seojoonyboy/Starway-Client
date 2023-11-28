@@ -9689,6 +9689,9 @@ namespace Snowballs.Client.Model
         public delegate void delegateOnPopupStoreChanged();
         public delegateOnPopupStoreChanged OnPopupStoreChanged;
 
+        private List<PopupStoreData> visiblePopupStoreCodeListInPuzzleLobby;
+        private List<PopupStoreData> visiblePopupStoreCodeListInRhythmLobby;
+
         public PopupStoreStorage()
         {
             this.UpdateAvailablePopupStoreList();
@@ -9739,6 +9742,10 @@ namespace Snowballs.Client.Model
                 this.availablePopupStoreList.Add(storeData);
             }
             
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
+            
             //this.AddDummyPopupStoreData();
         }
         
@@ -9772,6 +9779,46 @@ namespace Snowballs.Client.Model
             this.availablePopupStoreList.Sort(
                 (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
             );
+        }
+
+        public void AddVisiblePopupStoreInPuzzleLobby(PopupStoreData popupStoreCode)
+        {
+            if (this.visiblePopupStoreCodeListInPuzzleLobby == null)
+                this.visiblePopupStoreCodeListInPuzzleLobby = new List<PopupStoreData>();
+            
+            this.visiblePopupStoreCodeListInPuzzleLobby.Add(popupStoreCode);
+        }
+
+        public List<PopupStoreData> GetVisiblePuzzleLobbyPopupStoreList()
+        {
+            return this.visiblePopupStoreCodeListInPuzzleLobby;
+        }
+
+        public List<PopupStoreData> GetVisibleRhythmLobbyPopupStoreList()
+        {
+            return this.visiblePopupStoreCodeListInRhythmLobby;
+        }
+
+        public void AddVisiblePopupStoreInRhythmLobby(PopupStoreData popupStoreCode)
+        {
+            if (this.visiblePopupStoreCodeListInRhythmLobby == null)
+                this.visiblePopupStoreCodeListInRhythmLobby = new List<PopupStoreData>();
+            
+            this.visiblePopupStoreCodeListInRhythmLobby.Add(popupStoreCode);
+        }
+
+        public void ResetVisiblePopupStoreInPuzzleLobby()
+        {
+            if(this.visiblePopupStoreCodeListInPuzzleLobby == null) return;
+            
+            this.visiblePopupStoreCodeListInPuzzleLobby.Clear();
+        }
+
+        public void ResetVisiblePopupStoreInRhythmLobby()
+        {
+            if(this.visiblePopupStoreCodeListInRhythmLobby == null) return;
+            
+            this.visiblePopupStoreCodeListInRhythmLobby.Clear();
         }
 
         private int SortByEndTimeAscending(DateTime endTime1, DateTime endTime2)

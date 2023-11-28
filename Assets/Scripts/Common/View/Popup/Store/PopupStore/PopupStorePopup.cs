@@ -1,27 +1,19 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using Cysharp.Threading.Tasks;
 using Snowballs.Client.Controller.Etc;
-using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Client.View;
 using Snowballs.Client.View.PopupStorePopup;
-using Snowballs.Network;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using UnityEngine;
-
-using Snowballs.Sheets.Data;
 using Snowballs.Util;
 using SuperScrollView;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class PopupStorePopup : Popup
