@@ -636,7 +636,7 @@ namespace Snowballs.Client.View.Puzzle
                     p.data = scoreModeInfo;
                     //p.parentPopup = mainSceneView.gameObject;
                     p.seasonBackgroundTextureDownloadPath = seasonBackgroundTextureDownloadPath;
-                    p.rewardBannerTextureDownloadPath = bannerTextureFilePath;
+                    p.rewardBannerTextureDownloadPath = bannerTextureFilePath;                    
 
                     Popup.Load("Ingame/SeasonDetail/SeasonDetailPopup", p, (popup, result) =>
                     {
