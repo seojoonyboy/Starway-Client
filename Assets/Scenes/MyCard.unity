@@ -5252,7 +5252,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0.000030517578}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &134615784
@@ -42191,13 +42191,13 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 215, y: 330}
-  m_Spacing: {x: 30, y: 160}
+  m_Spacing: {x: 110, y: 200}
   m_Constraint: 1
-  m_ConstraintCount: 4
+  m_ConstraintCount: 3
 --- !u!1 &916287800
 GameObject:
   m_ObjectHideFlags: 0
@@ -43458,12 +43458,6 @@ MonoBehaviour:
   scoreButtonOn: {fileID: 253792101}
   normalButtonOff: {fileID: 2070404016}
   scoreButtonOff: {fileID: 2007432374}
-  decrease: {fileID: 1393722643}
-  decreaseScore: {fileID: 328258763}
-  plus: {fileID: 1808198865}
-  plusScore: {fileID: 1041222077}
-  totalLevel: {fileID: 207373748}
-  totalLevelScore: {fileID: 908883485}
 --- !u!1 &953696572
 GameObject:
   m_ObjectHideFlags: 0
@@ -97457,6 +97451,12 @@ MonoBehaviour:
   - {fileID: 90640290}
   autoText: {fileID: 230815739}
   releaseText: {fileID: 1756412487}
+  decrease: {fileID: 1393722643}
+  decreaseScore: {fileID: 328258763}
+  plus: {fileID: 1808198865}
+  plusScore: {fileID: 1041222077}
+  totalLevel: {fileID: 207373748}
+  totalLevelScore: {fileID: 908883485}
 --- !u!1 &2099189389
 GameObject:
   m_ObjectHideFlags: 0

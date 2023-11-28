@@ -469,9 +469,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
                                     param.shieldText = LocaleController.GetSystemLocale(40103);
                                     param.shieldScoreText = rhythmLeaderList[i].GetShieldRatio().ToString();
                                     
-                                    param.criticalText = LocaleController.GetSystemLocale(40105);
-                                    param.criticalScoreText = rhythmLeaderList[i].GetCriticalRatio().ToString();
-                                    
                                     param.levelInfoText = LocaleController.GetSystemLocale(40107);
                                     param.levelInfoScoreText = rhythmLeaderList[i].GetLevelPerNoteScore.ToString();
                                 }
@@ -643,13 +640,9 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
     
     private void SetTotalInfo(List<MyCardStorage.CardItem> leaderList)
     {
-        var totalThemeScore = GameStorage.MyCardStorage.GetThemeBounsScore(leaderList);
-        int totalDecoScore = GameStorage.MyCardStorage.GetDecoScore(leaderList);
-        double totalLevelScore = GameStorage.MyCardStorage.GetLevelScore(leaderList);
-
         double totalShieldScore = GameStorage.MyCardStorage.GetShieldScore(leaderList);
         double totalLevelPerNoteScore = GameStorage.MyCardStorage.GetNoteLevelScore(leaderList);
-        double totalCriticalScore = GameStorage.MyCardStorage.GetCriticalScore(leaderList);
+        double totalCriticalScore = GameStorage.MyCardStorage.GetCriticalRatio(leaderList);
 
         this.shieldText.text = LocaleController.GetSystemLocale(40103);
         this.criticalText.text = LocaleController.GetSystemLocale(40105);
@@ -663,11 +656,6 @@ public class MyCardSelectPopup : Popup, IEnhancedScrollerDelegate
         
         var average = LocaleController.GetSystemLocale(40108);
         this.levelPerNoteScoreText.text = average.Replace("{v}", totalLevelPerNoteScore.ToString());
-    }
-
-    private void SetCardInfo(MyCardStorage.CardItem equipCard,ref Params param)
-    {
-        
     }
 
     public void OnMyCardFilter(GameObject go)

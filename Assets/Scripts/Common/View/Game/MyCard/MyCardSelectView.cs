@@ -429,6 +429,8 @@ namespace Snowballs.Client.View
             //this.decoText.text = LocaleController.GetSystemLocale(359);
 
             this.bottomLevelUpText.text = this.bottomLevelUpSubText.text = LocaleController.GetSystemLocale(360);
+            this.puzzleOffText.text = this.puzzleOnText.text = LocaleController.GetSystemLocale(40600);
+            this.rhythmOffText.text = this.rhythmOnText.text = LocaleController.GetSystemLocale(40601);
 
             if (this.bottomCardSkillText != null)
             {

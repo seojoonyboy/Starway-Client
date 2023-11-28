@@ -11,7 +11,18 @@ namespace Snowballs.Client.View
 
         [SerializeField] private TMP_Text autoText;
         [SerializeField] private TMP_Text releaseText;
-
+        
+        [Header("리듬 하단부 정보 관련 텍스트")] [Space(10)] 
+        
+        [SerializeField] private TMP_Text decrease;
+        [SerializeField] private TMP_Text decreaseScore;
+        
+        [SerializeField] private TMP_Text plus;
+        [SerializeField] private TMP_Text plusScore;
+        
+        [SerializeField] private TMP_Text totalLevel;
+        [SerializeField] private TMP_Text totalLevelScore;
+        
         bool isBindEvent = false;
 
         public enum EVENT
@@ -26,6 +37,15 @@ namespace Snowballs.Client.View
         public class Param
         {
             public List<MyCardMainLeaderView.Param> items;
+            
+            public string shieldText;
+            public string shieldScoreText;
+            
+            public string criticalText;
+            public string criticalScoreText;
+            
+            public string noteLevelText;
+            public string noteLevelScoreText;
         }
 
         public void Start()
@@ -57,8 +77,22 @@ namespace Snowballs.Client.View
                 }
             }
 
+            this.SetBottomInfo(param);
+            
             isBindEvent = true;
 
+        }
+        
+        public void SetBottomInfo(Param param)
+        {
+            this.decrease.text = param.shieldText;
+            this.decreaseScore.text = param.shieldScoreText;
+            
+            this.plus.text = param.criticalText;
+            this.plusScore.text = param.criticalScoreText;
+            
+            this.totalLevel.text = param.noteLevelText;
+            this.totalLevelScore.text = param.noteLevelScoreText;
         }
 
 
