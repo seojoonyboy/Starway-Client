@@ -47,7 +47,8 @@ namespace Artistar.Rhythm.Controller
       //  private Color baseColor;
 
         public Image Gauge;
-        public TextMeshProUGUI LifeGauge;
+        public TextMeshProUGUI lifeCurrentValue;
+        public TextMeshProUGUI lifeMaxValue;
         double health = 0f;
         double damage = 0f;
         double badDamage = 0f;
@@ -268,7 +269,8 @@ namespace Artistar.Rhythm.Controller
             this.noteCombo.gameObject.SetActive(false);
             this.feverImage.SetActive(false);
             health = BaseController.stageController.InitialHP;
-            LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
+            this.lifeCurrentValue.text = BaseController.stageController.InitialHP.ToString("0");
+            this.lifeMaxValue.text = BaseController.stageController.InitialHP.ToString("0");
 
             this.RefreshScoreGrade(BaseController.stageController.currentScoreGrade);
 
@@ -534,7 +536,7 @@ namespace Artistar.Rhythm.Controller
             //this.lifeCount--;
             this.noteCheck = Constants.MISS;
 
-            switch(note.Note.type)
+            switch (note.Note.type)
             {
                 case NoteType.A:
                     damage = BaseController.stageController.normalNoteMissScore;
@@ -557,24 +559,25 @@ namespace Artistar.Rhythm.Controller
             damage = damage - (damage * (BaseController.stageController.lifeDecreaseRatio * 0.01d));
 
             health -= damage;
-            Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);            
+            Gauge.fillAmount = (float)(health / BaseController.stageController.InitialHP);
 
             if (health <= 0d)
             {
-                health = 0;
-                Gauge.fillAmount = 0;
+                health = 0d;
+                Gauge.fillAmount = 0f;
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
                     //OnClickPlayOrPause();
                     //  StartCoroutine(loadScene());
                     isFail = true;
                     this.OpenFailPopup();
-                }                
+                }
             }
-            LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
 
-             this.CheckTutorialHealth();
-           
+            this.lifeCurrentValue.text = health.ToString("0");
+
+            this.CheckTutorialHealth();
+
         }
 
 
@@ -584,7 +587,7 @@ namespace Artistar.Rhythm.Controller
             {
                 isTutorialDamageStop = true;
                 Gauge.fillAmount = 0.5f;
-                LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP * 0.5d, BaseController.stageController.InitialHP);
+                this.lifeCurrentValue.text = (BaseController.stageController.InitialHP * 0.5d).ToString("0");
             }
         }
 
@@ -633,8 +636,7 @@ namespace Artistar.Rhythm.Controller
                 }
             }
 
-            LifeGauge.text = string.Format("{0} / {1}", health, BaseController.stageController.InitialHP);
-
+            this.lifeCurrentValue.text = health.ToString("0");
 
             this.CheckTutorialHealth();
 
@@ -1229,7 +1231,7 @@ namespace Artistar.Rhythm.Controller
                         health = InGameLoadingScene.LoadDatas.Variables.initialHP;
                         Gauge.fillAmount = 1f;
 
-                        LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
+                        lifeCurrentValue.text = BaseController.stageController.InitialHP.ToString("0");
 
                         this.countPoup.SetActive(true);
 
