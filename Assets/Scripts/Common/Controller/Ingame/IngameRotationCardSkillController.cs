@@ -39,6 +39,7 @@ namespace Snowballs.Client.Controller
         {
             if(this.battleCards == null || SBDataSheet.Instance.CardSkill == null) return;
             this.battleCards.RemoveAll(x => x == null);
+            this.MAX_SLOT_NUM = this.battleCards.Count;
             
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
             this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
