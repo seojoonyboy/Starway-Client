@@ -51,9 +51,6 @@ namespace Snowballs.Client.Scene
             ResizingCanvas = 1, //runtime 캔버스 해상도 대응
             ResizingCanvasFinished = 2, //해상도 대응 완료
             UpdatePlayerInfo = 3, //플레이어 정보 업데이트
-            CheckStageModeChangeEvent = 4,
-            DateCheck = 5, //날짜가 바뀌었는지 확인
-            UpdateStageButton = 6,
             CheckTutorialVideo = 7, //튜토리얼 영상 체크
             Done = 8, //모든 처리 완료
         }
@@ -371,21 +368,8 @@ namespace Snowballs.Client.Scene
                     GameStorage.ScoreModeStorage.InitImageSetDataDict();
                     break;
 
-                case STATE.CheckStageModeChangeEvent:
-                    //this.PeekStageModeChangeEvents();
-                    break;
-
-                case STATE.DateCheck:
-                    this.StateChange(STATE.UpdateStageButton);
-                    break;
-
-                case STATE.UpdateStageButton:
-                    //this.InitStartButton(lobbyView);
-
-                    break;
-
                 case STATE.CheckTutorialVideo:
-                    //this.CheckTutorialVideo();
+                    this.StateChange(STATE.Done);
                     break;
 
                 case STATE.Done:
@@ -429,6 +413,8 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
                     
                     var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisibleRhythmLobbyPopupStoreList();
+                    SBDebug.Log("GetVisibleRhythmLobbyPopupStoreList 검사합니다.");
+                    
                     if (visiblePopupStoreList != null && visiblePopupStoreList.Count > 0)
                     {
                         PopupStorePopup.Params popupParams = new PopupStorePopup.Params();

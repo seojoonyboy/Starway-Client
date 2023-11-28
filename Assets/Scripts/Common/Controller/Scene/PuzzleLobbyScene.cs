@@ -295,7 +295,7 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.CheckTutorialVideo:
-                    //this.CheckTutorialVideo();
+                    this.StateChange(STATE.Done);
                     break;
 
                 case STATE.Done:
@@ -352,6 +352,8 @@ namespace Snowballs.Client.Scene
                     }
 
                     var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisiblePuzzleLobbyPopupStoreList();
+                    SBDebug.Log("GetVisiblePuzzleLobbyPopupStoreList 검사합니다.");
+                    
                     if (visiblePopupStoreList != null && visiblePopupStoreList.Count > 0)
                     {
                         PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
