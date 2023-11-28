@@ -1035,6 +1035,8 @@ namespace Snowballs.Client.Controller
                     }
                     else
                     {
+                        if(www.result != UnityWebRequest.Result.Success) yield break;
+                        
                         AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
 
                         audioVoice.clip = audioVoiceClips[index] = myClip;

@@ -11,6 +11,7 @@ namespace Snowballs.Client.View
 
         [SerializeField] private TMP_Text autoText;
         [SerializeField] private TMP_Text releaseText;
+        [SerializeField] private TMP_Text bottomInfoTitleText;
         
         [Header("리듬 하단부 정보 관련 텍스트")] [Space(10)] 
         
@@ -52,6 +53,7 @@ namespace Snowballs.Client.View
         {
             this.autoText.text = LocaleController.GetSystemLocale(152);
             this.releaseText.text = LocaleController.GetSystemLocale(153);
+            this.bottomInfoTitleText.text = LocaleController.GetSystemLocale(40679);
         }
 
         public void Refresh(Param param)
