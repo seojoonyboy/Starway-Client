@@ -3855,7 +3855,10 @@ namespace Snowballs.Client.Model
             int totalDecoScore = 0;
             for (int i = 0; i < list.Count; i++)
             {
-                totalDecoScore += list[i].DecoScore;
+                if (list[i] != null)
+                {
+                    totalDecoScore += list[i].DecoScore;
+                }
             }
 
             return totalDecoScore;
@@ -3866,7 +3869,10 @@ namespace Snowballs.Client.Model
             double totalLevelScore = 0;
             for (int i = 0; i < list.Count; i++)
             {
-                totalLevelScore += list[i].BlockRemoveScore * list[i].GradeRatio;
+                if (list[i] != null)
+                {
+                    totalLevelScore += list[i].BlockRemoveScore * list[i].GradeRatio;
+                }
             }
 
             return totalLevelScore;
@@ -3878,7 +3884,10 @@ namespace Snowballs.Client.Model
 
             for (int i = 0; i < list.Count; i++)
             {
-                totalShieldScore += list[i].GetShieldRatio();
+                if (list[i] != null)
+                {
+                    totalShieldScore += list[i].GetShieldRatio();
+                }
             }
 
             return totalShieldScore;
@@ -3890,7 +3899,10 @@ namespace Snowballs.Client.Model
             
             for (int i = 0; i < list.Count; i++)
             {
-                totalCriticalScore += list[i].GetCriticalRatio();
+                if (list[i] != null)
+                {
+                    totalCriticalScore += list[i].GetCriticalRatio();
+                }
             }
 
             return totalCriticalScore;
@@ -3902,7 +3914,10 @@ namespace Snowballs.Client.Model
             
             for (int i = 0; i < list.Count; i++)
             {
-                totalLevelPerNoteScore += list[i].GetLevelPerNoteScore;
+                if (list[i] != null)
+                {
+                    totalLevelPerNoteScore += list[i].GetLevelPerNoteScore;
+                }
             }
 
             return totalLevelPerNoteScore;
