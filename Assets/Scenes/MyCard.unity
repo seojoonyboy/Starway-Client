@@ -5252,7 +5252,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00005340576}
+  m_AnchoredPosition: {x: 0, y: 0.000030517578}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &134615784
@@ -93863,7 +93863,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   temp: {fileID: 930084916}
   parent: {fileID: 909622018}
-  viewObj: {fileID: 103083244}
   lineBarObj: {fileID: 0}
   scoreModeTitle: {fileID: 1697413508}
   scoreModeSubTitle: {fileID: 55889814}
@@ -93877,6 +93876,7 @@ MonoBehaviour:
   levelUpScore: {fileID: 1657281723}
   autoText: {fileID: 2054425530}
   releaseText: {fileID: 2037673815}
+  bottomInfoTitleText: {fileID: 823831522}
   scoreModeButtonOn: {fileID: 1480166877}
   blockScoreButtonOn: {fileID: 1559353964}
   scoreModeButtonOff: {fileID: 1407529294}
@@ -97451,6 +97451,7 @@ MonoBehaviour:
   - {fileID: 90640290}
   autoText: {fileID: 230815739}
   releaseText: {fileID: 1756412487}
+  bottomInfoTitleText: {fileID: 310904639}
   decrease: {fileID: 1393722643}
   decreaseScore: {fileID: 328258763}
   plus: {fileID: 1808198865}

@@ -15,9 +15,7 @@ namespace Snowballs.Client.View
 
         bool isBindEvent = false;
 
-
-        [SerializeField] private GameObject viewObj;
-
+        
         [SerializeField] private GameObject lineBarObj;
 
         [SerializeField] private TMP_Text scoreModeTitle;
@@ -30,15 +28,13 @@ namespace Snowballs.Client.View
 
         [SerializeField] private TMP_Text themeTitle;
         [SerializeField] private TMP_Text themeScore;
-
-        //[SerializeField] private TMP_Text totalTitle;
-        //[SerializeField] private TMP_Text totalScore;
-
+        
         [SerializeField] private TMP_Text levelUpScoreTitle;
         [SerializeField] private TMP_Text levelUpScore;
 
         [SerializeField] private TMP_Text autoText;
         [SerializeField] private TMP_Text releaseText;
+        [SerializeField] private TMP_Text bottomInfoTitleText;
 
         [SerializeField] private GameObject scoreModeButtonOn;
         [SerializeField] private GameObject blockScoreButtonOn;
@@ -89,6 +85,7 @@ namespace Snowballs.Client.View
         {
             this.autoText.text = LocaleController.GetSystemLocale(152);
             this.releaseText.text = LocaleController.GetSystemLocale(153);
+            this.bottomInfoTitleText.text = LocaleController.GetSystemLocale(40680);
         }
 
         public void Refresh(Param param)
@@ -185,8 +182,6 @@ namespace Snowballs.Client.View
             switch (state)
             {
                 case ViewState.BonusScore:
-                    //this.viewObj.transform.DOLocalMove(new Vector3(0, -590f, 0), time).SetEase(Ease.OutCubic);
-
                     if(this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(-245, 0, 0), time).SetEase(Ease.OutCubic);
 
@@ -205,8 +200,6 @@ namespace Snowballs.Client.View
                     break;
 
                 case ViewState.BlockScore:
-                    //this.viewObj.transform.DOLocalMove(new Vector3(-3000, -590f, 0), time).SetEase(Ease.OutCubic);
-
                     if (this.lineBarObj != null)
                         this.lineBarObj.transform.DOLocalMove(new Vector3(245, 0, 0), time).SetEase(Ease.OutCubic);
 
@@ -273,8 +266,6 @@ namespace Snowballs.Client.View
 
             if (this.blockScoreSubTitle != null)
                 this.blockScoreSubTitle.gameObject.SetActive(true);
-
-            //this.viewObj.transform.localPosition = new Vector3(0, -590, 0);
 
             if (this.lineBarObj != null)
                 this.lineBarObj.transform.localPosition = new Vector3(-245, 0, 0);
