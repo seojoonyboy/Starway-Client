@@ -838,7 +838,7 @@ namespace Artistar.Rhythm.Controller
 
         public void StopLongTouchSound()
         {
-            if (this.IsTouchingLong() && this.isNoteSoundPlay)
+            if (this.isNoteSoundPlay)
             {
                 CommonProcessController.MuteEffectSoundNoneNull(INGAME_CONST, 23);
             }

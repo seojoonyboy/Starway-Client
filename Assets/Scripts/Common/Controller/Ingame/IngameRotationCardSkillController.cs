@@ -32,13 +32,16 @@ namespace Snowballs.Client.Controller
         {
             base.Init(p);
             this.InitDeck(p);
-            this.shiftCoroutine = CoroutineTaskManager.AddTask(this.ShiftTransform(this.cardDeck[0]));
+            
+            if(this.cardDeck != null && this.cardDeck.Length > 0) 
+                this.shiftCoroutine = CoroutineTaskManager.AddTask(this.ShiftTransform(this.cardDeck[0]));
         }
 
         private void InitDeck(Params p )
         {
             if(this.battleCards == null || SBDataSheet.Instance.CardSkill == null) return;
             this.battleCards.RemoveAll(x => x == null);
+            this.MAX_SLOT_NUM = this.battleCards.Count;
             
             GameObject poolObj = this.poolArea.transform.GetChild(0).gameObject;
             this.cardObjs = new GameObject[this.MAX_SLOT_NUM];
@@ -215,6 +218,35 @@ namespace Snowballs.Client.Controller
             yield return new WaitUntil(() => tweenFinished);
         }
 
+        private IEnumerator ShiftTransformOneCardState(int prevFirstCardID)
+        {
+            yield return DisappearFrontCard(prevFirstCardID);
+            var targetCardObj = this.cardObjs.ToList().Find(x => x.name == prevFirstCardID.ToString());
+            var cardView = targetCardObj.GetComponent<PuzzleCard>();
+            
+            targetCardObj.transform.position = this.deckArea.localPosition;
+            float endPosX = this.frontArea.GetChild(0).localPosition.x;
+            float val = targetCardObj.transform.localPosition.x;
+
+            bool isFinished = false;
+            
+            DOTween
+                .To(
+                    () => val, 
+                    x => val = x, 
+                    endPosX, 
+                    0.2f)
+                .OnUpdate(() =>
+                {
+                    targetCardObj.transform.localPosition = new Vector3(val, 0, 0);
+                    isFinished = true;
+                });
+
+            yield return new WaitUntil(() => isFinished);
+
+            cardView.IsUsed = false;
+        }
+
         private IEnumerator ShiftTransform(int prevFirstCardID)
         {
             yield return DisappearFrontCard(prevFirstCardID);
@@ -294,7 +326,16 @@ namespace Snowballs.Client.Controller
         private void RotateLeft()
         {
             if(this.cardDeck == null) return;
-            if (this.cardDeck.Length < 2) return;
+            
+            //카드가 1개일때 처리
+            if (this.cardDeck.Length < 2)
+            {
+                if(this.shiftCoroutine != null) CoroutineTaskManager.RemoveTask(this.shiftCoroutine);
+                this.shiftCoroutine = CoroutineTaskManager.AddTask(
+                    this.ShiftTransformOneCardState(this.cardDeck[0])
+                );
+                return;
+            }
             
             SBDebug.Log("Rotate Left");
 

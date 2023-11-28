@@ -1488,8 +1488,53 @@ namespace Snowballs.Client.Scene
                         //exposurePos 값에 따라서 즉시 띄워야 하는 경우 BroadcastTunnel을 통해서 글로벌 이벤트를 받아 띄운다.
                         BroadcastTunnel<string, EventStackStorage.OpenPopupStoreEventInfo>
                             .Notify("Snowballs.Client.NewPopupStoreOpen", openPopupStoreEventInfo);
+
+                        if (exposurePos == 2)
+                        {
+                            SBDebug.Log("<color=red>퍼즐 로비 관련 팝업 상점 발생!!</color>");
+                            SBDebug.Log("<color=red>PuzzleLobby popupStoreCode : " + popupStoreCode + "</color>");
+                            _AddVisiblePopupStoreInPuzzleLobby(invokeDto);
+                        }
+                        else if (exposurePos == 3)
+                        {
+                            SBDebug.Log("<color=red>리듬 로비 관련 팝업 상점 발생!!</color>");
+                            SBDebug.Log("<color=red>RhythmLobby popupStoreCode : " + popupStoreCode + "</color>");
+                            _AddVisiblePopupStoreInRhythmLobby(invokeDto);
+                        }
                     }
                 }
+            }
+
+            void _AddVisiblePopupStoreInPuzzleLobby(InvokeDto invokeDto)
+            {
+                string resourceStr = invokeDto.resource;
+                Int32.TryParse(resourceStr, out var popupStoreCode);
+            
+                //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
+                ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
+                DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
+                
+                PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
+                PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(popUpStore, serverTime);
+                
+                GameStorage.PopupStoreStorage
+                    .AddVisiblePopupStoreInPuzzleLobby(popupStoreData);
+            }
+
+            void _AddVisiblePopupStoreInRhythmLobby(InvokeDto invokeDto)
+            {
+                string resourceStr = invokeDto.resource;
+                Int32.TryParse(resourceStr, out var popupStoreCode);
+            
+                //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
+                ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
+                DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
+                
+                PopUpStore popUpStore = SBDataSheet.Instance.PopUpStore[popupStoreCode];
+                PopupStoreStorage.PopupStoreData popupStoreData = new PopupStoreStorage.PopupStoreData(popUpStore, serverTime);
+                
+                GameStorage.PopupStoreStorage
+                    .AddVisiblePopupStoreInRhythmLobby(popupStoreData);
             }
         }
 

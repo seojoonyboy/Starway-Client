@@ -377,8 +377,8 @@ namespace Snowballs.Client.View.Puzzle
                 newData.missionValueText = string.Format(LocaleController.GetSystemLocale(412), (Math.Truncate(playtime / 1000d)));
 
                 newData.tweenType = Ease.OutQuint;
-                newData.collapsedSize = 180;
-                newData.expandedSize = 535;
+                newData.collapsedSize = 140;
+                newData.expandedSize = 720;
 
                 newData.isExpanded = false;
 

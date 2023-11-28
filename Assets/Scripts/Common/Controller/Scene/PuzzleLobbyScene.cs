@@ -295,7 +295,7 @@ namespace Snowballs.Client.Scene
                     break;
 
                 case STATE.CheckTutorialVideo:
-                    //this.CheckTutorialVideo();
+                    this.StateChange(STATE.Done);
                     break;
 
                 case STATE.Done:
@@ -349,6 +349,21 @@ namespace Snowballs.Client.Scene
                         {
                             lobbyView.OnScoreModeBtn();
                         }
+                    }
+
+                    var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisiblePuzzleLobbyPopupStoreList();
+                    SBDebug.Log("GetVisiblePuzzleLobbyPopupStoreList 검사합니다.");
+                    
+                    if (visiblePopupStoreList != null && visiblePopupStoreList.Count > 0)
+                    {
+                        PopupStorePopup.Params popupParams = new PopupStorePopup.Params();
+                        popupParams.packageDisplayList = visiblePopupStoreList;
+                        popupParams.isAutoOpened = true;
+                        
+                        Popup.Load("Store/PopupStore/PopupStorePopup", popupParams, (popup, result) =>
+                        {
+                            GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInPuzzleLobby();
+                        });
                     }
 
                     lobbySceneGoldEffect = true;
