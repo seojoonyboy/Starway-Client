@@ -147,10 +147,10 @@ namespace Artistar.Rhythm.Controller
         private TMP_Text buyTicketNeed;
         [SerializeField]
         private TMP_Text buyTicketNeedValue;
-        [SerializeField]
-        private TMP_Text buyTicketProduct;
-        [SerializeField]
-        private TMP_Text buyTicketProductValue;
+       // [SerializeField]
+     //   private TMP_Text buyTicketProduct;
+       // [SerializeField]
+      //  private TMP_Text buyTicketProductValue;
         [SerializeField]
         private TMP_Text buyTicketCancel;
         [SerializeField]
@@ -312,20 +312,20 @@ namespace Artistar.Rhythm.Controller
         void InitAllPopup()
         {
             // -------Pause Popup -------
-            this.pauseTitle.text ="일시정지";
-            this.pauseResume.text = "재개하기";
-            this.pauseRetry.text = "재시도";
-            this.pauseQuit.text = "로비";
+            this.pauseTitle.text = LocaleController.GetSystemLocale(40403);
+            this.pauseResume.text = LocaleController.GetSystemLocale(40406); /// 바꾸긴해야함.
+            this.pauseRetry.text = LocaleController.GetSystemLocale(40404);
+            this.pauseQuit.text = LocaleController.GetSystemLocale(40405);
 
 
             // -------Fail Popup -------
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
 
-            this.failTitle.text = "클리어 실패";
-            this.failContents.text = string.Format("라이프를 모두 소진했습니다.\n다이아를 <color=red>{0}</color>개 사용하여 라이프를 모두 획복하고\n라이브를 계속할 수 있습니다.", data.RhythmContinueItemCnt);
-            this.failQuit.text = "로비가기";
-            this.failRetry.text = "재시도";
-            this.failContinue.text = "이어하기";
+            this.failTitle.text = LocaleController.GetSystemLocale(40062);
+            this.failContents.text = string.Format(LocaleController.GetSystemLocale(40063), data.RhythmContinueItemCnt);
+            this.failQuit.text = LocaleController.GetSystemLocale(40064);
+            this.failRetry.text = LocaleController.GetSystemLocale(40065);
+            this.failContinue.text = LocaleController.GetSystemLocale(40066);
 
 
             // -------RetryConfirm Popup -------
@@ -336,49 +336,48 @@ namespace Artistar.Rhythm.Controller
 
           
              // -------AskContinue Popup -------
-            this.askContinueTitle.text = "이어하기";
-            this.askContinueContents.text = string.Format("다이아 <color=red>{0}</color>개를 소모하여\n곡을 이어서 플레이 하시겠습니까 ? ", data.RhythmContinueItemCnt);
-            this.askContinueNeed.text = "필요";
+            this.askContinueTitle.text = LocaleController.GetSystemLocale(40406);
+            this.askContinueContents.text = string.Format(LocaleController.GetSystemLocale(40407), data.RhythmContinueItemCnt);
+            this.askContinueNeed.text = LocaleController.GetSystemLocale(40408);
             this.askContinueNeedValue.text = data.RhythmContinueItemCnt.ConvertCommaString();
-            this.askContinueHave.text = "소지";
+            this.askContinueHave.text = LocaleController.GetSystemLocale(40409);
             this.askContinueHaveValue.text = GameStorage.PlayerStorage.GetCurrencyItemValue(item).ConvertCommaString();
-            this.askContinueCancel.text = "취소";
-            this.askContinueContinue.text = "이어하기";
+            this.askContinueCancel.text = LocaleController.GetSystemLocale(40410);
+            this.askContinueContinue.text = LocaleController.GetSystemLocale(40406);
 
 
             // -------BuyTicket Popup -------
             var purchaseData = SBDataSheet.Instance.StagePurchaseInfo[11];
 
-            this.buyTicketTitle.text = "티켓 구매";
-            this.buyTicketContents.text = string.Format("다이아 <color=red>{0}</color>개를 소모하여\n티켓 {1}장을 구매 하시겠습니까 ? ", purchaseData.PriceValue, purchaseData.ProvideValue);
-            this.buyTicketNeed.text = "필요";
+            this.buyTicketTitle.text = LocaleController.GetSystemLocale(40511);
+            this.buyTicketContents.text = string.Format(LocaleController.GetSystemLocale(40512), purchaseData.PriceValue);
+            this.buyTicketNeed.text = LocaleController.GetSystemLocale(40513);
             this.buyTicketNeedValue.text = purchaseData.PriceValue.ConvertCommaString();
-            this.buyTicketProduct.text = "";
-            this.buyTicketProductValue.text = purchaseData.ProvideValue.ConvertCommaString();
-            this.buyTicketCancel.text = "취소";
-            this.buyTicketBuy.text = "구매하기";
+            this.buyTicketCancel.text = LocaleController.GetSystemLocale(40516);
+            this.buyTicketBuy.text = LocaleController.GetSystemLocale(40517);
 
 
             // -------NotEnough Popup -------
-            this.notEnoughTitle.text = "다이아 부족";
-            this.notEnoughContents.text = "리듬 모드를 종료하고 상점으로 \n이동하여 다이아를 구매 하시겠습니까?";
-            this.notEnoughCancel.text = "취소";
-            this.notEnoughShop.text = "상점으로";
+            this.notEnoughTitle.text = LocaleController.GetSystemLocale(40518);
+            this.notEnoughContents.text = LocaleController.GetSystemLocale(40519);
+            this.notEnoughCancel.text = LocaleController.GetSystemLocale(40520);
+            this.notEnoughShop.text = LocaleController.GetSystemLocale(40521);
         }
+
 
         void RefreshRetryConfirmPopup()
         {
             // -------RetryConfirm Popup -------
             var data = SBDataSheet.Instance.RhythmHPInfo[1];
-            this.retryConfirmTitle.text = "재시도";
-            this.retryConfirmContents.text = string.Format("뮤직 포인트 <color=red>{0}</color>개를 소모하여\n곡을 처음부터 다시 플레이 하시겠습니까?.", data.RhythmRestartItemCnt);
-            this.retryConfirmNeed.text = "필요";
+            this.retryConfirmTitle.text = LocaleController.GetSystemLocale(40522);
+            this.retryConfirmContents.text = string.Format(LocaleController.GetSystemLocale(40523), data.RhythmRestartItemCnt);
+            this.retryConfirmNeed.text = LocaleController.GetSystemLocale(40524);
             this.retryConfirmNeedValue.text = data.RhythmRestartItemCnt.ToString();
-            this.retryConfirmHave.text = "소지";
+            this.retryConfirmHave.text = LocaleController.GetSystemLocale(40525);
             this.retryConfirmHaveValue.text = GameStorage.PlayerStorage.RhythmTicket.ToString();
-            this.retryConfirmCancel.text = "취소";
-            this.retryConfirmContinue.text = "재시도";
-            this.retryConfirmContinueValue.text = string.Format("-{0}", data.RhythmRestartItemCnt); ;
+            this.retryConfirmCancel.text = LocaleController.GetSystemLocale(40527);
+            this.retryConfirmContinue.text = LocaleController.GetSystemLocale(40522);
+            this.retryConfirmContinueValue.text = string.Format(LocaleController.GetSystemLocale(40526), data.RhythmRestartItemCnt);
         }
 
         public void StartGame(string stageResourceName)
