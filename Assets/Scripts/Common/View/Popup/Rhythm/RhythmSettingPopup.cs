@@ -219,7 +219,7 @@ public class RhythmSettingPopup : Popup
                     case TouchPhase.Began:
                         isClick = true;
                         break;              
-                        case TouchPhase.Ended
+                    case TouchPhase.Ended:
                         GameScene.Instance.AudioController.PlayRhythmPreviewBGM(GameStorage.RhythmCode, vla, 100f);
                         break;
                 }

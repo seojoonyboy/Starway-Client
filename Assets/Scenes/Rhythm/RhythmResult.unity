@@ -1472,7 +1472,7 @@ GameObject:
   - component: {fileID: 463795050}
   - component: {fileID: 463795049}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7869,7 +7869,7 @@ GameObject:
   - component: {fileID: 871153084}
   - component: {fileID: 871153083}
   m_Layer: 5
-  m_Name: Score (1)
+  m_Name: Value
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8764,7 +8764,7 @@ GameObject:
   - component: {fileID: 1220883937}
   - component: {fileID: 1220883936}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13949,6 +13949,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8290eeb0b0cf834fb2b5d849b40b391, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  perfectTitle: {fileID: 1982057103}
+  greatTitle: {fileID: 536522801}
+  goodTitle: {fileID: 2106804563}
+  badTitle: {fileID: 600332015}
+  missTitle: {fileID: 1963715557}
+  maxComboTitle: {fileID: 325314850}
+  retryTitle: {fileID: 1597230722}
+  lobbyTitle: {fileID: 1995706222}
   perfectText: {fileID: 744645866}
   greatText: {fileID: 2017769401}
   goodText: {fileID: 479009557}
@@ -14245,7 +14253,7 @@ GameObject:
   - component: {fileID: 1597230723}
   - component: {fileID: 1597230722}
   m_Layer: 5
-  m_Name: Score
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19760,7 +19768,7 @@ GameObject:
   - component: {fileID: 1959184493}
   - component: {fileID: 1959184492}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19971,7 +19979,7 @@ GameObject:
   - component: {fileID: 1965840812}
   - component: {fileID: 1965840811}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20182,7 +20190,7 @@ GameObject:
   - component: {fileID: 1995706223}
   - component: {fileID: 1995706222}
   m_Layer: 5
-  m_Name: Score
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

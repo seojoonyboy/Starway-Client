@@ -47,6 +47,8 @@ namespace Snowballs.Client.View.Lobby
 
         bool ismove = true;
 
+        int isClick = 0;
+
         private void Start()
         {
 
@@ -132,12 +134,51 @@ namespace Snowballs.Client.View.Lobby
             {
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
-                itemScript.BindEvent(RhythmLobbyAlbumCellView.EVENT.Click, (evt, arg) => { clickAction((GameObject)arg); });
+                itemScript.BindEvent(RhythmLobbyAlbumCellView.EVENT.Click, (evt, arg) => 
+                {
+                    //albumTitleText.text = itemScript.title;
+                    //musicIndex = itemScript.code;
+                    //itemScript.BG.SetActive(true);
+                    //CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
+                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = 1;
+                    //itemScript.MainIcon.transform.localScale = new Vector3(1, 1, 1);
+                    loopListView.SetSnapTargetItemIndex(itemScript.di);
+                    isClick = itemScript.di;
+                    AlbumClick(isClick);
+                });
             }
             // 마지막으로 추가한 데이터를 설정해준다.
             itemScript.SetData(itemData, index);
 
             return item;
+        }
+
+        void AlbumClick(int idCode)
+        {
+            loopListView.UpdateAllShownItemSnapData();
+            int count = loopListView.ShownItemCount;
+            for (int i = 0; i < count; ++i)
+            {
+                LoopListViewItem2 item = loopListView.GetShownItemByIndex(i);
+                RhythmLobbyAlbumCellView itemScript = item.GetComponent<RhythmLobbyAlbumCellView>();
+                if(itemScript != null)
+                {
+                    if(idCode == itemScript.di)
+                    {
+                        albumTitleText.text = itemScript.title;
+                        musicIndex = itemScript.code;
+                        itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = 1;
+                        itemScript.MainIcon.transform.localScale = new Vector3(1, 1, 1);
+                        itemScript.BG.SetActive(true);
+                    }
+                    else
+                    {                                               
+                        itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = 0.75f;
+                        itemScript.MainIcon.transform.localScale = new Vector3(0.75f, 0.75f, 1);
+                        itemScript.BG.SetActive(false);
+                    }
+                }
+            }
         }
 
         // 더미데이터..
@@ -184,6 +225,7 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.75f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
+                    itemScript.BG.SetActive(false);
                     //if(itemScript.di == 1)
                     //{
                     //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
@@ -201,19 +243,13 @@ namespace Snowballs.Client.View.Lobby
                     //itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
                     //itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
 
-                    if((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
+                    if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
-                        albumTitleText.text = itemScript.title;                        
-                    }
-
-                    itemScript.BG.SetActive(false);
-
-                    if (loopListView.CurSnapNearestItemIndex == itemScript.di)
-                    {
-                        //state = State.Stop;
+                        albumTitleText.text = itemScript.title;
                         musicIndex = itemScript.code;
                         itemScript.BG.SetActive(true);
-                    }                   
+                    }
+                                     
                     switch (state)
                     {
                         case State.Start:                            

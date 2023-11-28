@@ -938,6 +938,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3796466312649781541}
     m_Modifications:
+    - target: {fileID: 2224937353074047740, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
+    - target: {fileID: 3854416603973118381, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 5957343539989544240, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: rhythmTicketEffectPrefab.Array.size
       value: 3
@@ -1042,6 +1050,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoodsEffects
       objectReference: {fileID: 0}
+    - target: {fileID: 6229338967178702425, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 7192369060536385999, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -1058,6 +1070,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7371964279828980240, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 8114586980273720766, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -1082,6 +1098,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 8495957837733784168, guid: e150167a879a3c04083dba2e5bee1017, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

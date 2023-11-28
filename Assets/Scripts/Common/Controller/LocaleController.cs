@@ -39,6 +39,11 @@ public class LocaleController : MonoBehaviour
 
         if (SBDataSheet.Instance != null)
         {
+            if (locale == null)
+            {
+                return string.Empty;
+            }
+
             if (GameStorage.PlayerStorage != null)
             {
                 switch (GameStorage.PlayerStorage.Locale)

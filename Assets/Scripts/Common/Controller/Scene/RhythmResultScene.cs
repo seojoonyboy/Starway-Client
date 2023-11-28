@@ -275,6 +275,17 @@ namespace Snowballs.Client.Scene
         {
             RhythmResultJudgmentView.Param param = new RhythmResultJudgmentView.Param();
 
+
+            param.perfectTitle = LocaleController.GetSystemLocale(40670);
+            param.greatTitle = LocaleController.GetSystemLocale(40671);
+            param.goodTitle = LocaleController.GetSystemLocale(40672);
+            param.badTitle = LocaleController.GetSystemLocale(40673);
+            param.missTitle = LocaleController.GetSystemLocale(40674);
+            param.maxComboTitle = LocaleController.GetSystemLocale(40675);
+
+            param.retryTitle = LocaleController.GetSystemLocale(40676);
+            param.lobbyTitle = LocaleController.GetSystemLocale(40677);
+
             param.perfect = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount.ConvertCommaString();
             param.great = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount.ConvertCommaString();
             param.good = GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount.ConvertCommaString();

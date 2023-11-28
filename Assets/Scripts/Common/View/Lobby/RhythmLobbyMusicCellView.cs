@@ -100,6 +100,7 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] Sprite[] rankImages;
         public Image rankImage;
+        
 
         public void SetData(Params data, int itemIndex)
         {
@@ -141,7 +142,7 @@ namespace Snowballs.Client.View.Lobby
             {
                 Debug.Log("click");
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
-                this.GetComponent<RectTransform>().localPosition = new Vector3(5f, this.transform.localPosition.y + 50f, 0);
+                this.GetComponent<RectTransform>().localPosition = new Vector3(5f, this.transform.localPosition.y + 35f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;
                 this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
                 this.selectSong.SetActive(true);
@@ -151,23 +152,13 @@ namespace Snowballs.Client.View.Lobby
             {
 
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
-                this.GetComponent<RectTransform>().localPosition = new Vector3(125f, this.transform.localPosition.y - 50f, 0);
+                this.GetComponent<RectTransform>().localPosition = new Vector3(125f, this.transform.localPosition.y - 35f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.initImage;
                 this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
                 this.selectSong.SetActive(false);
-                this.ranking.SetActive(false);                     
+                this.ranking.SetActive(false);
+                this.isSelect = false;
             }
-        }
-
-        public void SongRelease()
-        {
-            this.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
-            this.GetComponent<RectTransform>().localPosition = new Vector3(125f, this.transform.localPosition.y - 50f, 0);
-            this.MainIcon.GetComponent<Image>().sprite = musicView.initImage;
-            this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
-            this.selectSong.SetActive(false);
-            this.ranking.SetActive(false);
-            this.isSelect = false;
         }
 
         private void InitTextUI(Params data)
