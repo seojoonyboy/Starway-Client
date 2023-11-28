@@ -9748,6 +9748,10 @@ namespace Snowballs.Client.Model
                 this.availablePopupStoreList.Add(storeData);
             }
             
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
+            
             //this.AddDummyPopupStoreData();
         }
         
