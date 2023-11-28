@@ -269,6 +269,9 @@ public class RhythmPopup : Popup
         DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
 
         param.dummyHeaderText = LocaleController.GetBuiltInLocale(1); // 로케일 추가 필요.
+        param.dummyYesBtnContext = LocaleController.GetSystemLocale(40503);
+        param.dummyNoBtnContext = LocaleController.GetSystemLocale(40504);
+        param.downloadingText = LocaleController.GetSystemLocale(40500);
         param.rhythmPopup = this;
         param.musicCode = pB.code;
         param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
@@ -310,7 +313,7 @@ public class RhythmPopup : Popup
                 mbSize = 1.0d;
             }
 
-            string text  = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
+            string text  = string.Format(LocaleController.GetSystemLocale(40501), mbSize) + "\n\n" + LocaleController.GetSystemLocale(40502);
 
             callback(true, text);
      

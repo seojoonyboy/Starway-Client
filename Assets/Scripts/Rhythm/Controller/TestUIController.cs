@@ -312,10 +312,10 @@ namespace Artistar.Rhythm.Controller
         void InitAllPopup()
         {
             // -------Pause Popup -------
-            this.pauseTitle.text = LocaleController.GetSystemLocale(40403);
-            this.pauseResume.text = LocaleController.GetSystemLocale(40406); /// 바꾸긴해야함.
-            this.pauseRetry.text = LocaleController.GetSystemLocale(40404);
-            this.pauseQuit.text = LocaleController.GetSystemLocale(40405);
+            this.pauseTitle.text = LocaleController.GetSystemLocale(40650);
+            this.pauseResume.text = LocaleController.GetSystemLocale(40653);
+            this.pauseRetry.text = LocaleController.GetSystemLocale(40651);
+            this.pauseQuit.text = LocaleController.GetSystemLocale(40652);
 
 
             // -------Fail Popup -------

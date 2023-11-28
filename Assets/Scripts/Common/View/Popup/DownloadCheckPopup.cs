@@ -27,6 +27,7 @@ public class DownloadCheckPopup : Popup
         public int musicCode;
         public string musicUrl;
         public string musicFilePath;
+        public string downloadingText;
     }
 
     [SerializeField]
@@ -38,6 +39,9 @@ public class DownloadCheckPopup : Popup
     [SerializeField] 
     private TMP_Text gaugePercent;
 
+    [SerializeField]
+    private TMP_Text downloadingText;
+
     public override void OnOpen()
     {
         Params param = this.paramBuffer as DownloadCheckPopup.Params;
@@ -48,6 +52,7 @@ public class DownloadCheckPopup : Popup
         musicCode = param.musicCode;
 
         this.gauge.SetActive(false);
+        this.downloadingText.text = param.downloadingText;
     }
 
     void SaveVersionTextData()
@@ -105,25 +110,27 @@ public class DownloadCheckPopup : Popup
         this.confirmBtn.gameObject.SetActive(false);
         this.cancelBtn.gameObject.SetActive(false);
 
-       StartCoroutine(downloadWithProgress(musicUrl[0]
-       , (progress) =>
-       {
-           int val = (int)progress;
+        CommonProcessController.PlayButtonSound();
 
-           if(val >= 100)
-           {
-               val = 100;
-           }
-           else if(val < 0)
-           {
-               val = 0;
-           }
-           this.gaugePercent.text = String.Format("{0}%", val);
+        StartCoroutine(downloadWithProgress(musicUrl[0]
+        , (progress) =>
+        {
+            int val = (int)progress;
 
-           this.gaugeValue.fillAmount = progress * 0.01f;
+            if (val >= 100)
+            {
+                val = 100;
+            }
+            else if (val < 0)
+            {
+                val = 0;
+            }
+            this.gaugePercent.text = String.Format("{0}%", val);
 
-           SBDebug.Log(progress);
-       }));
+            this.gaugeValue.fillAmount = progress * 0.01f;
+
+            SBDebug.Log(progress);
+        }));
     }
 
     IEnumerator downloadWithProgress(string url, System.Action<float> progress)
