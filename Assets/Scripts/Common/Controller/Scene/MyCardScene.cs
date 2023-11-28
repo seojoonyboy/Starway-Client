@@ -3242,7 +3242,7 @@ namespace Snowballs.Client.Scene
             List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
 
             // 8바꿔야함.
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 6; i++)
             {
                 MyCardMainLeaderView.Param leader = new MyCardMainLeaderView.Param();
 

@@ -342,7 +342,7 @@ namespace Artistar.Rhythm.Controller
         // 노트 체크하기위한 X값.
         private const float DeviceSyncInterpolationTime = -0.01f;
 #elif UNITY_IOS
-        private const float DeviceSyncInterpolationTime = 0.03f;
+        private const float DeviceSyncInterpolationTime = 0.02f;
 #else
         private const float DeviceSyncInterpolationTime = 0f;
 #endif
@@ -468,14 +468,17 @@ namespace Artistar.Rhythm.Controller
             get;
             private set;
         }
+
         private float oldDeltaTimeTick = 0;
         private float deltaTimeTick = 0;
+        private bool isFirstMusic = true;
 
         void Update()
         {
             if (StageState.Play == this._state)
             {
-                
+                delta = Time.deltaTime;
+
                 if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
 
@@ -516,25 +519,30 @@ namespace Artistar.Rhythm.Controller
                       Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
                     */
                     #endregion
-
-                    delta = Time.deltaTime;
                     deltaTimeTick = delta + oldDeltaTimeTick;
 #if UNITY_EDITOR || UNITY_ANDROID
                     this.SetTrackCurrentTime();
-
+                    
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
-                    this.SetNewTick(this.oldTick + delta + DeviceSyncInterpolationTime);
+                    if(isFirstMusic)
+                    {
+                        this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+                        isFirstMusic = false;
+                    }
+                    else
+                    {
+                        this.SetNewTick(this.oldTick + delta);
+                    }          
 #endif
 
                 }
                 else
                 {
-                    delta = Time.deltaTime;
-                    this.SetNewTick(this.oldTick + delta);
                     deltaTimeTick = this.oldTick + delta;
+                    this.SetNewTick(this.oldTick + delta);                 
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
@@ -591,18 +599,7 @@ namespace Artistar.Rhythm.Controller
 #if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.F1))
             {
-                this.musicAudioSource.Stop();
-
-                this.stage.score += 34500;
-                this.stage.perfectCount = 100;
-                this.stage.goodCount = 50;
-                this.stage.badCount = 3;
-                this.stage.missCount = 3;
-                this.stage.maxCombo = 84;
-
-                this.UpdateStageState(StageState.Completed);
-                if (null != this.delegateCompleted)
-                    this.delegateCompleted();
+                CheatClear();
             }
 
             if (Input.GetKeyDown(KeyCode.F3))
@@ -614,8 +611,9 @@ namespace Artistar.Rhythm.Controller
             {
                 StartCoroutine(MusicFadeIn());
             }
-
 #endif
+
+
         }
 
 
@@ -637,6 +635,24 @@ namespace Artistar.Rhythm.Controller
 
 
 #region Public Methods
+        public void CheatClear()
+        {
+#if UNITY_EDITOR
+            this.musicAudioSource.Stop();
+
+            this.stage.score += 34500;
+            this.stage.perfectCount = 100;
+            this.stage.goodCount = 50;
+            this.stage.badCount = 3;
+            this.stage.missCount = 3;
+            this.stage.maxCombo = 84;
+
+            this.UpdateStageState(StageState.Completed);
+            if (null != this.delegateCompleted)
+                this.delegateCompleted();
+#endif
+        }
+
 
         // 다시하기 떄문에 초기화가 필요한 노트 정보를 초기화. 확인해보자. 필요없을 수도 있음.
         public void IntiKnot()

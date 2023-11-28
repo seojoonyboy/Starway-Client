@@ -98,21 +98,28 @@ public class PopupRootResolutionController : MonoBehaviour
         }
     }
 
+    float originalMatchWidthOrHeight = -1;
+
     public void ChangeMatchDependOnOrientation(bool isPortrait)
     {
+        if (originalMatchWidthOrHeight == -1)
+        {
+            originalMatchWidthOrHeight = this.canvasScaler.matchWidthOrHeight;
+        }
+
         if (!isPortrait)
         {
-            if (this.canvasScaler.matchWidthOrHeight == 1f)
-            {
+          //  if (this.canvasScaler.matchWidthOrHeight == 1f)
+          //  {
                 this.canvasScaler.matchWidthOrHeight = 0.6f;
-            }
+          //  }
         }
         else
         {
-            if (this.canvasScaler.matchWidthOrHeight == 0.6f)
-            {
-                this.canvasScaler.matchWidthOrHeight = 1.0f;
-            }
+            //    if (this.canvasScaler.matchWidthOrHeight == 0.6f)
+            //    {
+            this.canvasScaler.matchWidthOrHeight = originalMatchWidthOrHeight;
+       //     }
         }
     }
 
