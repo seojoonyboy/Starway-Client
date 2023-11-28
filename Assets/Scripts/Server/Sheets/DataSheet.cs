@@ -87,6 +87,19 @@ namespace Snowballs.Sheets
 
 		private SheetData<ArtistVoice> _ArtistVoice;
 		public SheetData<ArtistVoice> ArtistVoice { get { return _ArtistVoice; } }
+		public List<ArtistVoice> GetArtistVoiceListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, ArtistVoice>();
+			foreach (ArtistVoice data in ArtistVoice.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (ArtistVoice.ContainsCode(data.Code))
+						list.Add(data.Code, ArtistVoice[data.Code]);
+				}
+			}
+			return new List<ArtistVoice>(list.Values);
+		}
 
 		private SheetData<BannerResource> _BannerResource;
 		public SheetData<BannerResource> BannerResource { get { return _BannerResource; } }

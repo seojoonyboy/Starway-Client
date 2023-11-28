@@ -9,7 +9,7 @@ namespace Snowballs.Sheets.Data
 	public class ArtistVoice
 	{
 		public Int32 Code;
-		public Int32 VoiceBundle;
+		public Int32 Bundle;
 		public Int32 VoiceRes;
 		public Int32 ArtistCode;
 
