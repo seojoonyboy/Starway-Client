@@ -4681,6 +4681,18 @@ namespace Snowballs.Client.Model
         }
 
 
+        public void GetSortingCardList(ref List<CardItem> list)
+        {
+            list.Sort((l, r) =>
+            {
+                return (l.Level < r.Level) ? 1 : l.Level > r.Level ? -1 : 
+                    l.grade < r.grade ? 1 : l.grade > r.grade ? -1 : 
+                    l.DecoScore < r.DecoScore ? 1 : l.DecoScore > r.DecoScore ? -1 :
+                    l.CardData.ThemeCode > r.CardData.ThemeCode ? 1 : l.CardData.ThemeCode < r.CardData.ThemeCode ? -1 :
+                    l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
+            });
+        }
+        
         public void PreAutoEuqip()
         {
             this.PreLeaderCards = this.LeaderCards.ToList();
@@ -4692,10 +4704,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-            list.Sort((l, r) =>
-            {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-            });
+            this.GetSortingCardList(ref list);
 
             for (int i = 0; i < list.Count; i++)
             {
@@ -4731,10 +4740,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-            list.Sort((l, r) =>
-            {
-                return (l.BlockRemoveScore*l.GradeRatio < r.BlockRemoveScore*r.GradeRatio) ? 1 : (l.BlockRemoveScore*l.GradeRatio > r.BlockRemoveScore*r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-            });
+            this.GetSortingCardList(ref list);
 
             for (int i = 0; i < list.Count; i++)
             {
@@ -4769,10 +4775,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-            list.Sort((l, r) =>
-            {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-            });
+            this.GetSortingCardList(ref list);
 
             for (int i = 0; i < list.Count; i++)
             {
@@ -4863,10 +4866,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-             list.Sort((l, r) =>
-             {
-                 return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-             });
+            this.GetSortingCardList(ref list);
 
              for (int i = 0; i < list.Count; i++)
             {
@@ -4899,10 +4899,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-            list.Sort((l, r) =>
-            {
-                return (l.BlockRemoveScore * l.GradeRatio < r.BlockRemoveScore * r.GradeRatio) ? 1 : (l.BlockRemoveScore * l.GradeRatio > r.BlockRemoveScore * r.GradeRatio) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-            });
+            this.GetSortingCardList(ref list);
 
             for (int i = 0; i < list.Count; i++)
             {
@@ -4971,10 +4968,7 @@ namespace Snowballs.Client.Model
                 list.Add(card);
             }
 
-            list.Sort((l, r) =>
-            {
-                return (l.grade < r.grade) ? 1 : (l.grade > r.grade) ? -1 : (l.DecoScore < r.DecoScore) ? 1 : (l.DecoScore > r.DecoScore) ? -1 : l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
-            });
+            this.GetSortingCardList(ref list);
 
             for (int i = 0; i < list.Count; i++)
             {
