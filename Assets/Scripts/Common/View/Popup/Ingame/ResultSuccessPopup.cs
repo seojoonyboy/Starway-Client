@@ -58,6 +58,7 @@ public class ResultSuccessPopup : Popup
 
             int needCount = openCount - ((GameStorage.PlayerStorage.Star + 3) % openCount);
 
+            viewParam.achieveStarTitle = LocaleController.GetSystemLocale(16305);
             viewParam.achieveStarText = string.Format(LocaleController.GetSystemLocale(16304), needCount);
 
             this.selecteResultView.gameObject.SetActive(true);

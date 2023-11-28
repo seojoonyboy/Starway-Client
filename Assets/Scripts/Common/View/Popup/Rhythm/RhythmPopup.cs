@@ -221,79 +221,97 @@ public class RhythmPopup : Popup
             LoadingIndicator.Hide();
         });*/
 
-        Debug.Log("곡 코드 : " + songCode);
-        Debug.Log("곡 명 : " + titleSong.text);
 
-        // 일단 묶어둠 필요에 따라 추가 구현 필요
-        void GoodEffect()
+        var data = SBDataSheet.Instance.RhythmUseItemInfo[1];
+        PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RythmUseItem].ConnectCode;
+
+        if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RythmUseItemCnt)
         {
-            GoodsView.Instance.canChangeView = false;
+            Debug.Log("곡 코드 : " + songCode);
+            Debug.Log("곡 명 : " + titleSong.text);
 
-            GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-            goodsEffects.GoodsAnimate(
-                1,
-                TailEffectType.RhythmTicket,
-                2.0f,
-                GoodsView.Instance.HeartIconPos,
-                startBtn.transform,
-                () =>
-                {
+            // 일단 묶어둠 필요에 따라 추가 구현 필요
+            void GoodEffect()
+            {
+                GoodsView.Instance.canChangeView = false;
+
+                GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
+                goodsEffects.GoodsAnimate(
+                    1,
+                    TailEffectType.RhythmTicket,
+                    2.0f,
+                    GoodsView.Instance.HeartIconPos,
+                    startBtn.transform,
+                    () =>
+                    {
                     //첫플레이시 튜토리얼 진행여부를 묻는 팝업을 먼저 띄운다.
                     //수락하면 시작 직전 팝업은 따로 띄우지 않고 튜토리얼 노트로 인게임을 진입한다.
                     //거부하면 기존에 선택한 팝업을 띄운다.
                     //TODO : 실제 Locale 적용
 
                 });
-        }
+            }
 
 
-        Params pB = this.paramBuffer as RhythmPopup.Params;
+            Params pB = this.paramBuffer as RhythmPopup.Params;
 
-        GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
-        GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
-        if(backgroundTypeNumber == 0)
-        {
-            for(int i = 0; i < backgroundType.Length; i++)
+            GameStorage.RhythmGameStorage.StartStageInfo = new RhythmGameStorage.StartStage();
+            GameStorage.RhythmGameStorage.StartStageInfo.difficulty = (DifficultyType)Enum.Parse(typeof(DifficultyType), pB.difficultyLock);
+            if (backgroundTypeNumber == 0)
             {
-                if (backgroundType[i].activeSelf)
+                for (int i = 0; i < backgroundType.Length; i++)
                 {
-                    backgroundTypeNumber = i + 1;
-                    break;
+                    if (backgroundType[i].activeSelf)
+                    {
+                        backgroundTypeNumber = i + 1;
+                        break;
+                    }
                 }
             }
-        }
-        GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)backgroundTypeNumber;
-        GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
+            GameStorage.RhythmGameStorage.StartStageInfo.type = (BackgroundType)backgroundTypeNumber;
+            GameStorage.RhythmGameStorage.StartStageInfo.musicCode = pB.code;
 
-    
-        DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
 
-        param.dummyHeaderText = LocaleController.GetBuiltInLocale(1); // 로케일 추가 필요.
-        param.rhythmPopup = this;
-        param.musicCode = pB.code;
-        param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
+            DownloadCheckPopup.Params param = new DownloadCheckPopup.Params();
 
-        if (!GameStorage.RhythmGameStorage.StartStageInfo.IsCheckMusicVersion)
-        {
-            LoadingIndicator.Show();
-            this.CheckFileSize((isSuccess, text) =>
+            param.dummyHeaderText = LocaleController.GetBuiltInLocale(1); // 로케일 추가 필요.
+            param.dummyYesBtnContext = LocaleController.GetSystemLocale(40503);
+            param.dummyNoBtnContext = LocaleController.GetSystemLocale(40504);
+            param.downloadingText = LocaleController.GetSystemLocale(40500);
+            param.rhythmPopup = this;
+            param.musicCode = pB.code;
+            param.musicFilePath = SBDataSheet.Instance.RhythmSongList[pB.code].RhythmSongLink;
+
+            if (!GameStorage.RhythmGameStorage.StartStageInfo.IsCheckMusicVersion)
             {
-                param.isNeedDownload = true;
-                param.dummyContext = text;
+                LoadingIndicator.Show();
+                this.CheckFileSize((isSuccess, text) =>
+                {
+                    param.isNeedDownload = true;
+                    param.dummyContext = text;
 
-                Popup.Load("DownloadCheckPopup", param, (popup, result) =>
-                {
-                    if(result.isOnOk) this.OnTriggerOk();
-                    else this.OnTriggerX();
-                }, (popup) =>
-                {
-                    LoadingIndicator.Hide();
+                    Popup.Load("DownloadCheckPopup", param, (popup, result) =>
+                    {
+                        if (result.isOnOk) this.OnTriggerOk();
+                        else this.OnTriggerX();
+                    }, (popup) =>
+                    {
+                        LoadingIndicator.Hide();
+                    });
                 });
-            });
+            }
+            else
+            {
+                this.OnTriggerOk();
+            }
         }
         else
         {
-            this.OnTriggerOk();
+            this.Hide();
+            ViewController.OpenRhythmTicketBuyPopup((isOk) =>
+            {
+                this.Show();
+            });
         }
     }
 
@@ -310,7 +328,7 @@ public class RhythmPopup : Popup
                 mbSize = 1.0d;
             }
 
-            string text  = string.Format(LocaleController.GetBuiltInLocale(2), mbSize);
+            string text  = string.Format(LocaleController.GetSystemLocale(40501), mbSize) + "\n\n" + LocaleController.GetSystemLocale(40502);
 
             callback(true, text);
      

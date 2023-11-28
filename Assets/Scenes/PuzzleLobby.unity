@@ -417,7 +417,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC77C\uBC18 \uBAA8\uB4DC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 35eae940c7b31d3409986063db349095, type: 2}
   m_sharedMaterial: {fileID: 4853208705688277823, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -442,8 +442,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1173,7 +1173,7 @@ PrefabInstance:
     - target: {fileID: 4516976755000692264, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e6b7da765c14226468ab2256c797905c, type: 3}
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 4794834583882818068, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -3768,8 +3768,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC2A4\uCF54\uC5B4 \uBAA8\uB4DC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
-  m_sharedMaterial: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 35eae940c7b31d3409986063db349095, type: 2}
+  m_sharedMaterial: {fileID: -5405393431940154907, guid: 35eae940c7b31d3409986063db349095, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3793,8 +3793,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5546,7 +5546,7 @@ PrefabInstance:
     - target: {fileID: 4516976755000692264, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e6b7da765c14226468ab2256c797905c, type: 3}
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 4794834583882818068, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -6841,8 +6841,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -11249,7 +11249,7 @@ PrefabInstance:
     - target: {fileID: 4516976755000692264, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e6b7da765c14226468ab2256c797905c, type: 3}
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 4794834583882818068, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -13711,8 +13711,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -14010,7 +14010,7 @@ PrefabInstance:
     - target: {fileID: 4516976755000692264, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e6b7da765c14226468ab2256c797905c, type: 3}
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 4794834583882818068, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -14991,7 +14991,7 @@ PrefabInstance:
     - target: {fileID: 4516976755000692264, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e6b7da765c14226468ab2256c797905c, type: 3}
+      objectReference: {fileID: 21300000, guid: 91d67f7ab723d944c9ef785181c446fd, type: 3}
     - target: {fileID: 4794834583882818068, guid: 2d48385aab3ff1b47bb2f2f0813fdbf5, type: 3}
       propertyPath: m_Layer
       value: 5
