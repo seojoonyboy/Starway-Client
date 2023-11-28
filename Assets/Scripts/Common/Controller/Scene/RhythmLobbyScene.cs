@@ -111,7 +111,7 @@ namespace Snowballs.Client.Scene
 
         private void BindMainViewEvents()
         {
-            //this.myLobbyView.AlbumView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
+            //this.myLobbyView.AlbumView.clickAction += (arg) => { this.AlbumSelect((GameObject)arg); };
             this.myLobbyView.MusicView.clickAction += (arg) => { this.OnClick((GameObject)arg); };
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSelectSong((GameObject)arg); };
             //this.myLobbyView.MusicView.clickAction += (arg) => { this.OnSongRanking((GameObject)arg); };
@@ -143,6 +143,7 @@ namespace Snowballs.Client.Scene
                 itemScript.SetSelect(true);
                 itemScript2 = itemScript;
                 GameStorage.RhythmSongPos = itemScript2.di;
+                musicView.init = true;
             }
             else
             {
@@ -485,86 +486,6 @@ namespace Snowballs.Client.Scene
         {
             GameScene.Instance.RefreshGoodsView();
         }
-
-
-        //��Ʈ ȹ�� ����Ʈ
-        //IEnumerator ShowHeartIngameGainEffect()
-        //{
-        //    yield return new WaitForSeconds(1.0f);
-        //    while (true)
-        //    {
-        //        if (!PopupRoot.Instance.IsPopupExist())
-        //        {
-        //            break;
-        //        }
-
-        //        yield return new WaitForSeconds(0.2f);
-        //    }
-
-        //    int amount = GameStorage.PlayerStorage.StageClearHeartCount;
-        //    if (amount <= 0) yield break;
-
-        //    string countString = string.Format("+{0}", amount);
-
-        //    // GameScene.Instance.GoodsView.ShowGetHeart(countString);
-
-        //    Transform from = GameScene.Instance.GoodsView.NormalButtonPos;
-        //    Transform to = GameScene.Instance.GoodsView.HeartIconPos;
-
-        //    SBDebug.Log("QQQ 01 PlayerStorage.Heart : " + GameStorage.PlayerStorage.Heart);
-        //    GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-
-        //    goodsEffects.GoodsAnimate(
-        //        1,
-        //        TailEffectType.Heart,
-        //        2.0f,
-        //        from,
-        //        to,
-        //        () => { GameStorage.PlayerStorage.StageClearHeartCount = 0; });
-        //}
-
-        // ��� ȹ�� ����Ʈ
-        //IEnumerator ShowCoinEffect()
-        //{
-        //    yield return new WaitForSeconds(1.0f);
-        //    while (true)
-        //    {
-        //        if (!PopupRoot.Instance.IsPopupExist())
-        //        {
-        //            break;
-        //        }
-
-        //        yield return new WaitForSeconds(0.2f);
-        //    }
-
-        //    string countString =
-        //        string.Format("+{0}", GameStorage.PlayerStorage.StageClearGoldCount.ConvertCommaString());
-
-        //    GameScene.Instance.GoodsView.ShowGetGold(countString);
-
-        //    int count = GameStorage.PlayerStorage.StageClearGoldCount / 100;
-
-        //    if (GameStorage.PlayerStorage.StageClearGoldCount < 1000 &&
-        //        GameStorage.PlayerStorage.StageClearGoldCount > 0)
-        //    {
-        //        count = 5;
-        //    }
-        //    else if (GameStorage.PlayerStorage.StageClearGoldCount < 10000 &&
-        //             GameStorage.PlayerStorage.StageClearGoldCount > 1000)
-        //    {
-        //        count = 10;
-        //    }
-
-        //    GameScene.Instance.GoodsEffects.GoodsAnimate(
-        //        count,
-        //        TailEffectType.Gold,
-        //        2.0f,
-        //        GameScene.Instance.GoodsView.NormalButtonPos,
-        //        GameScene.Instance.GoodsView.GoldIconPos,
-        //        () => { GameStorage.PlayerStorage.StageClearGoldCount = 0; }
-        //    );
-        //    GameStorage.PlayerStorage.StageClearGoldCount = 0;
-        //}
 
         private void OnProfileBtnClicked(int evt, object go)
         {

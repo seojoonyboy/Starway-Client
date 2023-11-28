@@ -244,7 +244,7 @@ namespace Artistar.Rhythm.Controller
         private float feverStartEndTick = 0f;
 
 
-        private float feverStateCount = 0f;
+        private int feverStateCount = 0;
 
         /// <summary>
         ///  판정변수. 미리 할당한다.
@@ -2528,7 +2528,7 @@ namespace Artistar.Rhythm.Controller
                 RhythmState.COMPLETE, 
                 continueTryCount,
                 (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
-                1,
+                (int)currentScoreGrade,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
@@ -2536,7 +2536,11 @@ namespace Artistar.Rhythm.Controller
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                 Convert.ToInt32(newTick));
-        
+
+
+            dto.fever = feverStateCount;
+
+
 
             if (InGameLoadingScene.IsTestPlay)
             {
@@ -2618,7 +2622,7 @@ namespace Artistar.Rhythm.Controller
                   RhythmState.FAIL,
                   continueTryCount,
                   (int)Math.Truncate(GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.totalScore),
-                  1,
+                  (int)currentScoreGrade,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.perfectCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.greatCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
@@ -2626,6 +2630,8 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
+
+            dto.fever = feverStateCount;
 
             if (InGameLoadingScene.IsTestPlay)
             {
@@ -2673,6 +2679,8 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
+
+            dto.fever = feverStateCount;
 
             if (InGameLoadingScene.IsTestPlay)
             {
