@@ -39,8 +39,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.2}
   m_AnchorMax: {x: 1, y: 0.8}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -400}
+  m_AnchoredPosition: {x: 0, y: -25}
+  m_SizeDelta: {x: 0, y: -350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1205552890818863745
 CanvasRenderer:
@@ -668,15 +668,15 @@ MonoBehaviour:
   m_text: "\u203B \uB9C8\uC9C0\uB9C9 \uC18C\uC6D0\uC5D0 \uB3C4\uB2EC\uD558\uBA74
     \uCC98\uC74C\uBD80\uD130 \uB2E4\uC2DC \uB2E8\uACC4\uAC00 \uC2DC\uC791\uB429\uB2C8\uB2E4."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_sharedMaterial: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4293984000
+  m_fontColor: {r: 0, g: 1, b: 0.9411765, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

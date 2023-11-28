@@ -2793,16 +2793,6 @@ namespace Snowballs.Client.Model
                 return value;
             }
 
-            public double GetCriticalRatio()
-            {
-                var themeBonusBundleCode = SBDataSheet.Instance.ThemeInfoSon[CardData.ThemeCode].ThemeBonusCount;
-                var themeBonusSon = SBDataSheet.Instance.ThemeBonusSon.Values
-                .Where(x => x.Bundle == themeBonusBundleCode)
-                .ToList()
-                .FirstOrDefault();
-                
-                return themeBonusSon.ThemeCriticalRatio;
-            }
             
             public double GetLevelPerNoteScore
             {
@@ -3893,21 +3883,6 @@ namespace Snowballs.Client.Model
             return totalShieldScore;
         }
         
-        public double GetCriticalScore(List<CardItem> list)
-        {
-            double totalCriticalScore = 0;
-            
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (list[i] != null)
-                {
-                    totalCriticalScore += list[i].GetCriticalRatio();
-                }
-            }
-
-            return totalCriticalScore;
-        }
-        
         public double GetNoteLevelScore(List<CardItem> list)
         {
             double totalLevelPerNoteScore = 0;
@@ -3921,6 +3896,55 @@ namespace Snowballs.Client.Model
             }
 
             return totalLevelPerNoteScore;
+        }
+        
+        public double GetCriticalRatio(List<CardItem> cards)
+        {
+            double allCriticalPercent = 0;
+
+            Dictionary<int, List<CardItem>> cardThemeDic = new Dictionary<int, List<CardItem>>();
+
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (cards[i] != null)
+                {
+
+                    var themeCode = cards[i].ThemeData.Code;
+
+                    if (cardThemeDic.ContainsKey(themeCode))
+                    {
+                        var cardList = cardThemeDic[themeCode];
+                        cardList.Add(cards[i]);
+                    }
+                    else
+                    {
+                        List<CardItem> cardList = new List<CardItem>();
+                        cardList.Add(cards[i]);
+                        cardThemeDic.Add(themeCode, cardList);
+                    }
+                    // 맞는지 확인 필요.
+                    // 1차로 만들어둠.
+                    // 2장 이상 장착했을때 부터 크르티컬이 적용 되는거 같음. 수정 필요. - 2차로 수정함.
+                    //double value = this.RhythmLeaderCards[i].ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                    // allCriticalPercent += value;
+                }
+            }
+
+            foreach (KeyValuePair<int, List<CardItem>> item in cardThemeDic)
+            {
+                if (item.Value.Count >= 2)
+                {
+                    foreach (CardItem card in item.Value)
+                    {
+                        double value = card.ThemeData.GetThemeBonusCount()[0].ThemeCriticalRatio;
+
+                        allCriticalPercent += value;
+                    }
+                }
+            }
+
+            return allCriticalPercent;
         }
         
         #endregion
