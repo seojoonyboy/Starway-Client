@@ -6587,6 +6587,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   screenButton: {fileID: 2072943264617647159}
   uiParentObj: {fileID: 0}
+  achieveStarTtitle: {fileID: 1727081665950582386}
   achieveStarText: {fileID: 1637341204705647549}
   touchToExitText: {fileID: 3751211943363496481}
   normalClearAnimObj: {fileID: 544806932084092276}

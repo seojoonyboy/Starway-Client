@@ -13,6 +13,7 @@ namespace Snowballs.Client.View.ingame
 {
     public class IngameNormalModeResultView : IngameResultView
     {
+        [SerializeField] private TextMeshProUGUI achieveStarTtitle;
         [SerializeField] private TextMeshProUGUI achieveStarText;
 
         [SerializeField] private TextMeshProUGUI touchToExitText;
@@ -35,7 +36,9 @@ namespace Snowballs.Client.View.ingame
         {
             public Action onClickToExitCallback;
             public double normalBlockScore;
+            public string achieveStarTitle;
             public string achieveStarText;
+
         }
         
         public void Refresh(Params p)
@@ -59,6 +62,7 @@ namespace Snowballs.Client.View.ingame
                 .SetLoops(-1, LoopType.Yoyo);
 
             //achieveStarText.text = p.achieveStarText;
+            this.achieveStarTtitle.text = p.achieveStarTitle;
             achieveStarText.DOText(p.achieveStarText, 2);
         }
 
