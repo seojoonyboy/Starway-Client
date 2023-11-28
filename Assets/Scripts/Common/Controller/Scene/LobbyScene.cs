@@ -1720,8 +1720,8 @@ namespace Snowballs.Client.Scene
                     var popupStoreOpenEventInfo = popupStoreOpenEvents[i] as EventStackStorage.OpenPopupStoreEventInfo;
                     if(popupStoreOpenEventInfo == null) continue;
                     
-                    //exposurePos가 3인 경우에만 팝업 목록에 보여준다.
-                    if(popupStoreOpenEventInfo.exposurePos != 3) continue;
+                    //로비에서는 exposurePos가 1인 경우에만 팝업 목록에 보여준다.
+                    if(popupStoreOpenEventInfo.exposurePos != 1) continue;
                     
                     var popupStoreSheetData = SBDataSheet.Instance.PopUpStore[popupStoreOpenEventInfo.popupStoreCode];
                     
