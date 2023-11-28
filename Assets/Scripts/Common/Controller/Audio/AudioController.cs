@@ -3,6 +3,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using AYellowpaper.SerializedCollections;
 using Snowballs.Client.Model;
 using DG.Tweening;
@@ -1035,6 +1036,8 @@ namespace Snowballs.Client.Controller
                     }
                     else
                     {
+                        if (!File.Exists(www.url)) { yield break; }
+                        
                         AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
 
                         audioVoice.clip = audioVoiceClips[index] = myClip;
