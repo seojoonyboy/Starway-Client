@@ -220,7 +220,9 @@ public class BoosterItemView : MonoBehaviour
 
     public void OnRefresh(Params p)
     {
-        this.icon.SetTexture(p.mainIconPath);
+        TextureController.SetTexture(this.icon,p.mainIconPath);
+        
+        //this.icon.SetTexture(p.mainIconPath);
         this.parmBuffer = p;
         
         this.hasItem = p.amount > 0;

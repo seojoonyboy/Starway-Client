@@ -93,7 +93,6 @@ namespace Snowballs.Client.Scene
         void Awake()
         {
             instance = this;
-            this.lobbyBackground.texture = Resources.Load<Texture2D>("NewUI_StarWay/X.Background/Common_bg");
 
             SceneController.SetSceneInstance(this);
 
