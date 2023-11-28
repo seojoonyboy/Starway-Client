@@ -3791,6 +3791,140 @@ namespace Snowballs.Client.Model
             }
         }
 
+        #region CardScoreFromList
+        // List 값에 따른 스코어모드 점수 및 리듬 정보 관련 데이터
+        public int GetThemeBounsScore(List<CardItem> list)
+        {
+            int score = 0;
+
+            // 테마데이터 , 해당 테마에 총 장착된 카드수
+            Dictionary<ThemeInfoSon, int> themeScore = new Dictionary<ThemeInfoSon, int>();
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    if (themeScore.ContainsKey(list[i].ThemeData))
+                    {
+                        themeScore[list[i].ThemeData] += 1;
+                    }
+                    else
+                    {
+                        themeScore.Add(list[i].ThemeData, 1);
+                    }
+                }
+            }
+
+            var enumerator = themeScore.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                try
+                {
+                    var data = enumerator.Current;
+
+                    var bonusList = data.Key.GetThemeBonusCount();
+
+                    int bonus = 0;
+
+                    for (int i = 0; i < bonusList.Count; i++)
+                    {
+                        if (data.Value >= bonusList[i].CardCount)
+                        {
+                            bonus = bonusList[i].BonusScore;
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+
+                    score += bonus;
+
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning(e);
+                }
+            }
+
+            return score;
+        }
+
+        public int GetDecoScore(List<CardItem> list)
+        {
+            int totalDecoScore = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    totalDecoScore += list[i].DecoScore;
+                }
+            }
+
+            return totalDecoScore;
+        }
+        
+        public double GetLevelScore(List<CardItem> list)
+        {
+            double totalLevelScore = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    totalLevelScore += list[i].BlockRemoveScore * list[i].GradeRatio;
+                }
+            }
+
+            return totalLevelScore;
+        }
+
+        public double GetShieldScore(List<CardItem> list)
+        {
+            double totalShieldScore = 0;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    totalShieldScore += list[i].GetShieldRatio();
+                }
+            }
+
+            return totalShieldScore;
+        }
+        
+        public double GetCriticalScore(List<CardItem> list)
+        {
+            double totalCriticalScore = 0;
+            
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    totalCriticalScore += list[i].GetCriticalRatio();
+                }
+            }
+
+            return totalCriticalScore;
+        }
+        
+        public double GetNoteLevelScore(List<CardItem> list)
+        {
+            double totalLevelPerNoteScore = 0;
+            
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                {
+                    totalLevelPerNoteScore += list[i].GetLevelPerNoteScore;
+                }
+            }
+
+            return totalLevelPerNoteScore;
+        }
+        
+        #endregion
+        
         // 서버아직이라 임시로 사용하는 데이터.
         /*public string BattleCardLeader
         {
