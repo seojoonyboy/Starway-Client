@@ -36,6 +36,9 @@ namespace Snowballs.Client.Etc
 
         private void OnEnable()
         {
+            if (!this.isOpened)
+                return;
+
             SBDebug.Log("RhythmTicketAutoCharger OnEnable ~~ ");
             this.CheckCondition();
         }
@@ -213,6 +216,9 @@ namespace Snowballs.Client.Etc
 
         private void OnDisable()
         {
+            if (!this.isOpened)
+                return;
+
             SBDebug.Log("RhythmTicketAutoCharger OnDisable!!!");
             StopTimer();
         }
