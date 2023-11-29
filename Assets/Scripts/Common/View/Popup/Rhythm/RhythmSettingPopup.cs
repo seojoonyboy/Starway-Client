@@ -52,7 +52,7 @@ public class RhythmSettingPopup : Popup
     float max = 0;
 
     //사운드 이펙트 상태
-    int effect = 0;
+    int effect = GameStorage.RhythmSoundEffect;
 
     public override void OnOpen()
     {
