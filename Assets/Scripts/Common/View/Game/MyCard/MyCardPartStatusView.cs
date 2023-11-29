@@ -76,6 +76,7 @@ namespace Snowballs.Client.View
             {
                 // 권은비 이후 부터는 제거
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     switch (status)
                     {
                         case PartStatus.On:

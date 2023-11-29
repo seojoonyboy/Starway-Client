@@ -159,6 +159,7 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         EbNormal(pB);
                         break;
                     default:
@@ -170,6 +171,7 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         EbINFINITE();
                         break;
                     default:
@@ -181,6 +183,7 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         EbHARD();
                         break;
                     default:
@@ -192,6 +195,7 @@ public class BeforeStartPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         EbCHALLENGE();
                         break;
                     default:
@@ -207,6 +211,7 @@ public class BeforeStartPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 if (GameStorage.PlayerStorage.Locale == "kr")
                 {
                     this.levelHeaderText.GetComponent<RectTransform>().sizeDelta = new Vector2(

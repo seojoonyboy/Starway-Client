@@ -167,6 +167,10 @@ namespace Snowballs.Client.View
             
             public string noteLevelText;
             public string noteLevelScoreText;
+
+            public string puzzleTapText;
+            public string rhythmTapText;
+            
             
             /// <summary>
             /// 
@@ -397,6 +401,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (GameStorage.PlayerStorage.Locale == "jp")
                     {
                         this.levelUpTryText.lineSpacing = -35.0f;
@@ -429,8 +434,6 @@ namespace Snowballs.Client.View
             //this.decoText.text = LocaleController.GetSystemLocale(359);
 
             this.bottomLevelUpText.text = this.bottomLevelUpSubText.text = LocaleController.GetSystemLocale(360);
-            this.puzzleOffText.text = this.puzzleOnText.text = LocaleController.GetSystemLocale(40600);
-            this.rhythmOffText.text = this.rhythmOnText.text = LocaleController.GetSystemLocale(40601);
 
             if (this.bottomCardSkillText != null)
             {
@@ -629,6 +632,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     switch (this.viewState)
                     {
                         case ViewState.LevelUp:
@@ -799,6 +803,7 @@ namespace Snowballs.Client.View
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         return -95f;
                     default:
                         return -133f;
@@ -873,6 +878,9 @@ namespace Snowballs.Client.View
                     this.decoBonusTitle.text = param.decoBonusTitle;
                     this.decoBonusScore.text = param.decoBonusScore;
 
+                    this.puzzleOffText.text = this.puzzleOnText.text = param.puzzleTapText;
+                    this.rhythmOffText.text = this.rhythmOnText.text = param.rhythmTapText;
+                    
                     this.levelSection.text = param.levelSectionText;
                     
                     this.shieldTitle.text = param.shieldText;

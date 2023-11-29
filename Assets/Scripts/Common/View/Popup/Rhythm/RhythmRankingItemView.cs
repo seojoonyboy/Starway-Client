@@ -108,8 +108,8 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
         //    this.normalRankIcon.gameObject.SetActive(false);
         //}
         this.normalRankNumText.gameObject.SetActive(rankNum >= 4);
-
-        if(rankNum <= 3)
+        this.normalRankNumText.text = this.Data.rankNum.ToString();
+        if (rankNum <= 3)
         {
             rank_BG.sprite = BGS[0];
             scroe_BG2.sprite = BGS[0];

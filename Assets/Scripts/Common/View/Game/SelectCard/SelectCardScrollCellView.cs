@@ -101,6 +101,7 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     this.titleshadow.text = p.title;
                     this.descShadow.text = p.desc;
                     break;

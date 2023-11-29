@@ -102,6 +102,7 @@ public class RankingItemView : EnhancedScrollerCellView
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
 
             default:

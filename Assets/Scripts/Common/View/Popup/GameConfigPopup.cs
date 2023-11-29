@@ -205,6 +205,7 @@ public class GameConfigPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
             
             default:

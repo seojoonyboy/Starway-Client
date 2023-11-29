@@ -61,8 +61,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cellIdentifier: 
   background: {fileID: 2630529004025067246}
-  profile: {fileID: 0}
-  baseProfile: {fileID: 0}
+  profile: {fileID: 8783845325468612285}
+  baseProfile: {fileID: 2800000, guid: c56ed198a1197e443be85fc791dcf478, type: 3}
   rankTopImage: {fileID: 4394548662316960730}
   rankTopSprites: {fileID: 5384678098462475863}
   rank: {fileID: 4770248057863197283}

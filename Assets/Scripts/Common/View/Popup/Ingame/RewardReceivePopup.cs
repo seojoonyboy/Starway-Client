@@ -52,6 +52,7 @@ public class RewardReceivePopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
             
             default:
@@ -110,6 +111,7 @@ public class RewardReceivePopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         if (this.IsNormalType(param.rewardParams[i].itemCode)) 
                             effectView.PlayNormalEffect(effectAppearAfterSec).Forget();
                         else effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
@@ -130,6 +132,7 @@ public class RewardReceivePopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.bgRect.sizeDelta = param.rewardParams.Count > 4 ? 
                     new Vector2(0, 1184.0f) : 
                     new Vector2(0, 1384.0f);

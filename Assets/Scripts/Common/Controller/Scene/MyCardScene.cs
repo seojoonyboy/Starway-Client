@@ -3509,21 +3509,24 @@ namespace Snowballs.Client.Scene
                 param.decoButtonText = LocaleController.GetSystemLocale(55);
                 param.equipButtonText = LocaleController.GetSystemLocale(56);
                 param.releaseButtonText = LocaleController.GetSystemLocale(57);
-
-                var shieldPercent = this.selectedCard.GetShieldRatio();
-                param.shieldText = LocaleController.GetSystemLocale(40103);
                 
-                var shield = LocaleController.GetSystemLocale(40104);
-                param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
-                
-                var levelPerNoteScore = this.selectedCard.GetLevelPerNoteScore;
-                param.noteLevelText = LocaleController.GetSystemLocale(40107);
-                
-                var noteScore = LocaleController.GetSystemLocale(40108);
-                param.noteLevelScoreText = noteScore.Replace("{v}", levelPerNoteScore.ToString());
+                param.puzzleTapText = LocaleController.GetSystemLocale(40600);
+                param.rhythmTapText = LocaleController.GetSystemLocale(40601);
                 
                 if (this.selectedCard.grade != CardGradeType.None)
                 {
+                    var shieldPercent = this.selectedCard.GetShieldRatio();
+                    param.shieldText = LocaleController.GetSystemLocale(40103);
+                
+                    var shield = LocaleController.GetSystemLocale(40104);
+                    param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
+                
+                    var levelPerNoteScore = this.selectedCard.GetLevelPerNoteScore;
+                    param.noteLevelText = LocaleController.GetSystemLocale(40107);
+                
+                    var noteScore = LocaleController.GetSystemLocale(40108);
+                    param.noteLevelScoreText = noteScore.Replace("{v}", levelPerNoteScore.ToString());
+                    
                     // param.gradeText = this.selectedCard.GradeText;
 
                     /*int currentExp = this.selectedCard.Exp;

@@ -14,7 +14,7 @@ public class IngameResolutionController : ResolutionControllerBase
     {
         base.OnOpen();
         
-        //this.AdditionalResize();
+        this.AdditionalResize();
         this.InitDimmedCanvas();
         this.InitHighlightCanvas();
     }
@@ -41,7 +41,7 @@ public class IngameResolutionController : ResolutionControllerBase
             this.uiRect.anchorMin = new Vector2(0, 0);
             this.uiRect.anchorMax = new Vector2(1, 1);
             this.uiRect.sizeDelta = new Vector2(0, 0);
-            this._rootCanvasScaler.matchWidthOrHeight = 1.0f;
+            this._rootCanvasScaler.matchWidthOrHeight = 0.5f;
         }
     }
 
