@@ -1950,11 +1950,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2873282697575994655, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
+    - target: {fileID: 3670541122412009302, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464071062178648993, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5383316120092928791, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
       propertyPath: m_Name
       value: ProfileSlot
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 741894533370308912, guid: 9ff76d598f72d5e4184f257842e3f1e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
