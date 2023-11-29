@@ -40,7 +40,8 @@ public partial class IngameEffectPrefabLoader : MonoBehaviour
             
             switch (CommonProcessController.GetNameString())
             {
-                case CommonProcessController.KWONEUNBIINFO :
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:    
                     switch (blockType)
                     {
                         case BlockType.PaperPlane:

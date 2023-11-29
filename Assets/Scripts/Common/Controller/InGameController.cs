@@ -135,6 +135,7 @@ public class InGameController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:    
                 IngameBlockPoolController.InitPool(300, 20);
                 break;
             default:
@@ -2315,6 +2316,7 @@ public class InGameController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:    
                 gaugeImage.enabled = ratio != 0.0f;
                 gaugeImage.material.SetFloat("_main_wave_high",(ratio*0.7f)+0.3f);
                 break;

@@ -691,7 +691,7 @@ namespace Snowballs.Client.Scene
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO: 
                         this.lobbyTexture = Resources.Load<Texture2D>("NewUI_StarWay/X.Background/LobbyDefault_bg");
                         break;
                     
