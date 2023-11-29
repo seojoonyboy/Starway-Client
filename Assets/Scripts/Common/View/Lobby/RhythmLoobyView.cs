@@ -2,6 +2,7 @@ using Snowballs.Client.View;
 using Snowballs.Client.View.Lobby;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace Snowballs.Client.View.Rhythm
@@ -17,6 +18,8 @@ namespace Snowballs.Client.View.Rhythm
 
         public static RhythmLoobyView instance = null;
 
+        [SerializeField] private TextMeshProUGUI normalText;
+        [SerializeField] private TextMeshProUGUI scoreText;
 
         public enum EVENT
         {
@@ -31,7 +34,7 @@ namespace Snowballs.Client.View.Rhythm
         // Start is called before the first frame update
         void Start()
         {
-
+            initLocale();
         }
 
         // Update is called once per frame
@@ -44,6 +47,12 @@ namespace Snowballs.Client.View.Rhythm
         {
             CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.ProfileBtnClicked);
+        }
+
+        void initLocale()
+        {
+            normalText.text = LocaleController.GetSystemLocale(40060);
+            scoreText.text = LocaleController.GetSystemLocale(40061);
         }
     }
 }

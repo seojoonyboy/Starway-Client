@@ -10997,6 +10997,23 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public RhythmDto TotalCount
+        {
+            get
+            {
+                RhythmDto clearCount = null;
+
+                if (rhythmSong.rhythmDtos != null)
+                {
+                    rhythmSong.rhythmDtos.Sort((l, r) =>
+                    {
+                        return l.totalCount < r.totalCount ? 1 : -1;
+                    });
+                }
+                clearCount = rhythmSong.rhythmDtos[0];
+                return clearCount;
+            }
+        }
 
         public double GetComboBonusRatio(int combo, out int min, out int max)
         {
