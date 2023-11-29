@@ -133,7 +133,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        //if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -225,7 +225,7 @@ namespace Snowballs.Client.Controller.Tutorial
                         //튜토리얼 등장까지 대기
                         this.gameSceneCam.enabled = false;
                         await UniTask.WaitUntil(() => this._stageController.newTick >= row.TargetObject);
-                        CoroutineTaskManager.AddTask(this._stageController.MusicFadeOut());
+                        //CoroutineTaskManager.AddTask(this._stageController.MusicFadeOut());
                         this.gameSceneCam.enabled = true;
                     }
                     
@@ -235,7 +235,7 @@ namespace Snowballs.Client.Controller.Tutorial
                     
                     //텍스트 유지 시간동안 대기
                     await WaitSeconds(row);
-                    CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
+                    //CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 }
             }
             catch (OperationCanceledException e)
@@ -243,7 +243,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 SBDebug.Log("튜토리얼 취소됨");
                 this.CloseTutorial();
                 
-                if(_isRhythmIngame) CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
+                //if(_isRhythmIngame) CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 onFinished?.Invoke();
                 return;
             }
@@ -349,6 +349,8 @@ namespace Snowballs.Client.Controller.Tutorial
                 _tutorialCancellationToken.Token
             );
         }
+        
+        this.cancelTextAnimToken.Cancel();
         this.textUICanvas.gameObject.SetActive(false);
         this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");

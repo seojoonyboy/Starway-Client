@@ -162,7 +162,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO: 
                         string systemLocaleStr = LocaleController.GetSystemLocale(12051);
                         if (!string.IsNullOrEmpty(systemLocaleStr))
                         {
@@ -195,7 +195,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO: 
 
                         if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
                         {
@@ -236,7 +236,7 @@ public class StageController : BaseController
 
     private void ResizeBackgroundImage()
     {
-        RectTransform backgroundRect = this.backgroundSpr.GetComponent<RectTransform>();
+        /*RectTransform backgroundRect = this.backgroundSpr.GetComponent<RectTransform>();
         float screenHeight = this.transform
             .GetComponentInParent<Canvas>()
             .GetComponent<RectTransform>()
@@ -244,7 +244,7 @@ public class StageController : BaseController
         float textureRatio = 1920f / 1661f;
 
         float targetWidth = screenHeight / textureRatio;
-        backgroundRect.sizeDelta = new Vector2(targetWidth, screenHeight);
+        backgroundRect.sizeDelta = new Vector2(targetWidth, screenHeight);*/
     }
 
     void Update()
@@ -1382,7 +1382,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO: 
                         var prefabObject = BlockController.MirrorBallIdleEffect(me);
                         
                         // 매칭 진행하고
@@ -2964,7 +2964,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+            case CommonProcessController.IKONINFO: 
                 GameObject paperPlanePrefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
                 prefabObject = Instantiate(paperPlanePrefab, BaseController.stageObject.transform);
                 break;
@@ -2980,7 +2980,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+            case CommonProcessController.IKONINFO: 
                 Canvas canvas = prefabObject.GetComponent<Canvas>();
                 canvas.overrideSorting = true;
                 // Default로 통일
@@ -2997,7 +2997,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+            case CommonProcessController.IKONINFO: 
                 airplaneBlockEffect.ChangeImage();
                 break;
             default:

@@ -80,7 +80,8 @@ public class BlockController : BaseController
         
         switch (CommonProcessController.GetNameString())
         {
-            case CommonProcessController.KWONEUNBIINFO :
+            case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:    
                 if (block.IsNormal)
                 {
                     // 스태틱이라 함수 처리 x
@@ -151,7 +152,8 @@ public class BlockController : BaseController
         if (isGenesis) {
             switch (CommonProcessController.GetNameString())
             {
-                case CommonProcessController.KWONEUNBIINFO :
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:    
                     FadeNormalBlock(normalSelf, 0.0f, false);
                     break;
                 default:
@@ -188,7 +190,8 @@ public class BlockController : BaseController
                     .GetBlockCreatePrefab(block.type);
                 switch (CommonProcessController.GetNameString())
                 {
-                    case CommonProcessController.KWONEUNBIINFO :
+                    case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:    
                         if (SceneController.currentSceneSceneId == SceneController.Scene.InGame 
                             && !PopupRoot.Instance.IsPopupExist())
                         {
@@ -222,7 +225,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                    case CommonProcessController.IKONINFO:                        
+                    case CommonProcessController.IKONINFO:
                         airplaneObj = CreateEffect(prefabCreation);
                         break;
                     default:
@@ -248,7 +251,8 @@ public class BlockController : BaseController
                     .GetBlockCreatePrefab(block.type);
                 switch (CommonProcessController.GetNameString())
                 {
-                    case CommonProcessController.KWONEUNBIINFO :
+                    case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
@@ -268,7 +272,8 @@ public class BlockController : BaseController
 
                 switch (CommonProcessController.GetNameString())
                 {
-                    case CommonProcessController.KWONEUNBIINFO :
+                    case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:    
                         if (SceneController.currentSceneSceneId == SceneController.Scene.InGame && 
                             !PopupRoot.Instance.IsPopupExist())
                         {
@@ -297,7 +302,8 @@ public class BlockController : BaseController
                     .GetBlockCreatePrefab(block.type);
                 switch (CommonProcessController.GetNameString())
                 {
-                    case CommonProcessController.KWONEUNBIINFO :
+                    case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:    
                         CreateEffect(prefabCreation);
                         WaitForSec(0.5f, () =>
                         {
@@ -377,7 +383,8 @@ public class BlockController : BaseController
         
         switch (CommonProcessController.GetNameString())
         {
-            case CommonProcessController.KWONEUNBIINFO :
+            case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:    
                 combineObj.transform.Find("Block_01").GetComponent<SpriteRenderer>().sprite = targetSprite1;
                 combineObj.transform.Find("Block_02").GetComponent<SpriteRenderer>().sprite = targetSprite2;
                 break;
@@ -689,7 +696,7 @@ public class BlockController : BaseController
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                        case CommonProcessController.IKONINFO: 
                             FadeNormalBlock(nc, EasingFunction.Linear(0f, 1f, tick/durationToss), true);
                             break;
                         default:
@@ -709,7 +716,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO:
                         FadeNormalBlock(nc, 1f, true);
                         break;
                     default:
@@ -1158,7 +1165,8 @@ public class BlockController : BaseController
 
         switch (CommonProcessController.GetNameString())
         {
-            case CommonProcessController.KWONEUNBIINFO :
+            case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:    
                 // 매칭되고 나서 다시 해당하는 프리팹 생성
                 CreateNormalBlockPrefab(prefabObject);
         

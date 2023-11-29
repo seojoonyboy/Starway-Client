@@ -239,7 +239,7 @@ namespace Snowballs.Network
 				switch (CommonProcessController.GetNameString())
 				{
 					case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+					case CommonProcessController.IKONINFO: 
 						await Task.Run(() =>
 						{
 							playerSheetStorage.WritePlayerSheetInfo(files);

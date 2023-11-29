@@ -37,6 +37,7 @@ public class RhythmPopup : Popup
 
 
     [SerializeField] private TextMeshProUGUI titleSong;
+    [SerializeField] private TextMeshProUGUI headerTitleSong;
     [SerializeField] private TextMeshProUGUI songAlbum;
     [SerializeField] private TextMeshProUGUI difficultyName;
     [SerializeField] private TextMeshProUGUI songSpeed;
@@ -53,12 +54,12 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI headerMVText;
     [SerializeField] private TextMeshProUGUI headerNormalText;
     [SerializeField] private TextMeshProUGUI headerStageText;
-    
-    [SerializeField] private TextMeshProUGUI headerAlbumText;
+        
     [SerializeField] private TextMeshProUGUI headerDifficultyText;
     [SerializeField] private TextMeshProUGUI headerSpeedText;
-    [SerializeField] private TextMeshProUGUI headerHeighScroeText;
-    [SerializeField] private TextMeshProUGUI headerSelectBGText;
+    [SerializeField] private TextMeshProUGUI headerHeighScroeText;    
+    
+    [SerializeField] private TextMeshProUGUI autoText;    
 
     [SerializeField] private Sprite[] album;
     [SerializeField] private RawImage albumBG;
@@ -195,11 +196,13 @@ public class RhythmPopup : Popup
         headerNormalText.text = LocaleController.GetSystemLocale(40110);
         headerStageText.text = LocaleController.GetSystemLocale(40111);
         flipcard.text = LocaleController.GetSystemLocale(40102);
-        headerAlbumText.text = LocaleController.GetSystemLocale(40113);
+        headerTitleSong.text = LocaleController.GetSystemLocale(40113);
         headerDifficultyText.text = LocaleController.GetSystemLocale(40114);
-        headerSpeedText.text = LocaleController.GetSystemLocale(40115);
-        //headerSelectBGText.text = LocaleController.GetSystemLocale(40116);
+        headerSpeedText.text = LocaleController.GetSystemLocale(40115);        
         headerHeighScroeText.text = LocaleController.GetSystemLocale(40117);
+        autoText.text = LocaleController.GetSystemLocale(40051);
+
+
     }
 
     // Update is called once per frame

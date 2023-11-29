@@ -112,7 +112,7 @@ namespace Snowballs.Client.View
             
             if(isScoeMode)
             {
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia,true);
                 
                 GameScene.Instance.TutorialManager.PlayTutorial(9);
                 
@@ -156,7 +156,7 @@ namespace Snowballs.Client.View
             }
             else
             {
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia,true);
                 
                 GameScene.Instance.TutorialManager.PlayTutorial(12);
                 

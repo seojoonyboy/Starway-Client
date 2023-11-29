@@ -161,7 +161,8 @@ namespace Snowballs.Client.Scene
             switch (CommonProcessController.GetNameString())
             {
                 // 권은비 이후 부터는 제거
-                case CommonProcessController.KWONEUNBIINFO :
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:    
                     break;
                 // 에이티즈
                 default:

@@ -89,15 +89,18 @@ namespace Snowballs.Client.View.Lobby
         public GameObject musicMask;
         public GameObject viewPort;
 
+        public GameObject songlock;
+
         //public bool init = false;        
         
         private void Start()
-        {            
+        {
+
+            Debug.Log("totalcount : " + GameStorage.RhythmGameStorage.TotalCount.code);
             Instance = this;
 
             if (Screen.height > 2048)
-            {
-                Debug.Log("dddd");
+            {                
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
                 var viewRect = viewPort.GetComponent<RectTransform>();
                 viewRect.offsetMin = new Vector2(0, (-200));
@@ -112,31 +115,26 @@ namespace Snowballs.Client.View.Lobby
                 viewRect.offsetMax = new Vector2(-(0), -(-156));
             }
 
-            if(Screen.width > 1152)
+            if(Screen.width > 1152 && Screen.height < 2048)
             {
                 musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(musicMask.GetComponent<RectTransform>().anchoredPosition.x, -965f);
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 540f);
             }
+            else if(Screen.width > 1152 && Screen.height > 2048)
+            {
+                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(musicMask.GetComponent<RectTransform>().anchoredPosition.x, -770f);
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
+            }
 
             GameStorage.MySongSortType = 3;
-
-            // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
-            loopListView.mOnSnapItemFinished += (arg, _) =>
-            {
-                               
-                if (ismove)
-                {
-                    
-                }                
-            };
-
-            
+ 
             for (int i = 0; i < 4; i++)
             {                
                 this.dropdown.options[i].text = LocaleController.GetSystemLocale(40528 + i);
             }
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
-            this.dropdown.value = GameStorage.MySongSortType - 1;                  
+            this.dropdown.value = GameStorage.MySongSortType - 1;
+            songlock.SetActive(true);
         }
 
         IEnumerator DefaultSelect()
@@ -158,6 +156,7 @@ namespace Snowballs.Client.View.Lobby
             //loopListView.SetSnapTargetItemIndex(itemScript.di);
             Volume(itemScript);
             ismove = false;
+            songlock.SetActive(false);
         }
         
         int val = 0;

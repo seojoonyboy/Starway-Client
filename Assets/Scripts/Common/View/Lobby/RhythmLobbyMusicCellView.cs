@@ -148,14 +148,15 @@ namespace Snowballs.Client.View.Lobby
             if(select)
             {
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(1141f, 226f);
+                Debug.Log("width : " + Screen.width);
                 if(Screen.width > 1152)
                 {
-                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(-600f, this.GetComponent<RectTransform>().anchoredPosition.y + 35f);
+                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x - 120f, this.GetComponent<RectTransform>().anchoredPosition.y + 35f);
                     this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-730, 54);
                 }
                 else
                 {
-                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(-571f, this.GetComponent<RectTransform>().anchoredPosition.y + 35f);
+                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x - 120f, this.GetComponent<RectTransform>().anchoredPosition.y + 35f);
                     this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
                 }
                 Debug.Log("click");
@@ -169,12 +170,12 @@ namespace Snowballs.Client.View.Lobby
                 this.GetComponent<RectTransform>().sizeDelta = new Vector2(872f, 155f);
                 if(Screen.width > 1152)
                 {
-                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(-450f, this.GetComponent<RectTransform>().anchoredPosition.y - 35f);
-                    this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-465f, 4);
+                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x + 120f, this.GetComponent<RectTransform>().anchoredPosition.y - 35f);
+                    this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-465f, 15);
                 }
                 else
                 {
-                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(-451f, this.GetComponent<RectTransform>().anchoredPosition.y - 35f);
+                    this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x + 120f, this.GetComponent<RectTransform>().anchoredPosition.y - 35f);
                     this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
                 }                
                 //this.GetComponent<RectTransform>().localPosition = new Vector3(125f, this.transform.localPosition.y - 35f, 0);
