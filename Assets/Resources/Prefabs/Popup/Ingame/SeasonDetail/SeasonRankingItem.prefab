@@ -72,7 +72,7 @@ MonoBehaviour:
   meObj: {fileID: 6657057975767267071}
   normalBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
   meBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
-  normalRankColor: {r: 0, g: 0, b: 0, a: 1}
+  normalRankColor: {r: 0.4509804, g: 0.91764706, b: 1, a: 1}
   meRankColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &363809210725367760
 GameObject:
