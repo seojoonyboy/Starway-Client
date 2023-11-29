@@ -1233,7 +1233,7 @@ public static class CommonProcessController
         Popup.Load("Mission/MissionPopup", p, (popup, result) => { });
     }
 
-    public static void OpenPassPopup(int passID, Popup.OnResultCallback callback)
+    public static void OpenPassPopup(int passID, Popup.OnResultCallback callback, GameObject passIconObj = null)
     {
         EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
         var eventData = eventStorage.GetPassEventData(passID);
@@ -1250,6 +1250,9 @@ public static class CommonProcessController
         p.passCode = eventData.Code;
         p.passInfo = eventData.passInfo;
         p.passReward = eventData.playerRewards;
+
+        if (passIconObj != null)
+            p.passIconObj = passIconObj;
         
         Popup.Load("Event/Pass/PassPopup", p, (popup, result) =>
         {

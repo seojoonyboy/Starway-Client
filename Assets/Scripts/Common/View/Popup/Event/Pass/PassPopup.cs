@@ -83,6 +83,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         public PassDto passDto;
         public PassInfo passInfo;
         public Texture gaugeTexture;
+
+        public GameObject passIconObj;
         
         public List<PassRewardDto> passReward;
     }
@@ -123,6 +125,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         
         this.InitTextures(pB.passInfo, pB.passDto);
         this.InitEventTime(pB.passInfo);
+
+        this.passIconObj = pB.passIconObj;
         
         this.LoadData(pB);
         
@@ -802,10 +806,8 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.waitPurchaseButton.gameObject.SetActive(false);
         // this.receiveAllButton.gameObject.SetActive(true);
         
+        //Note. 메일 uri를 통한 패스 팝업 활성화시 공통로비가 아닌 위치일 수도 있다.
         int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
-        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
-        if(receivableCount == 0) buttonView.DeActiveNewMark();
-        else buttonView.ActiveNewMark(receivableCount);
 
         this.LoadData(pB);
         this.scroller.ReloadData();
@@ -1010,10 +1012,14 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             this.paramBuffer = pB;
 
             int receivableCount = eventStorage.GetPassUnReceivedRewardCount(passCode);
-            LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
-            if(receivableCount == 0) buttonView.DeActiveNewMark();
-            else buttonView.ActiveNewMark(receivableCount);
-            
+
+            if (this.passIconObj != null)
+            {
+                LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+                if(receivableCount == 0) buttonView.DeActiveNewMark();
+                else buttonView.ActiveNewMark(receivableCount);
+            }
+
             this.LoadData(pB);
         }
         
@@ -1044,9 +1050,12 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         this.paramBuffer = pB;
         
         int receivableCount = eventStorage.GetPassUnReceivedRewardCount(pB.passCode);
-        LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
-        if(receivableCount == 0) buttonView.DeActiveNewMark();
-        else buttonView.ActiveNewMark(receivableCount);
+        if (passIconObj != null)
+        {
+            LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
+            if(receivableCount == 0) buttonView.DeActiveNewMark();
+            else buttonView.ActiveNewMark(receivableCount);
+        }
 
         this.TogglePremiumButton(pB.passDto);
         

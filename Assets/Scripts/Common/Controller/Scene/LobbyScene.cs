@@ -761,6 +761,9 @@ namespace Snowballs.Client.Scene
             LobbyIcon lobbyIcon = data as LobbyIcon;
             if(lobbyIcon == null) return;
 
+            
+            LobbyView lobbyView = mainSceneView as LobbyView;
+            
             CommonProcessController.OpenPassPopup(lobbyIcon.PassID, (popup, result) =>
             {
                 if(popup == null || result == null) return;
@@ -773,7 +776,7 @@ namespace Snowballs.Client.Scene
                         OnPassBtnClicked(buttonIndex, data);
                     }
                 }
-            });
+            }, lobbyView.passIconObj);
         }
         
         private void OnRankingBtnClicked(int arg1, object arg2)
