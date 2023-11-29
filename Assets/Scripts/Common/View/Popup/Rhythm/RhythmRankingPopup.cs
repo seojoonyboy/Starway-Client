@@ -199,13 +199,19 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
     private void InitLocalizeTextSettings()
     {
         this.overallRanking.text = LocaleController.GetSystemLocale(40003);
-        if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
+        switch (CommonProcessController.GetNameString())
         {
-            this.overallRanking.fontSize = 30;
-        }
-        else
-        {
-            this.overallRanking.fontSize = 46;
+            case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:
+                if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
+                {
+                    this.overallRanking.fontSize = 30;
+                }
+                else
+                {
+                    this.overallRanking.fontSize = 46;
+                }
+                break;
         }
     }
 

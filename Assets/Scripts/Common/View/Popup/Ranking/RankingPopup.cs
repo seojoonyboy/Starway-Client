@@ -159,20 +159,20 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void InitLocalizeTextSettings()
     {
-        //switch (CommonProcessController.GetNameString())
-        //{
-        //    case CommonProcessController.KWONEUNBIINFO:
-
-        //        break;
-        //}
-        if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
+        switch (CommonProcessController.GetNameString())
         {
-            this.overallRanking.fontSize = 30;
-        }
-        else
-        {
-            this.overallRanking.fontSize = 46;
-        }
+            case CommonProcessController.KWONEUNBIINFO:
+            case CommonProcessController.IKONINFO:
+                if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
+                {
+                    this.overallRanking.fontSize = 30;
+                }
+                else
+                {
+                    this.overallRanking.fontSize = 46;
+                }
+                break;
+        }        
     }
 
     public int GetNumberOfCells(EnhancedScroller scroller)
