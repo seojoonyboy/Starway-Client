@@ -225,7 +225,7 @@ namespace Snowballs.Client.Controller.Tutorial
                         //튜토리얼 등장까지 대기
                         this.gameSceneCam.enabled = false;
                         await UniTask.WaitUntil(() => this._stageController.newTick >= row.TargetObject);
-                        CoroutineTaskManager.AddTask(this._stageController.MusicFadeOut());
+                        //CoroutineTaskManager.AddTask(this._stageController.MusicFadeOut());
                         this.gameSceneCam.enabled = true;
                     }
                     
@@ -235,7 +235,7 @@ namespace Snowballs.Client.Controller.Tutorial
                     
                     //텍스트 유지 시간동안 대기
                     await WaitSeconds(row);
-                    CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
+                    //CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 }
             }
             catch (OperationCanceledException e)
@@ -243,7 +243,7 @@ namespace Snowballs.Client.Controller.Tutorial
                 SBDebug.Log("튜토리얼 취소됨");
                 this.CloseTutorial();
                 
-                if(_isRhythmIngame) CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
+                //if(_isRhythmIngame) CoroutineTaskManager.AddTask(this._stageController.MusicFadeIn());
                 onFinished?.Invoke();
                 return;
             }
