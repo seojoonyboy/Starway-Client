@@ -581,8 +581,8 @@ namespace Snowballs.Client.Controller
                         .GetAvailableAudioPlayer(SE_Type, id);
                     oboeAudioClipPlayer.Volume = volume;
 
-                    SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
-                    SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
+                    //SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    //SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
 
                     if (oboeAudioClipPlayer == null)
                     {
@@ -591,14 +591,14 @@ namespace Snowballs.Client.Controller
 
                     oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
 
-                    SBDebug.Log(
+                   /*SBDebug.Log(
                         "PlaySoundEffect OboeAudioClip name : " + 
                         oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
                     );
                     SBDebug.Log(
                         "PlaySoundEffect OboeAudioClip length : " + 
                         oboeAudioClipPlayer.OboeAudioClip.Length
-                    );
+                    );*/
                     
                     oboeAudioClipPlayer.Play();
 #else
