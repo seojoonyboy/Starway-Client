@@ -72,6 +72,7 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] GameObject[] veryOnOff;
 
         [SerializeField] GameObject rankingRewardBtn;
+        [SerializeField] TextMeshProUGUI rankingRewardText;
 
         public static RhythmLobbyMusicView Instance = null;
 
@@ -141,6 +142,7 @@ namespace Snowballs.Client.View.Lobby
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
             this.dropdown.value = GameStorage.MySongSortType - 1;
             songlock.SetActive(true);
+            rankingRewardText.text = LocaleController.GetSystemLocale(40682);
         }
 
         IEnumerator DefaultSelect()
