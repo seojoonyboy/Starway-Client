@@ -2,12 +2,17 @@ using Snowballs.Client.View;
 using Snowballs.Sheets;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class RhythmRankingRewardPopup : Popup
 {
 
     [SerializeField] private RhythmRewardView rewardView;
+
+    [SerializeField] private TextMeshProUGUI descText;
+    [SerializeField] private TextMeshProUGUI rewardText;
+
     // Start is called before the first frame update
 
     public new class Params : Popup.Params
@@ -32,6 +37,8 @@ public class RhythmRankingRewardPopup : Popup
     private void InitLocales()
     {
         this.rewardView.InitLocales();
+        descText.text = LocaleController.GetSystemLocale(40687);
+        rewardText.text = LocaleController.GetSystemLocale(40686);
     }
 
 
