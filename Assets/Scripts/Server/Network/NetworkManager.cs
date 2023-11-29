@@ -199,6 +199,7 @@ namespace Snowballs.Network
 						switch (CommonProcessController.GetNameString())
 						{
 							case CommonProcessController.KWONEUNBIINFO:
+							case CommonProcessController.IKONINFO:	
 								await Task.Run(() =>
 								{
 									byte[] binData = playerSheetStorage.GetFileData(file.name);
