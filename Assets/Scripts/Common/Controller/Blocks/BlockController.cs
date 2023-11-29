@@ -222,7 +222,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                    case CommonProcessController.IKONINFO:                        
+                    case CommonProcessController.IKONINFO:
                         airplaneObj = CreateEffect(prefabCreation);
                         break;
                     default:
@@ -268,7 +268,8 @@ public class BlockController : BaseController
 
                 switch (CommonProcessController.GetNameString())
                 {
-                    case CommonProcessController.KWONEUNBIINFO :
+                    case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:    
                         if (SceneController.currentSceneSceneId == SceneController.Scene.InGame && 
                             !PopupRoot.Instance.IsPopupExist())
                         {
@@ -689,7 +690,7 @@ public class BlockController : BaseController
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                        case CommonProcessController.IKONINFO: 
                             FadeNormalBlock(nc, EasingFunction.Linear(0f, 1f, tick/durationToss), true);
                             break;
                         default:
@@ -709,7 +710,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO:
                         FadeNormalBlock(nc, 1f, true);
                         break;
                     default:
