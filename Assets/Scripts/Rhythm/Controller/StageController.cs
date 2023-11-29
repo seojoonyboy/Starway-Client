@@ -383,6 +383,9 @@ namespace Artistar.Rhythm.Controller
         // 롱노트 떼기를 좀 더 여유롭게 주기위한 보정 값.
         private const float LongEndInterpolationValue = 1.15f;
 
+        // DeltaTime 의 지난시간 과 AudioSettings.dspTime 지난 시간의 오차 허용 범위. 이값 이상의 오차가 발생할 경우 AudioSettings.dspTime로 현재시간을 적용해준다. (매 프레임 많이 발생하면안됨..)
+        private const float MarginOfErrorValue = 0.02f;
+
         private bool AccurateFlick = false;
 
         private const string INGAME_CONST = "Ingame";
@@ -526,25 +529,23 @@ namespace Artistar.Rhythm.Controller
 
                     this.SetTrackCurrentTime();
 
-                    if(isResume)
+                    // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (isResume)
                     {
                         deltaTimeTick = this.trackCurrentTime;
                         isResume = false;
                     }
 
-                    if (Math.Abs(deltaTimeTick - this.trackCurrentTime) >= 0.01f)
+                    // DeltaTime과 AudioSettings.dspTime가 설정한 값 이상 차이가 나면 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (Math.Abs(deltaTimeTick - this.trackCurrentTime) > MarginOfErrorValue)
                     {
-                        Debug.Log("MMMMMMMMMMMMMM : " + (deltaTimeTick - this.trackCurrentTime));
+                        deltaTimeTick = this.trackCurrentTime;
+                        SBDebug.Log("Margin of error Over: " + (deltaTimeTick - this.trackCurrentTime));
                     }
+
 #if UNITY_EDITOR || UNITY_ANDROID
-
-                    //Debug.Log(Math.Abs(deltaTimeTick - this.trackCurrentTime + DeviceSyncInterpolationTime));
-                    //Debug.Log(deltaTimeTick + " / " + this.trackCurrentTime);
-
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
-
-
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
                     if(isFirstMusic)
@@ -554,7 +555,7 @@ namespace Artistar.Rhythm.Controller
                     }
                     else
                     {
-                        this.SetNewTick(this.oldTick + delta);
+                        this.SetNewTick(deltaTimeTick);
                     }          
 #endif
                 }
@@ -562,8 +563,6 @@ namespace Artistar.Rhythm.Controller
                 {               
                    // deltaTimeTick = this.oldTick + delta;
                     this.SetNewTick(this.oldTick + delta);
-
-                    Debug.Log("WOW : " + deltaTimeTick);
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
