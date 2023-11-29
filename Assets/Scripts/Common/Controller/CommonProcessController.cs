@@ -1587,6 +1587,7 @@ public static class CommonProcessController
 
     public const string ATEEZINFO = "ATEEZ";
     public const string KWONEUNBIINFO = "KWONEUNBI";
+    public const string IKONINFO = "iKON";
     
     // 패키지 명으로 프로젝트를 구분
     public static string GetNameString()
@@ -1597,8 +1598,9 @@ public static class CommonProcessController
             case ATEEZ:
                 return ATEEZINFO;
             case KWONEUNBI:
-            case IKON:
                 return KWONEUNBIINFO;
+            case IKON:
+                return IKONINFO;
             default:
                 return ATEEZINFO;
         }
