@@ -142,8 +142,7 @@ namespace Snowballs.Client.Scene
                 itemScript.isSelect = true;
                 itemScript.SetSelect(true);
                 itemScript2 = itemScript;
-                GameStorage.RhythmSongPos = itemScript2.di;
-                musicView.init = true;
+                GameStorage.RhythmSongPos = itemScript2.di;                
             }
             else
             {

@@ -53,6 +53,8 @@ namespace Snowballs.Client.View.Lobby
         
         public TextMeshProUGUI musicTitle;
         public TextMeshProUGUI highScorText;
+        public TextMeshProUGUI selectSongText;
+        public TextMeshProUGUI rankingText;
 
         [SerializeField] private GameObject playListOff;
         [SerializeField] private GameObject playListOn;
@@ -123,6 +125,8 @@ namespace Snowballs.Client.View.Lobby
             isFavorite = data.favorite;
             ranktext = data.songRrade.ToString();
 
+            rankingText.text = LocaleController.GetSystemLocale(451);
+            selectSongText.text = LocaleController.GetSystemLocale(40079);
             if (musicView != null)
             {
                 initFavorite();
@@ -132,8 +136,11 @@ namespace Snowballs.Client.View.Lobby
 
         public void SetRankImage(int count)
         {
-            rankImage.gameObject.SetActive(true);
-            rankImage.sprite = rankImages[count - 1];
+            if (count != 0)
+            {
+                rankImage.gameObject.SetActive(true);
+                rankImage.sprite = rankImages[count - 1];
+            }            
         }
 
         public void SetSelect(bool select)

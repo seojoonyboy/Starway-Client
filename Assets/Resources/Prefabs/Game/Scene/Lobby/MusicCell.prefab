@@ -1198,6 +1198,8 @@ MonoBehaviour:
   ranking: {fileID: 3773158630136984472}
   musicTitle: {fileID: 4023980300060105132}
   highScorText: {fileID: 2604312791349476940}
+  selectSongText: {fileID: 4250063134939512727}
+  rankingText: {fileID: 321358486883530195}
   playListOff: {fileID: 4808206687239635288}
   playListOn: {fileID: 7887199919872689749}
   flowTitle: {fileID: 5782248685786580012}

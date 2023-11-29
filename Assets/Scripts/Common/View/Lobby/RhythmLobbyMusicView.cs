@@ -89,7 +89,7 @@ namespace Snowballs.Client.View.Lobby
         public GameObject musicMask;
         public GameObject viewPort;
 
-        public bool init = false;
+        //public bool init = false;        
         
         private void Start()
         {            
@@ -120,7 +120,7 @@ namespace Snowballs.Client.View.Lobby
                                
                 if (ismove)
                 {
-                    StartCoroutine(DefaultSelect());
+                    
                 }                
             };
 
@@ -160,6 +160,11 @@ namespace Snowballs.Client.View.Lobby
             // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
             if (index == 0)
             {
+                //if(pushInit)
+                //{
+                //    StartCoroutine(DefaultSelect());
+                //}
+                //pushInit = true;
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
@@ -305,16 +310,16 @@ namespace Snowballs.Client.View.Lobby
                     else if (GameStorage.RhythmDifficulty == 2)
                     {
                         if (GameStorage.RhythmGameStorage.rhythmSong.ClaerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard);
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreHard == 0)
                             itemScript.highScorText.text = "-";
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard);
                     }
                     else if (GameStorage.RhythmDifficulty == 3)
                     {
                         if (GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard);
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard == 0)
                             itemScript.highScorText.text = "-";
@@ -323,7 +328,7 @@ namespace Snowballs.Client.View.Lobby
                     else if (GameStorage.RhythmDifficulty == 4)
                     {
                         if (GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme);
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme == 0)
                             itemScript.highScorText.text = "-";
