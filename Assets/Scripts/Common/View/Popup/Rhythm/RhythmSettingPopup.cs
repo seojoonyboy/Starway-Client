@@ -52,7 +52,7 @@ public class RhythmSettingPopup : Popup
     float max = 0;
 
     //사운드 이펙트 상태
-    int effect = GameStorage.RhythmSoundEffect;
+    int effect = 0;
 
     public override void OnOpen()
     {
@@ -73,6 +73,8 @@ public class RhythmSettingPopup : Popup
         {
             timingValue.text = GameStorage.RhythmNoteTiming.ToString("F1");
         }
+
+        effect = GameStorage.RhythmSoundEffect;
 
         speed = float.Parse(speedValue.text);
         timing = float.Parse(timingValue.text);
