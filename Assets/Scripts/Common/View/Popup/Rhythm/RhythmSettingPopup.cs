@@ -54,6 +54,8 @@ public class RhythmSettingPopup : Popup
     //사운드 이펙트 상태
     int effect = 0;
 
+    bool iseffect = true;
+
     public override void OnOpen()
     {
         if(GameStorage.RhythmNoteSpeed == 0)
@@ -87,7 +89,15 @@ public class RhythmSettingPopup : Popup
 
         max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;
 
-        OnSwich(true);        
+        OnSwich(true);
+        if (effect == 0)
+        {
+            OnEffect(false);
+        }
+        else
+        {
+            OnEffect(true);
+        }
         
         volumSlider.value = GameStorage.RhythmBGM;
         vla = volumSlider.value;
