@@ -62,7 +62,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
 
     private void InitPostTypeUI(PostType postType, Int32 itemProductionCode)
     {
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
         
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
@@ -99,7 +99,7 @@ public class MailBoxItemView : EnhancedScrollerCellView
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver3/pop_mail_icon_goods");
                 break;
             case PostType.AD:
-                if(isKwonEunbi){ this.bonusImageText.SetActive(true); }
+                if(isIkon){ this.bonusImageText.SetActive(true); }
                 sprite = Resources.Load<Sprite>("UI/Lobby/Ver2/pop_mail_icon_ad");
                 break;
         }

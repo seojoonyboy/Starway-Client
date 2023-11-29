@@ -70,24 +70,24 @@ public class EventMissionListItemView : EnhancedScrollerCellView
             newMark.SetActive(false);
         }
 
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
         
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

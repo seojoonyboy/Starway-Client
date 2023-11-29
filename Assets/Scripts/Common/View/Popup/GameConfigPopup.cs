@@ -271,9 +271,9 @@ public class GameConfigPopup : Popup
 
     void RefreshBGMButton()
     {
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
 
-        if (isKwonEunbi)
+        if (isIkon)
         {
             int bgIndex = (AudioController.SoundBGMAvailable) ? 1 : 0;
             int iconIndex = (AudioController.SoundBGMAvailable) ? 3 : 2;
@@ -289,9 +289,9 @@ public class GameConfigPopup : Popup
 
     void RefreshMasterVolumeButton()
     {
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
 
-        if (isKwonEunbi)
+        if (isIkon)
         {
             int bgIndex = (AudioController.SoundEffectAvailable) ? 1 : 0;
             int iconIndex = (AudioController.SoundEffectAvailable) ? 3 : 2;
@@ -307,9 +307,9 @@ public class GameConfigPopup : Popup
 
     void RefreshVibeButton()
     {
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
 
-        if (isKwonEunbi)
+        if (isIkon)
         {
             int bgIndex = (GameStorage.IsPushNotification) ? 1 : 0;
             int iconIndex = (GameStorage.IsPushNotification) ? 3 : 2;
