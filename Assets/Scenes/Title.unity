@@ -227,7 +227,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 134.425, y: -45}
-  m_SizeDelta: {x: 30, y: 30}
+  m_SizeDelta: {x: 60, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &144567197
 CanvasRenderer:
@@ -2037,12 +2037,12 @@ RectTransform:
   - {fileID: 1619277762}
   - {fileID: 144567196}
   - {fileID: 1744502929}
-  m_Father: {fileID: 8069322641069032266}
-  m_RootOrder: 3
+  m_Father: {fileID: 7000156107694548688}
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -285, y: 379}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -116}
   m_SizeDelta: {x: 268.85, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1865780501
@@ -3001,7 +3001,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1865780500}
   m_Father: {fileID: 8069322641069032266}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3327,7 +3328,6 @@ RectTransform:
   - {fileID: 7000156107924648101}
   - {fileID: 2145248111}
   - {fileID: 802670091}
-  - {fileID: 1865780500}
   - {fileID: 7000156107694548688}
   - {fileID: 238286479896738666}
   - {fileID: 824060791}
