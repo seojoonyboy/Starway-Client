@@ -41,10 +41,10 @@ namespace Snowballs.Sheets.Data
 			if (RhythmRankingResetLocale == default) return null;
 			return SBDataSheet.Instance.SystemLocale[RhythmRankingResetLocale];
 		}
-		public List<ScoreRewardSon> GetRhythmRankingReward()
+		public List<RhythmRankingReward> GetRhythmRankingReward()
 		{
 			if (RhythmRankingReward == default) return null;
-			return SBDataSheet.Instance.GetScoreRewardSonListByBundle(RhythmRankingReward);
+			return SBDataSheet.Instance.GetRhythmRankingRewardListByBundle(RhythmRankingReward);
 		}
 	}
 }

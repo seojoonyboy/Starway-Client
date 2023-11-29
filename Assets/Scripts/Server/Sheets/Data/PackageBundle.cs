@@ -12,6 +12,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 Bundle;
 		public Int32 Item;
 		public Int32 Quantity;
+		public Int32 ProvideType;
 
 		public ItemProduction GetItemProductionByItem()
 		{

@@ -14,6 +14,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 PriceValue;
 		public Int32 ProvideItem;
 		public Int32 ProvideValue;
+		public Int32 ProvideType;
 		public Int32 UseItem;
 		public Int32 UseItemValue;
 
