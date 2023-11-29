@@ -554,7 +554,7 @@ namespace Artistar.Rhythm.Controller
                     }
                     else
                     {
-                        this.SetNewTick(this.oldTick + delta);
+                        this.SetNewTick(deltaTimeTick);
                     }          
 #endif
                 }
