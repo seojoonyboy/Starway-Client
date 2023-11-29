@@ -473,6 +473,8 @@ namespace Artistar.Rhythm.Controller
         private float deltaTimeTick = 0;
         private bool isFirstMusic = true;
 
+        private bool isResume = false;
+
         void Update()
         {
             if (StageState.Play == this._state)
@@ -519,14 +521,32 @@ namespace Artistar.Rhythm.Controller
                       Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
                     */
                     #endregion
+
                     deltaTimeTick = delta + oldDeltaTimeTick;
-#if UNITY_EDITOR || UNITY_ANDROID
+
                     this.SetTrackCurrentTime();
-                    
+
+                    if(isResume)
+                    {
+                        deltaTimeTick = this.trackCurrentTime;
+                        isResume = false;
+                    }
+
+                    if (Math.Abs(deltaTimeTick - this.trackCurrentTime) >= 0.01f)
+                    {
+                        Debug.Log("MMMMMMMMMMMMMM : " + (deltaTimeTick - this.trackCurrentTime));
+                    }
+#if UNITY_EDITOR || UNITY_ANDROID
+
+                    //Debug.Log(Math.Abs(deltaTimeTick - this.trackCurrentTime + DeviceSyncInterpolationTime));
+                    //Debug.Log(deltaTimeTick + " / " + this.trackCurrentTime);
+
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+
+
 #elif UNITY_IOS
-                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
+                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
                     if(isFirstMusic)
                     {
                         this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
@@ -537,12 +557,13 @@ namespace Artistar.Rhythm.Controller
                         this.SetNewTick(this.oldTick + delta);
                     }          
 #endif
-
                 }
                 else
-                {
-                    deltaTimeTick = this.oldTick + delta;
-                    this.SetNewTick(this.oldTick + delta);                 
+                {               
+                   // deltaTimeTick = this.oldTick + delta;
+                    this.SetNewTick(this.oldTick + delta);
+
+                    Debug.Log("WOW : " + deltaTimeTick);
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
@@ -852,7 +873,8 @@ namespace Artistar.Rhythm.Controller
                 this.trackTotalPauseTime += (float)(AudioSettings.dspTime - this.trackPauseTime);
                 this.trackPauseTime = 0;
 
-                this.oldDeltaTimeTick = this.trackCurrentTime;
+                // this.oldDeltaTimeTick = this.trackCurrentTime;
+                isResume = true;
             }
         }
 
@@ -1099,7 +1121,7 @@ namespace Artistar.Rhythm.Controller
         void StartMusic()
         {
             this.musicAudioSource.clip = InGameLoadingScene.LoadDatas.AudioClips[audioIndex];
-            this.musicAudioSource.Play();
+            //this.musicAudioSource.Play();
             this.trackStartTime = AudioSettings.dspTime;
             this.musicAudioSource.PlayScheduled(this.trackStartTime);
         }
@@ -1111,6 +1133,8 @@ namespace Artistar.Rhythm.Controller
             if (this.stage.totalPlayTime < this.oldTick)
             {
                 this.UpdateStageState(StageState.Completed);
+
+                this.musicAudioSource.Stop();
 
                 this.ForcedFerverOff();
 
