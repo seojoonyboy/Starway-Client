@@ -83,15 +83,6 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI receivableText, notAchieveText;
     [SerializeField] private GameObject dailyNewMark, weeklyNewMark;
 
-    [SerializeField] private Sprite[] headerImage;
-
-    [SerializeField] private Image titleHeader;
-
-
-
-
-    public GameObject sceneAppear => sceneAppearEffectImage;
-
     private List<Info> _data;
 
     float dailyScrollPosition;
@@ -355,14 +346,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
         {
 
             Dailyscroller.ReloadData(dailyScrollPosition);
-            DailyButton.transform.SetSiblingIndex(-1);
-            WeeklyButton.transform.SetSiblingIndex(0);
         }
         else
         {            
             Weeklyscroller.ReloadData(weeklyScrollPosition);
-            DailyButton.transform.SetSiblingIndex(0);
-            WeeklyButton.transform.SetSiblingIndex(-1);
         }                
     }
 
@@ -381,9 +368,6 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         weeklyOn.gameObject.SetActive(true);
         weeklyOff.gameObject.SetActive(false);
-        weeklyText.color = new Color32(255, 129, 55,255);
-
-        titleHeader.sprite = headerImage[1];
 
 
         MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
@@ -429,13 +413,10 @@ public class MissionPopup : Popup, IEnhancedScrollerDelegate
 
         dailyOn.gameObject.SetActive(true);
         dailyOff.gameObject.SetActive(false);
-        dailyText.color = new Color32(255, 129, 55,255);
 
         weeklyOn.gameObject.SetActive(false);
         weeklyOff.gameObject.SetActive(true);
         weeklyText.color = Color.white;
-
-        titleHeader.sprite = headerImage[0];
 
         MissionPopup.Params p = this.paramBuffer as MissionPopup.Params;
 
