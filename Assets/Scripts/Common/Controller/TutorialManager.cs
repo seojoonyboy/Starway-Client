@@ -133,7 +133,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        //if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -349,6 +349,8 @@ namespace Snowballs.Client.Controller.Tutorial
                 _tutorialCancellationToken.Token
             );
         }
+        
+        this.cancelTextAnimToken.Cancel();
         this.textUICanvas.gameObject.SetActive(false);
         this.textUICanvasText.text = String.Empty;
         SBDebug.Log("화면 터치 2차 발생 !");
