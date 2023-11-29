@@ -11003,7 +11003,7 @@ namespace Snowballs.Client.Model
             {
                 RhythmDto clearCount = null;
 
-                if (rhythmSong.rhythmDtos != null)
+                if (rhythmSong.rhythmDtos.Count != 0)
                 {                    
                     rhythmSong.rhythmDtos.Sort((l, r) =>
                     {

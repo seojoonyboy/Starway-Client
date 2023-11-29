@@ -96,7 +96,11 @@ namespace Snowballs.Client.View.Lobby
         private void Start()
         {
 
-            Debug.Log("totalcount : " + GameStorage.RhythmGameStorage.TotalCount.code);
+            if(GameStorage.RhythmGameStorage.TotalCount != null)
+            {
+                Debug.Log("totalcount : " + GameStorage.RhythmGameStorage.TotalCount.code);
+            }
+            
             Instance = this;
 
             if (Screen.height > 2048)
