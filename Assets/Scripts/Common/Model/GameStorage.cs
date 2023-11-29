@@ -10864,10 +10864,10 @@ namespace Snowballs.Client.Model
                 }
             }
             
-            public List<ScoreRewardSon> GetTotalRewardInfo(int scoreModeInfoCode)
+            public List<RhythmRankingReward> GetTotalRewardInfo(int scoreModeInfoCode)
             {
                 if (SBDataSheet.Instance.RhythmRankingInfo == null) return null;
-                if (SBDataSheet.Instance.ScoreRewardSon == null) return null;
+                if (SBDataSheet.Instance.RhythmRankingReward == null) return null;
 
                 var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.RhythmSongRankingList == scoreModeInfoCode);
                 if (targetScoreModeInfo == null) return null;

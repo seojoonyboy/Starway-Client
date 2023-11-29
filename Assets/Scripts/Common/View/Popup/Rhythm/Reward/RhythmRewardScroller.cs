@@ -11,7 +11,7 @@ public class RhythmRewardScroller : View, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScroller scroller;
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
-    private List<ScoreRewardSon> totalRewards;
+    private List<RhythmRankingReward> totalRewards;
 
     public class Param
     {
@@ -22,7 +22,7 @@ public class RhythmRewardScroller : View, IEnhancedScrollerDelegate
 
     public class RowData
     {
-        public ScoreRewardSon rewardData;
+        public RhythmRankingReward rewardData;
         public List<Reward> rewards;
 
         public bool isMyReward;
