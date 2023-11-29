@@ -23151,10 +23151,12 @@ MonoBehaviour:
   softMask: {fileID: 1217229774}
   dimmedObj: {fileID: 2032556737}
   ingameDimmedObj: {fileID: 469172959}
+  ingameDimmedRect: {fileID: 2032556738}
   portraitImage: {fileID: 2109209196}
   softMaskRect: {fileID: 1217229775}
   gameSceneCam: {fileID: 686846290}
   defaultMaskImage: {fileID: 21300000, guid: cdb579bdc459e44c4b558352f39c421a, type: 3}
+  gameSceneRootCanvasRect: {fileID: 2426310158078113006}
   gameSceneRootCanvasScaler: {fileID: 2323013472972908510}
   gameSceneResolutionController: {fileID: 5959366847878809963}
   selectedPortrait: {fileID: 2109209200}
