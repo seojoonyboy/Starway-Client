@@ -63,6 +63,8 @@ namespace Snowballs.Client.View
         
         [SerializeField] private TMP_Text total;
         [SerializeField] private TMP_Text totalScore;
+        
+        [SerializeField] private TMP_Text rhythmEquipIndex;
 
         Sequence cardSequence;
 
@@ -177,8 +179,8 @@ namespace Snowballs.Client.View
                     if (param.isEquip)
                     {
                         this.equip.gameObject.SetActive(true);
-                        this.equipIndex.text = (param.equipIndex + 1).ToString();
-
+                        this.rhythmEquipIndex.text = this.equipIndex.text = (param.equipIndex + 1).ToString();
+                        
                         if (statObj != null && param.popupType == MyCardSelectPopup.PopupType.RhythmMode)
                         {
                             this.statObj.SetActive(true);
