@@ -49,12 +49,14 @@ namespace Snowballs.Client.Controller.Tutorial
     [SerializeField] private RectTransform textUIRect;                  //SWIK : 튜토리얼용 텍스트 박스 Rect
     [SerializeField] private GameObject softMask;                       //SWIK : 튜토리얼용 SoftMask [Punch용 이미지]
     [SerializeField] private GameObject dimmedObj;                      //SWIK : 튜토리얼용 Dimmed GameObject [화면 Dimmed용]
-    [SerializeField] private GameObject ingameDimmedObj;                //SWIK : 튜토리얼 인겡미 전용 Dimmed GameObject
+    [SerializeField] private GameObject ingameDimmedObj;                //SWIK : 튜토리얼 인게임 전용 Dimmed GameObject
+    [SerializeField] private RectTransform ingameDimmedRect;            //SWIK : 튜토리얼 인게임 전용 Dimmed Recttransform
     [SerializeField] private GameObject portraitImage;                  //SWIK : 튜토리얼용 텍스트의 초상화 이미지
     [SerializeField] private RectTransform softMaskRect;                //SWIK : 튜토리얼용 SoftMask Rect [Punch용 이미지]
     [SerializeField] private Camera gameSceneCam;                       //SWIK : GameScene 카메라
     [SerializeField] private Sprite defaultMaskImage;                   //SWIK : 튜토리얼용 기본 SoftMask 이미지
     
+    [SerializeField] private RectTransform gameSceneRootCanvasRect;
     [SerializeField] private CanvasScaler gameSceneRootCanvasScaler;
     [SerializeField] private GameSceneResolutionController gameSceneResolutionController;
     private float prevGameSceneRootCanvasScaler;
@@ -88,6 +90,11 @@ namespace Snowballs.Client.Controller.Tutorial
 
         this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(40077);
         this.toNextText.text = LocaleController.GetSystemLocale(40112);
+        
+        this.ingameDimmedRect.sizeDelta = new Vector2(
+            this.gameSceneRootCanvasRect.rect.width + 1000, 
+            this.gameSceneRootCanvasRect.rect.height + 1000
+        );
         
         cb?.Invoke();
     }
