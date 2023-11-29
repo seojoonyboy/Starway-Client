@@ -112,6 +112,12 @@ namespace Snowballs.Client.View.Lobby
                 viewRect.offsetMax = new Vector2(-(0), -(-156));
             }
 
+            if(Screen.width > 1152)
+            {
+                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(musicMask.GetComponent<RectTransform>().anchoredPosition.x, -965f);
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 540f);
+            }
+
             GameStorage.MySongSortType = 3;
 
             // 움직임기 끝났을때 Idle상태면 Start상태로 바꿔주고 아니라면 Stop상태로 바꿔준다.
