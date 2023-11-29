@@ -853,6 +853,22 @@ namespace Snowballs.Sheets
 		private SheetData<RhythmRankingInfo> _RhythmRankingInfo;
 		public SheetData<RhythmRankingInfo> RhythmRankingInfo { get { return _RhythmRankingInfo; } }
 
+		private SheetData<RhythmRankingReward> _RhythmRankingReward;
+		public SheetData<RhythmRankingReward> RhythmRankingReward { get { return _RhythmRankingReward; } }
+		public List<RhythmRankingReward> GetRhythmRankingRewardListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, RhythmRankingReward>();
+			foreach (RhythmRankingReward data in RhythmRankingReward.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (RhythmRankingReward.ContainsCode(data.Code))
+						list.Add(data.Code, RhythmRankingReward[data.Code]);
+				}
+			}
+			return new List<RhythmRankingReward>(list.Values);
+		}
+
 		private SheetData<RhythmScoreRank> _RhythmScoreRank;
 		public SheetData<RhythmScoreRank> RhythmScoreRank { get { return _RhythmScoreRank; } }
 
@@ -1668,6 +1684,11 @@ namespace Snowballs.Sheets
 				case "RhythmRankingInfo": {
 					var sheet = JsonUtility.FromJson<SheetInfo<RhythmRankingInfo>>(json);
 					_RhythmRankingInfo = new SheetData<RhythmRankingInfo>(sheet.rows.ToDictionary(m => m.Code));
+					break;
+				}
+				case "RhythmRankingReward": {
+					var sheet = JsonUtility.FromJson<SheetInfo<RhythmRankingReward>>(json);
+					_RhythmRankingReward = new SheetData<RhythmRankingReward>(sheet.rows.ToDictionary(m => m.Code));
 					break;
 				}
 				case "RhythmScoreRank": {
