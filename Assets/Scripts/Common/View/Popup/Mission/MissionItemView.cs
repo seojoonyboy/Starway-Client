@@ -93,25 +93,25 @@ public class MissionItemView : EnhancedScrollerCellView
 
         this.notAchieveText.text = LocaleController.GetMissionLocale(13);
         this.receivableText.text = LocaleController.GetMissionLocale(13);
-
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
         
         switch (missionStatusType)
         {
             case MissionStatusType.NotAchieve:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
             case MissionStatusType.Receivable:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[0]; }
                 ToggleButton(receivableButton);
                 break;
             case MissionStatusType.Complete:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[2]; }
                 ToggleButton(completButton);
                 break;
             default:
-                if(!isKwonEunbi){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
+                if(!isIkon){ missionScrollStatusImage.sprite = missionScrollImage[1]; }
                 ToggleButton(notAchieveButton);
                 break;
         }

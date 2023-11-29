@@ -81,10 +81,10 @@ public class NormalAndTimeModeResultFailPopup : Popup
 
     public void InitTextures(int scoreModeInfoCode, Action cb)
     {
-        bool isKwonEunbi = CommonProcessController.GetNameString() == CommonProcessController.KWONEUNBIINFO;
+        bool isIkon = CommonProcessController.GetNameString() == CommonProcessController.IKONINFO;
         //Large background Image 처리
 
-        string imagePath = isKwonEunbi ? 
+        string imagePath = isIkon ? 
             GameStorage.ScoreModeStorage.GetResultFailBackgroundTexturePath(scoreModeInfoCode) :
             GameStorage.ScoreModeStorage.GetResultBackgroundTexturePath(scoreModeInfoCode);
         
@@ -102,7 +102,7 @@ public class NormalAndTimeModeResultFailPopup : Popup
 
                 this.backgroundImage.mainTexture.wrapMode = TextureWrapMode.Clamp;
 
-                if (!isKwonEunbi)
+                if (!isIkon)
                 {
                     int smallTextureCount = GameStorage.ScoreModeStorage.GetResultSmallTextureCount(scoreModeInfoCode);
                     if (smallTextureCount == 0)
