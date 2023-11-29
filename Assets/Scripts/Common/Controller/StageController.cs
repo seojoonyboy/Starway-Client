@@ -114,7 +114,7 @@ public class StageController : BaseController
 
         if (null != GameStorage.Instance) {
             this.moveText.text = LocaleController.GetSystemLocale(321);
-            this.missionText.text = LocaleController.GetSystemLocale(320);
+            // this.missionText.text = LocaleController.GetSystemLocale(320);
             if (null != this.resolutionController)
                 this.resolutionController.Open(() => { this.SetBackground(); });
         }
