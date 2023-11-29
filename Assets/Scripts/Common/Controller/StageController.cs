@@ -236,7 +236,7 @@ public class StageController : BaseController
 
     private void ResizeBackgroundImage()
     {
-        RectTransform backgroundRect = this.backgroundSpr.GetComponent<RectTransform>();
+        /*RectTransform backgroundRect = this.backgroundSpr.GetComponent<RectTransform>();
         float screenHeight = this.transform
             .GetComponentInParent<Canvas>()
             .GetComponent<RectTransform>()
@@ -244,7 +244,7 @@ public class StageController : BaseController
         float textureRatio = 1920f / 1661f;
 
         float targetWidth = screenHeight / textureRatio;
-        backgroundRect.sizeDelta = new Vector2(targetWidth, screenHeight);
+        backgroundRect.sizeDelta = new Vector2(targetWidth, screenHeight);*/
     }
 
     void Update()

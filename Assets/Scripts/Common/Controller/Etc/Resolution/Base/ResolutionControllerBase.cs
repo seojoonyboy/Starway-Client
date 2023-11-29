@@ -116,10 +116,10 @@ public class ResolutionControllerBase : MonoBehaviour
             if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
                 targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
             
-            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+        /*    canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
             canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
             canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
-            canvasRect.sizeDelta = new Vector2(0, targetHeight);
+            canvasRect.sizeDelta = new Vector2(0, targetHeight);*/
         }
         //가로로 긴 경우
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide) { }
@@ -149,12 +149,12 @@ public class ResolutionControllerBase : MonoBehaviour
             if (targetHeight >= _rootCanvas.GetComponent<RectTransform>().rect.height)
                 targetHeight = _rootCanvas.GetComponent<RectTransform>().rect.height;
             
-            canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
+          /*  canvasRect.anchorMin = new Vector2(0.0f, 0.5f);
             canvasRect.anchorMax = new Vector2(1.0f, 0.5f);
             canvasRect.anchoredPosition = new Vector2(0.0f, 0.0f);
             canvasRect.sizeDelta = new Vector2(0, targetHeight);
             
-            this._uiRectHeight = targetHeight;
+            this._uiRectHeight = targetHeight;*/
         }
         //가로로 긴 경우
         else if (this._screenType == ScreenType.WideType || this._screenType == ScreenType.ExtremeWide)
@@ -165,7 +165,7 @@ public class ResolutionControllerBase : MonoBehaviour
         {
             float targetWidth = 0;
             float targetHeight = Screen.height;
-            this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
+          //  this.uiRect.sizeDelta = new Vector2(targetWidth, targetHeight);
         }
         
         if (safePadding != null) { safePadding.enabled = true; }

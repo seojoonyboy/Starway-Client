@@ -2378,7 +2378,7 @@ public class InGameController : BaseController
         this.highlightCanvas.gameObject.SetActive(true);
         this.dimmedCanvas.gameObject.SetActive(true);
 
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Button/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = selectedCardView.GetCardSkillDesc();
         
@@ -2411,7 +2411,7 @@ public class InGameController : BaseController
     private PuzzleCard selectedCardView;
     public void SkillFocusModeOff(bool isForceToClose = false)
     {
-        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Dimmed/CardArea/SkillDesc")
+        TextMeshProUGUI descText = this.dimmedCanvas.transform.Find("SubCanvas/Button/CardArea/SkillDesc")
             .GetComponent<TextMeshProUGUI>();
         descText.text = String.Empty;
         

@@ -95,7 +95,7 @@ namespace Snowballs.Client.View
             }
             else
             {
-                this.scroller.padding.top = 0;
+                this.scroller.padding.top = 100;
                 this.scroller.padding.bottom = 240;
 
                 this.onGetParamDelegate = onGetParamDelegate;
