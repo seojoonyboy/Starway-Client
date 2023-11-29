@@ -75,6 +75,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:  
                 break;
             default:
                 MoveEffect.PopupFadeEffect(mailBox,1f);

@@ -173,6 +173,7 @@ public class NormalAndTimeModeResultFailPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.touchToExitTextShadowText.text = 
                     this.touchToExitText.text = LocaleController.GetSystemLocale(477);                
                 break;

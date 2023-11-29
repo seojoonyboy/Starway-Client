@@ -98,6 +98,7 @@ public class ProbabilityPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.cardNameText.text = param.cardNameText;
                 break;
             default:
@@ -145,6 +146,7 @@ public class ProbabilityPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     param.cardInfoList[i].index = i;
                     param.cardInfoList[i].isEnd = i == param.cardInfoList.Count - 1;
                     break;
@@ -164,6 +166,7 @@ public class ProbabilityPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     param.itemInfoList[i].index = i;
                     param.itemInfoList[i].isEnd = i == param.itemInfoList.Count - 1;
                     break;
@@ -216,6 +219,7 @@ public class ProbabilityPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.titleArtist.SetActive(false);
                 this.titleCardName.SetActive(true);
                 break;

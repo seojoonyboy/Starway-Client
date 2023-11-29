@@ -62,6 +62,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:                    
                     if (GameStorage.PlayerStorage.Locale == "jp")
                     {
                         this.normalText.enableAutoSizing = true;
@@ -153,6 +154,7 @@ namespace Snowballs.Client.View
             {
                 // ������ ���� ���ʹ� ����
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (state == ViewState.Normal)
                     {
                         this.normalButtonOn.SetActive(true);

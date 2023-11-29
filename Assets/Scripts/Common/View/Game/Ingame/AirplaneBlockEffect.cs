@@ -24,6 +24,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.explosionObj.SetActive(false);
                 break;
             default:
@@ -45,6 +46,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
             default:
                 OnCreateAteez();
@@ -87,6 +89,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 mainObj.SetActive(false);
                 break;
             default:
@@ -111,6 +114,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 yield return new WaitForSeconds(0.5f);
                 break;
             default:
@@ -131,6 +135,7 @@ public class AirplaneBlockEffect : MonoBehaviour
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 explodeTime = 0.4f;
                 break;
             default:

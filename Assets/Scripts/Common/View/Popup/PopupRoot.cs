@@ -58,6 +58,7 @@ namespace Snowballs.Client.View
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(670, 83);
                         break;
                     

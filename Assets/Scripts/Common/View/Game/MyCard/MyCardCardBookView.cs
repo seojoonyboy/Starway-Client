@@ -104,6 +104,7 @@ namespace Snowballs.Client.View
             {
                 // ������ ���� ���ʹ� ����
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (state == ViewState.CardBook)
                     {
                         this.cardbookButtonOn.SetActive(true);

@@ -270,6 +270,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     this.adTitle_shadow.text = this.subscriptionTitle.text = param.valueOneTitle;
                     
                     this.valueOneTitle_shadow.text = param.valueOneTitle;
@@ -343,6 +344,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     this.videoPlayer.clip = this.whiteVideo;
                     break;
 

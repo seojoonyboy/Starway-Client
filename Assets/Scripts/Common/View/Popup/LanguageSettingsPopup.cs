@@ -138,6 +138,7 @@ public class LanguageSettingsPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         btnComp.interactable = false;
                         btnComp
                             .transform
@@ -162,6 +163,7 @@ public class LanguageSettingsPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         btnComp.GetComponent<Image>().sprite = btnObj.GetComponent<SpriteMulti>().GetSprite(1);
                         break;
                 }

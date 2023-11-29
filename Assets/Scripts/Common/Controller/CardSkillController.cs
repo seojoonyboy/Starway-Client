@@ -98,6 +98,7 @@ public class CardSkillController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         IngameBlockPoolController.CheckFirstBlock(oldBlock);
                         IngameBlockPoolController.ReleaseNormalBlock(controller.gameObject);
                         break;

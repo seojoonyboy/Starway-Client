@@ -118,6 +118,7 @@ public class RenewMyinfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
                 
                 default:
@@ -133,6 +134,7 @@ public class RenewMyinfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
                     businessCardImage.gameObject.SetActive(true);
                     break;
@@ -170,6 +172,7 @@ public class RenewMyinfoPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
                 {
                     portraitViewParams.mainImage = texture;
@@ -202,6 +205,7 @@ public class RenewMyinfoPopup : Popup
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         break;
                     
                     default:
@@ -245,6 +249,7 @@ public class RenewMyinfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     TextureController.GetTexture(downloadPath, true, (boolRes, texture) =>
                     {
                         if (boolRes)
@@ -322,6 +327,7 @@ public class RenewMyinfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
                 
                 default:
@@ -335,6 +341,7 @@ public class RenewMyinfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
                 
                 default:
@@ -600,6 +607,7 @@ public class RenewMyinfoPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 param.artistCount = 9;
                 break;
             

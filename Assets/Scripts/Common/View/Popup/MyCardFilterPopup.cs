@@ -94,6 +94,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     return 100f;
                 
                 default:
@@ -105,6 +106,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     return 100f;
                 
                 default:
@@ -116,6 +118,7 @@ public class MyCardFilterPopup : Popup, IEnhancedScrollerDelegate
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     return 90f;
 
                 default:

@@ -47,6 +47,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
             
             default:
@@ -60,6 +61,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.InitLocalizeTextSettings();
                 break;
 
@@ -106,6 +108,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.overallRanking.text = LocaleController.GetSystemLocale(40001);       
                 break;
         }
@@ -120,6 +123,7 @@ public class RankingPopup : Popup, IEnhancedScrollerDelegate
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         break;
                     
                     default:

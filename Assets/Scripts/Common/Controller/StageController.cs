@@ -162,6 +162,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         string systemLocaleStr = LocaleController.GetSystemLocale(12051);
                         if (!string.IsNullOrEmpty(systemLocaleStr))
                         {
@@ -194,6 +195,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
 
                         if (InGameController.selectedStageDto.mode == StageMode.CHALLENGE)
                         {
@@ -1380,6 +1382,7 @@ public class StageController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         var prefabObject = BlockController.MirrorBallIdleEffect(me);
                         
                         // 매칭 진행하고
@@ -2961,6 +2964,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 GameObject paperPlanePrefab = IngameEffectPrefabLoader.Instance.GetBlockCreatePrefab(BlockType.PaperPlane);
                 prefabObject = Instantiate(paperPlanePrefab, BaseController.stageObject.transform);
                 break;
@@ -2976,6 +2980,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 Canvas canvas = prefabObject.GetComponent<Canvas>();
                 canvas.overrideSorting = true;
                 // Default로 통일
@@ -2992,6 +2997,7 @@ public class StageController : BaseController
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 airplaneBlockEffect.ChangeImage();
                 break;
             default:
@@ -3044,6 +3050,7 @@ public class StageController : BaseController
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     Animator animator = prefabObject.transform.Find("Ani_Conrtoller_Block_302").GetComponent<Animator>();
                     animator.gameObject.SetActive(true);
                     animator.Rebind();

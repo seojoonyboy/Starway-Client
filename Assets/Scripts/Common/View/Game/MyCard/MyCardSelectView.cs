@@ -401,6 +401,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (GameStorage.PlayerStorage.Locale == "jp")
                     {
                         this.levelUpTryText.lineSpacing = -35.0f;
@@ -631,6 +632,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     switch (this.viewState)
                     {
                         case ViewState.LevelUp:
@@ -801,6 +803,7 @@ namespace Snowballs.Client.View
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         return -95f;
                     default:
                         return -133f;

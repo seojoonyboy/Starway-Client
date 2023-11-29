@@ -51,6 +51,7 @@ namespace Snowballs.Client.View.ingame
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:                    
                     this.InitSortingLayer();
                     break;
             }
@@ -71,6 +72,7 @@ namespace Snowballs.Client.View.ingame
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     int systemResourceCode = 50;
 
                     var downloadPath = TextureController
@@ -110,6 +112,7 @@ namespace Snowballs.Client.View.ingame
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
                 
                 default:

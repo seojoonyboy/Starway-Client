@@ -34,6 +34,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     this.artistName.gameObject.SetActive(true);
                     this.cardName.gameObject.SetActive(false);
                     this.cardName.text = param.cardName;

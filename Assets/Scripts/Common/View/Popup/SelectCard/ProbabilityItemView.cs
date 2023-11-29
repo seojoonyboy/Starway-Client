@@ -32,6 +32,7 @@ namespace Snowballs.Client.View
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (param.index == 0)
                     {
                         this.background_roundedObj.SetActive(true);

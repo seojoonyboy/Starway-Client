@@ -188,6 +188,7 @@ namespace Snowballs.Client.Scene
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     LanguageRank(GameStorage.UserAccountLanguage);
                     break;
             }

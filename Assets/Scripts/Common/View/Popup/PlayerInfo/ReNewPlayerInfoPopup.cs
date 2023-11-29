@@ -115,6 +115,7 @@ public class ReNewPlayerInfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
                 
                 default:
@@ -127,6 +128,7 @@ public class ReNewPlayerInfoPopup : Popup
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     businessCardImage.transform.GetComponent<RawImage>().texture = this.nameCardBasicSprite.texture;
                     break;
                 
@@ -189,6 +191,7 @@ public class ReNewPlayerInfoPopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 break;
             
             default:

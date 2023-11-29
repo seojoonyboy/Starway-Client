@@ -37,6 +37,7 @@ public class SeasonDetailRankingView : View
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 if (GameStorage.PlayerStorage.Locale == "jp")
                 {
                     this.activatedHeaderText.enableAutoSizing = true;
@@ -56,6 +57,7 @@ public class SeasonDetailRankingView : View
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.InitLocalizeTextSettings();
                 break;
         }

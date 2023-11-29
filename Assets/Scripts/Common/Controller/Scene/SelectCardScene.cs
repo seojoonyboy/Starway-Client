@@ -2360,6 +2360,7 @@ namespace Snowballs.Client.Scene
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     //note. 권은비의 경우 아티스트 system locale을 카드명으로 대체하여 사용함.
                     param.cardNameText = LocaleController.GetSystemLocale(497);
                     break;

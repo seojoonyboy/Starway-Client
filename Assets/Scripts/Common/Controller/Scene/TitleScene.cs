@@ -354,6 +354,7 @@ namespace Snowballs.Client.Scene
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     break;
 
                 default:
@@ -377,6 +378,7 @@ namespace Snowballs.Client.Scene
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         if (!isSetSubLoadingCenterText)
                         {
                             titleView.downloadGaugeBar.UpdateSubLoadingCenterText(GaugeBar.PROGRESSBARLEVEL.TWO);

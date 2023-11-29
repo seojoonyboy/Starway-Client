@@ -128,6 +128,7 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     this.scroller.GetComponent<RectTransform>().offsetMax = new Vector2(0, 120);
                     break;
                 

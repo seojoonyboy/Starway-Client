@@ -227,6 +227,7 @@ namespace Snowballs.Client.View
             {
                 // ������ ���� ���ʹ� ����
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     if (state == ViewState.BonusScore)
                     {
                         this.scoreModeButtonOn.SetActive(true);

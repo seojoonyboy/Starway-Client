@@ -222,6 +222,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                    case CommonProcessController.IKONINFO:                        
                         airplaneObj = CreateEffect(prefabCreation);
                         break;
                     default:
@@ -688,6 +689,7 @@ public class BlockController : BaseController
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                             FadeNormalBlock(nc, EasingFunction.Linear(0f, 1f, tick/durationToss), true);
                             break;
                         default:
@@ -707,6 +709,7 @@ public class BlockController : BaseController
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                         FadeNormalBlock(nc, 1f, true);
                         break;
                     default:
@@ -825,6 +828,7 @@ public class BlockController : BaseController
             switch (CommonProcessController.GetNameString())
             {
                 case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                     
                     break;
                 default:

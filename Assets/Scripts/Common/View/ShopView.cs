@@ -110,6 +110,7 @@ namespace Snowballs.Client.View
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
+                        case CommonProcessController.IKONINFO: 
                             TurnOffList();
                             bar[0].SetActive(true);
                             break;
@@ -124,6 +125,7 @@ namespace Snowballs.Client.View
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
+                        case CommonProcessController.IKONINFO: 
                             TurnOffList();
                             bar[1].SetActive(true);
                             break;
@@ -138,6 +140,7 @@ namespace Snowballs.Client.View
                     switch (CommonProcessController.GetNameString())
                     {
                         case CommonProcessController.KWONEUNBIINFO:
+                        case CommonProcessController.IKONINFO: 
                             TurnOffList();
                             bar[2].SetActive(true);
                             break;

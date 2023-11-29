@@ -66,6 +66,7 @@ public class BeforeStartScroeModeStageView : EnhancedScrollerCellView
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO: 
                 this.lockText.text = LocaleController.GetSystemLocale(30001);
                 break;
         }
