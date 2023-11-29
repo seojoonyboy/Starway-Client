@@ -3510,6 +3510,9 @@ namespace Snowballs.Client.Scene
                 param.equipButtonText = LocaleController.GetSystemLocale(56);
                 param.releaseButtonText = LocaleController.GetSystemLocale(57);
                 
+                param.puzzleTapText = LocaleController.GetSystemLocale(40600);
+                param.rhythmTapText = LocaleController.GetSystemLocale(40601);
+                
                 if (this.selectedCard.grade != CardGradeType.None)
                 {
                     var shieldPercent = this.selectedCard.GetShieldRatio();
