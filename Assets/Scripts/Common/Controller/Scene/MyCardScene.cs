@@ -1060,7 +1060,7 @@ namespace Snowballs.Client.Scene
                         {
                             CardLevelUpResultPopup.Params param = new CardLevelUpResultPopup.Params();
 
-                            param.viewType = CardLevelUpResultPopup.ViewType.StepUp;
+                            param.viewType = CardLevelUpResultPopup.ViewType.NoneStep;
 
                             param.previousLevel = string.Format("LV. {0}", preLevel);
                             param.previousSectionLevel = preLevelSection;
