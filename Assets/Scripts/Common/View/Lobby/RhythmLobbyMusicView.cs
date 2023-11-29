@@ -71,6 +71,8 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] GameObject[] hardOnOff;
         [SerializeField] GameObject[] veryOnOff;
 
+        [SerializeField] GameObject rankingRewardBtn;
+
         public static RhythmLobbyMusicView Instance = null;
 
         int albumcode = 0;
@@ -551,6 +553,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmDifficulty = 1;
                     GameStorage.RhythmGameStorage.rhythmSong.musicCode = cellView.idCode;                    
                     Grad();
+                    rankingRewardBtn.SetActive(false);
                     break;
                 case 1:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -567,6 +570,7 @@ namespace Snowballs.Client.View.Lobby
                     veryOnOff[0].SetActive(false);
                     veryOnOff[1].SetActive(true);
                     Grad();
+                    rankingRewardBtn.SetActive(false);
                     break;
                 case 2:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -583,6 +587,7 @@ namespace Snowballs.Client.View.Lobby
                     veryOnOff[0].SetActive(true);
                     veryOnOff[1].SetActive(false);
                     Grad();
+                    rankingRewardBtn.SetActive(true);
                     break;
                 case 3:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -593,6 +598,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 4;
                     Grad();
+                    rankingRewardBtn.SetActive(false);
                     break;
             }
         }
