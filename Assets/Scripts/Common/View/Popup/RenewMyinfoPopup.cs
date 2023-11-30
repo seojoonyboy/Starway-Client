@@ -53,8 +53,8 @@ public class RenewMyinfoPopup : Popup
 
     [SerializeField] private List<MyCardMainLeaderView> cards;
 
-    [SerializeField] private GameObject magazineOn;
-    [SerializeField] private GameObject magazineOff;
+    //[SerializeField] private GameObject magazineOn;
+    //[SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
     [SerializeField] private Sprite nameCardBasicSprite;            //SWEB
     
@@ -69,6 +69,9 @@ public class RenewMyinfoPopup : Popup
     MyCardStorage.CardItem selectedDecoCard;
     MyCardView myCardView;
     bool isBindEvent = false;
+    
+    [SerializeField] private RawImage rhythmAlbum;
+    [SerializeField] private Texture defult;
 
     private ToggleType currentType;
     public new class Params : Popup.Params
@@ -95,6 +98,7 @@ public class RenewMyinfoPopup : Popup
         public List<MyCardMainLeaderView.Param> cardParams;
         public List<CardGradeType> cardGrade;
         public WWWFile.DownloadPath magazinePath;
+        public WWWFile.DownloadPath albumPath;
     }
 
 
@@ -145,8 +149,7 @@ public class RenewMyinfoPopup : Popup
                     MoveEffect.PopupFadeEffect(popup,1f);
                     break;
             }
-        }
-        
+        }       
     }
 
     public override void Close()
@@ -281,16 +284,29 @@ public class RenewMyinfoPopup : Popup
             cards[i].Refresh(pB.cardParams[i]);
         }
 
-        if (pB.magazinePath != null)
+        //if (pB.magazinePath != null)
+        //{
+        //    this.magazineImage.SetTexture(pB.magazinePath);
+        //    this.magazineOn.gameObject.SetActive(true);
+        //    this.magazineOff.gameObject.SetActive(false);
+        //}
+        //else
+        //{
+        //    this.magazineOn.gameObject.SetActive(false);
+        //    this.magazineOff.gameObject.SetActive(true);
+        //}
+
+        if (pB.albumPath != null)
         {
-            this.magazineImage.SetTexture(pB.magazinePath);
-            this.magazineOn.gameObject.SetActive(true);
-            this.magazineOff.gameObject.SetActive(false);
+            TextureController.GetTexture(pB.albumPath, true, (boolRes, texture) =>
+            {
+                if (boolRes)
+                    rhythmAlbum.texture = texture;                
+            });
         }
         else
         {
-            this.magazineOn.gameObject.SetActive(false);
-            this.magazineOff.gameObject.SetActive(true);
+            rhythmAlbum.texture = defult;
         }
 
         int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;
