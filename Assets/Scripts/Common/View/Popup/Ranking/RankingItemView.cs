@@ -80,7 +80,7 @@ public class RankingItemView : EnhancedScrollerCellView
         //    this.normalRankIcon.gameObject.SetActive(false);
         //}
         this.normalRankNumText.gameObject.SetActive(rankNum >= 4);
-
+        this.normalRankNumText.text = rankNum.ToString();
         MyRank();
 
         //if(this.normalRankNumText.gameObject.activeSelf)
@@ -209,16 +209,39 @@ public class RankingItemView : EnhancedScrollerCellView
                     p.idCard = null;
                 }
 
-                this.ranking.Hide();                
-                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) => 
+                this.ranking.Hide();
+
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                var albumImagePath = GameStorage.RhythmGameStorage.rhythmSong.PlayerAlbumCover(p.playerDto.bestAlbum);
+
+                if (albumImagePath != null)
                 {
-                    this.ranking.Show();
-                    if(result.isOnX)
+                    p.albumPath = TextureController.GetTexturePath(albumImagePath);
+                }
+                else
+                {
+                    p.albumPath = null;
+                }
+
+                if (albumImagePath != null)
+                {
+                    pathList.Add(p.albumPath);
+                }
+
+                TextureController.PreloadTexture(pathList, (result) =>
+                {                    
+                    Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) =>
                     {
-                        // kill을 따로 해주고있어서 ..
-                        //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
-                    }
+                        this.ranking.Show();
+                        if (result.isOnX)
+                        {
+                            // kill을 따로 해주고있어서 ..
+                            //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
+                        }
+                    });
                 });
+
             }
         });
     }
