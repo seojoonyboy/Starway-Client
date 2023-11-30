@@ -38,6 +38,9 @@ namespace Snowballs.Client.View
         private Transform title;
 
         [SerializeField]
+        private TMP_Text titleText;
+
+        [SerializeField]
         private RectTransform tempTitle;
 
         public enum EVENT
@@ -53,11 +56,17 @@ namespace Snowballs.Client.View
             StartCoroutine(SetTitlePosition());
         }
 
+        public void SetTitleText(string text)
+        {
+            this.titleText.text = text;
+        }
+
         // 해상도에 따른 타이틀 이미지 위치를 빈 공간 중앙으로 조절하기 위해.
         IEnumerator SetTitlePosition()
         {
             yield return new WaitForEndOfFrame();
-            this.title.SetAnchors(UIExtention.AnchorPresets.TopCenter, 0f, (tempTitle.rect.height *-1f -50) * 0.5f);
+            //   this.title.SetAnchors(UIExtention.AnchorPresets.TopCenter, 0f, (tempTitle.rect.height *-1f -50) * 0.5f);
+            this.title.SetAnchors(UIExtention.AnchorPresets.TopCenter, 0f, ((tempTitle.rect.height * -1f - 50f) * 0.5f + 58f));
         }
 
 

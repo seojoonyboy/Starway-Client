@@ -113,6 +113,7 @@ namespace Snowballs.Client.Scene
 
                 case STATE.ResizingCanvasFinished:
 
+                    this.rhythmResultView.SetTitleText(this.GetTitle());
                     this.rhythmResultView.SetTitleTransform();
                     this.StateChange(STATE.Main);
 
@@ -130,6 +131,18 @@ namespace Snowballs.Client.Scene
                     break;
 
             }
+        }
+
+        private string GetTitle()
+        {
+            var song = SBDataSheet.Instance.RhythmSongList[GameStorage.RhythmGameStorage.StartStageInfo.musicCode];
+
+            if(song == null)
+            {
+                return "";
+            }
+
+            return LocaleController.GetLocale(song.GetRhythmSongLocaleByRhythmSongLocale());
         }
 
 
