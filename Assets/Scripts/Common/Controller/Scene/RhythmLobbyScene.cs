@@ -534,6 +534,8 @@ namespace Snowballs.Client.Scene
                 p.magazinePath = null;
             }
 
+            
+
             // 팝업 접근 
             // 테스트용 
 
@@ -546,14 +548,33 @@ namespace Snowballs.Client.Scene
             int equipedProfile = playerStorage.EquipedProfile;
 
             var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
+            var albumImagePath = GameStorage.RhythmGameStorage.rhythmSong.TotalClearAlbumCover;
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+
+            if (albumImagePath != null)
+            {
+                p.albumPath = TextureController.GetTexturePath(albumImagePath);
+            }
+            else
+            {
+                p.albumPath = null;
+            }
+
             if (profileImagePath != null)
             {
 
                 // var imagePath = TextureController.GetTexturePath();
                 pathList.Add(downloadPath);
             }
+
+            if(albumImagePath != null)
+            {
+                pathList.Add(p.albumPath);
+            }
+
+            
+
             LoadingIndicator.Show();
             TextureController.PreloadTexture(pathList, (result) =>
             {
