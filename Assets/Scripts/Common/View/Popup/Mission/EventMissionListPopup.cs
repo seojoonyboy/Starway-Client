@@ -523,7 +523,8 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
     
     public override void OnBack()
     {
-        _eventMissionInfoPopup.Show();
+        if(_eventMissionInfoPopup!=null)
+            _eventMissionInfoPopup.Show();
         base.OnBack();
     }
 }
