@@ -10594,6 +10594,23 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public RhythmAlbumCoverResource PlayerAlbumCover(int code)
+            {
+                RhythmAlbumCoverResource rhythmAlbumCoverResource = null;                              
+                foreach (var album in GameStorage.RhythmGameStorage.RhythmAlbum)
+                {
+                    if (code != 0 && code == album.Code)
+                    {
+                        rhythmAlbumCoverResource = album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
+                        break;
+                    }
+                    else rhythmAlbumCoverResource = null;
+                }
+
+
+                return rhythmAlbumCoverResource;
+            }
+
             public bool isReward(int code)
             {
                 bool isActive = false;
@@ -10602,6 +10619,7 @@ namespace Snowballs.Client.Model
                     if (code == info.RhythmSongRankingList)
                     {
                         isActive = info.RhythmRankingUse;
+                        break;
                     }
                     else
                     {
