@@ -92,7 +92,8 @@ public class CardReceivePopup : Popup
                 this.items[i].gameObject.SetActive(false);
             }
         }
-
+        
+        CommonProcessController.PlayEffectSound("Common", 4);
     }
 
 }

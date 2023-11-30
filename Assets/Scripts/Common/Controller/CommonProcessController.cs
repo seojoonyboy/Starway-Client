@@ -671,6 +671,11 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
     }
 
+    public static void PlayEffectSound(string sheetName, int id, float delay, float volume = 1.0f)
+    {
+        GameScene.Instance.PlaySoundEffect(sheetName, id, delay, volume);
+    }
+
     public static void PlayEffectSoundAtZeroIndex(string sheetName, int id, float volume = 1.0f)
     {
         GameScene.Instance.PlaySoundEffectAtZeroIndex(sheetName, id, volume);
