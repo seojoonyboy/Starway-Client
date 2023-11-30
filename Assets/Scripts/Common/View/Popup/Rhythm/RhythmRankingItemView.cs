@@ -242,14 +242,35 @@ public class RhythmRankingItemView : EnhancedScrollerCellView
                 }
 
                 this.ranking.Hide();
-                Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) =>
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                var albumImagePath = GameStorage.RhythmGameStorage.rhythmSong.PlayerAlbumCover(p.playerDto.bestAlbum);
+
+                if (albumImagePath != null)
                 {
-                    this.ranking.Show();
-                    if (result.isOnX)
+                    p.albumPath = TextureController.GetTexturePath(albumImagePath);
+                }
+                else
+                {
+                    p.albumPath = null;
+                }
+
+                if (albumImagePath != null)
+                {
+                    pathList.Add(p.albumPath);
+                }
+
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                    Popup.Load("PlayerInfo/RenewPlayerInfoPopup", p, (popup, result) =>
                     {
-                        // kill을 따로 해주고있어서 ..
-                        //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
-                    }
+                        this.ranking.Show();
+                        if (result.isOnX)
+                        {
+                            // kill을 따로 해주고있어서 ..
+                            //MoveEffect.PopupFadeEffect(ranking.sceneAppear,0f);
+                        }
+                    });
                 });
             }
         });

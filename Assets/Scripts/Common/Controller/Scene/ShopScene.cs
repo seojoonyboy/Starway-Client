@@ -1399,6 +1399,8 @@ namespace Snowballs.Client.Scene
                 itemParam.background = (isEvent) ? TextureController.GetTexturePath(eventData.GetStoreResourceByGoodsImage()) : data.ProductImagePath;
                 itemParam.payment = PaymentItem.None;
 
+                itemParam.doubleLocale = isEvent ? LocaleController.GetStoreLocale(140001) : String.Empty;
+
                 string sku = string.Empty;
 
 #if UNITY_ANDROID

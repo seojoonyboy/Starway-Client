@@ -290,8 +290,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6852498466599255253}
   - component: {fileID: 3287375995027968800}
-  - component: {fileID: 3937999911878051019}
-  - component: {fileID: 1209101536209612363}
+  - component: {fileID: 6942288768112124506}
+  - component: {fileID: 5582275753849655462}
   m_Layer: 5
   m_Name: Album_img
   m_TagString: Untagged
@@ -327,7 +327,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304001062741778256}
   m_CullTransparentMesh: 1
---- !u!114 &3937999911878051019
+--- !u!114 &6942288768112124506
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 304001062741778256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -347,17 +347,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f1b9428cf0cae3e4a8b9d58f717990c7, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!114 &1209101536209612363
+  m_Texture: {fileID: 2800000, guid: f1b9428cf0cae3e4a8b9d58f717990c7, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!114 &5582275753849655462
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -369,7 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f19b7e2285c104f6ca47d583f3e5444f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_EffectFactor: 0
+  m_EffectFactor: 0.9058203
   m_Width: 0.25
   m_Rotation: 135
   m_Softness: 1
@@ -7313,11 +7310,12 @@ MonoBehaviour:
   - {fileID: 6383583113988590171}
   - {fileID: 4645032340478467175}
   - {fileID: 3253006116248874385}
-  magazineOn: {fileID: 0}
-  magazineOff: {fileID: 0}
   magazineImage: {fileID: 0}
   SceneAppearEffectImage: {fileID: 0}
   nameCardBasicSprite: {fileID: 21300000, guid: 531ba499c224d6d469c861e949adc7c1, type: 3}
+  rhythmAlbum: {fileID: 6942288768112124506}
+  defult: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
+  noAlbum: {fileID: 4574631077794487459}
 --- !u!1 &6340305820405107098
 GameObject:
   m_ObjectHideFlags: 0

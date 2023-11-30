@@ -25,6 +25,7 @@ namespace Snowballs.Client.View
         [SerializeField] private TMP_Text bonus;
 
         [SerializeField] private TMP_Text price;
+        [SerializeField] private TMP_Text doubleText;
 
         private Param param;
         
@@ -38,6 +39,8 @@ namespace Snowballs.Client.View
 
             public string count;
             public string bouns;
+            
+            public string doubleLocale;
 
             public Action<Param, GameObject> onClickToPurchase;
         }
@@ -49,6 +52,11 @@ namespace Snowballs.Client.View
             
             if(ShopScene.shopCheck)
                 StartCoroutine(WaitEffect(param));
+
+            if (param.doubleLocale != null && this.doubleText!=null)
+            {
+                this.doubleText.text = param.doubleLocale;
+            }
             
             if (this.background != null)
             {

@@ -711,6 +711,7 @@ public class RenewMyinfoPopup : Popup
                         {
                             this.cards[i].Refresh(P.cardParams[i]);
                         }
+                        this.OnRefresh();
                     }
                     else
                     {
@@ -730,13 +731,34 @@ public class RenewMyinfoPopup : Popup
                     Toast.Active(LocaleController.GetSystemLocale(16), 0.8f);
                 }
 
-                this.Show();
+                this.Show();                
             }
             else
             {
                 this.Show();
             }
         });
+    }
+
+    void OnRefresh()
+    {
+        Params pB = (Params)paramBuffer;
+        MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>();
+
+        if ((myCardStorage != null) && (pB.haveCardNumberTextLocaleCode.HasValue))
+        {
+            string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
+
+            this.totalValue.text = localeText
+                 .Replace("{0}", myCardStorage.GetBestLeaderCardCount().ToString())
+                .Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
+        }
+
+        if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
+        {
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
+            this.totalValue.text = localeText.Replace("{0}", myCardStorage.GetBestLeaderCardCount().ToString()).Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
+        }
     }
 
     List<MyCardMainLeaderView.Param> GetLeaderCardParam()
