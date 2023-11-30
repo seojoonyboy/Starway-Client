@@ -539,8 +539,8 @@ namespace Artistar.Rhythm.Controller
                     // DeltaTime과 AudioSettings.dspTime가 설정한 값 이상 차이가 나면 AudioSettings.dspTime 기준으로 셋팅해준다.
                     if (Math.Abs(deltaTimeTick - this.trackCurrentTime) > MarginOfErrorValue)
                     {
-                        deltaTimeTick = this.trackCurrentTime;
                         SBDebug.Log("Margin of error Over: " + (deltaTimeTick - this.trackCurrentTime));
+                        deltaTimeTick = this.trackCurrentTime;             
                     }
 
 #if UNITY_EDITOR || UNITY_ANDROID
