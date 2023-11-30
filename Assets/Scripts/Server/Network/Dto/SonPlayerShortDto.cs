@@ -18,6 +18,8 @@ namespace Snowballs.Network.Dto
 		public Int32 stageLevel;
 		/// <summary>플레이어 챌린지 레벨</summary>
 		public Int32 challengeLevel;
+		/// <summary>가장 많이 플레이한 리듬 곡 앨범</summary>
+		public Int32 bestAlbum;
 		/// <summary>장착된 명함 코드</summary>
 		public Int32 idCard;
 		/// <summary>프로필 종류      (일반 프로필, Son 프로필)</summary>
@@ -41,6 +43,7 @@ namespace Snowballs.Network.Dto
 		/// <param name="name">플레이어 이름(닉네임)</param>
 		/// <param name="stageLevel">플레이어 스테이지 레벨</param>
 		/// <param name="challengeLevel">플레이어 챌린지 레벨</param>
+		/// <param name="bestAlbum">가장 많이 플레이한 리듬 곡 앨범</param>
 		/// <param name="idCard">장착된 명함 코드</param>
 		/// <param name="profileKind">프로필 종류      (일반 프로필, Son 프로필)</param>
 		/// <param name="profile">장착된 프로필 이미지 코드</param>
@@ -49,12 +52,13 @@ namespace Snowballs.Network.Dto
 		/// <param name="collectSonCount">보유한 Son카드 종류 수</param>
 		/// <param name="lobbyKind">로비 이미지 종류      (스테이지, 스페셜)</param>
 		/// <param name="lobby">장착된 로비 이미지 코드</param>
-		public SonPlayerShortDto(UInt32 uid, String name, Int32 stageLevel, Int32 challengeLevel, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby)
+		public SonPlayerShortDto(UInt32 uid, String name, Int32 stageLevel, Int32 challengeLevel, Int32 bestAlbum, Int32 idCard, EquipKind profileKind, Int32 profile, SonCardDto[] bestSonCards, UInt32 collectCount, UInt32 collectSonCount, EquipKind lobbyKind, Int32 lobby)
 		{
 			this.uid = uid;
 			this.name = name;
 			this.stageLevel = stageLevel;
 			this.challengeLevel = challengeLevel;
+			this.bestAlbum = bestAlbum;
 			this.idCard = idCard;
 			this.profileKind = profileKind;
 			this.profile = profile;

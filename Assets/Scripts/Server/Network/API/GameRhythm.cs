@@ -78,22 +78,5 @@ namespace Snowballs.Network.API
 				cb(response);
 			});
 		}
-
-		/// 리듬 모드 시즌 보상 요청
-		/// <summary>
-		/// <para>리듬 모드 시즌 보상을 요청한다.</para>
-		/// </summary>
-		/// <param name="data">요청 데이터</param>
-		/// <param name="cb">응답 결과</param>
-		public static void SeasonReward(RequestDto<CodeDto> data, Action<ResponseDto<AcquiredItemDto>> cb)
-		{
-#if UNITY_EDITOR
-			Debug.Log("<color=green>[SBHttp.RequestAPI(Post):/api/rhythm/reward/season]</color> " + JsonUtility.ToJson(data));
-#endif
-			SBHttp.RequestAPI<CodeDto, AcquiredItemDto>(BestHTTP.HTTPMethods.Post, "/api/rhythm/reward/season", data, (response) =>
-			{
-				cb(response);
-			});
-		}
 	}
 }
