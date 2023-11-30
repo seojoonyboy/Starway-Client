@@ -164,6 +164,7 @@ namespace Snowballs.Client.View.Lobby
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;                
                 this.selectSong.SetActive(true);
                 this.ranking.SetActive(true);
+                this.musicView.isReward(idCode);
             }
             else
             {
@@ -183,6 +184,7 @@ namespace Snowballs.Client.View.Lobby
                 this.selectSong.SetActive(false);
                 this.ranking.SetActive(false);
                 this.isSelect = false;
+                this.musicView.isReward(0);
             }
         }
 

@@ -10592,6 +10592,24 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public bool isReward(int code)
+            {
+                bool isActive = false;
+                foreach (var info in SBDataSheet.Instance.RhythmRankingInfo.Values)
+                {
+                    if (code == info.RhythmSongRankingList)
+                    {
+                        isActive = info.RhythmRankingUse;
+                    }
+                    else
+                    {
+                        isActive = false;
+                    }
+                }
+
+                return isActive;
+            }
+
             public RhythmDto GetRhythmData(int code, int mode)
             {
                 RhythmDto dto = null;
