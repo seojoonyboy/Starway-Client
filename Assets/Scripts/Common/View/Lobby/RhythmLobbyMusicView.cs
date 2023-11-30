@@ -554,9 +554,8 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 1;
                     GameStorage.RhythmGameStorage.rhythmSong.musicCode = cellView.idCode;                    
-                    Grad();
-                    var active = GameStorage.RhythmGameStorage.rhythmSong.isReward(cellView.idCode);
-                    rankingRewardBtn.SetActive(active);
+                    Grad();                    
+                    rankingRewardBtn.SetActive(false);
                     break;
                 case 1:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -572,9 +571,8 @@ namespace Snowballs.Client.View.Lobby
                     hardOnOff[1].SetActive(false);
                     veryOnOff[0].SetActive(false);
                     veryOnOff[1].SetActive(true);
-                    Grad();
-                    var active1 = GameStorage.RhythmGameStorage.rhythmSong.isReward(cellView.idCode);
-                    rankingRewardBtn.SetActive(active1);
+                    Grad();                    
+                    rankingRewardBtn.SetActive(false);
                     break;
                 case 2:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -602,9 +600,8 @@ namespace Snowballs.Client.View.Lobby
                     songLevelName = difficultyLock[3].gameObject.name;
                     GameStorage.RhythmCode = cellView.idCode;
                     GameStorage.RhythmDifficulty = 4;
-                    Grad();
-                    var active3 = GameStorage.RhythmGameStorage.rhythmSong.isReward(cellView.idCode);
-                    rankingRewardBtn.SetActive(active3);
+                    Grad();                    
+                    rankingRewardBtn.SetActive(false);
                     break;
             }
         }
