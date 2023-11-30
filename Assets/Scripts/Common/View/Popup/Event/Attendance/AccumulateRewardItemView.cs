@@ -162,10 +162,11 @@ public class AccumulateRewardItemView : MonoBehaviour
                     bool isFinished = false;
                     
                     int itemProductionCode = boxItems[i].ItemProduction;
-
-                    string iconImageResAddress = String.Empty;
-                    iconImageResAddress =LocaleController.GetItemAddress(itemProductionCode);
-
+                    var targetItemProduction = boxItems[i].GetItemProductionByItemProduction();
+                    var targetItemResource = targetItemProduction.GetItemResourceByIconImage();
+                    
+                    string iconImageResAddress = LocaleController
+                        .GetItemResourceLocale(targetItemResource);
 
                     string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
                     WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
