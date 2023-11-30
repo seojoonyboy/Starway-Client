@@ -83,18 +83,18 @@ public class RankingItemView : EnhancedScrollerCellView
 
         MyRank();
 
-        if(this.normalRankNumText.gameObject.activeSelf)
-        {
-            this.normalRankNumText.text = rankNum.ToString();
-            if (this.Data.myRankNum)
-            {
-                this.normalRankNumText.color = Color.white;
-            }
-            else
-            {
-                this.normalRankNumText.color = Color.black;
-            }
-        }             
+        //if(this.normalRankNumText.gameObject.activeSelf)
+        //{
+        //    this.normalRankNumText.text = rankNum.ToString();
+        //    if (this.Data.myRankNum)
+        //    {
+        //        this.normalRankNumText.color = Color.white;
+        //    }
+        //    else
+        //    {
+        //        this.normalRankNumText.color = Color.black;
+        //    }
+        //}             
     }
 
     public void MyRank()
