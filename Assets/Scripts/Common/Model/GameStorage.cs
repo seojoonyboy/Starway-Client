@@ -10564,6 +10564,34 @@ namespace Snowballs.Client.Model
                 }
             }
 
+            public RhythmAlbumCoverResource TotalClearAlbumCover
+            {
+                get
+                {
+                    RhythmAlbumCoverResource rhythmAlbumCoverResource = null;
+                    RhythmSongList rhythmSong = null;
+                    foreach(var song in GameStorage.RhythmGameStorage.songLists)
+                    {
+                        if (GameStorage.RhythmGameStorage.TotalCount.code == song.Code)
+                        {
+                            rhythmSong = song;
+                            break;
+                        }
+                    }
+
+                    foreach(var album in GameStorage.RhythmGameStorage.RhythmAlbum)
+                    {
+                        if(rhythmSong.RhythmAlbumSong == album.Code)
+                        {
+                            rhythmAlbumCoverResource = album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
+                        }
+                    }
+                    
+
+                    return rhythmAlbumCoverResource;
+                }
+            }
+
             public RhythmDto GetRhythmData(int code, int mode)
             {
                 RhythmDto dto = null;

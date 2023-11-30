@@ -1056,6 +1056,23 @@ namespace Snowballs.Client.Scene
                 var profileImagePath = profileStorage.GetProfileImagePath(equipedProfile);
             WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
                 WWWFile.TYPE.Bytes, String.Empty, profileImagePath);
+
+            var albumImagePath = GameStorage.RhythmGameStorage.rhythmSong.TotalClearAlbumCover;
+
+            if (albumImagePath != null)
+            {
+                p.albumPath = TextureController.GetTexturePath(albumImagePath);
+            }
+            else
+            {
+                p.albumPath = null;
+            }
+
+            if (albumImagePath != null)
+            {
+                pathList.Add(p.albumPath);
+            }
+
             if (profileImagePath != null)
             {
                 
