@@ -12,6 +12,7 @@ public class RhythmRankingRewardPopup : Popup
 
     [SerializeField] private TextMeshProUGUI descText;
     [SerializeField] private TextMeshProUGUI rewardText;
+    [SerializeField] private TextMeshProUGUI noticeText;
 
     // Start is called before the first frame update
 
@@ -39,6 +40,7 @@ public class RhythmRankingRewardPopup : Popup
         this.rewardView.InitLocales();
         descText.text = LocaleController.GetSystemLocale(40687);
         rewardText.text = LocaleController.GetSystemLocale(40686);
+        noticeText.text = LocaleController.GetSystemLocale(40685);
     }
 
 
