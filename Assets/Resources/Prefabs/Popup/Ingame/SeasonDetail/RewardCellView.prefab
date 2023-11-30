@@ -499,7 +499,7 @@ MonoBehaviour:
   meObj: {fileID: 3192626930717495090}
   normalBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
   meBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
-  normalRankColor: {r: 0, g: 0, b: 0, a: 1}
+  normalRankColor: {r: 1, g: 1, b: 1, a: 1}
   meRankColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!222 &6750513686725709883
 CanvasRenderer:
@@ -1648,8 +1648,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
