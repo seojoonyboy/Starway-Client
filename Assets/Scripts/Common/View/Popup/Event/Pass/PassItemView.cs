@@ -542,6 +542,11 @@ public class PassItemView : EnhancedScrollerCellView
                 this.passPopup.ToastMessage(82);
                 this.passPopup.RefreshForce(this.passCode,  this.itemIndex, this.passReward.Code, responseDto.data, isPremium);
 
+                CommonProcessController.PlayEffectSound(
+                    sheetName : "Common",
+                    id : 4
+                );
+                
                 //[단일 보상]프로필, 카드, 매거진
                 {
                     if (responseDto.data.acquiredItems != null && responseDto.data.acquiredItems.Length > 0)
