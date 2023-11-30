@@ -1332,6 +1332,18 @@ namespace Snowballs.Client.Scene
             this.audioController.PlaySoundEffect(sheetName, id, null, volume);
         }
 
+        public void PlaySoundEffect(string sheetName, int id, float delay, float volume = 1.0f)
+        {
+            this.audioController.PlaySoundEffectWithDelay(
+                sheetName, 
+                id, 
+                null, 
+                delay,
+                false, 
+                volume
+            );
+        }
+
         public void PlaySoundEffectAtZeroIndex(string sheetName, int id, float volume = 1.0f)
         {
             this.audioController.PlaySoundEffect(sheetName, id, null, volume, true);

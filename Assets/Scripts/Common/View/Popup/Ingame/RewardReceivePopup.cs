@@ -59,6 +59,12 @@ public class RewardReceivePopup : Popup
                 MoveEffect.PopupAppearEffect(popup);
                 break;
         }
+        
+        CommonProcessController.PlayEffectSound(
+            sheetName : "Common",
+            id : 4, 
+            delay: 0.15f
+        );
 
         switch (param.rewardParams.Count)
         {
@@ -107,9 +113,7 @@ public class RewardReceivePopup : Popup
                 GameObject rewardObj = this.items[i].transform.Find("Fx_RewardReceive").gameObject;
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
-                
-                CommonProcessController.PlayEffectSound("Common", 4);
-                
+
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:

@@ -4,6 +4,7 @@ using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using Cysharp.Threading.Tasks;
 using Snowballs.Client.Model;
 using DG.Tweening;
 using Newtonsoft.Json.Linq;
@@ -562,6 +563,25 @@ namespace Snowballs.Client.Controller
                 // }
                 //
                 fadeInOutCor = null;
+            }
+        }
+
+        public void PlaySoundEffectWithDelay(
+            string sheetName, 
+            int id, 
+            Action onFinished, 
+            float volume = 1.0f,
+            bool isZeroIndex = false,
+            float delay = 1.0f)
+        {
+            if(!SoundEffectAvailable) return;
+
+            _PlayDelay();
+            
+            async void _PlayDelay()
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(delay));
+                PlaySoundEffect(sheetName, id, onFinished, volume, isZeroIndex);
             }
         }
 
