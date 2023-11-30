@@ -383,6 +383,9 @@ namespace Artistar.Rhythm.Controller
         // 롱노트 떼기를 좀 더 여유롭게 주기위한 보정 값.
         private const float LongEndInterpolationValue = 1.15f;
 
+        // DeltaTime 의 지난시간 과 AudioSettings.dspTime 지난 시간의 오차 허용 범위. 이값 이상의 오차가 발생할 경우 AudioSettings.dspTime로 현재시간을 적용해준다. (매 프레임 많이 발생하면안됨..)
+        private const float MarginOfErrorValue = 0.02f;
+
         private bool AccurateFlick = false;
 
         private const string INGAME_CONST = "Ingame";
@@ -473,6 +476,8 @@ namespace Artistar.Rhythm.Controller
         private float deltaTimeTick = 0;
         private bool isFirstMusic = true;
 
+        private bool isResume = false;
+
         void Update()
         {
             if (StageState.Play == this._state)
@@ -519,14 +524,30 @@ namespace Artistar.Rhythm.Controller
                       Debug.Log("gameTime : " + (gameTime - this.trackStartTime));
                     */
                     #endregion
+
                     deltaTimeTick = delta + oldDeltaTimeTick;
-#if UNITY_EDITOR || UNITY_ANDROID
+
                     this.SetTrackCurrentTime();
-                    
+
+                    // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (isResume)
+                    {
+                        deltaTimeTick = this.trackCurrentTime;
+                        isResume = false;
+                    }
+
+                    // DeltaTime과 AudioSettings.dspTime가 설정한 값 이상 차이가 나면 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (Math.Abs(deltaTimeTick - this.trackCurrentTime) > MarginOfErrorValue)
+                    {
+                        deltaTimeTick = this.trackCurrentTime;
+                        SBDebug.Log("Margin of error Over: " + (deltaTimeTick - this.trackCurrentTime));
+                    }
+
+#if UNITY_EDITOR || UNITY_ANDROID
                     this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
 #elif UNITY_IOS
-                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지...
+                    // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
                     if(isFirstMusic)
                     {
                         this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
@@ -534,15 +555,14 @@ namespace Artistar.Rhythm.Controller
                     }
                     else
                     {
-                        this.SetNewTick(this.oldTick + delta);
+                        this.SetNewTick(deltaTimeTick);
                     }          
 #endif
-
                 }
                 else
-                {
-                    deltaTimeTick = this.oldTick + delta;
-                    this.SetNewTick(this.oldTick + delta);                 
+                {               
+                   // deltaTimeTick = this.oldTick + delta;
+                    this.SetNewTick(this.oldTick + delta);
                 }
 
                 // 지금은 사용하지 않음. 필요하면 살릴수있다.
@@ -852,7 +872,8 @@ namespace Artistar.Rhythm.Controller
                 this.trackTotalPauseTime += (float)(AudioSettings.dspTime - this.trackPauseTime);
                 this.trackPauseTime = 0;
 
-                this.oldDeltaTimeTick = this.trackCurrentTime;
+                // this.oldDeltaTimeTick = this.trackCurrentTime;
+                isResume = true;
             }
         }
 
@@ -1099,7 +1120,7 @@ namespace Artistar.Rhythm.Controller
         void StartMusic()
         {
             this.musicAudioSource.clip = InGameLoadingScene.LoadDatas.AudioClips[audioIndex];
-            this.musicAudioSource.Play();
+            //this.musicAudioSource.Play();
             this.trackStartTime = AudioSettings.dspTime;
             this.musicAudioSource.PlayScheduled(this.trackStartTime);
         }
@@ -1111,6 +1132,8 @@ namespace Artistar.Rhythm.Controller
             if (this.stage.totalPlayTime < this.oldTick)
             {
                 this.UpdateStageState(StageState.Completed);
+
+                this.musicAudioSource.Stop();
 
                 this.ForcedFerverOff();
 

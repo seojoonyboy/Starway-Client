@@ -179,16 +179,16 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
                 otherPlayerItem.grade = (RhythmLeaderCardsGrade)players[i].grade;       //클리어한 등급
                 otherPlayerItem.score = players[i].score; // 클리어한 최고 높은 점수
                 otherPlayerItem.profileCode = players[i].profile;
-                if (otherPlayerItem.nickName == myItem.nickName)
-                {
-                    otherPlayerItem.myRankNum = true;
-                    otherPlayerItem.myRankBG = true;
-                }
-                else
-                {
-                    otherPlayerItem.myRankNum = false;
-                    otherPlayerItem.myRankBG = false;
-                }
+                //if (otherPlayerItem.nickName == myItem.nickName)
+                //{
+                //    otherPlayerItem.myRankNum = true;
+                //    otherPlayerItem.myRankBG = true;
+                //}
+                //else
+                //{
+                //    otherPlayerItem.myRankNum = false;
+                //    otherPlayerItem.myRankBG = false;
+                //}
                 _data.Add(otherPlayerItem);
             }
         }
