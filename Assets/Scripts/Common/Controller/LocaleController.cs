@@ -91,6 +91,12 @@ public class LocaleController : MonoBehaviour
         var systemLocale = SBDataSheet.Instance.SystemLocale[code];
         return GetSystemLocale(systemLocale);
     }
+    
+    public static string GetStoreLocale(int code)
+    {
+        var storeLocale = SBDataSheet.Instance.StoreLocale[code];
+        return GetStoreLocale(storeLocale);
+    }
 
     public static string GetCardProfileLocale(int code)
     {
