@@ -850,8 +850,8 @@ namespace Snowballs.Client.Controller
                     OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
                         .GetAvailableAudioPlayer(SE_Type, id);
                     
-                    SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
-                    SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
+                    //SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    //SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
 
                     if (oboeAudioClipPlayer == null)
                     {
@@ -928,8 +928,8 @@ namespace Snowballs.Client.Controller
             if (sheetName != "Ingame")
             {
                 Channel targetChannel = (Channel)Enum.Parse(typeof(Channel), sheetName);
-                SBDebug.Log("GetTargetChannel sheetName : " + sheetName);
-                SBDebug.Log("targetChannel : " + targetChannel);
+                //SBDebug.Log("GetTargetChannel sheetName : " + sheetName);
+                //SBDebug.Log("targetChannel : " + targetChannel);
                 return targetChannel;
             }
             else
