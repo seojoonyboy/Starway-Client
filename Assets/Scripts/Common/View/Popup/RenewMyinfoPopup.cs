@@ -72,6 +72,7 @@ public class RenewMyinfoPopup : Popup
     
     [SerializeField] private RawImage rhythmAlbum;
     [SerializeField] private Texture defult;
+    [SerializeField] private TextMeshProUGUI noAlbum;
 
     private ToggleType currentType;
     public new class Params : Popup.Params
@@ -298,6 +299,8 @@ public class RenewMyinfoPopup : Popup
 
         if (pB.albumPath != null)
         {
+            noAlbum.gameObject.SetActive(false);
+            rhythmAlbum.gameObject.SetActive(true);
             TextureController.GetTexture(pB.albumPath, true, (boolRes, texture) =>
             {
                 if (boolRes)
@@ -306,7 +309,8 @@ public class RenewMyinfoPopup : Popup
         }
         else
         {
-            rhythmAlbum.texture = defult;
+            noAlbum.gameObject.SetActive(true);
+            rhythmAlbum.gameObject.SetActive(false);
         }
 
         int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;
@@ -372,15 +376,14 @@ public class RenewMyinfoPopup : Popup
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
 
             this.totalValue.text = localeText
-                 .Replace("{0}", myCardStorage.MyCardCount.ToString())
-                .Replace("{1}", myCardStorage.AllCardCount.ToString());
+                 .Replace("{0}", myCardStorage.GetBestLeaderCardCount().ToString())
+                .Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
         }
 
         if ((myCardStorage != null) && (pB.inventoryStatusTextLocaleCode.HasValue))
         {
-            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);
-            Debug.Log(localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString()));
-            this.totalValue.text = localeText.Replace("{0}", myCardStorage.MyCardCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
+            string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
+            this.totalValue.text = localeText.Replace("{0}", myCardStorage.GetBestLeaderCardCount().ToString()).Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
         }
     }
 

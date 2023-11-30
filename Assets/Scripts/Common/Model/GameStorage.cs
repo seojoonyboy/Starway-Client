@@ -10572,19 +10572,21 @@ namespace Snowballs.Client.Model
                     RhythmSongList rhythmSong = null;
                     foreach(var song in GameStorage.RhythmGameStorage.songLists)
                     {
-                        if (GameStorage.RhythmGameStorage.TotalCount.code == song.Code)
+                        if (GameStorage.RhythmGameStorage.TotalCount != null && GameStorage.RhythmGameStorage.TotalCount.code == song.Code)
                         {
                             rhythmSong = song;
                             break;
                         }
+                        else rhythmSong = null;
                     }
 
                     foreach(var album in GameStorage.RhythmGameStorage.RhythmAlbum)
                     {
-                        if(rhythmSong.RhythmAlbumSong == album.Code)
+                        if (rhythmSong != null && rhythmSong.RhythmAlbumSong == album.Code)
                         {
                             rhythmAlbumCoverResource = album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
                         }
+                        else rhythmAlbumCoverResource = null;
                     }
                     
 
