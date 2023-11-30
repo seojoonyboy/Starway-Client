@@ -279,6 +279,16 @@ public class SceneController : MonoBehaviour
         }
     }
 
+    public static bool IsLandScapeScene()
+    {
+        if(currentSceneSceneId == Scene.RhythmInGameLoading || currentSceneSceneId == Scene.RhythmInGame || currentSceneSceneId == Scene.RhythmResult)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     public static void RefreshTopView()
     {
         ChangeTopView(SceneController.currentSceneSceneId);
