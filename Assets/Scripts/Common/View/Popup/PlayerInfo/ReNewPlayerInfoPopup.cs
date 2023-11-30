@@ -45,12 +45,16 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private RoundPortraitView portraitView;
     [SerializeField] private MyCardMainLeaderView[] smallCardViews;
 
-    [SerializeField] private GameObject magazineOn;
-    [SerializeField] private GameObject magazineOff;
+    //[SerializeField] private GameObject magazineOn;
+    //[SerializeField] private GameObject magazineOff;
     [SerializeField] private RawImage magazineImage;
     
     [SerializeField] private GameObject SceneAppearEffectImage;             //SWAT
     [SerializeField] private Sprite nameCardBasicSprite;
+
+    [SerializeField] private RawImage rhythmAlbum;
+    [SerializeField] private Texture defult;
+    [SerializeField] private TextMeshProUGUI noAlbum;
 
     public new class Params : Popup.Params
     {
@@ -71,6 +75,7 @@ public class ReNewPlayerInfoPopup : Popup
         public List<MyCardMainLeaderView.Param> cardParams;
         public WWWFile.DownloadPath magazinePath;
         public WWWFile.DownloadPath idCard;
+        public WWWFile.DownloadPath albumPath;
 
     }
     
@@ -176,17 +181,17 @@ public class ReNewPlayerInfoPopup : Popup
             }
         }
 
-        if (pB.magazinePath != null)
-        {
-            this.magazineImage.SetTexture(pB.magazinePath);
-            this.magazineOn.gameObject.SetActive(true);
-            this.magazineOff.gameObject.SetActive(false);
-        }
-        else
-        {
-            this.magazineOn.gameObject.SetActive(false);
-            this.magazineOff.gameObject.SetActive(true);
-        }
+        //if (pB.magazinePath != null)
+        //{
+        //    this.magazineImage.SetTexture(pB.magazinePath);
+        //    this.magazineOn.gameObject.SetActive(true);
+        //    this.magazineOff.gameObject.SetActive(false);
+        //}
+        //else
+        //{
+        //    this.magazineOn.gameObject.SetActive(false);
+        //    this.magazineOff.gameObject.SetActive(true);
+        //}
 
         switch (CommonProcessController.GetNameString())
         {
@@ -197,6 +202,22 @@ public class ReNewPlayerInfoPopup : Popup
             default:
                 MoveEffect.PopupFadeEffect(SceneAppearEffectImage,1f);
                 break;
+        }
+
+        if (pB.albumPath != null)
+        {
+            noAlbum.gameObject.SetActive(false);
+            rhythmAlbum.gameObject.SetActive(true);
+            TextureController.GetTexture(pB.albumPath, true, (boolRes, texture) =>
+            {
+                if (boolRes)
+                    rhythmAlbum.texture = texture;
+            });
+        }
+        else
+        {
+            noAlbum.gameObject.SetActive(true);
+            rhythmAlbum.gameObject.SetActive(false);
         }
     }
 
@@ -226,10 +247,10 @@ public class ReNewPlayerInfoPopup : Popup
             this.leaderCardHeaderText.text = this.GetSystemLocale(pB.leaderCardHeaderLocaleCode.Value);
         }
 
-        if (pB.magazineHeaderLocaleCode.HasValue)
-        {
-            this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
-        }
+        //if (pB.magazineHeaderLocaleCode.HasValue)
+        //{
+        //    this.magazineHeaderText.text = this.GetSystemLocale(pB.magazineHeaderLocaleCode.Value);
+        //}
 
 
         MyCardStorage myCardStorage = GameStorage.Instance.GetStorage<MyCardStorage>(); 
@@ -237,7 +258,7 @@ public class ReNewPlayerInfoPopup : Popup
         if (pB.haveCardNumberTextLocaleCode.HasValue)
         {
             string localeText = this.GetSystemLocale(pB.haveCardNumberTextLocaleCode.Value);
-            this.haveCardNumberText.text = localeText.Replace("{0}", pB.playerDto.collectSonCount.ToString()).Replace("{1}", myCardStorage.AllCardCount.ToString());
+            this.haveCardNumberText.text = localeText.Replace("{0}", pB.playerDto.bestSonCards.Length.ToString()).Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
         }
 
         if (pB.uidHeaderLocaleCode.HasValue)
@@ -250,6 +271,16 @@ public class ReNewPlayerInfoPopup : Popup
         if (pB.starWayHeaderLocaleCode.HasValue)
         {
             this.starWayHeaderText.text = GetSystemLocale(pB.starWayHeaderLocaleCode.Value);
+        }
+
+        if(pB.playerDto.bestAlbum != 0)
+        {
+
+        }
+        else
+        {
+            rhythmAlbum.gameObject.SetActive(false);
+            noAlbum.gameObject.SetActive(true);
         }
         
     }
