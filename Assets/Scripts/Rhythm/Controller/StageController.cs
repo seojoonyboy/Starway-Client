@@ -340,7 +340,7 @@ namespace Artistar.Rhythm.Controller
 
 #if UNITY_EDITOR || UNITY_ANDROID
         // 노트 체크하기위한 X값.
-        private const float DeviceSyncInterpolationTime = -0.01f;
+        private const float DeviceSyncInterpolationTime = -0f;
 #elif UNITY_IOS
         private const float DeviceSyncInterpolationTime = 0.02f;
 #else
@@ -536,15 +536,17 @@ namespace Artistar.Rhythm.Controller
                         isResume = false;
                     }
 
+                    //SBDebug.Log(deltaTimeTick  + " // " +  this.trackCurrentTime);
+
                     // DeltaTime과 AudioSettings.dspTime가 설정한 값 이상 차이가 나면 AudioSettings.dspTime 기준으로 셋팅해준다.
-                    if (Math.Abs(deltaTimeTick - this.trackCurrentTime) > MarginOfErrorValue)
+                    /*if (Math.Abs(deltaTimeTick - this.trackCurrentTime) > MarginOfErrorValue)
                     {
                         SBDebug.Log("Margin of error Over: " + (deltaTimeTick - this.trackCurrentTime));
-                        deltaTimeTick = this.trackCurrentTime;             
-                    }
+                       //deltaTimeTick = this.trackCurrentTime;             
+                    }*/
 
 #if UNITY_EDITOR || UNITY_ANDROID
-                    this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
+                //    this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
                     this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
@@ -1013,12 +1015,12 @@ namespace Artistar.Rhythm.Controller
         {
         //    this.trackCurrentTime = (float)(AudioSettings.dspTime - this.trackStartTime);
 
-            unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
+            /*unscaledDeltaTime = Time.unscaledTime - previousFrameTime;
             if (!AudioListener.pause && unscaledDeltaTime < 0.1f)
             {
                 interpolatedDspTime += unscaledDeltaTime;
             }
-            previousFrameTime = Time.unscaledTime;
+            previousFrameTime = Time.unscaledTime;*/
 
             // dspTime이 변화했으면 보간된 시간 변수에도 적용한다.
             if (AudioSettings.dspTime != lastReportedPlayheadPosition)
@@ -1120,7 +1122,7 @@ namespace Artistar.Rhythm.Controller
         void StartMusic()
         {
             this.musicAudioSource.clip = InGameLoadingScene.LoadDatas.AudioClips[audioIndex];
-            //this.musicAudioSource.Play();
+            this.musicAudioSource.Play();
             this.trackStartTime = AudioSettings.dspTime;
             this.musicAudioSource.PlayScheduled(this.trackStartTime);
         }
