@@ -726,13 +726,8 @@ public class AttendanceCheckPopup : Popup
                                     //2단계...누적포상 팝업
                                     var i1 = i;
                                     
-                                    var itemProduction = dailyCumReward.GetItemProductionByItem();
-                                    bool isCardItem = (ItemDataItemType)itemProduction.ItemType == ItemDataItemType.Card;
-                                    if (isCardItem)
-                                    {
-                                        copiedAcquiredItemDto.cards = acquiredItemDto.cards;
-                                        itemDto.cards = copiedAcquiredItemDto.cards;
-                                    }
+                                    copiedAcquiredItemDto.cards = acquiredItemDto.cards;
+                                    itemDto.cards = copiedAcquiredItemDto.cards;
 
                                     isCloseBlack = false;
                                     ViewController.OpenRewardPopup(itemDto, () =>
