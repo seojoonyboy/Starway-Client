@@ -520,4 +520,10 @@ public class EventMissionListPopup : Popup, IEnhancedScrollerDelegate
 
         this.GetReward(MissionStatusType.Receivable, pB.missionCode, 0);
     }
+    
+    public override void OnBack()
+    {
+        _eventMissionInfoPopup.Show();
+        base.OnBack();
+    }
 }

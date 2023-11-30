@@ -159,9 +159,10 @@ public class EventMissionInfoPopup : Popup, IEnhancedScrollerDelegate
         p.eventMissionInfoPopup = this;
         p.index = index;
 
+        this.Hide();
+        
         Popup.Load("Mission/EventMissionListPopup", p, (popup, result) =>
         {
-
             //PopupRoot.Instance.CloseNoneResultAllPopup();            
             if (result.args != null)
             {
