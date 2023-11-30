@@ -33,7 +33,7 @@ public class RewardReceivePopup : Popup
     [SerializeField] private ParticleSystem particle;
     [SerializeField] private RewardParticleEffectView rewardParticleEffectView;
 
-    [SerializeField] private float effectAppearAfterSec = 0.9f;      //Glow 효과 지연 시간 [밀리 세컨드]
+    [SerializeField] private float effectAppearAfterSec = 0.3f;      //Glow 효과 지연 시간 [밀리 세컨드]
     public float value;
 
     private const int NUM_PER_ROW = 4;
@@ -52,7 +52,7 @@ public class RewardReceivePopup : Popup
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+            case CommonProcessController.IKONINFO:
                 break;
             
             default:
@@ -107,19 +107,24 @@ public class RewardReceivePopup : Popup
                 GameObject rewardObj = this.items[i].transform.Find("Fx_RewardReceive").gameObject;
                 rewardObj.SetActive(true);
                 RewardParticleEffectView effectView = rewardObj.GetComponent<RewardParticleEffectView>();
-
+                
+                CommonProcessController.PlayEffectSound("Common", 4);
+                
                 switch (CommonProcessController.GetNameString())
                 {
                     case CommonProcessController.KWONEUNBIINFO:
-                case CommonProcessController.IKONINFO: 
+                    case CommonProcessController.IKONINFO: 
                         if (this.IsNormalType(param.rewardParams[i].itemCode)) 
                             effectView.PlayNormalEffect(effectAppearAfterSec).Forget();
-                        else effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
+                        else 
+                            effectView.PlaySpecialEffect(effectAppearAfterSec).Forget();
                         break;
                     
                     default:
-                        if (this.IsNormalType(param.rewardParams[i].itemCode)) effectView.PlayNormalEffect(effectAppearAfterSec);
-                        else effectView.PlaySpecialEffect(effectAppearAfterSec);
+                        if (this.IsNormalType(param.rewardParams[i].itemCode)) 
+                            effectView.PlayNormalEffect(effectAppearAfterSec);
+                        else 
+                            effectView.PlaySpecialEffect(effectAppearAfterSec);
                         break;
                 }
             }

@@ -253,12 +253,10 @@ public class GachaPopup : Popup
     {
         Params param = this.paramBuffer as GachaPopup.Params;
         var itemParam = param.itemParams[openCount];
-
-
+        
         switch (itemParam.itemType)
         {
             case ItemDataItemType.LevelUpItem:
-
                 Sequence openSeq;
                 openSeq = DOTween.Sequence().OnStart(() =>
                 {
@@ -280,16 +278,15 @@ public class GachaPopup : Popup
                     .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 0.6f).From().SetEase(Ease.OutSine))
                     .Join(openInfo.transform.DOLocalMoveY(-150f, 0.6f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
                     {
-                       this.confirmButton.gameObject.SetActive(true);
-
-                       if (param.itemParams.Count > 1)
-                       {
-                           if (!this.isGachaResult)
-                               this.gachaSkipButton.gameObject.SetActive(true);
-                       }
-                       SBDebug.Log("OnComplete");
+                        this.confirmButton.gameObject.SetActive(true);
+                        
+                        if (param.itemParams.Count > 1) 
+                        { 
+                            if (!this.isGachaResult) 
+                                this.gachaSkipButton.gameObject.SetActive(true); 
+                        }
+                        SBDebug.Log("OnComplete");
                     });
-
                 break;
 
             case ItemDataItemType.CardSon:
@@ -304,20 +301,28 @@ public class GachaPopup : Popup
                     this.openCardItemCanvas.alpha = 0;
                     this.openInfo.transform.GetComponent<CanvasGroup>().alpha = 0;
                     this.openView.gameObject.SetActive(true);
-                }).SetDelay(0.1f).AppendCallback(() => GameScene.Instance.ShowGlitch()).Join(backgroundCanvas.DOFade(0, 0.2f).From().SetEase(Ease.OutSine)).AppendInterval(0.25f).AppendCallback(() => LightEffect(itemParam)).AppendInterval(0.5f).Append(openCardItemCanvas.DOFade(0, 1f).From().SetEase(Ease.InQuad))
-                   .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 1f).From().SetEase(Ease.OutSine))
-                   .Join(openInfo.transform.DOLocalMoveY(-150f, 1f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
-                   {
-                       this.confirmButton.gameObject.SetActive(true);
-
-                       if (param.itemParams.Count > 1)
-                       {
-                           if(!this.isGachaResult)
-                               this.gachaSkipButton.gameObject.SetActive(true);
-                       }
-                       SBDebug.Log("OnComplete");
+                })
+                    .SetDelay(0.1f)
+                    .AppendCallback(() => GameScene.Instance.ShowGlitch())
+                    .Join(backgroundCanvas.DOFade(0, 0.2f).From().SetEase(Ease.OutSine))
+                    .AppendInterval(0.25f).AppendCallback(() =>
+                    {
+                        LightEffect(itemParam);
+                        CommonProcessController.PlayEffectSound("Card", 0);
+                    }).AppendInterval(0.5f)
+                    .Append(openCardItemCanvas.DOFade(0, 1f).From().SetEase(Ease.InQuad))
+                    .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 1f).From().SetEase(Ease.OutSine))
+                    .Join(openInfo.transform.DOLocalMoveY(-150f, 1f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
+                    {
+                        this.confirmButton.gameObject.SetActive(true);
+                        
+                        if (param.itemParams.Count > 1) 
+                        { 
+                            if(!this.isGachaResult) 
+                                this.gachaSkipButton.gameObject.SetActive(true); 
+                        } 
+                        SBDebug.Log("OnComplete");
                    });
-
                 break;
         }
 
@@ -332,9 +337,6 @@ public class GachaPopup : Popup
     public void LightEffect(GachaItemParam param)
     {
         if (!param.isNew) return;
-        
-        CommonProcessController.PlayEffectSound("Card", 0);
-        
         lightObj.gameObject.SetActive(false);
         lightObj.gameObject.SetActive(true);
         

@@ -1203,11 +1203,11 @@ namespace Snowballs.Client.Scene
              CoroutineTaskManager.AddTask(ChangeGlitchValue());*/
 
             if(limitlessGlitch7 == null)
-           postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
+                postProcessVolume.profile.TryGetSettings(out limitlessGlitch7);
 
             limitlessGlitch7.active = true;     
-           t = 0;
-           CoroutineTaskManager.AddTask(ChangeGlitch7Value());
+            t = 0;
+            CoroutineTaskManager.AddTask(ChangeGlitch7Value());
         }
 
         //    private float speed = 25f;
