@@ -536,6 +536,8 @@ namespace Snowballs.Client.Controller.Tutorial
     {
         if(string.IsNullOrEmpty(context)) return;
         
+        CommonProcessController.PlayEffectSound("Common", 5);
+        
         this.textUICanvas.gameObject.SetActive(true);
         this.IsTypingText = true;
 

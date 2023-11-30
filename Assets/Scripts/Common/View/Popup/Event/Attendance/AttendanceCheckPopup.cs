@@ -636,6 +636,8 @@ public class AttendanceCheckPopup : Popup
 
         this.LockItemView();
         
+        CommonProcessController.PlayEffectSound("Common", 3);
+        
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
@@ -682,6 +684,8 @@ public class AttendanceCheckPopup : Popup
                 //end Deep Copy
 
                 this.rewardPopupDimmedObj.SetActive(true);
+                
+                CommonProcessController.PlayEffectSound("Common", 2);
                 
                 //1단계...보상 획득 팝업 처리
                 ViewController.OpenRewardPopup(copiedAcquiredItemDto, () =>
