@@ -627,11 +627,11 @@ public class RenewMyinfoPopup : Popup
         {
             case CommonProcessController.KWONEUNBIINFO:
                 case CommonProcessController.IKONINFO: 
-                param.artistCount = 9;
+                param.artistCount = 6;
                 break;
             
             default:
-                param.artistCount = 6;
+                param.artistCount = 9;
                 break;
         }
         param.noneText = LocaleController.GetSystemLocale(511);
