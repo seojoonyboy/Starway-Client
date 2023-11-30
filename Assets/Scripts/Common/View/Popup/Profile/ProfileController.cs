@@ -211,6 +211,8 @@ namespace Snowballs.Client.Controller.Profile
 
             var targetIndex = this.profilePools.FindIndex(target => target.Code.Equals(param.profileCode));
             GameStorage.PlayerStorage.PlayerDto.profile = this.profilePools[targetIndex].Code;
+            GameStorage.EquipProfileArtistCode = param.artistCode;
+            
             param.isEquipped = true;
 
             var dataIndex = this.data.FindIndex(target => target.profileCode.Equals(param.profileCode));

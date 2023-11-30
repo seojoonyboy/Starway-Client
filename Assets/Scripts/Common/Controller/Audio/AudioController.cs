@@ -3,6 +3,7 @@ using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using AYellowpaper.SerializedCollections;
 using Cysharp.Threading.Tasks;
 using Snowballs.Client.Model;
@@ -34,6 +35,8 @@ namespace Snowballs.Client.Controller
         private Dictionary<Channel, List<AudioSource>> audioSourcePool;
         private AndroidAudioController androidAudioController;
 
+        private Dictionary<string, List<TitleVoiceData>> titleVoiceMap;
+        
         private bool _isPreviewOpened = false;
         public bool IsPreviewOpened
         {
@@ -69,33 +72,80 @@ namespace Snowballs.Client.Controller
 
         public void Awake()
         {
-            StartCoroutine(InitTitleBGM());
+            StartCoroutine(Initialize());
+        }
+
+        public enum LogoVoiceType
+        {
+            SNOWBALLS = 0,
+            ENTERTAINMENT = 1
+        }
+        
+        public void PlayTitleLogoVoice(LogoVoiceType voiceType, float volume = 1.0f)
+        {
+            int equipProfileArtistCode = GameStorage.EquipProfileArtistCode;
             
-#if !UNITY_EDITOR && UNITY_ANDROID
-#else
-            //로비(+기타) 관련 오디오 풀 초기화
+            TitleVoiceData titleVoiceData = null;
+            switch (voiceType)
             {
-                this.InitAudioSourcePool(Channel.Intro, 2);
-                this.InitAudioSourcePool(Channel.Card, 5);
-                this.InitAudioSourcePool(Channel.Lobby, 5);
-                this.InitAudioSourcePool(Channel.BGM, 1);
-                
-                this.InitAudioSourcePool(Channel.Common, 10);
-                
+                case LogoVoiceType.SNOWBALLS:
+                    {
+                        var targetList = this.titleVoiceMap["snowballs"];
+                        if (equipProfileArtistCode == -1)
+                        {
+                            int rndIndex = Random.Range(0, targetList.Count - 1);
+                            titleVoiceData = targetList[rndIndex];
+                        }
+                        else
+                        {
+                            titleVoiceData = targetList
+                                .Find(x => x.artistCode == equipProfileArtistCode);
+                        }
+                    }
+                    break;
+                case LogoVoiceType.ENTERTAINMENT:
+                    {
+                        var targetList = this.titleVoiceMap["entertainment"];
+                        if (equipProfileArtistCode == -1)
+                        {
+                            int rndIndex = Random.Range(0, targetList.Count - 1);
+                            titleVoiceData = targetList[rndIndex];
+                        }
+                        else
+                        {
+                            titleVoiceData = targetList
+                                .Find(x => x.artistCode == equipProfileArtistCode);
+                        }
+                    }
+                    break;
             }
 
-            //퍼즐, 리듬 인게임 관련 오디오 풀 초기화
+            if (titleVoiceData != null)
             {
-                this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
-                this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
-                this.InitAudioSourcePool(Channel.Puzzle_Meteor, 10);
-                this.InitAudioSourcePool(Channel.Puzzle_Bomb, 10);
-                this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
-                this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
-                this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
-                this.InitAudioSourcePool(Channel.Ingame, 10);
-            }
+                AudioClip clip = Resources.Load<AudioClip>(titleVoiceData.path);
+                if (clip != null)
+                {
+                    var targetChannel = this.GetTargetChannel("Intro", 0);
+                            
+#if UNITY_ANDROID && !UNITY_EDITOR
+                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
+                        .GetAvailableAudioPlayer(targetChannel, 0);
+                    
+                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(clip);
+                    oboeAudioClipPlayer.Volume = volume;
+                    oboeAudioClipPlayer.Play();
+#else
+                    
+                    AudioSource audioSource = this.GetAvailableAudioSource(targetChannel);
+                    if (audioSource == null) return;
+                            
+                    //Note. Android Oboe Asset 연동 예정
+                    audioSource.clip = clip;
+                    audioSource.volume = volume;
+                    audioSource.Play();
 #endif
+                }
+            }
         }
 
         private void InitAudioSourcePool(Channel channel, int poolSize)
@@ -222,7 +272,7 @@ namespace Snowballs.Client.Controller
                         }
                         audioBGM.volume = 0f;
                         if(IsPreviewOpened)
-                        ClosePreviewBGM();
+                            ClosePreviewBGM();
                         break;
                     case SceneController.Scene.MyCard:
                     case SceneController.Scene.ArtBook:
@@ -251,6 +301,42 @@ namespace Snowballs.Client.Controller
             }
         }
 
+        public IEnumerator Initialize()
+        {
+            yield return InitTitleBGM();
+            this.InitializeAudioSourcePools();
+            yield return InitTitleVoiceMap();
+        }
+
+        private void InitializeAudioSourcePools()
+        {
+#if !UNITY_EDITOR && UNITY_ANDROID
+#else
+            //로비(+기타) 관련 오디오 풀 초기화
+            {
+                this.InitAudioSourcePool(Channel.Intro, 2);
+                this.InitAudioSourcePool(Channel.Card, 5);
+                this.InitAudioSourcePool(Channel.Lobby, 5);
+                this.InitAudioSourcePool(Channel.BGM, 1);
+                
+                this.InitAudioSourcePool(Channel.Common, 10);
+                
+            }
+
+            //퍼즐, 리듬 인게임 관련 오디오 풀 초기화
+            {
+                this.InitAudioSourcePool(Channel.NormalBlock_Explode, 5);
+                this.InitAudioSourcePool(Channel.Puzzle_Rocket, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Meteor, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Bomb, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_BlackHole, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_ShootingStar, 10);
+                this.InitAudioSourcePool(Channel.Puzzle_Mission, 10);
+                this.InitAudioSourcePool(Channel.Ingame, 10);
+            }
+#endif
+        }
+
         public IEnumerator InitTitleBGM()
         {
             using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(CommonProcessController.GetTitleBGMUri, AudioType.OGGVORBIS))
@@ -272,6 +358,22 @@ namespace Snowballs.Client.Controller
                     audioBGMClips[(int)BGM.Title] = defaultBGMClip;
                 }
             }
+        }
+        
+        private IEnumerator InitTitleVoiceMap()
+        {
+            bool isFinished = false;
+            this.ReadTitleVoiceJsonFile((isSuccess) =>
+            {
+                isFinished = true;
+
+                if (!isSuccess)
+                {
+                    SBDebug.LogWarning("TitleVoice 초기화 실패");
+                }
+            });
+
+            yield return new WaitUntil(() => isFinished);
         }
 
         public IEnumerator InitLobbyBGM()
@@ -1147,6 +1249,70 @@ namespace Snowballs.Client.Controller
             audioBGM.volume = value;
         }
 
+        private void ReadTitleVoiceJsonFile(Action<bool> cb)
+        {
+            this.titleVoiceMap = new Dictionary<string, List<TitleVoiceData>>();
+            
+            var data = Resources.Load("Sounds/Sheets/TitleVoiceMap") as TextAsset;
+            if (data != null)
+            {
+                try
+                {
+                    var jArray = JArray.Parse(data.text);
+
+                    foreach (JObject item in jArray)
+                    {
+                        List<TitleVoiceData> titleVoiceDataList = new List<TitleVoiceData>();
+
+                        var snowballsVoiceSet = item["snowballs"];
+                        foreach (JObject voiceData in snowballsVoiceSet)
+                        {
+                            JValue _artistCode = voiceData["artistCode"] as JValue;
+                            string _str_artistCode = _artistCode.Value.ToString();
+                            int.TryParse(_str_artistCode, out var artistCode);
+                            JValue _path = voiceData["path"] as JValue;
+                            string path = _path.Value.ToString();
+                            
+                            TitleVoiceData titleVoiceData = new TitleVoiceData(artistCode, path);
+                            titleVoiceDataList.Add(titleVoiceData);
+                        }
+
+                        List<TitleVoiceData> cp = titleVoiceDataList.ToList();
+                        this.titleVoiceMap.Add("snowballs", cp);
+                        titleVoiceDataList.Clear();
+                        
+                        var entertainmentVoiceSet = item["entertainment"];
+                        foreach (JObject voiceData in entertainmentVoiceSet)
+                        {
+                            JValue _artistCode = voiceData["artistCode"] as JValue;
+                            string _str_artistCode = _artistCode.Value.ToString();
+                            int.TryParse(_str_artistCode, out var artistCode);
+                            JValue _path = voiceData["path"] as JValue;
+                            string path = _path.Value.ToString();
+                            
+                            TitleVoiceData titleVoiceData = new TitleVoiceData(artistCode, path);
+                            titleVoiceDataList.Add(titleVoiceData);
+                        }
+                        
+                        List<TitleVoiceData> cp2 = titleVoiceDataList.ToList();
+                        this.titleVoiceMap.Add("entertainment", cp2);
+                        titleVoiceDataList.Clear();
+                    }
+                    
+                    cb?.Invoke(true);
+                }
+                catch (Exception ex)
+                {
+                    SBDebug.LogWarning(ex.Message);
+                    cb?.Invoke(false);
+                }
+            }
+            else
+            {
+                cb?.Invoke(false);
+            }
+        }
+
         public bool ReadAudioExcelSheetData()
         {
             try
@@ -1243,6 +1409,18 @@ namespace Snowballs.Client.Controller
         {
             this.code = code;
             this.audioClip = audioClip;
+        }
+    }
+
+    public class TitleVoiceData
+    {
+        public int artistCode;
+        public string path;
+
+        public TitleVoiceData(int artistCode, string path)
+        {
+            this.artistCode = artistCode;
+            this.path = path;
         }
     }
 }

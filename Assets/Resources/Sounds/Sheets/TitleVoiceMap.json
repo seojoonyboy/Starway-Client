@@ -1,0 +1,18 @@
+[
+	{
+		"snowballs" : [
+			{"artistCode" : 1, "path" : "Sounds/SE/TITLE_VOICE/SNOWBALLS/june_001"},
+			{"artistCode" : 2, "path" : "Sounds/SE/TITLE_VOICE/SNOWBALLS/song_001"},
+			{"artistCode" : 3, "path" : "Sounds/SE/TITLE_VOICE/SNOWBALLS/bobby_001"},
+			{"artistCode" : 4, "path" : "Sounds/SE/TITLE_VOICE/SNOWBALLS/dk_001"},
+			{"artistCode" : 5, "path" : "Sounds/SE/TITLE_VOICE/SNOWBALLS/chan_001"}
+		],
+		"entertainment" : [
+			{"artistCode" : 1, "path" : "Sounds/SE/TITLE_VOICE/143/june_002"},
+			{"artistCode" : 2, "path" : "Sounds/SE/TITLE_VOICE/143/song_002"},
+			{"artistCode" : 3, "path" : "Sounds/SE/TITLE_VOICE/143/bobby_002"},
+			{"artistCode" : 4, "path" : "Sounds/SE/TITLE_VOICE/143/dk_002"},
+			{"artistCode" : 5, "path" : "Sounds/SE/TITLE_VOICE/143/chan_002"}
+		]
+	}
+]

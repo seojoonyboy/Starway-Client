@@ -197,6 +197,18 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public static int EquipProfileArtistCode
+        {
+            get
+            {
+                return PlayerPrefs.GetInt("EquipedProfileArtistCode", -1);
+            }
+            set
+            {
+                PlayerPrefs.SetInt("EquipedProfileArtistCode", value);
+            }
+        }
+
         public static int RhythmSongPos
         {
             get { return PlayerPrefs.GetInt("RhythmSongPos", 1); }

@@ -666,6 +666,11 @@ public static class CommonProcessController
         GameScene.Instance.ResetSoundEffect();
     }
 
+    public static void PlayTitleVoiceSound(AudioController.LogoVoiceType logoVoiceType, float volume = 1.0f)
+    {
+        GameScene.Instance.PlayTitleVoiceSound(logoVoiceType, volume);
+    } 
+
     public static void PlayEffectSound(string sheetName, int id, float volume = 1.0f)
     {
         GameScene.Instance.PlaySoundEffect(sheetName, id, volume);
