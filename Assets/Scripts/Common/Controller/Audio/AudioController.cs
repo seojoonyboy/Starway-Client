@@ -237,13 +237,13 @@ namespace Snowballs.Client.Controller
                         }
                         audioBGM.volume = 0.5f;
                         if (IsPreviewOpened)
-                        ClosePreviewBGM();
+                            ClosePreviewBGM();
                         break;
 
                     case SceneController.Scene.InGame:
                         StartCoroutine(LoadIngameBGM());
                         if (IsPreviewOpened)
-                        ClosePreviewBGM();
+                            ClosePreviewBGM();
                         audioBGM.volume = 0.7f;
                         break;
                 }
@@ -900,21 +900,21 @@ namespace Snowballs.Client.Controller
 
             foreach (ArtistVoice data in SBDataSheet.Instance.ArtistVoice.Values)
             {
-                // string path = AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.VoiceResource[data.VoiceRes].Address;
-                //
-                // if (VoiceMap.TryGetValue(data.Bundle, out var value))
-                // {
-                //     value.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
-                // }
-                // else
-                // {
-                //     List<VoiceInfo> pathList = new List<VoiceInfo>();
-                //     pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
-                //
-                //     VoiceMap.Add(data.Bundle, pathList);
-                // }
-                //
-                // count++;
+                string path = AssetPathController.PATH_FOLDER_ASSETS + SBDataSheet.Instance.VoiceResource[data.VoiceRes].Address;
+                
+                if (VoiceMap.TryGetValue(data.Bundle, out var value))
+                {
+                    value.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+                }
+                else
+                {
+                    List<VoiceInfo> pathList = new List<VoiceInfo>();
+                    pathList.Add(new VoiceInfo(SBDataSheet.Instance.VoiceResource[data.VoiceRes], data));
+                
+                    VoiceMap.Add(data.Bundle, pathList);
+                }
+                
+                count++;
             }
 
             voiceList = new List<VoiceResource>();
