@@ -1318,10 +1318,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1557385070933345793}
   - {fileID: 5133799175192861430}
   - {fileID: 8800773675400056624}
   - {fileID: 765596861491521528}
-  - {fileID: 1557385070933345793}
   m_Father: {fileID: 83390041323732011}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7543,6 +7543,7 @@ MonoBehaviour:
   rhythmAlbum: {fileID: 2032059843454636934}
   defult: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   noAlbum: {fileID: 4257351357828449053}
+  Info_Rhythm: {fileID: 606992798031018665}
 --- !u!1 &6338572943828235160
 GameObject:
   m_ObjectHideFlags: 0
