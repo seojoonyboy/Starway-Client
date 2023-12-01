@@ -78,7 +78,8 @@ namespace Snowballs.Client.Controller
         public enum LogoVoiceType
         {
             SNOWBALLS = 0,
-            ENTERTAINMENT = 1
+            ENTERTAINMENT = 1,
+            LOGIN = 2
         }
         
         public void PlayTitleLogoVoice(LogoVoiceType voiceType, float volume = 1.0f)
@@ -118,6 +119,14 @@ namespace Snowballs.Client.Controller
                         }
                     }
                     break;
+
+                case LogoVoiceType.LOGIN:
+                    {
+                        var targetList = this.titleVoiceMap["login"];
+                        int rndIndex = Random.Range(0, 2);
+                        titleVoiceData = targetList[rndIndex];
+                    }
+                    break;
             }
 
             if (titleVoiceData != null)
@@ -134,6 +143,12 @@ namespace Snowballs.Client.Controller
                     oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(clip);
                     oboeAudioClipPlayer.Volume = volume;
                     oboeAudioClipPlayer.Play();
+                    
+                    CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
+                        onFinished,
+                        oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
+                        oboeAudioClipPlayer
+                    ));
 #else
                     
                     AudioSource audioSource = this.GetAvailableAudioSource(targetChannel);
@@ -143,7 +158,28 @@ namespace Snowballs.Client.Controller
                     audioSource.clip = clip;
                     audioSource.volume = volume;
                     audioSource.Play();
+                    
+                    CoroutineTaskManager.AddTask(_InvokeAfter(
+                        audioSource.clip.length + 1.0f, 
+                        audioSource
+                    ));
 #endif
+                    
+                    IEnumerator _InvokeAndroidAfter(
+                        float sec, 
+                        OboeAudioClipPlayer audioClipPlayer)
+                    {
+                        yield return new WaitForSeconds(sec);
+                        audioClipPlayer.Stop();
+                    }
+                
+                    IEnumerator _InvokeAfter(float sec, AudioSource audioSource)
+                    {
+                        yield return new WaitForSeconds(sec);
+                        audioSource.Stop();
+                        audioSource.volume = 1.0f;
+                        audioSource.clip = null;
+                    }
                 }
             }
         }
@@ -1296,6 +1332,23 @@ namespace Snowballs.Client.Controller
                         
                         List<TitleVoiceData> cp2 = titleVoiceDataList.ToList();
                         this.titleVoiceMap.Add("entertainment", cp2);
+                        titleVoiceDataList.Clear();
+
+                        var loginVoiceSet = item["login"];
+                        foreach (JObject voiceData in loginVoiceSet)
+                        {
+                            JValue _artistCode = voiceData["artistCode"] as JValue;
+                            string _str_artistCode = _artistCode.Value.ToString();
+                            int.TryParse(_str_artistCode, out var artistCode);
+                            JValue _path = voiceData["path"] as JValue;
+                            string path = _path.Value.ToString();
+                            
+                            TitleVoiceData titleVoiceData = new TitleVoiceData(artistCode, path);
+                            titleVoiceDataList.Add(titleVoiceData);
+                        }
+                        
+                        List<TitleVoiceData> cp3 = titleVoiceDataList.ToList();
+                        this.titleVoiceMap.Add("login", cp3);
                         titleVoiceDataList.Clear();
                     }
                     

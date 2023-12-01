@@ -10,6 +10,7 @@ using ICSharpCode.SharpZipLib.Zip;
 using BestHTTP;
 
 using Artistar.Puzzle.Network;
+using Snowballs.Client.Controller;
 using Snowballs.Client.Controller.LogMonitor;
 using Snowballs.Client.View;
 using Snowballs.Client.Model;
@@ -134,6 +135,8 @@ namespace Snowballs.Client.Scene
             //Note. 이용약관에서 거부한 경우 이미 GameStorage.IsPushNotification는 false, FCM은 Unsubscribe 처리함
 #endif
 
+            CommonProcessController.PlayTitleVoiceSound(AudioController.LogoVoiceType.LOGIN);
+            
             //title 배경 설정
             yield return DownloadTitleImagesAndVideos();
             titleView.ActiveBILogo(GameStorage.UserAccountLanguage);
