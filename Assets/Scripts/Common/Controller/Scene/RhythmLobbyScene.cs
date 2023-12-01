@@ -677,5 +677,10 @@ namespace Snowballs.Client.Scene
 
             //this.musicView.listView.RefreshAllShownItem();
         }
+
+        public void RhythmScoreMode()
+        {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmScoreMode);
+        }
     }
 }
