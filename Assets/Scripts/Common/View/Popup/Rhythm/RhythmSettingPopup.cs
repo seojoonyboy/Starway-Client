@@ -113,9 +113,6 @@ public class RhythmSettingPopup : Popup
         InitLocale();
 
         //CommonProcessController.PlayEffectSound("Lobby", 6, 0.5f, 1f);        
-#if !UNITY_EDITOR && UNITY_ANDROID
-        GameScene.Instance.AudioController.RhythmTimingOboeAudio("Lobby", 6, null, 1);
-#endif
     }
 
     void InitLocale()

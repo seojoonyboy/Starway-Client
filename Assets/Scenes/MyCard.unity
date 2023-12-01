@@ -94017,6 +94017,7 @@ MonoBehaviour:
   rhythmNoteScoreObj: {fileID: 1280325378}
   puzzleHelpObj: {fileID: 2035127448}
   rhythmHelpObj: {fileID: 2059957429}
+  bounsScoreObj: {fileID: 1872810203}
 --- !u!1 &2046338640
 GameObject:
   m_ObjectHideFlags: 0

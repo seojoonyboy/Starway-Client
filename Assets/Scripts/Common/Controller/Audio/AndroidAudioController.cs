@@ -89,7 +89,17 @@ namespace Snowballs.Client.Controller
             var targetAudioPlayer = targetChannel[rawId.ToString()];
             return targetAudioPlayer;
         }
-    
+
+        public OboeAudioClipPlayer GetTimingAudioPlayer(AudioController.Channel channel, int rawId)
+        {
+            if (this.audioPlayers == null) return null;
+            var targetChannel = this.audioPlayers[channel];
+            var targetAudioPlayer = targetChannel[rawId.ToString()];
+            //targetAudioPlayer.Looping = true;
+            //targetAudioPlayer.Time = sec;
+            return targetAudioPlayer;
+        }
+
         public void MuteSoundEffect(AudioController.Channel channel)
         {
             if(this.audioPlayers == null) return;

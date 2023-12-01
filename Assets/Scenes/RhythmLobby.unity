@@ -1699,6 +1699,7 @@ MonoBehaviour:
   portraitView: {fileID: 243534162}
   lobbyBackground: {fileID: 1657839105}
   musicView: {fileID: 2074019827}
+  rhythmScoreModeBtn: {fileID: 1626359884}
   itemScript2: {fileID: 0}
 --- !u!1 &379869413
 GameObject:

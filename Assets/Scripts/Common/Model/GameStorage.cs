@@ -272,6 +272,12 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetInt("SelectedTutorialVoiceCode", value); }
         }
 
+        public static int SelectedTutorialVoiceResourceCode
+        {
+            get { return PlayerPrefs.GetInt("SelectedTutorialVoiceResourceCode", -1); }
+            set { PlayerPrefs.SetInt("SelectedTutorialVoiceResourceCode", value); }
+        }
+
         public static string TitleBGMFilePath
         {
             get { return PlayerPrefs.GetString("TitleBGMFilePath", String.Empty); }
@@ -9773,26 +9779,32 @@ namespace Snowballs.Client.Model
                 this.tutorialResources = new Dictionary<int, TutorialProfileResource>();
                 TutorialProfileResource resource1 = new TutorialProfileResource();
                 resource1.Code = 1;
+                resource1.artistCode = 1;
                 resource1.tutorialProfileResourceCode = 2001000;
                 
                 TutorialProfileResource resource2 = new TutorialProfileResource();
                 resource2.Code = 2;
+                resource2.artistCode = 2;
                 resource2.tutorialProfileResourceCode = 2002000;
                 
                 TutorialProfileResource resource3 = new TutorialProfileResource();
                 resource3.Code = 3;
+                resource3.artistCode = 3;
                 resource3.tutorialProfileResourceCode = 2003000;
                 
                 TutorialProfileResource resource4 = new TutorialProfileResource();
+                resource4.Code = 4;
                 resource4.Code = 4;
                 resource4.tutorialProfileResourceCode = 2004000;
                 
                 TutorialProfileResource resource5 = new TutorialProfileResource();
                 resource5.Code = 5;
+                resource5.artistCode = 5;
                 resource5.tutorialProfileResourceCode = 2005000;
                 
                 TutorialProfileResource resource6 = new TutorialProfileResource();
                 resource6.Code = 6;
+                resource6.artistCode = 6;
                 resource6.tutorialProfileResourceCode = 2006000;
                 
                 this.tutorialResources.Add(resource1.tutorialProfileResourceCode, resource1);
@@ -9837,6 +9849,7 @@ namespace Snowballs.Client.Model
             {
                 var tutorialResource = keyValuePair.Value;
                 TutorialProfile tutorialProfile = new TutorialProfile();
+                tutorialProfile.artistCode = tutorialResource.artistCode;
                 tutorialProfile.itemResourceCode = tutorialResource.tutorialProfileResourceCode;
             
                 ItemResource targetItemResource = SBDataSheet.Instance
@@ -9850,6 +9863,7 @@ namespace Snowballs.Client.Model
 
         public class TutorialProfile
         {
+            public int artistCode;
             public int itemResourceCode;
             public WWWFile.DownloadPath tutorialProfileDownloadPath;
         }
@@ -9858,6 +9872,7 @@ namespace Snowballs.Client.Model
         {
             public Int32 Code;
             public Int32 tutorialProfileResourceCode;           //itemResource Code와 매핑
+            public Int32 artistCode;
         }
     }
 
