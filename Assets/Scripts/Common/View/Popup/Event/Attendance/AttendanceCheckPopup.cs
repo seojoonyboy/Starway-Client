@@ -57,7 +57,6 @@ public class AttendanceCheckPopup : Popup
     [SerializeField] private Transform availableRewardItemExObjParent;
 
     [SerializeField] private GameObject timerObj;
-    
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
@@ -152,11 +151,13 @@ public class AttendanceCheckPopup : Popup
         if (pB.isTimerExist)
         {
             CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
+            this.headerText.GetComponent<RectTransform>().localPosition = new Vector3(0, 130f, 0);
         }
         else
         {
             this.remainingTime.text = string.Empty;
             CoroutineTaskManager.AddTask(RemainingTimeTask(signal));
+            this.headerText.GetComponent<RectTransform>().localPosition = new Vector3(0, 110f, 0);
         }
         
         this.SetLocales();

@@ -271,6 +271,13 @@ namespace Snowballs.Client.Controller
             {
                 switch (scene)
                 {
+                    case SceneController.Scene.Title:
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
+                        {
+                            audioBGM.clip = audioBGMClips[(int)BGM.Title];
+                            audioBGM.Play();
+                        }
+                        break;
                     case SceneController.Scene.Orientation:
                     case SceneController.Scene.RhythmLobby:
                         audioBGM.volume = 0f;
