@@ -1,4 +1,5 @@
 using System;
+using Snowballs.Client.Foundation;
 
 public class ConfirmPopup : Popup
 {
@@ -18,6 +19,12 @@ public class ConfirmPopup : Popup
         if(string.IsNullOrEmpty(pB.sideContext))
         {
             this.sideContext.gameObject.SetActive(false);
+        }
+
+        if(SceneController.IsLandScapeScene())
+        {
+            this.transform.Find("Bg").SetAnchors(UIExtention.AnchorPresets.MiddleCenter);
+            this.transform.Find("Bg").SetSize(1400, 900);
         }
     }
 }

@@ -438,11 +438,11 @@ namespace Artistar.Rhythm.Controller
 
            if(isAuto)
            {
-               this.imageAutoType.color = this.autoOnColor;
+               //this.imageAutoType.color = this.autoOnColor;
            }
            else
            {
-               this.imageAutoType.color = this.autoOffColor;
+               //this.imageAutoType.color = this.autoOffColor;
            }
         }
 
@@ -458,12 +458,12 @@ namespace Artistar.Rhythm.Controller
 
             if (isFailPopup)
             {
-                this.imageContinue.color = this.autoOnColor;
+                //this.imageContinue.color = this.autoOnColor;
                 InGameLoadingScene.LoadDatas.IsSceneStatus = false;
             }
             else
             {
-                this.imageContinue.color = this.autoOffColor;
+                //this.imageContinue.color = this.autoOffColor;
                 InGameLoadingScene.LoadDatas.IsSceneStatus = true;
             }
         }
