@@ -838,8 +838,6 @@ namespace Snowballs.Client.View
                     break;
 
                 case CardState.Enable:
-                    this.ChangeTopInfoView(TopInfoState.Puzzle);
-                    
                     this.gradeUpButton.gameObject.SetActive(true);
                     this.levelHelpButton.gameObject.SetActive(true);
                     this.blockScoreGroup.gameObject.SetActive(true);
@@ -894,6 +892,7 @@ namespace Snowballs.Client.View
             if (isCardRefresh)
             {
                 this.card.Refresh(param.cardParam);
+                this.ChangeTopInfoView(TopInfoState.Puzzle);
             }
 
             /*   if (param.gaugeParam.status == ExpGaugeView.ExpStatus.Max)

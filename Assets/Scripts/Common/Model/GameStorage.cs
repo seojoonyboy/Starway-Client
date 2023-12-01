@@ -3000,6 +3000,13 @@ namespace Snowballs.Client.Model
             {
                 return this.CardData.DefaultCardPower + (this.CardData.LvUpPower * (level - 1));
             }
+            
+            public double GetLevelNoteScore(int level)
+            {
+                var data = SBDataSheet.Instance.CardExpSon.Values.ToList();
+                
+                return data.Find(x => x.Code == level).CardNoteScore;
+            }
 
             public double GetGradeRatio(CardGradeType grade)
             {
