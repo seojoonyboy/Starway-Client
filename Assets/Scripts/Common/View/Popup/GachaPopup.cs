@@ -530,7 +530,7 @@ public class GachaPopup : Popup
     {
         // 결과창 보여주기.
 
-        openCount = 10;
+        openCount = 11;
         this.SetResultItem();
 
         CommonProcessController.PlayButtonSound();
