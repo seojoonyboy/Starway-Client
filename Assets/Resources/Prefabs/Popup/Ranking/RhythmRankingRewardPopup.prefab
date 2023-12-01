@@ -888,7 +888,7 @@ MonoBehaviour:
   rewardView: {fileID: 6381866153998128137}
   descText: {fileID: 7974704218263498521}
   rewardText: {fileID: 8389928630054981388}
-  noticeText: {fileID: 0}
+  noticeText: {fileID: 1784837931928021217}
 --- !u!114 &3755547175994003737
 MonoBehaviour:
   m_ObjectHideFlags: 0
