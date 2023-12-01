@@ -32,6 +32,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 IconRes;
 		public Int32 TopRes;
 		public Int32 Middle1Res;
+		public Int32 BarRes;
 		public Int32 Middle2Res;
 		public Int32 Middle3Res;
 		public Int32 Middle4Res;
@@ -77,6 +78,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (Middle1Res == default) return null;
 			return SBDataSheet.Instance.EventResource[Middle1Res];
+		}
+		public EventResource GetEventResourceByBarRes()
+		{
+			if (BarRes == default) return null;
+			return SBDataSheet.Instance.EventResource[BarRes];
 		}
 		public EventResource GetEventResourceByMiddle2Res()
 		{

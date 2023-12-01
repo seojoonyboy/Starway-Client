@@ -9886,6 +9886,7 @@ namespace Snowballs.Client.Model
 
         public PopupStoreStorage()
         {
+            this.AddProductSku();
             this.UpdateAvailablePopupStoreList();
         }
         
@@ -9901,6 +9902,30 @@ namespace Snowballs.Client.Model
             if (this.availablePopupStoreList == null) return false;
             return this.availablePopupStoreList.Count > 0;
         }
+
+        public void AddProductSku()
+        {
+            var popupStoreSheetData = SBDataSheet.Instance.PopUpStore;
+
+            foreach (PopUpStore data in popupStoreSheetData.Values)
+            {
+                if (Application.platform == RuntimePlatform.Android)
+                {
+                    if (!string.IsNullOrEmpty(data.PopUpGoogleSku))
+                    {
+                        PurchaseController.AddProduct(data.PopUpGoogleSku, UnityEngine.Purchasing.ProductType.Consumable, data.PopUpInAppPriceKo);
+                    }
+                }
+                else if (Application.platform == RuntimePlatform.IPhonePlayer)
+                {
+                    if (!string.IsNullOrEmpty(data.PopUpAppleSku))
+                    {
+                        PurchaseController.AddProduct(data.PopUpAppleSku, UnityEngine.Purchasing.ProductType.Consumable, data.PopUpInAppPriceKo);
+                    }
+                }
+            }
+        }
+
 
         public PopupStoreData GetMinimumRemainTimeStoreData()
         {
@@ -10645,24 +10670,24 @@ namespace Snowballs.Client.Model
                 return rhythmAlbumCoverResource;
             }
 
-            public bool isReward(int code)
-            {
-                bool isActive = false;
-                foreach (var info in SBDataSheet.Instance.RhythmRankingInfo.Values)
-                {
-                    if (code == info.RhythmSongRankingList)
-                    {
-                        isActive = info.RhythmRankingUse;
-                        break;
-                    }
-                    else
-                    {
-                        isActive = false;
-                    }
-                }
+            //public bool isReward(int code)
+            //{
+            //    bool isActive = false;
+            //    foreach (var info in SBDataSheet.Instance.RhythmRankingInfo.Values)
+            //    {
+            //        if (code == info.RhythmSongRankingList)
+            //        {
+            //            isActive = info.RhythmRankingUse;
+            //            break;
+            //        }
+            //        else
+            //        {
+            //            isActive = false;
+            //        }
+            //    }
 
-                return isActive;
-            }
+            //    return isActive;
+            //}
 
             public RhythmDto GetRhythmData(int code, int mode)
             {
@@ -10969,12 +10994,12 @@ namespace Snowballs.Client.Model
                 if (SBDataSheet.Instance.RhythmRankingInfo == null) return null;
                 if (SBDataSheet.Instance.RhythmRankingReward == null) return null;
 
-                var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.RhythmSongRankingList == scoreModeInfoCode);
+                var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.Bundle == scoreModeInfoCode);
                 if (targetScoreModeInfo == null) return null;
 
                 var scoreModeRewardCode = targetScoreModeInfo.GetRhythmRankingReward();
 
-                return scoreModeRewardCode;
+                return scoreModeRewardCode;                
             }
         }
 

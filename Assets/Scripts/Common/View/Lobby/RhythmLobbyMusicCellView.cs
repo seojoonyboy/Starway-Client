@@ -43,6 +43,7 @@ namespace Snowballs.Client.View.Lobby
             public bool favorite;
             public int highScore;
             public List<int> clearCount;
+            public int bundle;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -102,8 +103,8 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] Sprite[] rankImages;
         public Image rankImage;
-        
 
+        public int bundle = 0;
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
@@ -131,7 +132,8 @@ namespace Snowballs.Client.View.Lobby
             {
                 initFavorite();
             }
-            mvImage.SetActive(isMv);                
+            mvImage.SetActive(isMv);
+            bundle = data.bundle;
         }
 
         public void SetRankImage(int count)
@@ -163,8 +165,7 @@ namespace Snowballs.Client.View.Lobby
                 //this.GetComponent<RectTransform>().localPosition = new Vector3(5f, this.transform.localPosition.y + 35f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;                
                 this.selectSong.SetActive(true);
-                this.ranking.SetActive(true);
-                this.musicView.isReward(idCode);
+                this.ranking.SetActive(true);                
             }
             else
             {
@@ -183,8 +184,7 @@ namespace Snowballs.Client.View.Lobby
                 this.MainIcon.GetComponent<Image>().sprite = musicView.initImage;                
                 this.selectSong.SetActive(false);
                 this.ranking.SetActive(false);
-                this.isSelect = false;
-                this.musicView.isReward(0);
+                this.isSelect = false;                
             }
         }
 

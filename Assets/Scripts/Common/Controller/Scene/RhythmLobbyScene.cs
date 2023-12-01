@@ -43,7 +43,9 @@ namespace Snowballs.Client.Scene
         private List<RhythmGameStorage.SongData> songData = new ();
 
         private List<RhythmSongList> favorateData = new List<RhythmSongList>();
-        
+
+        [SerializeField] private GameObject rhythmScoreModeBtn;
+
 
         public enum STATE
         {
@@ -410,7 +412,7 @@ namespace Snowballs.Client.Scene
                     //    StartCoroutine(ShowCoinEffect());
                     //}
 
-
+                    ScoreModeBtn();
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
                     GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
@@ -431,6 +433,17 @@ namespace Snowballs.Client.Scene
                     }
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode);
                     break;
+            }
+        }
+
+        void ScoreModeBtn()
+        {
+            int rhythmScoreConfigCode = 31;
+
+            if (SBDataSheet.Instance.GameConfig.ContainsCode(rhythmScoreConfigCode))
+            {
+                var isOn = SBDataSheet.Instance.GameConfig[rhythmScoreConfigCode].booleanValue;
+                this.rhythmScoreModeBtn.SetActive(isOn);
             }
         }
 

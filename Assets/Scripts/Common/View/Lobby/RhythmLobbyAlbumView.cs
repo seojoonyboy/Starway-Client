@@ -80,7 +80,7 @@ namespace Snowballs.Client.View.Lobby
                     rhythmLobbyMusic.ismove = true;
                     GameStorage.RhythmAlbum = musicIndex;
                     rhythmLobbyMusic.MusicRefresh(musicIndex);
-                    rhythmLobbyMusic.songlock.SetActive(true);
+                    rhythmLobbyMusic.songlock.SetActive(true);                                  
                 }                    
             };
 

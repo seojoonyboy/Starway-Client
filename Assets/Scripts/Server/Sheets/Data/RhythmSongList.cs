@@ -15,6 +15,7 @@ namespace Snowballs.Sheets.Data
 		public Int32 RhythmStartRank;
 		public Int32 RhythmBackground;
 		public Int32 RhythmSongLocale;
+		public Int32 RhythmSongRankingBundle;
 		public String RhythmSongLink;
 		public String APattenAddress;
 		public Int32 APattenBoosterNoteCnt;
@@ -49,6 +50,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (RhythmSongLocale == default) return null;
 			return SBDataSheet.Instance.RhythmSongLocale[RhythmSongLocale];
+		}
+		public List<RhythmRankingInfo> GetRhythmSongRankingBundle()
+		{
+			if (RhythmSongRankingBundle == default) return null;
+			return SBDataSheet.Instance.GetRhythmRankingInfoListByBundle(RhythmSongRankingBundle);
 		}
 	}
 }

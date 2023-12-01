@@ -9,33 +9,30 @@ namespace Snowballs.Sheets.Data
 	public class RhythmRankingInfo
 	{
 		public Int32 Code;
-		public Int32 RhythmSongRankingList;
+		public Int32 Bundle;
+		public Int32 RhythmRankingCount;
 		public Boolean RhythmRankingUse;
+		public Boolean RhythmRankingRewardUse;
 		public Int32 RhythmRankingStart;
 		public Int32 RhythmRankingEnd;
-		public Boolean RhythmRankingMonthlyReset;
-		public Boolean RhythmRankingWeeklyReset;
-		public Boolean RhythmRankingDailyReset;
+		public Int32 RhythmRankingResetType;
 		public Int32 RhythmRankingResetDay;
 		public String RhythmRankingResetTime;
-		public UInt64 StartAt;
-		public DateTime DT_StartAt
+		public UInt64 RhythmRankingStartAt;
+		public DateTime DT_RhythmRankingStartAt
 		{
-			get { return SBTime.Instance.ecma262ToServerTime(StartAt); }
+			get { return SBTime.Instance.ecma262ToServerTime(RhythmRankingStartAt); }
 		}
-		public UInt64 EndAt;
-		public DateTime DT_EndAt
+		public UInt64 RhythmRankingEndAt;
+		public DateTime DT_RhythmRankingEndAt
 		{
-			get { return SBTime.Instance.ecma262ToServerTime(EndAt); }
+			get { return SBTime.Instance.ecma262ToServerTime(RhythmRankingEndAt); }
 		}
 		public Int32 RhythmRankingResetLocale;
 		public Int32 RhythmRankingReward;
+		public Int32 RhythmRankingRewardMailText;
+		public String MailDeleteAt;
 
-		public RhythmSongList GetRhythmSongListByRhythmSongRankingList()
-		{
-			if (RhythmSongRankingList == default) return null;
-			return SBDataSheet.Instance.RhythmSongList[RhythmSongRankingList];
-		}
 		public SystemLocale GetSystemLocaleByRhythmRankingResetLocale()
 		{
 			if (RhythmRankingResetLocale == default) return null;
@@ -45,6 +42,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (RhythmRankingReward == default) return null;
 			return SBDataSheet.Instance.GetRhythmRankingRewardListByBundle(RhythmRankingReward);
+		}
+		public ExtraLocale GetExtraLocaleByRhythmRankingRewardMailText()
+		{
+			if (RhythmRankingRewardMailText == default) return null;
+			return SBDataSheet.Instance.ExtraLocale[RhythmRankingRewardMailText];
 		}
 	}
 }

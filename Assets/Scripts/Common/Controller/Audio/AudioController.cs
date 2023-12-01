@@ -1305,11 +1305,16 @@ namespace Snowballs.Client.Controller
                 if (isPlayBGM)
                 {
                     fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
-                    rhythmBGM = StartCoroutine(ControllRhythmBGM());                    
+                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());                                        
                 }
 
-                audioVoice.Play();                                          
+                audioVoice.Play(); 
+                
+                if(audioVoice.isPlaying)
+                {
+                    previewAudioBGM.volume = 0.3f;
+                    StartCoroutine(ControllRhythmBGM(bgm));
+                }
             }
             else
             {
@@ -1372,20 +1377,10 @@ namespace Snowballs.Client.Controller
             fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.4f));
         }
 
-        IEnumerator ControllRhythmBGM()
+        IEnumerator ControllRhythmBGM(float value)
         {
-            do
-            {
-                yield return null;
-            }
-            while (audioVoice.isPlaying);
-
-            if (fadeInCoroutine != null)
-            {
-                StopCoroutine(fadeInCoroutine);
-            }
-
-            fadeInCoroutine = StartCoroutine(RhythmBGMIn(previewAudioBGM, 0.01f));
+            yield return new WaitForSeconds(1.5f);
+            previewAudioBGM.volume = value;
         }
 
 
@@ -1414,18 +1409,6 @@ namespace Snowballs.Client.Controller
             }
 
             audioSource.volume = 0.4f;
-        }
-
-        public IEnumerator RhythmBGMIn(AudioSource audioSource, float FadeTime)
-        {
-            float startVolume = 0.3f;
-            while (audioSource.volume < 0.5f)
-            {
-                audioSource.volume += startVolume * Time.deltaTime / FadeTime;
-
-                yield return null;
-            }
-            audioSource.volume = GameStorage.RhythmBGM;
         }
 
         public void AllStopCourutine()

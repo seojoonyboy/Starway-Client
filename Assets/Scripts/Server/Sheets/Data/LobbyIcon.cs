@@ -16,6 +16,8 @@ namespace Snowballs.Sheets.Data
 		public Int32 IconImage;
 		public Boolean TimerUseBool;
 		public Int32 TimerImage;
+		public Int32 TimerSideImage;
+		public Int32 TimeBarImage;
 		public Boolean FxUseBool;
 		public Boolean ExpUseBool;
 		public Boolean RewardUseBool;
@@ -37,6 +39,16 @@ namespace Snowballs.Sheets.Data
 		{
 			if (TimerImage == default) return null;
 			return SBDataSheet.Instance.LobbyIconResource[TimerImage];
+		}
+		public LobbyIconResource GetLobbyIconResourceByTimerSideImage()
+		{
+			if (TimerSideImage == default) return null;
+			return SBDataSheet.Instance.LobbyIconResource[TimerSideImage];
+		}
+		public LobbyIconResource GetLobbyIconResourceByTimeBarImage()
+		{
+			if (TimeBarImage == default) return null;
+			return SBDataSheet.Instance.LobbyIconResource[TimeBarImage];
 		}
 		public RecommendStore GetRecommendStoreByProductID()
 		{
