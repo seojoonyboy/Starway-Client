@@ -157,7 +157,7 @@ namespace Snowballs.Client.Scene
 
                     this.SetState(STATE.Main);
 
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryDiaShop);
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRecommendShop);
 
                     switch (GameStorage.ShopPageType)
                     {
@@ -467,11 +467,6 @@ namespace Snowballs.Client.Scene
 
         void OnRecommendView(GameObject go)
         {
-            if (!soundMute)
-            {
-                CommonProcessController.PlayButtonSound();
-            }
-
             this.duplicateCheck[TYPE.Mileage] = true;
             this.duplicateCheck[TYPE.GoldDia] = true;
 
@@ -479,6 +474,13 @@ namespace Snowballs.Client.Scene
             {
                 if (!duplicateCheck[TYPE.Recommend]) return;
             }
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+                
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRecommendShop);
+            }
+            
             ShopScene.shopCheck = true;
             ShopScene.effectCheck = false;
 
@@ -518,15 +520,17 @@ namespace Snowballs.Client.Scene
 
         void OnResourceView(GameObject go)
         {
-            if (!soundMute)
-            {
-                CommonProcessController.PlayButtonSound();
-            }
-            
             duplicateCheck[TYPE.Recommend] = true;
             duplicateCheck[TYPE.Mileage] = true;
             
             if (!duplicateCheck[TYPE.GoldDia]) return;
+            
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+                
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryDiaShop);
+            }
             
             this.shopView.ResourceScroll.verticalNormalizedPosition = 1;
 
@@ -547,15 +551,17 @@ namespace Snowballs.Client.Scene
 
         void OnMileageView(GameObject go)
         {
-            if (!soundMute)
-            {
-                CommonProcessController.PlayButtonSound();
-            }
-            
             duplicateCheck[TYPE.Recommend] = true;
             duplicateCheck[TYPE.GoldDia] = true;
             
             if (!duplicateCheck[TYPE.Mileage]) return;
+            
+            if (!soundMute)
+            {
+                CommonProcessController.PlayButtonSound();
+                
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMileage);
+            }
             
             this.shopView.MileageScroll.verticalNormalizedPosition = 1;
 

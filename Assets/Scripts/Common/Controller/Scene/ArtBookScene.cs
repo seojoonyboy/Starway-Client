@@ -189,10 +189,16 @@ namespace Snowballs.Client.Scene
                     {
                         GameScene.Instance.TutorialManager.OpenFullScreenTutorialVideo(52, () =>
                         {
+                            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMagazine);
                             this.StateChange(STATE.Main);
                         });
                     }
-                    else this.StateChange(STATE.Main);
+                    else
+                    {
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMagazine);
+                        this.StateChange(STATE.Main);
+                    }
+                    
 
                     break;
                 case STATE.Main:
