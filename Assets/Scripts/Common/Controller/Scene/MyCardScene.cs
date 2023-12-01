@@ -806,7 +806,10 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectCardVoice(GameObject go)
         {
-            GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.ArtistCode);
+            if (this.selectedCard.CardData.CardVoiceBundleSet != 0)
+            {
+                GameScene.Instance.AudioController.PlayVoice(this.selectedCard.CardData.CardVoiceBundleSet);
+            }
         }
 
         public void OnSelectCardLevelUp(GameObject go)
