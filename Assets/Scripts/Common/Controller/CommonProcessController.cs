@@ -120,7 +120,7 @@ public static class CommonProcessController
                 break;
             
             case AckType.PopupStore:
-                resource = "PopupStore";
+                resource = "PopUpStore";
                 break;
         }
 
