@@ -363,8 +363,8 @@ namespace Snowballs.Client.View.Lobby
         public void MusicRefresh(int index)
         {
             albumcode = index;
-
-            this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
+            GameStorage.MySongSortType = 3;
+            this.dropDownText.text = LocaleController.GetSystemLocale(40530);
             this.dropdown.value = GameStorage.MySongSortType - 1;
 
             rhythmSongList.Clear();
