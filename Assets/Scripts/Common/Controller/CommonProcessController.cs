@@ -669,7 +669,12 @@ public static class CommonProcessController
     public static void PlayTitleVoiceSound(AudioController.LogoVoiceType logoVoiceType, float volume = 1.0f)
     {
         GameScene.Instance.PlayTitleVoiceSound(logoVoiceType, volume);
-    } 
+    }
+
+    public static void PlayTutorialVoiceSound(int artistVoiceBundleCode)
+    {
+        GameScene.Instance.PlayTutorialVoiceSound(artistVoiceBundleCode);
+    }
 
     public static void PlayEffectSound(string sheetName, int id, float volume = 1.0f)
     {
