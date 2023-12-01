@@ -765,7 +765,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 30, y: -20}
   m_SizeDelta: {x: 254.73, y: 51.39}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3656104123829140079
@@ -1097,6 +1097,7 @@ MonoBehaviour:
   rewardCountHeaderText: {fileID: 2719811546118637544}
   availableRewardItemExObj: {fileID: 598724027412634710, guid: 034e2918e70565741b0b87153d2ad2c3, type: 3}
   availableRewardItemExObjParent: {fileID: 6800813988570523368}
+  timerObj: {fileID: 8778984467973102720}
   lobbyIconCode: 0
 --- !u!114 &4294855005104612917
 MonoBehaviour:
