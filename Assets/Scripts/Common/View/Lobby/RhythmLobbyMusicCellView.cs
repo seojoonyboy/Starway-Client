@@ -43,6 +43,7 @@ namespace Snowballs.Client.View.Lobby
             public bool favorite;
             public int highScore;
             public List<int> clearCount;
+            public int bundle;
         }
 
         [SerializeField] private GameObject mainIcon;
@@ -102,8 +103,8 @@ namespace Snowballs.Client.View.Lobby
 
         [SerializeField] Sprite[] rankImages;
         public Image rankImage;
-        
 
+        public int bundle = 0;
         public void SetData(Params data, int itemIndex)
         {
             musicData = data;
@@ -131,7 +132,8 @@ namespace Snowballs.Client.View.Lobby
             {
                 initFavorite();
             }
-            mvImage.SetActive(isMv);                
+            mvImage.SetActive(isMv);
+            bundle = data.bundle;
         }
 
         public void SetRankImage(int count)

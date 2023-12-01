@@ -95,7 +95,8 @@ namespace Snowballs.Client.View.Lobby
         public GameObject songlock;
 
         //public bool init = false;        
-        
+
+        public int bundle = 0;
         private void Start()
         {
 
@@ -296,6 +297,7 @@ namespace Snowballs.Client.View.Lobby
             data.Normal = noraml != null;
             data.Stage = stage != null;
             data.clearCount = GameStorage.RhythmGameStorage.rhythmSong.CleraCount;
+            data.bundle = GameStorage.RhythmGameStorage.rhythmSong.SongList.RhythmSongRankingBundle;
             return data;
         }
        
@@ -418,12 +420,12 @@ namespace Snowballs.Client.View.Lobby
         public void OnReward()
         {
             //return null;
-            //CommonProcessController.PlayEffectSound("Common", 1);
-            //RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
-            //p.rhythmCode = GameStorage.RhythmCode;
-            //Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
-            //{
-            //});
+            CommonProcessController.PlayEffectSound("Common", 1);
+            RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
+            p.rhythmCode = cellView.bundle;
+            Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
+            {
+            });
         }
 
         public void InitMusic()

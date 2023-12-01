@@ -10994,13 +10994,12 @@ namespace Snowballs.Client.Model
                 if (SBDataSheet.Instance.RhythmRankingInfo == null) return null;
                 if (SBDataSheet.Instance.RhythmRankingReward == null) return null;
 
-                //var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.RhythmSongRankingList == scoreModeInfoCode);
-                //if (targetScoreModeInfo == null) return null;
+                var targetScoreModeInfo = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.Bundle == scoreModeInfoCode);
+                if (targetScoreModeInfo == null) return null;
 
-                //var scoreModeRewardCode = targetScoreModeInfo.GetRhythmRankingReward();
+                var scoreModeRewardCode = targetScoreModeInfo.GetRhythmRankingReward();
 
-                //return scoreModeRewardCode;
-                return null;
+                return scoreModeRewardCode;                
             }
         }
 
