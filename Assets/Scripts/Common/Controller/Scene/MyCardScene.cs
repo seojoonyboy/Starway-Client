@@ -881,7 +881,6 @@ namespace Snowballs.Client.Scene
 
         public void OnSelectCardLevelPlusItem(GameObject go)
         {
-
             var data = this.selectedCard.ArtistLevelUpInfoData;
 
             int index = int.Parse(go.name);
@@ -3557,12 +3556,17 @@ namespace Snowballs.Client.Scene
                 
                     var shield = LocaleController.GetSystemLocale(40104);
                     param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
-                
-                    var levelPerNoteScore = this.selectedCard.GetLevelPerNoteScore;
+
+                    var levelPerNoteScore = this.selectedCard.GetLevelNoteScore(level);
+                    var levelPerNoteScoreStr = string.Format("<color=#E89B15>+{0}</color>", levelPerNoteScore.ToString());
+                    
                     param.noteLevelText = LocaleController.GetSystemLocale(40107);
                 
                     var noteScore = LocaleController.GetSystemLocale(40108);
-                    param.noteLevelScoreText = noteScore.Replace("{v}", levelPerNoteScore.ToString());
+                    param.noteLevelScoreText = (!param.isUesExp)
+                        ? noteScore.Replace("{v}", levelPerNoteScore.ToString())
+                        : noteScore.Replace("{v}", levelPerNoteScoreStr.ToString());
+                    
                     
                     // param.gradeText = this.selectedCard.GradeText;
 
