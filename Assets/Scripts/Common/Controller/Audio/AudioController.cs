@@ -145,7 +145,6 @@ namespace Snowballs.Client.Controller
                     oboeAudioClipPlayer.Play();
                     
                     CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
-                        onFinished,
                         oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
                         oboeAudioClipPlayer
                     ));
