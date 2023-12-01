@@ -55,7 +55,8 @@ public class AttendanceCheckPopup : Popup
     
     [SerializeField] private GameObject availableRewardItemExObj;
     [SerializeField] private Transform availableRewardItemExObjParent;
-    
+
+    [SerializeField] private GameObject timerObj;
     
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
@@ -146,9 +147,12 @@ public class AttendanceCheckPopup : Popup
         this.todayReceivedReward = dailyDto.todayReceivedReward;
         
         var signal = new CancellableSignal(() => { return this == null; });
-
-        if(pB.isTimerExist)
+        
+        this.timerObj.SetActive(pB.isTimerExist);
+        if (pB.isTimerExist)
+        {
             CoroutineTaskManager.AddTask(RemainingTimeTask(signal, pB.dailyBonusInfoData.DT_EndAt));
+        }
         else
         {
             this.remainingTime.text = string.Empty;
@@ -635,8 +639,6 @@ public class AttendanceCheckPopup : Popup
         this.isRewardTask = true;
 
         this.LockItemView();
-        
-        CommonProcessController.PlayEffectSound("Common", 3);
         
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
