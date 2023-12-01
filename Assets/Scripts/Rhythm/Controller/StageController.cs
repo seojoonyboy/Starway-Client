@@ -348,10 +348,10 @@ namespace Artistar.Rhythm.Controller
 #endif
 
         // 플릭노트 체크하기위한 거리 제곱값.
-        private float FlickSqrMagnitude = 20f;
+        private const float FlickSqrMagnitude = 3f;
 
         // 롱 플릭노트 체크하기위한 거리 제곱값.
-        private float LongFlickSqrMagnitude = 4f;
+        private const float LongFlickSqrMagnitude = 2f;
 
         // 노트 체크하기위한 X값.
         private const float NoteCheckXVlaue = 180f;
@@ -360,19 +360,19 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckTimingTime = 0f;
 
         // 노트 판정 위한 허용 되는 +- 시간.
-        private float NoteCheckTime = 0.2f;
+        private const float NoteCheckTime = 0.25f;
 
         // 노트 Perfect 판정을 위한 허용 되는 시간.
-        private float NoteCheckPerfectTime = 0.050f;
+        private const float NoteCheckPerfectTime = 0.050f;
 
         // 노트 Great 판정을 위한 허용 되는 시간.
-        private float NoteCheckGreatTime = 0.075f;
+        private const float NoteCheckGreatTime = 0.095f;
 
         // 노트 Good 판정을 위한 허용 되는 시간.
-        private float NoteCheckGoodTime = 0.100f;
+        private const float NoteCheckGoodTime = 0.130f;
 
         // 노트 Bad 판정을 위한 허용 되는 시간.
-        private float NoteCheckBadTime = 0.200f;
+        private const float NoteCheckBadTime = 0.25f;
 
         // 노트 판정을 위한 뒤쪽에 대한 보정값. (원근감 때문에 기준선 위쪽 아래쪽 차이가 있어 보인다.)
         private const float NoteCheckInterpolationValue = 1.15f;
@@ -386,7 +386,7 @@ namespace Artistar.Rhythm.Controller
         // DeltaTime 의 지난시간 과 AudioSettings.dspTime 지난 시간의 오차 허용 범위. 이값 이상의 오차가 발생할 경우 AudioSettings.dspTime로 현재시간을 적용해준다. (매 프레임 많이 발생하면안됨..)
         private const float MarginOfErrorValue = 0.02f;
 
-        private bool AccurateFlick = false;
+        private bool AccurateFlick = true;
 
         private const string INGAME_CONST = "Ingame";
 
@@ -429,7 +429,8 @@ namespace Artistar.Rhythm.Controller
             /// ... 추가로 초기화 필요한 부분 넣으면 된다.
             /// 
 
-            stage.bottomMarginTick  = NoteCheckTime = NoteCheckBadTime = PlayerPrefs.GetFloat("noteCheckInput", 0.2f);
+
+            /*stage.bottomMarginTick  = NoteCheckTime = NoteCheckBadTime = PlayerPrefs.GetFloat("noteCheckInput", 0.2f);
             NoteCheckPerfectTime = PlayerPrefs.GetFloat("perfectInput", 0.05f);
             NoteCheckGreatTime = PlayerPrefs.GetFloat("greatInput", 0.075f);
             NoteCheckGoodTime = PlayerPrefs.GetFloat("goodInput", 0.1f);
@@ -437,7 +438,7 @@ namespace Artistar.Rhythm.Controller
             FlickSqrMagnitude = PlayerPrefs.GetFloat("flickInput", 20f);
             LongFlickSqrMagnitude = PlayerPrefs.GetFloat("longFlickInput", 4f);
 
-            AccurateFlick = (PlayerPrefs.GetInt("accurateFlickToggle", 0) != 0);
+            AccurateFlick = (PlayerPrefs.GetInt("accurateFlickToggle", 0) != 0);*/
         }
 
 
