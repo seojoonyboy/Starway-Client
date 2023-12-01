@@ -399,9 +399,11 @@ public class PopupStorePopup : Popup
                                             GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
                                             
                                             this.Show();
-                                            
+
+                                            GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
+
                                             //팝업 상점을 닫아준다.
-                                            this.OnTriggerX();
+                                            //this.OnTriggerX();
                                         });
                                     }
                                     //Ack 실패

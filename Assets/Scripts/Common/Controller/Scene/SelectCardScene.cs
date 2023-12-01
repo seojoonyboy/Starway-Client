@@ -867,12 +867,12 @@ namespace Snowballs.Client.Scene
                                     action(() =>
                                     {
                                         ViewController.OpenRewardPopup(gachaResponse.data, () =>
-                                        {
+                                        {   
+                                            // 얻은 상품을 셋팅한다.
+                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
                                             this.OpenPopupStorePopup(() =>
                                             {
-                                                // 얻은 상품을 셋팅한다.
-                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
                                                 this.CheckEventState();
                                             });
@@ -891,12 +891,11 @@ namespace Snowballs.Client.Scene
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
-                                            {
+                                            {                                                        
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
                                                 this.OpenPopupStorePopup(() =>
                                                 {
-                                                    // 얻은 상품을 셋팅한다.
-                                                    GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
                                                     this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                                     this.CheckEventState();
@@ -1540,11 +1539,10 @@ namespace Snowballs.Client.Scene
                                     {
                                         ViewController.OpenRewardPopup(gachaResponse.data, () =>
                                         {
+                                            GameStorage.ItemStorage.GetReward(gachaResponse.data);
+
                                             this.OpenPopupStorePopup(() =>
                                             {
-                                                // 얻은 상품을 셋팅한다.
-                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
                                                 this.CheckEventState();
                                             });
@@ -1562,12 +1560,11 @@ namespace Snowballs.Client.Scene
                                         action(() =>
                                         {
                                             ViewController.OpenRewardPopup(gachaResponse.data, () =>
-                                            {
+                                            {   
+                                                // 얻은 상품을 셋팅한다.
+                                                GameStorage.ItemStorage.GetReward(gachaResponse.data);
                                                 this.OpenPopupStorePopup(() =>
-                                                {
-                                                    // 얻은 상품을 셋팅한다.
-                                                    GameStorage.ItemStorage.GetReward(gachaResponse.data);
-
+                                                {  
                                                     this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
                                                     this.CheckEventState();
                                                 });
