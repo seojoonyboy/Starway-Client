@@ -1124,7 +1124,7 @@ namespace Snowballs.Client.Controller
             CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
         }
         
-        public void PlayVoice(int artistCode)
+        public void PlayVoice(int cardBundleCode)
         {
             if (!SoundEffectAvailable)
             {
@@ -1133,7 +1133,7 @@ namespace Snowballs.Client.Controller
 
             var Infolist = cardVoiceList;
 
-            Infolist = Infolist.FindAll(x => x.Code == artistCode);
+            Infolist = Infolist.FindAll(x => x.Bundle == cardBundleCode);
             
             int index = Random.Range(0, Infolist.Count-1);
             var data = Infolist[index];
