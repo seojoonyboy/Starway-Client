@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
+using Snowballs.Client.Controller;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -50,8 +51,9 @@ public class CardGradeUpResultPopup : Popup
         Params param = this.paramBuffer as Params;
 
         base.OnOpen();
-
-
+        
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.CardRankUp);
+        
         this.card.Refresh(param.cardParam);
 
         for (int i = 0; i < stars.Length; i++)

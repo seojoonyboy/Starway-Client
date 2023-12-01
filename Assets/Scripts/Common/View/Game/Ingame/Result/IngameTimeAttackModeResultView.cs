@@ -103,7 +103,7 @@ namespace Snowballs.Client.View.ingame
             
             this.EnableScreenButton();
             
-            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.PuzzleStageClear);
             yield return InitScores(p);
             
             touchToExitText
