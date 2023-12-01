@@ -1201,10 +1201,10 @@ namespace Snowballs.Client.Controller
                 {
                     StopCoroutine(fadeOutCoroutine);
                 }
-                fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-
+              
                 if (isPlayBGM)
                 {
+                    fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
                     AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
                 }
 
@@ -1240,10 +1240,10 @@ namespace Snowballs.Client.Controller
                         {
                             StopCoroutine(fadeOutCoroutine);
                         }
-                        fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-
+                      
                         if (isPlayBGM)
                         {
+                            fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
                             AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
                         }
 

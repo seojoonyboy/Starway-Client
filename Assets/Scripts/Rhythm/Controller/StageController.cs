@@ -1524,30 +1524,33 @@ namespace Artistar.Rhythm.Controller
 
         private void PlayNoteResultEffect(NoteController controller)
         {
-            if (controller.Note.effect.lightStickMove != 0)
+            if (InGameLoadingScene.LoadDatas.StageBackgroundType == InGameLoadingData.BackgroundType.BackgroundStage)
             {
-                this.PlayLightStick(controller.Note.effect.lightStickMove, controller.Note.effect.lightStickTime);
-            }
+                if (controller.Note.effect.lightStickMove != 0)
+                {
+                    this.PlayLightStick(controller.Note.effect.lightStickMove, controller.Note.effect.lightStickTime);
+                }
 
-            if (!string.IsNullOrEmpty(controller.Note.effect.color))
-            { 
-                ColorUtility.TryParseHtmlString(controller.Note.effect.color, out color);
-                ColorUtility.TryParseHtmlString(controller.Note.effect.subColor, out subColor);
+                if (!string.IsNullOrEmpty(controller.Note.effect.color))
+                {
+                    ColorUtility.TryParseHtmlString(controller.Note.effect.color, out color);
+                    ColorUtility.TryParseHtmlString(controller.Note.effect.subColor, out subColor);
 
-                this.ChangeColorLightSitck(color, subColor);
-            }
-
-
-            if(controller.Note.effect.specialEffect != 0)
-            {
-                this.PlaySpecialEffect(controller.Note.effect.specialEffect);
-            }
+                    this.ChangeColorLightSitck(color, subColor);
+                }
 
 
-            if (!string.IsNullOrEmpty(controller.Note.effect.videoName))
-            {
-                this.ChangeVideo(controller.Note.effect.videoType, controller.Note.effect.videoName).Forget();
-              //  this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
+                if (controller.Note.effect.specialEffect != 0)
+                {
+                    this.PlaySpecialEffect(controller.Note.effect.specialEffect);
+                }
+
+
+                if (!string.IsNullOrEmpty(controller.Note.effect.videoName))
+                {
+                    this.ChangeVideo(controller.Note.effect.videoType, controller.Note.effect.videoName).Forget();
+                    //  this.PlayBackgroundVideo(controller.Note.effect.videoType, controller.Note.effect.videoName);
+                }
             }
         }
 
@@ -1679,6 +1682,7 @@ namespace Artistar.Rhythm.Controller
             
             if(boosterNoteClearCount >= this.boosterActiveCount)
             {
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.RhythmFeverMode, false);
                 playState = StagePlayState.Fever;
                 this.StartFever();
             }
