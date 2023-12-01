@@ -391,7 +391,7 @@ namespace Snowballs.Client.View.Lobby
         IEnumerator InitSelect()
         {
             yield return new WaitForEndOfFrame();
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1f);
             yield return new WaitForEndOfFrame();            
             DefaultSong();
             Grad();
@@ -606,7 +606,7 @@ namespace Snowballs.Client.View.Lobby
             }
         }
 
-
+        bool init = false;
         public void RefreshSongList(List<RhythmGameStorage.SongData> songDataList)
         {
             this.rhythmSongList = null;
@@ -621,7 +621,11 @@ namespace Snowballs.Client.View.Lobby
             loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
             loopListView.RefreshAllShownItem();
             //inIt();
-            StartCoroutine(DefaultSelect());
+            if(init)
+            {
+                StartCoroutine(DefaultSelect());
+            }
+            init = true;
         }
 
         public void isReward(int code)
