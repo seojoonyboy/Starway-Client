@@ -640,8 +640,6 @@ public class AttendanceCheckPopup : Popup
 
         this.LockItemView();
         
-        CommonProcessController.PlayEffectSound("Common", 3);
-        
         attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
         {
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
