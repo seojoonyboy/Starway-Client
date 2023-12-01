@@ -33,7 +33,7 @@ public class AlarmEventCardPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellViewPrefab;
 
     // 한줄에 아이템 개수.
-    [SerializeField] private int numberOfCellsPerRow = 4;
+    [SerializeField] private int numberOfCellsPerRow = 3;
 
     private int selectedIndex = -1;
 

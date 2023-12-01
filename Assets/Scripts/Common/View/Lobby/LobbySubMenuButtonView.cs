@@ -26,6 +26,7 @@ namespace Snowballs.Client.View
         [SerializeField] private RawImage bgImage;
         [SerializeField] private RawImage mainImage;
         [SerializeField] private RawImage timerImage;
+        [SerializeField] private RawImage timerGaugeImage;
         [SerializeField] private GameObject particleEffectObj;
         [SerializeField] private TextMeshProUGUI remainTimeText;
         
@@ -142,6 +143,7 @@ namespace Snowballs.Client.View
             this.SetBackground();
             this.SetMainIconImage();
             this.SetTimerIconImage();
+            this.SetTimerBarImage();
             this.ToggleGauge();
         }
 
@@ -230,9 +232,38 @@ namespace Snowballs.Client.View
             }));
         }
 
+        private void SetTimerBarImage()
+        {
+            int timerBarIconResCode = this.lobbyIconData.TimeBarImage;
+            
+            if(timerBarIconResCode == 0) return;
+            
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            string iconResAddress = String.Empty;
+            if (playerStorage.Locale == "ko")
+                iconResAddress = SBDataSheet.Instance.LobbyIconResource[timerBarIconResCode].KoKRAddress;
+            else
+                iconResAddress = SBDataSheet.Instance.LobbyIconResource[timerBarIconResCode].EnUSAddress;
+
+            string filePath = AssetPathController.PATH_FOLDER_ASSETS + iconResAddress;
+            WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                WWWFile.TYPE.Bytes, 
+                String.Empty, 
+                filePath
+            );
+            
+            TextureController.GetTexture(downloadPath, true, ((isSuccess, texture) =>
+            {
+                if (isSuccess)
+                {
+                    this.timerGaugeImage.texture = texture;
+                }
+            }));
+        }
+        
         private void SetTimerIconImage()
         {
-            int timerIconResCode = this.lobbyIconData.TimerImage;
+            int timerIconResCode = this.lobbyIconData.TimerSideImage;
 
             //code 0은 없는 경우라고 생각하면 됨
             if(timerIconResCode == 0) return;
