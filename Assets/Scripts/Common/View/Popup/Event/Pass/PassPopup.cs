@@ -149,7 +149,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
 
         //스킬 게이지 바 텍스쳐 로딩...
         {
-            string subPath = LocaleController.GetEventResource(113);
+            string subPath = LocaleController.GetEventResource(pB.passInfo.BarRes);
             string gaugeImagePath = AssetPathController.PATH_FOLDER_ASSETS +
                                     subPath;
 
