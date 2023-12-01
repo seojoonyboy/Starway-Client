@@ -348,7 +348,7 @@ namespace Artistar.Rhythm.Controller
 #endif
 
         // 플릭노트 체크하기위한 거리 제곱값.
-        private const float FlickSqrMagnitude = 3f;
+        private const float FlickSqrMagnitude = 3;
 
         // 롱 플릭노트 체크하기위한 거리 제곱값.
         private const float LongFlickSqrMagnitude = 2f;
@@ -372,7 +372,7 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckGoodTime = 0.130f;
 
         // 노트 Bad 판정을 위한 허용 되는 시간.
-        private const float NoteCheckBadTime = 0.25f;
+        private const float NoteCheckBadTime = 0.250f;
 
         // 노트 판정을 위한 뒤쪽에 대한 보정값. (원근감 때문에 기준선 위쪽 아래쪽 차이가 있어 보인다.)
         private const float NoteCheckInterpolationValue = 1.15f;
@@ -429,6 +429,7 @@ namespace Artistar.Rhythm.Controller
             /// ... 추가로 초기화 필요한 부분 넣으면 된다.
             /// 
 
+            stage.bottomMarginTick = NoteCheckTime;
 
             /*stage.bottomMarginTick  = NoteCheckTime = NoteCheckBadTime = PlayerPrefs.GetFloat("noteCheckInput", 0.2f);
             NoteCheckPerfectTime = PlayerPrefs.GetFloat("perfectInput", 0.05f);
