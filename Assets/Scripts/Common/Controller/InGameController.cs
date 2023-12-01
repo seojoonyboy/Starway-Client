@@ -1844,7 +1844,7 @@ public class InGameController : BaseController
         {
             if (this.stage.mode == Mode.Normal)
             {
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.PuzzleStageClear);
             }
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();
