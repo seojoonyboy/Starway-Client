@@ -421,6 +421,8 @@ namespace Snowballs.Client.Scene
 
         public void OnDecoration(GameObject go)
         {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryCardDeco);
+            
             GameScene.Instance.TutorialManager.PlayTutorial(7);
             
             GameStorage.PlayerStorage.AddMyFrame();
@@ -3022,18 +3024,8 @@ namespace Snowballs.Client.Scene
                     GameStorage.MyCardStorage.CheckFutureCard();
 
                     ((MyCardView)this.mainSceneView).Refresh();
-
-                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(54))
-                    {
-                        Debug.Log("53 Video Finished");
-                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
-                        this.StateChange(STATE.Main);
-                    }
-                    else
-                    {
-                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
-                        this.StateChange(STATE.Main);
-                    }
+                    
+                    this.StateChange(STATE.Main);
 
                     break;
 
