@@ -356,6 +356,7 @@ namespace Snowballs.Client.View.Lobby
             GameScene.Instance.AudioController.GetRhythmPreviewAudioClip(itemScript.idCode);
             CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
             var volume = GameScene.Instance.AudioController.GetRhythmBGM(AudioController.VoiceBundle.RhythmInGame);
+            //var volume = 0;
             GameScene.Instance.AudioController.PlayRhythmPreviewBGM(itemScript.idCode, volume, 100f);
         }
 
@@ -528,10 +529,7 @@ namespace Snowballs.Client.View.Lobby
         {
             CommonProcessController.PlayEffectSound("Common", 1);
             RhythmSettingPopup.Params setting = new RhythmSettingPopup.Params();
-            setting.headerText = "옵션 설정";
-            setting.noteSettingText = "노트 설정";
-            setting.noteSpeedText = "노트 속도";
-            setting.noteTimingText = "타이밍 판정";
+           
             Popup.Load("Rhythm/SettingPopup", setting, (popup, result) => { });
         }
 
