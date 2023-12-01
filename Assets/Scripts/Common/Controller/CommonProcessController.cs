@@ -701,9 +701,9 @@ public static class CommonProcessController
         GameScene.Instance.PlaySoundEffect(sheetName, id, onFinished);
     }
 
-    public static void PlayVoice(AudioController.VoiceBundle voice)
+    public static void PlayVoice(AudioController.VoiceBundle voice, bool isPlayBgm = true)
     {
-        GameScene.Instance.PlayVoice(voice);
+        GameScene.Instance.PlayVoice(voice, isPlayBgm);
     }
 
     public enum TimeStringType

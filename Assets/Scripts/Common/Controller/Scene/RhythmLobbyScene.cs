@@ -282,6 +282,9 @@ namespace Snowballs.Client.Scene
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
+                        GameScene.Instance.AudioController.FadeOutPreviewMusic();
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.RhythmStart, false);
+
                         BlackNormalFade.FadeOut(() =>
                         {
                         // 이거때문에 안됨. 공용으로 호출하게 수정필요.
