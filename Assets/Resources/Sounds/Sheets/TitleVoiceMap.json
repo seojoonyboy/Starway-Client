@@ -13,6 +13,11 @@
 			{"artistCode" : 3, "path" : "Sounds/SE/TITLE_VOICE/143/bobby_002"},
 			{"artistCode" : 4, "path" : "Sounds/SE/TITLE_VOICE/143/dk_002"},
 			{"artistCode" : 5, "path" : "Sounds/SE/TITLE_VOICE/143/chan_002"}
+		],
+		"login" : [
+			{"artistCode" : 1, "path" : "Sounds/SE/LOGIN/ikon_01"},
+			{"artistCode" : 2, "path" : "Sounds/SE/LOGIN/ikon_02"},
+			{"artistCode" : 3, "path" : "Sounds/SE/LOGIN/ikon_03"}
 		]
 	}
 ]
