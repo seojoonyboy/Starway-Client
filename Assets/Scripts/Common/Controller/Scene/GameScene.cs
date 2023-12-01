@@ -1387,14 +1387,14 @@ namespace Snowballs.Client.Scene
         }
 
 
-        public void PlayVoice(AudioController.VoiceBundle voice)
+        public void PlayVoice(AudioController.VoiceBundle voice, bool isPlayBgm = true)
         {
             if (GameStorage.PlayerStorage.EquipedProfile == 0)
                 return;
 
             var artistCode = SBDataSheet.Instance.ProfileSon[GameStorage.PlayerStorage.EquipedProfile].ArtistCode;
 
-            this.audioController.PlayVoice(voice, artistCode);
+            this.audioController.PlayVoice(voice, artistCode, isPlayBgm);
         }
 
         public void AllStopCourutine()

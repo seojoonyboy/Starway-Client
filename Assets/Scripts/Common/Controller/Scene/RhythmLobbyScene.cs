@@ -282,6 +282,9 @@ namespace Snowballs.Client.Scene
                 {
                     if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                     {
+                        GameScene.Instance.AudioController.FadeOutPreviewMusic();
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.RhythmStart, false);
+
                         BlackNormalFade.FadeOut(() =>
                         {
                         // 이거때문에 안됨. 공용으로 호출하게 수정필요.
@@ -426,7 +429,7 @@ namespace Snowballs.Client.Scene
                             GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInRhythmLobby();
                         });
                     }
-                    
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode);
                     break;
             }
         }
@@ -673,6 +676,11 @@ namespace Snowballs.Client.Scene
             this.musicView.RefreshFavorate(favorateData);
 
             //this.musicView.listView.RefreshAllShownItem();
+        }
+
+        public void RhythmScoreMode()
+        {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmScoreMode);
         }
     }
 }

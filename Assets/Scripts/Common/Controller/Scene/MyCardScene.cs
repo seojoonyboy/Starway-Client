@@ -772,7 +772,7 @@ namespace Snowballs.Client.Scene
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 116;
+            param.Code = 132;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -790,7 +790,7 @@ namespace Snowballs.Client.Scene
         {
             HelpPopup.Params param = new HelpPopup.Params();
 
-            param.Code = 117;
+            param.Code = 133;
             param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
             param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
@@ -4292,6 +4292,10 @@ namespace Snowballs.Client.Scene
                 return;
             }
             isOpen = !this.clickBorder;
+
+            var id = clickBorder ? 2 : 1;
+            
+            CommonProcessController.PlayEffectSound("Card", id);
             
             this.myCardView.SetTopButton(this.clickBorder);
             this.myCardView.MyCardMainView.RefreshDot(false);

@@ -248,14 +248,15 @@ namespace Snowballs.Client.Controller
             EntrySelectCard = 14,                   //뽑기 씬 진입 시
             EntryMyCard = 15,                       //내 카드 진입 시
             EntryCardDeco = 16,                     //카드 꾸미기 입장 시
-            RhythmInGame = 17,                      //리듬 인게임 BGM
+            CardRankUp = 17,                        //카드 랭크업
             StageStart = 18,                        // 게임 시작 버튼 터치 시
             SkillGaugeMax = 19,                     //스킬 충전 완료
             RhythmStart = 20,                       //리듬 모드 시작
             EntryRhythmScoreMode = 21,              //리듬 스코어 모드 영역 터치 시 [공사중]
-            StageClear = 22,                        //스테이지 클리어
+            PuzzleStageClear = 22,                        //스테이지 클리어
             UseCardSkill = 23,                          //카드 스킬 발동
             RhythmFeverMode = 24,                   //리듬 피버 모드
+            RhythmInGame = 99,                      //리듬 인게임 BGM
         }
         
         
@@ -564,6 +565,24 @@ namespace Snowballs.Client.Controller
                 this.previewAudioBGM.Stop();
                 this.previewAudioBGM.clip = null;
             }
+        }
+
+        public void FadeOutPreviewMusic()
+        {
+            StartCoroutine(PreviewAudioFadeOut(this.previewAudioBGM, 1.7f));
+        }
+
+        public IEnumerator PreviewAudioFadeOut(AudioSource audioSource, float FadeTime)
+        {
+            float startVolume = audioSource.volume;
+
+            while (audioSource.volume > 0.01f)
+            {
+                audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
+
+                yield return null;
+            }
+            audioSource.volume = 0f;
         }
 
         // 배경 음악 STOP.
@@ -1099,7 +1118,7 @@ namespace Snowballs.Client.Controller
 
         }
 
-        public void PlayVoice(VoiceBundle bundle, int artistCode)
+        public void PlayVoice(VoiceBundle bundle, int artistCode, bool isPlayBGM = true)
         {
             if (!SoundEffectAvailable)
             {
@@ -1121,7 +1140,7 @@ namespace Snowballs.Client.Controller
 
             int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
 
-            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex, isPlayBGM));
         }
         
         public void PlayVoice(int cardBundleCode)
@@ -1164,7 +1183,7 @@ namespace Snowballs.Client.Controller
         Coroutine fadeOutCoroutine;
         Coroutine fadeInCoroutine;
 
-        IEnumerator GetAudioClip(string uri, int index)
+        IEnumerator GetAudioClip(string uri, int index, bool isPlayBGM = true)
         {
             if (audioVoiceClips[index] != null)
             {
@@ -1183,7 +1202,11 @@ namespace Snowballs.Client.Controller
                     StopCoroutine(fadeOutCoroutine);
                 }
                 fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                if (isPlayBGM)
+                {
+                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                }
 
                 audioVoice.Play();
             }
@@ -1218,7 +1241,11 @@ namespace Snowballs.Client.Controller
                             StopCoroutine(fadeOutCoroutine);
                         }
                         fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                        AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                        if (isPlayBGM)
+                        {
+                            AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                        }
 
                         audioVoice.Play();
                     }

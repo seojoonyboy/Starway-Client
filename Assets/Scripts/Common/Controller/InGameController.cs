@@ -423,6 +423,7 @@ public class InGameController : BaseController
     }
     
     private bool canShowGaugeEffect = true;
+    public bool isSoundInvoked = false;
     IEnumerator UpdateCardSkillState()
     {
         while (true)
@@ -435,6 +436,12 @@ public class InGameController : BaseController
                 {
                     if(!this.skillGaugeMaxEffect.activeSelf)
                         this.skillGaugeMaxEffect.SetActive(true);
+
+                    if (isSoundInvoked)
+                    {
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.SkillGaugeMax);
+                        isSoundInvoked = true;
+                    }
                 }
                 else
                 {
@@ -578,7 +585,6 @@ public class InGameController : BaseController
         // cardParam.cardViewBaseParam.LTPath = null;
         // cardParam.cardViewBaseParam.RBPath = null;
         // cardParam.cardViewBaseParam.RTPath = null;
-        CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseCardSkill);
 
         if (!isScoreModeSelected)
         {
@@ -618,6 +624,7 @@ public class InGameController : BaseController
                         );
                         this.isWorkCardSkill = false;
                         this.canShowGaugeEffect = true;
+                        this.isSoundInvoked = false;
                     }
                 }
             );
@@ -1844,7 +1851,7 @@ public class InGameController : BaseController
         {
             if (this.stage.mode == Mode.Normal)
             {
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageClear);
+                CommonProcessController.PlayVoice(AudioController.VoiceBundle.PuzzleStageClear);
             }
 
             ResultSuccessPopup.Params p = new ResultSuccessPopup.Params();

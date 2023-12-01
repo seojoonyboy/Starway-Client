@@ -274,7 +274,7 @@ namespace Snowballs.Client.Scene
                     {
                         ShowStarGainEffect(1, 3);
                         GameStorage.PlayerStorage.StageClearGetStar = false;
-                    }
+                    }                    
                     break;
 
                 case STATE.CheckStageModeChangeEvent:
@@ -287,7 +287,7 @@ namespace Snowballs.Client.Scene
 
                 case STATE.UpdateStageButton:
                     this.InitStartButton(lobbyView);
-
+                    this.StateChange(STATE.Done);
                     break;
 
                 case STATE.AckCheck:
@@ -367,6 +367,7 @@ namespace Snowballs.Client.Scene
                     }
 
                     lobbySceneGoldEffect = true;
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryPuzzleMode);
                     break;
             }
         }

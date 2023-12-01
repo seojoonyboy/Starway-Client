@@ -1,6 +1,7 @@
 ﻿using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Sheets;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,11 +11,19 @@ using UnityEngine.UI;
 public class RhythmSettingPopup : Popup
 {
     [SerializeField] private TextMeshProUGUI speedValue;
-    [SerializeField] private TextMeshProUGUI timingValue;
+    [SerializeField] private TextMeshProUGUI timingValue;           
 
-    [SerializeField] private TextMeshProUGUI noteSetting;
-    [SerializeField] private TextMeshProUGUI noteSpeed;
-    [SerializeField] private TextMeshProUGUI noteTiming;
+
+    [SerializeField] private TextMeshProUGUI noteTextOn;
+    [SerializeField] private TextMeshProUGUI noteTextOff;
+    [SerializeField] private TextMeshProUGUI soundTextOn;
+    [SerializeField] private TextMeshProUGUI soundTextOff;
+    [SerializeField] private TextMeshProUGUI noteSpeedTabText;
+    [SerializeField] private TextMeshProUGUI noteSpeedInfoText;
+    [SerializeField] private TextMeshProUGUI noteTimingTabText;
+    [SerializeField] private TextMeshProUGUI noteTimingInfoText;
+    [SerializeField] private TextMeshProUGUI cancelBtnText;
+    [SerializeField] private TextMeshProUGUI confirmBtnText;
     
     [SerializeField] private RectTransform note;
 
@@ -82,10 +91,8 @@ public class RhythmSettingPopup : Popup
         timing = float.Parse(timingValue.text);
 
         Params pB = (Params)this.paramBuffer;
-        this.headerText.text = pB.headerText;
-        this.noteSetting.text = pB.noteSettingText;
-        this.noteSpeed.text = pB.noteSpeedText;
-        this.noteTiming.text = pB.noteTimingText;
+        this.headerText.text = LocaleController.GetSystemLocale(40695);
+       
 
         max = (float)SBDataSheet.Instance.RhythmNoteSpeedInfo[1].MaxNoteSpeed;
 
@@ -102,6 +109,25 @@ public class RhythmSettingPopup : Popup
         volumSlider.value = GameStorage.RhythmBGM;
         vla = volumSlider.value;
         volumText.text = (vla * 100).ToString("F0") + " %";
+
+        InitLocale();
+
+        //CommonProcessController.PlayEffectSound("Lobby", 6, 0.5f, 1f);        
+#if !UNITY_EDITOR && UNITY_ANDROID
+        GameScene.Instance.AudioController.RhythmTimingOboeAudio("Lobby", 6, null, 1);
+#endif
+    }
+
+    void InitLocale()
+    {
+        noteTextOn.text = noteTextOff.text = LocaleController.GetSystemLocale(40690);
+        soundTextOn.text = soundTextOff.text = LocaleController.GetSystemLocale(40691);
+        noteSpeedTabText.text = LocaleController.GetSystemLocale(40696);
+        noteSpeedInfoText.text = LocaleController.GetSystemLocale(40694);
+        noteTimingTabText.text = LocaleController.GetSystemLocale(40692);
+        noteTimingInfoText.text = LocaleController.GetSystemLocale(40693);
+        cancelBtnText.text = LocaleController.GetSystemLocale(40697);
+        confirmBtnText.text = LocaleController.GetSystemLocale(40698);
     }
 
     public void SettingSave()
@@ -197,7 +223,7 @@ public class RhythmSettingPopup : Popup
             else
             {
                 note.transform.localPosition += Vector3.down * (speed * 2f);
-                note.transform.localScale = Vector3.Lerp(note.transform.localScale, Vector3.one, (Time.deltaTime * speed) * 0.6f);
+                note.transform.localScale = Vector3.Lerp(note.transform.localScale, Vector3.one, (Time.deltaTime * speed) * 0.6f);                
             }
             
             //note.transform.localScale = Vector3.Lerp(note.transform.localScale, Vector3.one, (Time.deltaTime * speed) * 0.2f);
