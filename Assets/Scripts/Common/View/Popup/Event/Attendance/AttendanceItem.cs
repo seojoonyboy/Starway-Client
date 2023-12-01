@@ -93,7 +93,7 @@ public class AttendanceItem : MonoBehaviour
 
     public void UpdateRewardedIcon(int dailyRewardCode)
     {
-        int itemCode = SBDataSheet.Instance.DailyReward[dailyRewardCode].Item;
+        var itemProduction = SBDataSheet.Instance.DailyReward[dailyRewardCode].GetItemProductionByItem();
         int amount = SBDataSheet.Instance.DailyReward[dailyRewardCode].Value;
         
         this.rewardIcon.gameObject.SetActive(true);
@@ -102,7 +102,7 @@ public class AttendanceItem : MonoBehaviour
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         string iconAddress = String.Empty;
 
-        iconAddress = LocaleController.GetItemAddress(itemCode);
+        iconAddress = LocaleController.GetItemAddress(itemProduction.IconImage);
         
         string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
 

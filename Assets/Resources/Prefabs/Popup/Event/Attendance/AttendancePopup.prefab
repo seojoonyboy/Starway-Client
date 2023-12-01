@@ -345,7 +345,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1952024578696357444
 RectTransform:
   m_ObjectHideFlags: 0
@@ -610,7 +610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8171603704508764503
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3051,6 +3051,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9000586289318637919}
     m_Modifications:
+    - target: {fileID: 63865020729103670, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 732452002177190186, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 0
@@ -3061,11 +3065,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1356187597296849342, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 135
+      value: 257.2771
       objectReference: {fileID: 0}
     - target: {fileID: 1356187597296849342, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 126
+      value: 240.1253
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356187597296849342, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1356187597296849342, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3075,6 +3083,18 @@ PrefabInstance:
       propertyPath: m_SortingLayer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 1515955668743485229, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1967282086275705123, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2163113311552062330, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2250749192534759843, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 6
@@ -3083,9 +3103,21 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 1735210939
       objectReference: {fileID: 0}
+    - target: {fileID: 3044189438238714176, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4472636305318585104, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890151874381576776, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974343757027788021, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_fontSize
+      value: 26.2
       objectReference: {fileID: 0}
     - target: {fileID: 4974343757027788021, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_fontAsset
@@ -3207,6 +3239,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: AttendanceItem, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 5441150456180441513, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5441769569864861186, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 0
@@ -3219,17 +3255,45 @@ PrefabInstance:
       propertyPath: m_SortingLayer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6893834243133279314, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6893890272504466425, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7016257420895984307, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7095177811194814939, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7123397477749140159, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420478676495507406, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790182372237746697, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7940163959213201146, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8044489126046687882, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8528128359546317707, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8800029423428590762, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_SortingLayer
@@ -3239,6 +3303,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8940634748173028210, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 4e3463179fa683044802a59c0675754f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
