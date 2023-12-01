@@ -567,6 +567,24 @@ namespace Snowballs.Client.Controller
             }
         }
 
+        public void FadeOutPreviewMusic()
+        {
+            StartCoroutine(PreviewAudioFadeOut(this.previewAudioBGM, 1.7f));
+        }
+
+        public IEnumerator PreviewAudioFadeOut(AudioSource audioSource, float FadeTime)
+        {
+            float startVolume = audioSource.volume;
+
+            while (audioSource.volume > 0.01f)
+            {
+                audioSource.volume -= startVolume * Time.deltaTime / FadeTime;
+
+                yield return null;
+            }
+            audioSource.volume = 0f;
+        }
+
         // 배경 음악 STOP.
         public void StopBGM()
         {
@@ -1100,7 +1118,7 @@ namespace Snowballs.Client.Controller
 
         }
 
-        public void PlayVoice(VoiceBundle bundle, int artistCode)
+        public void PlayVoice(VoiceBundle bundle, int artistCode, bool isPlayBGM = true)
         {
             if (!SoundEffectAvailable)
             {
@@ -1122,7 +1140,7 @@ namespace Snowballs.Client.Controller
 
             int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
 
-            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex, isPlayBGM));
         }
         
         public void PlayVoice(int cardBundleCode)
@@ -1165,7 +1183,7 @@ namespace Snowballs.Client.Controller
         Coroutine fadeOutCoroutine;
         Coroutine fadeInCoroutine;
 
-        IEnumerator GetAudioClip(string uri, int index)
+        IEnumerator GetAudioClip(string uri, int index, bool isPlayBGM = true)
         {
             if (audioVoiceClips[index] != null)
             {
@@ -1184,7 +1202,11 @@ namespace Snowballs.Client.Controller
                     StopCoroutine(fadeOutCoroutine);
                 }
                 fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                if (isPlayBGM)
+                {
+                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                }
 
                 audioVoice.Play();
             }
@@ -1219,7 +1241,11 @@ namespace Snowballs.Client.Controller
                             StopCoroutine(fadeOutCoroutine);
                         }
                         fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                        AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+
+                        if (isPlayBGM)
+                        {
+                            AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                        }
 
                         audioVoice.Play();
                     }
