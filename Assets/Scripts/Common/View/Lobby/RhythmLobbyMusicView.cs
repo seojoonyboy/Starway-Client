@@ -364,6 +364,9 @@ namespace Snowballs.Client.View.Lobby
         {
             albumcode = index;
 
+            this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
+            this.dropdown.value = GameStorage.MySongSortType - 1;
+
             rhythmSongList.Clear();
 
             InitFilter();
@@ -586,9 +589,8 @@ namespace Snowballs.Client.View.Lobby
                     hardOnOff[1].SetActive(true);
                     veryOnOff[0].SetActive(true);
                     veryOnOff[1].SetActive(false);
-                    Grad();
-                    var active2 = GameStorage.RhythmGameStorage.rhythmSong.isReward(cellView.idCode);
-                    rankingRewardBtn.SetActive(active2);
+                    Grad();                    
+                    rankingRewardBtn.SetActive(true);
                     break;
                 case 3:
                     difficultyLock[0].sprite = difficultyBG[1];
@@ -619,6 +621,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
             loopListView.RefreshAllShownItem();
             //inIt();
+            StartCoroutine(DefaultSelect());
         }
 
         public void isReward(int code)
@@ -640,6 +643,7 @@ namespace Snowballs.Client.View.Lobby
             loopListView.SetListItemCount((rhythmSongList.Count + 2), true);
 
             loopListView.RefreshAllShownItem();
+            StartCoroutine(DefaultSelect());
         }
 
         public void Favort()

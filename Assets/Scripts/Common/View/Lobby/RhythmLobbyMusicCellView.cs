@@ -163,8 +163,7 @@ namespace Snowballs.Client.View.Lobby
                 //this.GetComponent<RectTransform>().localPosition = new Vector3(5f, this.transform.localPosition.y + 35f, 0);
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;                
                 this.selectSong.SetActive(true);
-                this.ranking.SetActive(true);
-                this.musicView.isReward(idCode);
+                this.ranking.SetActive(true);                
             }
             else
             {
@@ -183,8 +182,7 @@ namespace Snowballs.Client.View.Lobby
                 this.MainIcon.GetComponent<Image>().sprite = musicView.initImage;                
                 this.selectSong.SetActive(false);
                 this.ranking.SetActive(false);
-                this.isSelect = false;
-                this.musicView.isReward(0);
+                this.isSelect = false;                
             }
         }
 

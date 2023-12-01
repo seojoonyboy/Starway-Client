@@ -81,6 +81,7 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmAlbum = musicIndex;
                     rhythmLobbyMusic.MusicRefresh(musicIndex);
                     rhythmLobbyMusic.songlock.SetActive(true);
+                    GameStorage.MySongSortType = 3;                    
                 }                    
             };
 
