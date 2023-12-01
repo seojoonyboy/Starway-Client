@@ -417,12 +417,13 @@ namespace Snowballs.Client.View.Lobby
 
         public void OnReward()
         {
-            CommonProcessController.PlayEffectSound("Common", 1);
-            RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
-            p.rhythmCode = GameStorage.RhythmCode;
-            Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
-            {
-            });
+            //return null;
+            //CommonProcessController.PlayEffectSound("Common", 1);
+            //RhythmRankingRewardPopup.Params p = new RhythmRankingRewardPopup.Params();
+            //p.rhythmCode = GameStorage.RhythmCode;
+            //Popup.Load("Ranking/RhythmRankingRewardPopup", p, (popup, result) =>
+            //{
+            //});
         }
 
         public void InitMusic()
@@ -630,8 +631,8 @@ namespace Snowballs.Client.View.Lobby
 
         public void isReward(int code)
         {
-            var active = GameStorage.RhythmGameStorage.rhythmSong.isReward(code);
-            rankingRewardBtn.SetActive(active);
+            //var active = GameStorage.RhythmGameStorage.rhythmSong.isReward(code);
+            //rankingRewardBtn.SetActive(active);
         }
 
         public void RefreshFavorate(List<RhythmSongList> favorateSongList)
