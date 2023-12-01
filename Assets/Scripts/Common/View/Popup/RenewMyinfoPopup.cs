@@ -73,6 +73,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private RawImage rhythmAlbum;
     [SerializeField] private Texture defult;
     [SerializeField] private TextMeshProUGUI noAlbum;
+    [SerializeField] private TextMeshProUGUI Info_Rhythm;
 
     private ToggleType currentType;
     public new class Params : Popup.Params
@@ -311,7 +312,10 @@ public class RenewMyinfoPopup : Popup
         {
             noAlbum.gameObject.SetActive(true);
             rhythmAlbum.gameObject.SetActive(false);
+            noAlbum.text = LocaleController.GetSystemLocale(10116);
         }
+
+        Info_Rhythm.text = LocaleController.GetSystemLocale(10115);
 
         int count = GameStorage.Instance.GetStorage<MyCardStorage>().MyCardCount;
 

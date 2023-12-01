@@ -429,7 +429,7 @@ namespace Snowballs.Client.Scene
                             GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInRhythmLobby();
                         });
                     }
-                    
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode);
                     break;
             }
         }
@@ -676,6 +676,11 @@ namespace Snowballs.Client.Scene
             this.musicView.RefreshFavorate(favorateData);
 
             //this.musicView.listView.RefreshAllShownItem();
+        }
+
+        public void RhythmScoreMode()
+        {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmScoreMode);
         }
     }
 }
