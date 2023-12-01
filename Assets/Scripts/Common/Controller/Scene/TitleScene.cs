@@ -257,11 +257,6 @@ namespace Snowballs.Client.Scene
         IEnumerator PlayVoiceAndBgm()
         {
             bool isFinished = false;
-            /*CommonProcessController.PlayEffectSound("Intro", 2, () =>
-            {
-                GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
-                isFinished = true;
-            });*/
             GameScene.Instance.RefreshAudio(SceneController.Scene.Title);
             isFinished = true;
 

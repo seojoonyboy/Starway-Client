@@ -135,21 +135,6 @@ namespace Snowballs.Client.Controller
                 if (clip != null)
                 {
                     var targetChannel = this.GetTargetChannel("Intro", 0);
-                            
-#if UNITY_ANDROID && !UNITY_EDITOR
-                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
-                        .GetAvailableAudioPlayer(targetChannel, 0);
-                    
-                    oboeAudioClipPlayer.OboeAudioClip = new OboeAudioClip(clip);
-                    oboeAudioClipPlayer.Volume = volume;
-                    oboeAudioClipPlayer.Play();
-                    
-                    CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
-                        oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
-                        oboeAudioClipPlayer
-                    ));
-#else
-                    
                     AudioSource audioSource = this.GetAvailableAudioSource(targetChannel);
                     if (audioSource == null) return;
                             
@@ -159,18 +144,9 @@ namespace Snowballs.Client.Controller
                     audioSource.Play();
                     
                     CoroutineTaskManager.AddTask(_InvokeAfter(
-                        audioSource.clip.length + 1.0f, 
+                        audioSource.clip.length, 
                         audioSource
                     ));
-#endif
-                    
-                    IEnumerator _InvokeAndroidAfter(
-                        float sec, 
-                        OboeAudioClipPlayer audioClipPlayer)
-                    {
-                        yield return new WaitForSeconds(sec);
-                        audioClipPlayer.Stop();
-                    }
                 
                     IEnumerator _InvokeAfter(float sec, AudioSource audioSource)
                     {
@@ -295,13 +271,6 @@ namespace Snowballs.Client.Controller
             {
                 switch (scene)
                 {
-                    case SceneController.Scene.Title:
-                        if (audioBGM.clip != audioBGMClips[(int)BGM.Title] || !audioBGM.isPlaying)
-                        {
-                            audioBGM.clip = audioBGMClips[(int)BGM.Title];
-                            audioBGM.Play();
-                        }
-                        break;
                     case SceneController.Scene.Orientation:
                     case SceneController.Scene.RhythmLobby:
                         audioBGM.volume = 0f;
@@ -354,6 +323,7 @@ namespace Snowballs.Client.Controller
         private void InitializeAudioSourcePools()
         {
 #if !UNITY_EDITOR && UNITY_ANDROID
+            this.InitAudioSourcePool(Channel.Intro, 2);
 #else
             //로비(+기타) 관련 오디오 풀 초기화
             {
@@ -1484,10 +1454,15 @@ namespace Snowballs.Client.Controller
             this.titleVoiceMap = new Dictionary<string, List<TitleVoiceData>>();
             
             var data = Resources.Load("Sounds/Sheets/TitleVoiceMap") as TextAsset;
+            
+            SBDebug.Log("ReadTitleVoiceJsonFile");
+            
             if (data != null)
             {
                 try
                 {
+                    SBDebug.Log("ReadTitleVoiceJsonFile 01");
+                    
                     var jArray = JArray.Parse(data.text);
 
                     foreach (JObject item in jArray)
