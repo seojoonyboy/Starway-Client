@@ -852,6 +852,19 @@ namespace Snowballs.Sheets
 
 		private SheetData<RhythmRankingInfo> _RhythmRankingInfo;
 		public SheetData<RhythmRankingInfo> RhythmRankingInfo { get { return _RhythmRankingInfo; } }
+		public List<RhythmRankingInfo> GetRhythmRankingInfoListByBundle(Int32 key)
+		{
+			var list = new Dictionary<Int32, RhythmRankingInfo>();
+			foreach (RhythmRankingInfo data in RhythmRankingInfo.Values)
+			{
+				if (data.Bundle == key)
+				{
+					if (RhythmRankingInfo.ContainsCode(data.Code))
+						list.Add(data.Code, RhythmRankingInfo[data.Code]);
+				}
+			}
+			return new List<RhythmRankingInfo>(list.Values);
+		}
 
 		private SheetData<RhythmRankingReward> _RhythmRankingReward;
 		public SheetData<RhythmRankingReward> RhythmRankingReward { get { return _RhythmRankingReward; } }
