@@ -259,6 +259,7 @@ namespace Snowballs.Client.View
             {
                 rowCellView.BindEvent(MyCardBorderRowCellView.EVENT.Click, (evt, arg) =>
                 {
+                    CommonProcessController.PlayEffectSound("Card", 3);
                     switch (this.state)
                     {
                         case State.SelectCard_Base:

@@ -4292,6 +4292,10 @@ namespace Snowballs.Client.Scene
                 return;
             }
             isOpen = !this.clickBorder;
+
+            var id = clickBorder ? 2 : 1;
+            
+            CommonProcessController.PlayEffectSound("Card", id);
             
             this.myCardView.SetTopButton(this.clickBorder);
             this.myCardView.MyCardMainView.RefreshDot(false);
