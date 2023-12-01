@@ -578,7 +578,7 @@ public class InGameController : BaseController
         // cardParam.cardViewBaseParam.LTPath = null;
         // cardParam.cardViewBaseParam.RBPath = null;
         // cardParam.cardViewBaseParam.RTPath = null;
-        CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseSkill);
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseCardSkill);
 
         if (!isScoreModeSelected)
         {

@@ -232,23 +232,30 @@ namespace Snowballs.Client.Controller
 
         public enum VoiceBundle
         {
-            FirstLobby = 1,                       //로비 첫 진입 시
-            ProfileEquip = 2,                     // 프로필 장착 버튼 터치 시
-            GetMagazine = 3,                   // 로비에서 매거진 획득 연출 시 출력.
-            EntryMagazine = 4,                // 매거진 씬 진입 시 
-            SetLobbyBackground = 5,       // 화보 사진의 로비 장착 버튼 터치 시 출력
-            EntryShop = 6,                      // 상점 씬 진입 시
-            EntrySelectCard = 7,              // 뽑기 씬 진입 시
-            EntryMyCard = 8,                  // 내 카드 씬 진입 시
-            EntryDeco = 9,                     // 카드 꾸미기 씬 진입 시 
-            CardUpgrade = 10,               // 카드 등급 업 팝업 등장 시
-            StageStart = 11,                  // 게임 시작 버튼 터치 시
-            StageClear = 12,                  // 스테이지 클리어 연출 등장 시
-            StageFail = 13,                    // 레벨 실패 팝업 등장 시
-            SkillGaugeMax = 14,            // 스킬 게이지가 MAX가 되었을 때 
-            UseSkill = 15,                      // 스킬 사용 연출 등장 시
-            Exit = 16,                           // 게임 종료 팝업 등장 시
-            RhythmInGame = 17,              // 리듬 인게임 BGM
+            FirstLobby = 1,                         //로비 첫 진입 시
+            EntryPuzzleMode = 2,                    //퍼즐 모드 화면 진입
+            EntryRhythmMode = 3,                    //리듬 모드 화면 진입
+            ProfileEquip = 4,                       // 프로필 장착 버튼 터치 시
+            GetMagazine = 5,                        // 로비에서 매거진 획득 연출 시 출력.
+            EntryMagazine = 6,                      // 매거진 씬 진입 시 
+            SetLobbyBackground = 7,                 //매거진 배경 장착
+            EntryRecommendShop = 8,                 //추천 상점 입장
+            EntryDiaShop = 9,                          //9. 다이아 상점 입장 시
+            EntryMileage = 10,                      //마일리지 상점 입장
+            StageFail = 11,                         //레벨 실패 팝업 등장 시
+            Exit = 12,                              //12. 앱 종료시
+            
+            EntrySelectCard = 14,                   //뽑기 씬 진입 시
+            EntryMyCard = 15,                       //내 카드 진입 시
+            EntryCardDeco = 16,                     //카드 꾸미기 입장 시
+            RhythmInGame = 17,                      //리듬 인게임 BGM
+            StageStart = 18,                        // 게임 시작 버튼 터치 시
+            SkillGaugeMax = 19,                     //스킬 충전 완료
+            RhythmStart = 20,                       //리듬 모드 시작
+            EntryRhythmScoreMode = 21,              //리듬 스코어 모드 영역 터치 시 [공사중]
+            StageClear = 22,                        //스테이지 클리어
+            UseCardSkill = 23,                          //카드 스킬 발동
+            RhythmFeverMode = 24,                   //리듬 피버 모드
         }
         
         

@@ -157,7 +157,7 @@ namespace Snowballs.Client.Scene
 
                     this.SetState(STATE.Main);
 
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryShop);
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryDiaShop);
 
                     switch (GameStorage.ShopPageType)
                     {
