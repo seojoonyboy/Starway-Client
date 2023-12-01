@@ -78,6 +78,8 @@ public class StarBoxRewardReceivePopup : Popup
             }
         }
 
+        CommonProcessController.PlayEffectSound("Common", 3);
+        
         StartCoroutine(PlayAnim(param));
     }
 
@@ -85,10 +87,13 @@ public class StarBoxRewardReceivePopup : Popup
     {
         yield return new WaitForSeconds(1.3f);
 
+        CommonProcessController.PlayEffectSound("Common", 2);
+        
         for (int i = 0; i < items.Count; i++)
         {
             if (i < param.rewardParams.Count)
             {
+                CommonProcessController.PlayEffectSound("Common", 4, 1f, 1.0f);
                 yield return new WaitForSeconds(0.25f);
                 this.itemAnims[i].Play();
             }

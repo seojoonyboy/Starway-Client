@@ -3,7 +3,10 @@ using UnityEngine;
 
 using TMPro;
 using DG.Tweening;
+
+using Snowballs.Client.Controller;
 using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
 
 
 namespace Snowballs.Client.View
@@ -79,6 +82,16 @@ namespace Snowballs.Client.View
             switch(state)
             {
                 case ViewState.MyCard:
+                    if (!GameScene.Instance.TutorialManager.IsAlreadyWatchedTutorial(54))
+                    {
+                        Debug.Log("53 Video Finished");
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
+                    }
+                    else
+                    {
+                        CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryMyCard);
+                    }
+                    
                     // 탭 쪽 레드닷
                     this.RefreshDot(GameStorage.PlayerStorage.IsRedDot);
                     this.viewObj.transform.DOLocalMove(new Vector3(0, 0, 0), time).SetEase(Ease.OutCubic);
