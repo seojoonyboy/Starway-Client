@@ -194,8 +194,7 @@ namespace Snowballs.Client.Scene
                     break;
             }
             
-            this.CheckScoreModeButtonState();
-            
+            this.CheckScoreModeButtonState();            
             LobbyView lobbyView = mainSceneView as LobbyView;
             if (lobbyView != null) lobbyView.InitTestStageBtn();
             if (lobbyView != null) lobbyView.InitTestRhythmBtn();
@@ -1142,7 +1141,7 @@ namespace Snowballs.Client.Scene
                     resolutionController.Open((() =>
                     {
                         this.StateChange(STATE.ResizingCanvasFinished);
-                    }));
+                    }));                    
                     break;
 
                 case STATE.ResizingCanvasFinished:
@@ -1258,7 +1257,7 @@ namespace Snowballs.Client.Scene
                         }
                     }
                     lobbySceneGoldEffect = true;
-
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.FirstLobby);
                     break;
             }
         }
