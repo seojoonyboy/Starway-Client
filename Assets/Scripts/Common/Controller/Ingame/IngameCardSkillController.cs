@@ -205,6 +205,8 @@ namespace Snowballs.Client.Controller
                 //카드 스킬 실제 사용
                 if (!isSkillCanceled)
                 {
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseCardSkill);
+                    
                     this.stage.skillFever = 0;
                     this.puzzleCards[args.cardSlotIndex].SetUsedState();
                     this.ingameController.SkillActiveAnim(

@@ -171,6 +171,8 @@ namespace Snowballs.Client.Controller
 
         private void OnClickCard(GameObject cardObj, PuzzleCard.IngameParams obj)
         {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.UseCardSkill);
+            
             int cardIndex = -100;
             int.TryParse(cardObj.name, out cardIndex);
             if (cardIndex != this.cardDeck[0])
@@ -181,6 +183,7 @@ namespace Snowballs.Client.Controller
             
             if (obj != null)
             {
+                obj.ingameController.isSoundInvoked = false;
                 if(!obj.ingameController.CanSkillActive) return;
             }
 
