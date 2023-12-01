@@ -351,6 +351,7 @@ namespace Snowballs.Client.View
         [SerializeField] private GameObject rhythmNoteScoreObj;
         [SerializeField] private GameObject puzzleHelpObj;
         [SerializeField] private GameObject rhythmHelpObj;
+        [SerializeField] private GameObject bounsScoreObj;
         
         bool isSetScrollPosition;
         public enum EVENT
@@ -783,6 +784,7 @@ namespace Snowballs.Client.View
             this.rhythmShieldObj.SetActive(!isPuzzle);
             this.rhythmNoteScoreObj.SetActive(!isPuzzle);
             
+            this.bounsScoreObj.SetActive(isPuzzle);
         }
         private float GetTransformY
         {

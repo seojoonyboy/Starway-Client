@@ -13,6 +13,7 @@ using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using Snowballs.Client.Foundation;
 using DG.Tweening;
+using Snowballs.Client.Controller;
 
 namespace Artistar.Rhythm.Controller
 {
@@ -657,6 +658,7 @@ namespace Artistar.Rhythm.Controller
 
         public void OpenFailPopup()
         {
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageFail, false);
             OnClickPlayOrPause();
             failPopup.SetActive(true);
         }

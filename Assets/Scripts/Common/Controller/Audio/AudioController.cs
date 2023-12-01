@@ -683,6 +683,106 @@ namespace Snowballs.Client.Controller
                 oboeAudioClipPlayer.Stop();
         }
 
+        public void RhythmTimingOboeAudio(string sheetName, int id, Action onFinished, float volume = 1.0f)
+        {
+            if (SoundEffectAvailable)
+            {
+                try
+                {
+                    AudioSheetData targetAudioSheetData = this.audioDict[sheetName].Find(x => x.ID == id);
+                    AudioClip targetClip = targetAudioSheetData.audioClip;
+                    if (muteAudioClip.Contains(targetClip)) { return; }
+
+                    var SE_Type = this.GetTargetChannel(sheetName, id);
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
+                        .GetTimingAudioPlayer(SE_Type, id);
+                    oboeAudioClipPlayer.Volume = volume;
+                    oboeAudioClipPlayer.Looping = true;
+                    //SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
+                    //SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
+
+                    if (oboeAudioClipPlayer == null)
+                    {
+                        SBDebug.Log("OboeAudioClipPlayer is null");
+                    }
+
+                    oboeAudioClipPlayer.OboeAudioClip = targetAudioSheetData.oboeAudioClip;
+
+                   /*SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip name : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.AudioClip.name
+                    );
+                    SBDebug.Log(
+                        "PlaySoundEffect OboeAudioClip length : " + 
+                        oboeAudioClipPlayer.OboeAudioClip.Length
+                    );*/
+                    
+                    oboeAudioClipPlayer.Play();
+#endif                   
+                    //Sound 중첩에 따른 증폭음 밸런싱...
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    androidAudioController.NormalizeSounds(SE_Type, id);                    
+#endif
+
+#if !UNITY_EDITOR && UNITY_ANDROID
+                    CoroutineTaskManager.AddTask(_InvokeAndroidAfter(
+                        onFinished,
+                        oboeAudioClipPlayer.OboeAudioClip.Length + 1.0f,
+                        oboeAudioClipPlayer,
+                        sheetName,
+                        id)
+                    );
+#endif
+
+                }
+                catch (Exception ex)
+                {
+                    SBDebug.Log(
+                        string.Format("음원을 찾을 수 없습니다! sheet명 : {0}, id값 : {1}", sheetName, id)
+                    );
+
+                    SBDebug.Log("PlaySoundEffect Exception : " + ex.Message);
+
+                    onFinished?.Invoke();
+                }
+
+                IEnumerator _InvokeAndroidAfter(
+                    Action cb,
+                    float sec,
+                    OboeAudioClipPlayer audioClipPlayer,
+                    string sheetName,
+                    int id)
+                {
+                    yield return new WaitForSeconds(sec);
+                    audioClipPlayer.Stop();                    
+                    cb?.Invoke();
+                }
+
+                IEnumerator _InvokeAfter(Action cb, float sec, AudioSource audioSource, string sheetName, int id)
+                {
+                    yield return new WaitForSeconds(sec);
+                    audioSource.Stop();
+                    audioSource.volume = 1.0f;
+                    audioSource.clip = null;
+
+                    if (this.IsSpecialBlockSE(sheetName, id))
+                    {
+                        var targetItem = this.ingameAudioClipInfos.Find(
+                            x => x.clip == audioSource.clip
+                        );
+
+                        if (targetItem != null) this.ingameAudioClipInfos.Remove(targetItem);
+                    }
+                    cb?.Invoke();
+                }
+            }
+            else
+            {
+                onFinished?.Invoke();
+            }                                                
+        }
+
         public void ResetSoundEffect()
         {
             // foreach (KeyValuePair<Channel, List<AudioSource>> pair in this.audioSourcePool)
@@ -762,8 +862,7 @@ namespace Snowballs.Client.Controller
 #if !UNITY_EDITOR && UNITY_ANDROID
                     OboeAudioClipPlayer oboeAudioClipPlayer = androidAudioController
                         .GetAvailableAudioPlayer(SE_Type, id);
-                    oboeAudioClipPlayer.Volume = volume;
-
+                    oboeAudioClipPlayer.Volume = volume;                    
                     //SBDebug.Log("PlaySoundEffect clip name : " + targetClip.name);
                     //SBDebug.Log("PlaySoundEffect clip length : " + targetClip.length);
 
@@ -1206,9 +1305,12 @@ namespace Snowballs.Client.Controller
         Coroutine AutofadeInCoroutine;
         Coroutine fadeOutCoroutine;
         Coroutine fadeInCoroutine;
+        Coroutine rhythmBGM;
 
         IEnumerator GetAudioClip(string uri, int index, bool isPlayBGM = true)
         {
+            float bgm = 0;
+            bgm = GameStorage.RhythmBGM;
             if (audioVoiceClips[index] != null)
             {
                 audioVoice.clip = audioVoiceClips[index];
@@ -1221,18 +1323,23 @@ namespace Snowballs.Client.Controller
                 {
                     StopCoroutine(AutofadeInCoroutine);
                 }
+                if(rhythmBGM != null)
+                {
+                    StopCoroutine(rhythmBGM);
+                }
                 if (fadeOutCoroutine != null)
                 {
                     StopCoroutine(fadeOutCoroutine);
                 }
-                fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-
+              
                 if (isPlayBGM)
                 {
+                    fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
                     AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                    rhythmBGM = StartCoroutine(ControllRhythmBGM());                    
                 }
 
-                audioVoice.Play();
+                audioVoice.Play();                                          
             }
             else
             {
@@ -1264,17 +1371,19 @@ namespace Snowballs.Client.Controller
                         {
                             StopCoroutine(fadeOutCoroutine);
                         }
-                        fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-
+                      
                         if (isPlayBGM)
                         {
+                            fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
                             AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
                         }
 
                         audioVoice.Play();
                     }
                 }
-            }
+            }            
+            if(!audioVoice.isPlaying)
+            GameStorage.RhythmBGM = bgm;
         }
 
 
@@ -1291,6 +1400,22 @@ namespace Snowballs.Client.Controller
                 StopCoroutine(fadeInCoroutine);
             }
             fadeInCoroutine = StartCoroutine(BGMFadeIn(audioBGM, 0.4f));
+        }
+
+        IEnumerator ControllRhythmBGM()
+        {
+            do
+            {
+                yield return null;
+            }
+            while (audioVoice.isPlaying);
+
+            if (fadeInCoroutine != null)
+            {
+                StopCoroutine(fadeInCoroutine);
+            }
+
+            fadeInCoroutine = StartCoroutine(RhythmBGMIn(previewAudioBGM, 0.01f));
         }
 
 
@@ -1319,6 +1444,18 @@ namespace Snowballs.Client.Controller
             }
 
             audioSource.volume = 0.4f;
+        }
+
+        public IEnumerator RhythmBGMIn(AudioSource audioSource, float FadeTime)
+        {
+            float startVolume = 0.3f;
+            while (audioSource.volume < 0.5f)
+            {
+                audioSource.volume += startVolume * Time.deltaTime / FadeTime;
+
+                yield return null;
+            }
+            audioSource.volume = GameStorage.RhythmBGM;
         }
 
         public void AllStopCourutine()
