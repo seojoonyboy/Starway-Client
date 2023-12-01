@@ -31,6 +31,7 @@ public class TutorialVoiceSelectPopup : Popup
 
             TutorialVoiceSelectItemView.Params voiceSelectItemView = new TutorialVoiceSelectItemView.Params(
                 keyValuePair.Value.itemResourceCode, 
+                keyValuePair.Value.artistCode,
                 keyValuePair.Value.tutorialProfileDownloadPath,
                 this.OnSelected
             );
@@ -63,8 +64,9 @@ public class TutorialVoiceSelectPopup : Popup
 
     public override void OnTriggerOk()
     {
-        GameStorage.SelectedTutorialVoiceCode = this.selectedItemView.ItemResourceCode;
-        SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + GameStorage.SelectedTutorialVoiceCode + "</color>");
+        GameStorage.SelectedTutorialVoiceCode = this.selectedItemView.ArtistCode;
+        GameStorage.SelectedTutorialVoiceResourceCode = this.selectedItemView.ItemResourceCode;
+        SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + GameStorage.SelectedTutorialVoiceResourceCode + "</color>");
         base.OnTriggerOk();
     }
 }

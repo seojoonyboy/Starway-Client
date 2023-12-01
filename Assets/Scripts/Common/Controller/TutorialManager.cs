@@ -101,14 +101,14 @@ namespace Snowballs.Client.Controller.Tutorial
 
     public void UpdatePortraitTexture()
     {
-        var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+        var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceResourceCode;
         
-        if (GameStorage.SelectedTutorialVoiceCode != -1)
+        if (GameStorage.SelectedTutorialVoiceResourceCode != -1)
         {
             if(!GameStorage.TutorialProfileStorage.IsTargetCodeExist(selectedTutorialVoiceCode))
             {
                 selectedTutorialVoiceCode = GameStorage.TutorialProfileStorage.DisplayList.FirstOrDefault().Value.itemResourceCode;
-                GameStorage.SelectedTutorialVoiceCode = selectedTutorialVoiceCode;
+                GameStorage.SelectedTutorialVoiceResourceCode = selectedTutorialVoiceCode;
             }
 
             var downloadPath = GameStorage.TutorialProfileStorage
@@ -140,7 +140,7 @@ namespace Snowballs.Client.Controller.Tutorial
 #endif
         if(this.isPlayingTutorial) return;
         
-        if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
+        // if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
         
         _tutorialCancellationToken = new CancellationTokenSource();
@@ -323,6 +323,11 @@ namespace Snowballs.Client.Controller.Tutorial
         this.cancelTextAnimToken = new CancellationTokenSource();
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
 
+        if (commonData.TutoVoiceActive)
+        {
+            CommonProcessController.PlayTutorialVoiceSound(commonData.TutoVoiceResource);
+        }
+        
         this.skipButtonObj.SetActive(commonData.TutorialSkip);
         
         SBDebug.Log("SJW TutorialManager CommonData : " + commonData.Code);

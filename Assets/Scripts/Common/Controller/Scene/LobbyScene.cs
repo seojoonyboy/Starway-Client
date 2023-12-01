@@ -199,7 +199,7 @@ namespace Snowballs.Client.Scene
             if (lobbyView != null) lobbyView.InitTestStageBtn();
             if (lobbyView != null) lobbyView.InitTestRhythmBtn();
 
-            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceResourceCode;
             SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
             
             //test code

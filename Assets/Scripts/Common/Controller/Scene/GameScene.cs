@@ -1321,6 +1321,11 @@ namespace Snowballs.Client.Scene
         {
             this.audioController.SetSoundEffectAvailable();
         }
+
+        public void PlayTutorialVoiceSound(int artistVoiceBundleCode)
+        {
+            this.audioController.PlayTutorialVoice(artistVoiceBundleCode);
+        }
         
         public void PlayTitleVoiceSound(AudioController.LogoVoiceType logoVoiceType, float volume = 1.0f){
             this.audioController.PlayTitleLogoVoice(logoVoiceType, volume);

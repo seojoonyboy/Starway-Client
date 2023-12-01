@@ -1217,6 +1217,30 @@ namespace Snowballs.Client.Controller
 
         }
 
+        public void PlayTutorialVoice(int artistVoiceBundleCode)
+        {
+            if(!SoundEffectAvailable){ return; }
+
+            var infoList = VoiceMap[artistVoiceBundleCode];
+            if(infoList == null) return;
+
+            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceCode;
+            if(selectedTutorialVoiceCode == -1) return;
+
+            var data = infoList.Find(x => x.artistVoice.ArtistCode == selectedTutorialVoiceCode);
+            if(data == null) return;
+            
+            string path = AssetPathController.PATH_FOLDER_ASSETS + data.voiceResource.Address;
+            
+#if (UNITY_ANDROID || UNITY_IOS)
+            path = string.Format("file://{0}", path);
+#endif
+
+            int voiceIndex = voiceList.FindIndex(x => x.Code == data.voiceResource.Code);
+
+            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+        }
+
         public void PlayVoice(VoiceBundle bundle, int artistCode, bool isPlayBGM = true)
         {
             if (!SoundEffectAvailable)
