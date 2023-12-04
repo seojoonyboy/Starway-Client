@@ -20,8 +20,6 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
     [SerializeField] private TMP_Text eventLargeTitle;
     [SerializeField] private TMP_Text eventLargeTitleShadow;
     
-    [SerializeField] private TMP_Text eventMediumTitle;
-    [SerializeField] private TMP_Text eventMediumTitleShadow;
     [SerializeField] private TMP_Text eventMediumTitle2;
     [SerializeField] private TMP_Text eventMediumTitle2Shadow;
 
@@ -56,8 +54,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
         public string title;
         
         public string eventLargeTitle;
-        public string eventMediumTitle;
         public string eventMediumTitle2;
+        public string eventMediumTitleShadow;
+        
         public string oneGachaDescLeft;
         public string oneGachaDescRight;
         public string tenGachaDescLeft;
@@ -95,8 +94,9 @@ public class SelectCardScrollCellView : EnhancedScrollerCellView
 
             this.eventLargeTitle.text = this.eventLargeTitleShadow.text = p.eventLargeTitle;
             
-            this.eventMediumTitle.text = this.eventMediumTitleShadow.text = p.eventMediumTitle;
             this.eventMediumTitle2.text = this.eventMediumTitle2Shadow.text = p.eventMediumTitle2;
+
+            this.eventMediumTitle2Shadow.text = p.eventMediumTitleShadow; 
 
             switch (CommonProcessController.GetNameString())
             {
