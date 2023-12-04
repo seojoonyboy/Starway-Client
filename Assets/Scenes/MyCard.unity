@@ -5183,7 +5183,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000030517578}
+  m_AnchoredPosition: {x: 0, y: 0.000019073486}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &142571205
@@ -102372,7 +102372,7 @@ MonoBehaviour:
     - Key: 23202
       Value: {fileID: 1006320619}
     - Key: 23203
-      Value: {fileID: 1102355146078500723}
+      Value: {fileID: 6467383700597415792}
     - Key: 23204
       Value: {fileID: 321156602}
     - Key: 23301
