@@ -117,10 +117,10 @@ namespace Artistar.Rhythm.Controller
         private Transform touchObjectPoolParent;
 
         // 초기 노트 프리팹 생성 개수.
-        int noteCreateCount = 40;
+        int noteCreateCount = 50;
 
         // 초기 라인 프리팹 생성 개수.
-        int lineCreateCount = 10;
+        int lineCreateCount = 20;
 
         // 초기 터치 효과 프리팹 생성 개수.
         int touchEffectCreateCount = 6;
@@ -138,6 +138,10 @@ namespace Artistar.Rhythm.Controller
         // 튕기기 노트 기본 Animator. (타이밍을 동일하게 가져가기위해 기준이 되는 Animator)
         [SerializeField]
         private Animator flickAnimator;
+
+      //  public Material lineEnableMaterial; 
+
+     //   public Material lineDisableMaterial;
 
         #endregion
 
@@ -218,13 +222,13 @@ namespace Artistar.Rhythm.Controller
         }
 
         // 현재 생성되어있는 Knot들.
-        private List<Knot> knots = new List<Knot>(40);
+        private List<Knot> knots = new List<Knot>(50);
 
         // 현재 생성되어있는 NoteController들.
-        private List<NoteController> activeNotes = new List<NoteController>(40);
+        private List<NoteController> activeNotes = new List<NoteController>(50);
 
         // 살아있는 라인들. (기존 Find로 찾고있는것을 리스트나 딕셔너리로 관리하기 위해...)
-        private List<LineController> activeLines = new List<LineController>(10);
+        private List<LineController> activeLines = new List<LineController>(20);
 
         private System.Random criticalRandom = new System.Random();
 
@@ -251,53 +255,53 @@ namespace Artistar.Rhythm.Controller
         /// </summary>
 
         // 초기 HP.
-        public double InitialHP = 0;
+        [HideInInspector]  public double InitialHP = 0;
 
         //노트별 점수
-        private int normalNoteHitScore = 0;
-        private int longNoteHitScore = 0;
-        private int flickNoteHitScore = 0;
-        private int boosterNoteHitScore = 0;
+        [HideInInspector] private int normalNoteHitScore = 0;
+        [HideInInspector] private int longNoteHitScore = 0;
+        [HideInInspector] private int flickNoteHitScore = 0;
+        [HideInInspector] private int boosterNoteHitScore = 0;
 
         //노트별 피버 점수
-        private int normalNoteHitFeverScore = 0;
-        private int longNoteHitFeverScore = 0;
-        private int flickNoteHitFeverScore = 0;
-        private int boosterNoteHitFeverScore = 0;
+        [HideInInspector] private int normalNoteHitFeverScore = 0;
+        [HideInInspector] private int longNoteHitFeverScore = 0;
+        [HideInInspector] private int flickNoteHitFeverScore = 0;
+        [HideInInspector] private int boosterNoteHitFeverScore = 0;
 
 
         // 노트별 미스 차감 점수.
-        public double normalNoteMissScore = 0;
-        public double longNoteMissScore = 0;
-        public double flickNoteMissScore = 0;
-        public double boosterNoteMissScore = 0;
+        [HideInInspector] public double normalNoteMissScore = 0;
+        [HideInInspector] public double longNoteMissScore = 0;
+        [HideInInspector] public double flickNoteMissScore = 0;
+        [HideInInspector] public double boosterNoteMissScore = 0;
 
         // 판정등급 스코어 비율
-        private double perfectSocreRatio = 1d;
-        private double greatSocreRatio = 1d;
-        private double goodSocreRatio = 1d;
-        private double badSocreRatio = 1d;
-        private double missSocreRatio = 1d;
+        [HideInInspector] private double perfectSocreRatio = 1d;
+        [HideInInspector] private double greatSocreRatio = 1d;
+        [HideInInspector] private double goodSocreRatio = 1d;
+        [HideInInspector] private double badSocreRatio = 1d;
+        [HideInInspector] private double missSocreRatio = 1d;
 
         // 판정등급 라이프 소실율
-        public double perfectDecreaseHPRatio = 1d;
-        public double greatDecreaseHPRatio = 1d;
-        public double goodDecreaseHPRatio = 1d;
-        public double badDerceaseHPRatio = 1d;
-        public double missDecreaseHPRatio = 1d;
+        [HideInInspector] public double perfectDecreaseHPRatio = 1d;
+        [HideInInspector] public double greatDecreaseHPRatio = 1d;
+        [HideInInspector] public double goodDecreaseHPRatio = 1d;
+        [HideInInspector] public double badDerceaseHPRatio = 1d;
+        [HideInInspector] public double missDecreaseHPRatio = 1d;
 
-        public bool perfectCombo = true;
-        public bool greatCombo = true;
-        public bool goodCombo = false;
-        public bool badCombo = false;
-        public bool missCombo = false;
+        [HideInInspector] public bool perfectCombo = true;
+        [HideInInspector] public bool greatCombo = true;
+        [HideInInspector] public bool goodCombo = false;
+        [HideInInspector] public bool badCombo = false;
+        [HideInInspector] public bool missCombo = false;
 
 
         // 장착한 카드에 따른 스코어 등급 배율.
         private double scoreGradeRatio = 1d;
 
         // 장착한 카드에 따른 초기 스코어 등급.
-        public RhythmScoreGradeType currentScoreGrade = RhythmScoreGradeType.D;
+        [HideInInspector] public RhythmScoreGradeType currentScoreGrade = RhythmScoreGradeType.D;
 
         // 콤보에 따른 배율.
         private double comboRatio = 1d;
@@ -317,19 +321,19 @@ namespace Artistar.Rhythm.Controller
         private double criticalRatio = 0d;
 
         // HP 감소 %.
-        public double lifeDecreaseRatio = 0d;
+        [HideInInspector] public double lifeDecreaseRatio = 0d;
 
-        public double defaultWeightRatio = 0d;
-        public double feverWeightRatio = 0d;
+        [HideInInspector] public double defaultWeightRatio = 0d;
+        [HideInInspector] public double feverWeightRatio = 0d;
 
-        public int feverMaxCount = 0;
-        public float feverRetentionTime = 0f;
+        [HideInInspector] public int feverMaxCount = 0;
+        [HideInInspector] public float feverRetentionTime = 0f;
 
-        public NoteType boosterCountNoteType = NoteType.D;
-        public int boosterActiveCount = 0;
+        [HideInInspector] public NoteType boosterCountNoteType = NoteType.D;
+        [HideInInspector] public int boosterActiveCount = 0;
 
 
-        public bool isNoteSoundPlay = true;
+        [HideInInspector] public bool isNoteSoundPlay = true;
 
         #endregion
 
@@ -360,7 +364,7 @@ namespace Artistar.Rhythm.Controller
         private const float NoteCheckTimingTime = 0f;
 
         // 노트 판정 위한 허용 되는 +- 시간.
-        private const float NoteCheckTime = 0.25f;
+        private const float NoteCheckTime = 0.250f;
 
         // 노트 Perfect 판정을 위한 허용 되는 시간.
         private const float NoteCheckPerfectTime = 0.050f;
@@ -421,6 +425,7 @@ namespace Artistar.Rhythm.Controller
             // 기기에 따른 프레임 설정.
             this.SetTargetFrameRate();
 
+
             // SoundController 초기화.
             this.InitSoundController();
 
@@ -428,8 +433,6 @@ namespace Artistar.Rhythm.Controller
             this.InitValue();
             /// ... 추가로 초기화 필요한 부분 넣으면 된다.
             /// 
-
-            stage.bottomMarginTick = NoteCheckTime;
 
             /*stage.bottomMarginTick  = NoteCheckTime = NoteCheckBadTime = PlayerPrefs.GetFloat("noteCheckInput", 0.2f);
             NoteCheckPerfectTime = PlayerPrefs.GetFloat("perfectInput", 0.05f);

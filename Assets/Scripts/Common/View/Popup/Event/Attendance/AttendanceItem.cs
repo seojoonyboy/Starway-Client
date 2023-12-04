@@ -165,7 +165,7 @@ public class AttendanceItem : MonoBehaviour
             
             yield return new WaitUntil(() => protocolFinished);
             
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.0f);
             
             mainImage.sprite = Sprite.Create(
                 this.frontCardImageTexture, 

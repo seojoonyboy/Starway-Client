@@ -23589,6 +23589,8 @@ MonoBehaviour:
   touchObjectPoolParent: {fileID: 845761094}
   cam: {fileID: 519420031}
   flickAnimator: {fileID: 1276428571}
+  lineEnableMaterial: {fileID: 2100000, guid: 462e63e2de2d0af47bf20d3f46ed7f82, type: 2}
+  lineDisableMaterial: {fileID: 2100000, guid: e772dd26e69c0fd4db37ffadca7c624a, type: 2}
   tickNumber: 0
   oldTick: 0
   newTick: 0
