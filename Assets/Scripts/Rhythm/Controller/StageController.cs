@@ -527,16 +527,11 @@ namespace Artistar.Rhythm.Controller
                     */
                     #endregion
 
-                    deltaTimeTick = delta + oldDeltaTimeTick;
+                  
 
                     this.SetTrackCurrentTime();
 
-                    // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
-                    if (isResume)
-                    {
-                        deltaTimeTick = this.trackCurrentTime;
-                        isResume = false;
-                    }
+
 
                     //SBDebug.Log(deltaTimeTick  + " // " +  this.trackCurrentTime);
 
@@ -548,11 +543,28 @@ namespace Artistar.Rhythm.Controller
                     }*/
 
 #if UNITY_EDITOR || UNITY_ANDROID
-                //    this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
+                    //    this.trackCurrentTime = (this.trackCurrentTime + deltaTimeTick) * 0.5f;
+
+                    deltaTimeTick = delta + oldDeltaTimeTick;
+                    // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (isResume)
+                    {
+                        deltaTimeTick = this.trackCurrentTime;
+                        isResume = false;
+                    }
+
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);       
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
-                    if(isFirstMusic)
+                    deltaTimeTick = delta + oldTick;
+                    // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
+                    if (isResume)
+                    {
+                        deltaTimeTick = this.trackCurrentTime;
+                        isResume = false;
+                        isFirstMusic = true;
+                    }
+                    if (isFirstMusic)
                     {
                         this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
                         isFirstMusic = false;
@@ -560,7 +572,7 @@ namespace Artistar.Rhythm.Controller
                     else
                     {
                         this.SetNewTick(deltaTimeTick);
-                    }          
+                    }
 #endif
                 }
                 else
