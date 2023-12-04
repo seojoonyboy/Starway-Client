@@ -452,7 +452,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 4052829673936154455}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
@@ -726,6 +726,12 @@ MonoBehaviour:
   startPos: 0
   cardNum: 0
   ease: 0
+  statObj: {fileID: 0}
+  decrease: {fileID: 0}
+  decreaseScore: {fileID: 0}
+  total: {fileID: 0}
+  totalScore: {fileID: 0}
+  rhythmEquipIndex: {fileID: 0}
 --- !u!114 &8090251463019555468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2960,10 +2966,10 @@ MonoBehaviour:
   m_ChildAlignment: 3
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 110, y: 200}
+  m_CellSize: {x: 145, y: 200}
   m_Spacing: {x: 10, y: 10}
   m_Constraint: 1
-  m_ConstraintCount: 8
+  m_ConstraintCount: 6
 --- !u!222 &6724279542519818166
 CanvasRenderer:
   m_ObjectHideFlags: 0
