@@ -261,9 +261,6 @@ namespace Snowballs.Client.View
             this.valueTenSubTitle.text = param.valueTenSubTitle;
             this.detailText.text = param.detailText;
 
-            this.addOneObj.gameObject.SetActive(!param.isTicketOne);
-            this.addTenObj.gameObject.SetActive(!param.isTicketTen);
-
             this.valueOne.text = param.valueOne;
             this.valueTen.text = param.valueTen;
 
