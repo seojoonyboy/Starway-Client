@@ -435,21 +435,10 @@ namespace Snowballs.Client.Scene
             
             if (popupDescCount > 0)
             {
-                var gachaOneLeftExist = popupDescList.ElementAtOrDefault(2) != null;
-                if (gachaOneLeftExist)
-                {
-                    int systemLocaleCode = popupDescList[2].DesLocale;
-                    param.oneGachaDescLeft = param.tenGachaDescLeft = 
-                        LocaleController.GetSystemLocale(systemLocaleCode);
-                }
-
-                var gachaOneRightExist = popupDescList.ElementAtOrDefault(3) != null;
-                if (gachaOneRightExist)
-                {
-                    int systemLocaleCode = popupDescList[3].DesLocale;
-                    param.oneGachaDescRight = param.tenGachaDescRight = 
-                        LocaleController.GetSystemLocale(systemLocaleCode);
-                }
+                param.oneGachaDescLeft = GetGachaDescText(popupDescList, 2);
+                param.oneGachaDescRight = GetGachaDescText(popupDescList, 3);
+                param.tenGachaDescLeft = GetGachaDescText(popupDescList, 4);
+                param.tenGachaDescRight = GetGachaDescText(popupDescList, 5);
             }
             else
             {
@@ -469,6 +458,20 @@ namespace Snowballs.Client.Scene
             return param;
         }
 
+        private string GetGachaDescText(List<PopupDes> desList ,int index)
+        {
+            var gachaDescText = string.Empty;
+            
+            var gachaOneLeftExist = desList.ElementAtOrDefault(index) != null;
+            if (gachaOneLeftExist)
+            {
+                int systemLocaleCode = desList[index].DesLocale;
+                gachaDescText = LocaleController.GetSystemLocale(systemLocaleCode);
+            }
+
+            return gachaDescText;
+        }
+        
         private void SetCeilingIndex(StoreStorage.CardGachaData data)
         {
             var ceilingData = GameStorage.PlayerStorage.PlayerSubDto.ceilings.FirstOrDefault(x => x.code == data.StoreData.Code);
