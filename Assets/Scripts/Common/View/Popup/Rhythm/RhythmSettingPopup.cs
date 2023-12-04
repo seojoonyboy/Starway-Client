@@ -45,6 +45,9 @@ public class RhythmSettingPopup : Popup
     [SerializeField] private Slider volumSlider;
     [SerializeField] private TextMeshProUGUI volumText;
 
+    [SerializeField] private GameObject verdict;
+
+
     public new class Params : Popup.Params
     {
         public string headerText;
@@ -111,8 +114,8 @@ public class RhythmSettingPopup : Popup
         volumText.text = (vla * 100).ToString("F0") + " %";
 
         InitLocale();
-
-        //CommonProcessController.PlayEffectSound("Lobby", 6, 0.5f, 1f);        
+        //CommonProcessController.PlayEffectSound("Lobby", 6, 0.5f, 1f);
+        GameScene.Instance.AudioController.PlayRhythmPreviewVolume(0.1f);
     }
 
     void InitLocale()
@@ -157,7 +160,7 @@ public class RhythmSettingPopup : Popup
         if(timing > 5.0f) timing = 5.0f;
         else if(timing < (-5.0f)) timing = -5.0f;
         timingValue.text = timing.ToString("F1");
-
+        verdict.GetComponent<Collider2D>().offset = new Vector2(0, -(timing * 10 * 1.5f));
     }
 
     public void OnSwich(bool isSelect)
@@ -198,6 +201,11 @@ public class RhythmSettingPopup : Popup
         }
     }
 
+    public void ClosePopup()
+    {
+        GameScene.Instance.AudioController.PlayRhythmPreviewVolume(1f);
+    }
+
     private void Update()
     {        
         if(note.transform.localPosition.y < -300f)
@@ -228,7 +236,7 @@ public class RhythmSettingPopup : Popup
 
         // 볼륨 조절
 #if UNITY_EDITOR
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && settingSound.activeSelf)
         {
             isClick = true;
         }
@@ -238,14 +246,14 @@ public class RhythmSettingPopup : Popup
             vla = volumSlider.value;
             volumText.text = (volumSlider.value * 100).ToString("F0") + " %";            
         }       
-        if(Input.GetMouseButtonUp(0))
+        if(Input.GetMouseButtonUp(0) && settingSound.activeSelf)
         {
             GameScene.Instance.AudioController.PlayRhythmPreviewBGM(GameStorage.RhythmCode, vla, 100f);            
         }
 #endif
 
 #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(Input.touchCount > 0)
+            if(Input.touchCount > 0 && settingSound.activeSelf)
             {
                 Touch touch = Input.GetTouch(0);
 

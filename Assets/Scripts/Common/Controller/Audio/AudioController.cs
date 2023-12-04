@@ -533,6 +533,16 @@ namespace Snowballs.Client.Controller
         }
 
         /// <summary>
+        /// 현재 재생중인 미리듣기 음원 볼륨을 줄인다
+        /// </summary>
+        
+        public void PlayRhythmPreviewVolume(float volum = 1)
+        {
+            previewAudioBGM.volume = volum;
+        }
+
+
+        /// <summary>
         /// 현재 재생중인 미리듣기 음원 정지
         /// </summary>
         public void StopPreviewMusic()
