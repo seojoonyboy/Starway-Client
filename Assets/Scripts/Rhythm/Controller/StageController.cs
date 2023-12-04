@@ -669,6 +669,29 @@ namespace Artistar.Rhythm.Controller
         }
 #endif
 
+#if !UNITY_EDITOR
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            // SBDebug.Log("SJW OnApplicationFocus hasFocus : " + hasFocus);
+            
+            if (hasFocus)
+            {
+                // SBDebug.Log("SJW StageState" + this._state);
+                // SBDebug.Log("SJW OnApplicationFocus hasFocus is true");
+
+                var rhythmGameStorageStartStageInfo = GameStorage.RhythmGameStorage.StartStageInfo;
+                if (rhythmGameStorageStartStageInfo.IsTutorial())
+                {
+                    if (StageState.Pause == this._state)
+                    {
+                        SBDebug.Log("SJW resumeTutorial auto");
+
+                        TestUIController.instance.OnClickPausePopupResume();
+                    }
+                }
+            }
+        }
+#endif
 #endregion
 
 
