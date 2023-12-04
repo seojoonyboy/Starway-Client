@@ -431,7 +431,7 @@ namespace Snowballs.Client.Scene
                             GameStorage.PopupStoreStorage.ResetVisiblePopupStoreInRhythmLobby();
                         });
                     }
-                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode);
+                    CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode, false);
                     break;
             }
         }
