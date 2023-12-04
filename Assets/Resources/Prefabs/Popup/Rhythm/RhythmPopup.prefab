@@ -1697,6 +1697,7 @@ MonoBehaviour:
   headerDifficultyText: {fileID: 4237705595184342823}
   headerSpeedText: {fileID: 8178059329932671494}
   headerHeighScroeText: {fileID: 2202711242654915439}
+  headerBackGroundTypeText: {fileID: 1711796784794336897}
   autoText: {fileID: 7884078656323964636}
   album:
   - {fileID: 21300000, guid: 215e66931999f804a82a19b28df0f841, type: 3}

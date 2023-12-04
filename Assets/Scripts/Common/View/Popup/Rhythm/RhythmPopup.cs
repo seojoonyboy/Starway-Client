@@ -58,6 +58,8 @@ public class RhythmPopup : Popup
     [SerializeField] private TextMeshProUGUI headerDifficultyText;
     [SerializeField] private TextMeshProUGUI headerSpeedText;
     [SerializeField] private TextMeshProUGUI headerHeighScroeText;    
+
+    [SerializeField] private TextMeshProUGUI headerBackGroundTypeText;    
     
     [SerializeField] private TextMeshProUGUI autoText;    
 
@@ -201,7 +203,7 @@ public class RhythmPopup : Popup
         headerSpeedText.text = LocaleController.GetSystemLocale(40115);        
         headerHeighScroeText.text = LocaleController.GetSystemLocale(40117);
         autoText.text = LocaleController.GetSystemLocale(40051);
-
+        headerBackGroundTypeText.text = LocaleController.GetSystemLocale(40116);
 
     }
 
