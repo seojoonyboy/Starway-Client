@@ -17527,6 +17527,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164789393dd55be46957ea5ceb2491c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1748049256 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4288013124602444645, guid: c4fddd4e3abb4554f8f93964910f4208, type: 3}
+  m_PrefabInstance: {fileID: 1748049253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1788773684
 GameObject:
   m_ObjectHideFlags: 0
@@ -22103,7 +22108,7 @@ MonoBehaviour:
     - Key: 1002
       Value: {fileID: 6209740764159634236}
     - Key: 1004
-      Value: {fileID: 0}
+      Value: {fileID: 1748049256}
   mainCam: {fileID: 301580708}
 --- !u!114 &8166202248478891057
 MonoBehaviour:
