@@ -177,7 +177,7 @@ namespace Artistar.Rhythm.Core
         IEnumerator PlayEffectSound()
         {
             yield return new WaitForSeconds(0.35f);
-            CommonProcessController.PlayEffectSound("Lobby", 4);
+            CommonProcessController.PlayOneShotEffectSound("Lobby", 4, 4, 1f);
         }
 
         private void SetTargetFrameRate()
