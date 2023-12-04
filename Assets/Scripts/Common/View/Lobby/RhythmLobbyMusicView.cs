@@ -120,7 +120,7 @@ namespace Snowballs.Client.View.Lobby
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 846f);
                 var viewRect = viewPort.GetComponent<RectTransform>();
                 viewRect.offsetMin = new Vector2(0, (0));
-                viewRect.offsetMax = new Vector2(-(0), -(-156));
+                viewRect.offsetMax = new Vector2(-(0), -(-144));
             }
 
             if(Screen.width > 1152 && Screen.height < 2048)
@@ -393,7 +393,7 @@ namespace Snowballs.Client.View.Lobby
         IEnumerator InitSelect()
         {
             yield return new WaitForEndOfFrame();
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(1.5f);
             yield return new WaitForEndOfFrame();            
             DefaultSong();
             Grad();

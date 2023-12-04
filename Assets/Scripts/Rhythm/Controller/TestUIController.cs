@@ -527,6 +527,11 @@ namespace Artistar.Rhythm.Controller
             if (this.isTutorialDamageStop)
                 return;
 
+            if (isFail)
+            {
+                return;
+            }
+
             if (this.beforeMaxCombo < this.comboScore)
             {
                 beforeMaxCombo = this.comboScore;
@@ -570,6 +575,11 @@ namespace Artistar.Rhythm.Controller
                 {
                     //OnClickPlayOrPause();
                     //  StartCoroutine(loadScene());
+                    if (StageState.Pause == BaseController.stageController.state)
+                    {
+                        return;
+                    }
+
                     isFail = true;
                     this.OpenFailPopup();
                 }
@@ -598,6 +608,11 @@ namespace Artistar.Rhythm.Controller
                 return;
 
             if (judgmentRatio == 0)
+            {
+                return;
+            }
+
+            if(isFail)
             {
                 return;
             }
@@ -632,6 +647,10 @@ namespace Artistar.Rhythm.Controller
                 Gauge.fillAmount = 0;
                 if (InGameLoadingScene.LoadDatas.IsSceneStatus)
                 {
+                    if (StageState.Pause == BaseController.stageController.state)
+                    {
+                        return;
+                    }
                     isFail = true;
                     this.OpenFailPopup();
                 }
