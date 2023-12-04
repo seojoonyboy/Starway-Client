@@ -1417,8 +1417,7 @@ namespace Snowballs.Client.Scene
 
             this.cardBookSelectedList.Clear();
 
-            this.StateChange(STATE.Main);
-
+            this.StateChange(STATE.Main,this.myCardView.MyCardMainView.State);
         }
 
         public void OnCardBookLobby(GameObject go)
@@ -1475,7 +1474,7 @@ namespace Snowballs.Client.Scene
                     this.myCardView.MyCardDeckView.gameObject.SetActive(false);
                     this.myCardView.MyCardRhythmDeckView.gameObject.SetActive(false);
             
-                    this.StateChange(STATE.Main);
+                    this.StateChange(STATE.Main,this.myCardView.MyCardMainView.State);
                     break;
             }
         }
@@ -3009,7 +3008,7 @@ namespace Snowballs.Client.Scene
         }
 
 
-        private void StateChange(STATE to)
+        private void StateChange(STATE to, MyCardMainView.ViewState From = MyCardMainView.ViewState.MyCard)
         {
             this.SetState(to);
 
@@ -3069,7 +3068,7 @@ namespace Snowballs.Client.Scene
                     }
                     else
                     {
-                        this.myCardView.MyCardMainView.ChangeView(MyCardMainView.ViewState.MyCard, true);
+                        this.myCardView.MyCardMainView.ChangeView(From, true);
                     }
                     break;
 
