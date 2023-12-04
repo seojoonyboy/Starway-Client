@@ -412,27 +412,20 @@ namespace Snowballs.Client.Scene
                 param.valueText = GameStorage.PlayerStorage.GetPlayerItemCount(data.StoreData.Countitem).ConvertCommaString();// "0";
                 param.eventCountTitle = LocaleController.GetSystemLocale(482);
                 param.eventRewardTitle = LocaleController.GetSystemLocale(481);
-
-                var eventMediumDescExist = popupDescList.ElementAtOrDefault(0) != null;
-                if (eventMediumDescExist)
-                {
-                    int systemLocaleCode = popupDescList[0].DesLocale;
-                    param.eventMediumTitle = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
-                        "{0}", 
-                        eventData[0].Value.ToString()
-                    );
-                    
-                    SBDebug.Log("eventMediumTitle : " + param.eventMediumTitle);
-                }
-
+                
                 var eventMediumDesc2Exist = popupDescList.ElementAtOrDefault(1) != null;
                 if (eventMediumDesc2Exist)
                 {
-                    int systemLocaleCode = popupDescList[1].DesLocale;
+                    int systemLocaleCode = popupDescList[ceilingIndex].DesLocale;
                     param.eventMediumTitle2 = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
                         "{0}", 
                         eventData[ceilingIndex].Value.ToString()
                     );
+                    
+                    param.eventMediumTitleShadow = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
+                        "{0}", 
+                        eventData[ceilingIndex].Value.ToString()
+                    ).Replace("FF8C00", "000000");
                     
                     SBDebug.Log("eventMediumTitle2 : " + param.eventMediumTitle2);
                 }
@@ -461,7 +454,6 @@ namespace Snowballs.Client.Scene
             else
             {
                 param.eventLargeTitle = String.Empty;
-                param.eventMediumTitle = String.Empty;
                 param.eventMediumTitle2 = String.Empty;
                 param.oneGachaDescLeft = String.Empty;
                 param.oneGachaDescRight = String.Empty;

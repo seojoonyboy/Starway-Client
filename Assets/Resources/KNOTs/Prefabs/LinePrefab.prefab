@@ -90,8 +90,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   meshFilter: {fileID: 9105659790050059515}
   meshRenderer: {fileID: 1148350070315955099}
-  lineEnable: {fileID: 2100000, guid: 462e63e2de2d0af47bf20d3f46ed7f82, type: 2}
-  lineDisable: {fileID: 2100000, guid: e772dd26e69c0fd4db37ffadca7c624a, type: 2}
+  lineMaterials:
+  - {fileID: 2100000, guid: 462e63e2de2d0af47bf20d3f46ed7f82, type: 2}
+  - {fileID: 2100000, guid: e772dd26e69c0fd4db37ffadca7c624a, type: 2}
+  rendLineMaterials: []
 --- !u!33 &9105659790050059515
 MeshFilter:
   m_ObjectHideFlags: 0
