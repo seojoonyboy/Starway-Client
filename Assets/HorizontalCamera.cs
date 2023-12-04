@@ -1,12 +1,16 @@
 using UnityEngine;
 
-[ExecuteInEditMode]
+//[ExecuteInEditMode]
 [RequireComponent(typeof(Camera))]
 public class HorizontalCamera : MonoBehaviour
 {
-
+	[HideInInspector]
 	public float designTimeVerticalFieldOfView = 119;
+
+	[HideInInspector]
 	public int designTimeWidth = 2048;
+
+	[HideInInspector]
 	public int designTimeHeight = 1440;
 
 	private float hFOVInRads;
@@ -58,7 +62,7 @@ public class HorizontalCamera : MonoBehaviour
 			{
 				float vFOVInRads = 2f * Mathf.Atan(Mathf.Tan(hFOVInRads / 2f) / aspectRatio);
 
-				Debug.Log("Screen resolution change. Recomputing aspect ratio (" + aspectRatio + ") and field of view (" + vFOVInRads * Mathf.Rad2Deg + ")");
+				SBDebug.Log("Screen resolution change. Recomputing aspect ratio (" + aspectRatio + ") and field of view (" + vFOVInRads * Mathf.Rad2Deg + ")");
 
 				/*foreach (Camera cam in GameObject.FindObjectsOfType(typeof(Camera)))
 				{

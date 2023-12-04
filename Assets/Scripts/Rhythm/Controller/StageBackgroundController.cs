@@ -29,7 +29,6 @@ namespace Artistar.Rhythm.Controller
 
 
         #region SerializeField
-
         [Header ("StageBackgroundController")]
 
         [SerializeField]
