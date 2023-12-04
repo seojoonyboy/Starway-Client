@@ -350,7 +350,7 @@ MonoBehaviour:
   noBtnText: {fileID: 0}
   scroller: {fileID: 597504228807525553}
   cellViewPrefab: {fileID: 2830132684664873630, guid: 7fd0de8b2853a9d4d981c6a8c066131c, type: 3}
-  numberOfCellsPerRow: 4
+  numberOfCellsPerRow: 3
   cellHeight: 360
   eventCardDesc: {fileID: 5380371305792003294}
   confirmButton: {fileID: 7368823739253339636}
