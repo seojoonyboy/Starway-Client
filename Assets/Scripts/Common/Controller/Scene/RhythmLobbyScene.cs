@@ -81,9 +81,18 @@ namespace Snowballs.Client.Scene
         void Start()
         {
             this.BindMainViewEvents();
+
+            CoroutineTaskManager.AddTask(InvokeTutorial(2.0f));
+        }
+
+        IEnumerator InvokeTutorial(float afterSec)
+        {
+            yield return new WaitForSeconds(afterSec);
             
             GameScene.Instance.TutorialManager.PlayTutorial(10, () =>
             {
+                GameScene.Instance.AudioController.ChangeRhythmPreviewVolume(1.0f);
+                
                 YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
                 yesNoPopupParm.headerText = "안내";
                 yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
@@ -102,6 +111,9 @@ namespace Snowballs.Client.Scene
                     }
                 ) as YesNoPopup;
                 popup.RefreshUIText(yesNoPopupParm);
+            }, () =>
+            {
+                GameScene.Instance.AudioController.ChangeRhythmPreviewVolume(0.2f);
             });
         }
 

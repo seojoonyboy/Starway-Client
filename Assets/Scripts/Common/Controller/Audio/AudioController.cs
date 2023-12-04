@@ -532,6 +532,17 @@ namespace Snowballs.Client.Controller
             previewAudioBGM.loop = true;
         }
 
+        public void ChangeRhythmPreviewVolume(float volume)
+        {
+            if(!this.IsPreviewOpened) return;
+            if(this.previewAudioClips == null || this.previewAudioClips.Count == 0) return;
+
+            if (previewAudioBGM.clip != null)
+            {
+                previewAudioBGM.volume = volume;
+            }
+        }
+
         /// <summary>
         /// 현재 재생중인 미리듣기 음원 볼륨을 줄인다
         /// </summary>

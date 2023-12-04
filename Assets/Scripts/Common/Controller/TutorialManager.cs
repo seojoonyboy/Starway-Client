@@ -133,7 +133,8 @@ namespace Snowballs.Client.Controller.Tutorial
 
     private TestUIController _testUIController;
     private Artistar.Rhythm.Controller.StageController _stageController;
-    public void PlayTutorial(int tutorialType, Action onFinished = null)
+    
+    public void PlayTutorial(int tutorialType, Action onFinished = null, Action onStarted = null)
     {
 #if DISABLE_TUTORIAL
         return;
@@ -142,6 +143,8 @@ namespace Snowballs.Client.Controller.Tutorial
         
         if(IsAlreadyWatchedNewTutorial(tutorialType)) return;
         SBDebug.Log(tutorialType + "번 튜토리얼 재생 요청");
+        
+        onStarted?.Invoke();
         
         _tutorialCancellationToken = new CancellationTokenSource();
         
