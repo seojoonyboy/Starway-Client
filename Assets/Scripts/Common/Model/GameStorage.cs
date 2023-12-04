@@ -10541,7 +10541,7 @@ namespace Snowballs.Client.Model
             for (var index = 0; index < musicList.Count; index++)
             {
                 var songlist = musicList[index];
-                SongData newSongData = new SongData(songlist, GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(songlist.Code));
+                SongData newSongData = new SongData(songlist, GameStorage.RhythmGameStorage.rhythmSong.GetRhythmData(songlist.Code, GameStorage.RhythmDifficulty));
                 this.songData.Add(newSongData);
             }
         }
@@ -10689,12 +10689,12 @@ namespace Snowballs.Client.Model
             //    return isActive;
             //}
 
-            public RhythmDto GetRhythmData(int code, int mode)
+            public RhythmDto GetRhythmData(int code)
             {
                 RhythmDto dto = null;
                 for (int i = 0; i < rhythmDtos.Count; i++)
                 {
-                    if(code == rhythmDtos[i].code && mode == rhythmDtos[i].mode)
+                    if(code == rhythmDtos[i].code)
                     {
                         dto = rhythmDtos[i];
                         break;
@@ -10703,12 +10703,12 @@ namespace Snowballs.Client.Model
                 return dto;
             }
             
-            public RhythmDto GetRhythmData(int code)
+            public RhythmDto GetRhythmData(int code, int mode)
             {
                 RhythmDto dto = null;
                 for (int i = 0; i < rhythmDtos.Count; i++)
                 {
-                    if(code == rhythmDtos[i].code)
+                    if(code == rhythmDtos[i].code && mode == rhythmDtos[i].mode)
                     {
                         dto = rhythmDtos[i];
                         break;
@@ -11041,7 +11041,7 @@ namespace Snowballs.Client.Model
                     }
                     else
                     {
-                        return r.rhythmData == null ? -1 : l.rhythmData.highRecord > r.rhythmData.highRecord ? 1 : -1;
+                        return r.rhythmData == null ? -1 : l.rhythmData.highRecord < r.rhythmData.highRecord ? 1 : -1;
                     }
                 });
             }
@@ -11086,6 +11086,7 @@ namespace Snowballs.Client.Model
         {
             if (orderType == OrderType.Asc)
             {
+
                 cardList.Sort((l, r) =>
                 {
                     if (l.rhythmData == null)
@@ -11096,9 +11097,9 @@ namespace Snowballs.Client.Model
                     {
                         return r.rhythmData == null ? -1 :
                             l.rhythmData.grade > r.rhythmData.grade ? 1 :
-                            l.rhythmData.highRecord > r.rhythmData.highRecord ? 1 : -1;
+                            l.rhythmData.highRecord < r.rhythmData.highRecord ? 1 : -1;
                     }
-                });
+                });                              
             }
             else
             {

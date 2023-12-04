@@ -29,15 +29,16 @@ namespace Snowballs.Client.View
             None = 0,
             HeartGoldDia = 1,
             NormalTicketGoldDia = 2,
-            EventTicketGoldDia = 3,
-            EventTicketDiaMileage = 4,
-            DecoTicketDiaMileage = 5,
-            DecoTicketGoldDia = 6,
-            CloverGoldDia = 7,
-            TicketGoldDia = 8,
-            HeartGoldMileage = 9,
-            GoldDial = 10,
-            RhythmTicketGoldDia = 11
+            NormalTicketDiaMileage = 3,
+            EventTicketGoldDia = 4,
+            EventTicketDiaMileage = 5,
+            DecoTicketDiaMileage = 6,
+            DecoTicketGoldDia = 7,
+            CloverGoldDia = 8,
+            TicketGoldDia = 9,
+            HeartGoldMileage = 10,
+            GoldDial = 11,
+            RhythmTicketGoldDia = 12,
         }
 
         [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
@@ -379,10 +380,22 @@ namespace Snowballs.Client.View
                     sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 
+                case ViewMode.NormalTicketDiaMileage:
+                    sP.AddShowList(PaymentItem.NormalTicket);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.Mileage);
+                    break;
+                
                 case ViewMode.EventTicketGoldDia:
                     sP.AddShowList(PaymentItem.EventTicket);
                     sP.AddShowList(PaymentItem.Gold);
                     sP.AddShowList(PaymentItem.FreeDiamond);
+                    break;
+                
+                case ViewMode.EventTicketDiaMileage:
+                    sP.AddShowList(PaymentItem.EventTicket);
+                    sP.AddShowList(PaymentItem.FreeDiamond);
+                    sP.AddShowList(PaymentItem.Mileage);
                     break;
                 
                 case ViewMode.CloverGoldDia:
