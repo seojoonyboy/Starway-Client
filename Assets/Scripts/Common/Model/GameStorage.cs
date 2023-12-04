@@ -9794,7 +9794,7 @@ namespace Snowballs.Client.Model
                 
                 TutorialProfileResource resource4 = new TutorialProfileResource();
                 resource4.Code = 4;
-                resource4.Code = 4;
+                resource4.artistCode = 4;
                 resource4.tutorialProfileResourceCode = 2004000;
                 
                 TutorialProfileResource resource5 = new TutorialProfileResource();
