@@ -2207,7 +2207,7 @@ namespace Snowballs.Client.Scene
                         itemParam.isCount = true;
 
                         int count = GameStorage.PlayerStorage.GetPlayerItemCount(GameStorage.MyCardStorage.MyCardDictionary[cardList[i].CardCode].CardData.StarUpItem);
-                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), count);
+                        itemParam.countText = string.Format(LocaleController.GetSystemLocale(490), count+1);
                     }
                     // 카드 자체가 없다면
                     else
