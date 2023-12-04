@@ -100,9 +100,6 @@ public class PopupStorePopup : Popup
                 this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);   
             }
         }
-        
-        this.loopListView.mOnBeginDragAction = OnBeginDrag;
-        this.loopListView.mOnEndDragAction = OnEndDrag;
 
         GameStorage.PopupStoreStorage.OnPopupStoreChanged += OnPopupStoreChanged;
     }
