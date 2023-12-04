@@ -1292,6 +1292,7 @@ MonoBehaviour:
   count: {fileID: 9200104299404312534}
   bonus: {fileID: 1741900684566704993}
   price: {fileID: 6142290391520880356}
+  doubleText: {fileID: 0}
 --- !u!1 &1412794780510797199
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,6 +1488,7 @@ MonoBehaviour:
   count: {fileID: 1732876185743698967}
   bonus: {fileID: 4360681376048169052}
   price: {fileID: 4071890679046475412}
+  doubleText: {fileID: 0}
 --- !u!1 &1659631479631603406
 GameObject:
   m_ObjectHideFlags: 0
@@ -2120,6 +2122,7 @@ MonoBehaviour:
   count: {fileID: 5618135525146206361}
   bonus: {fileID: 3754696844752600706}
   price: {fileID: 8347289607150265542}
+  doubleText: {fileID: 0}
 --- !u!1 &2152616512960724949
 GameObject:
   m_ObjectHideFlags: 0
@@ -2256,6 +2259,7 @@ MonoBehaviour:
   count: {fileID: 7932866053611573270}
   bonus: {fileID: 7911205566722665276}
   price: {fileID: 4931154920840337422}
+  doubleText: {fileID: 0}
 --- !u!1 &2324080941318382134
 GameObject:
   m_ObjectHideFlags: 0
@@ -3004,6 +3008,7 @@ MonoBehaviour:
   count: {fileID: 3760743915165719925}
   bonus: {fileID: 1892634555360057494}
   price: {fileID: 1716910431395492417}
+  doubleText: {fileID: 0}
 --- !u!1 &2764995141775674762
 GameObject:
   m_ObjectHideFlags: 0
@@ -5637,6 +5642,7 @@ MonoBehaviour:
   count: {fileID: 4015833527963083445}
   bonus: {fileID: 1476979688646462436}
   price: {fileID: 525600038734735515}
+  doubleText: {fileID: 0}
 --- !u!1 &5768508772760494959
 GameObject:
   m_ObjectHideFlags: 0
@@ -5801,8 +5807,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b9e3a4ce214289443b42f54f80f6e22b, type: 2}
-  m_sharedMaterial: {fileID: 4341552698874154100, guid: b9e3a4ce214289443b42f54f80f6e22b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_sharedMaterial: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
