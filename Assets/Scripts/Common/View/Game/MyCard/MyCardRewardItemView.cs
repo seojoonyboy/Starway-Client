@@ -81,7 +81,7 @@ namespace Snowballs.Client.View
             this.rewardTitle.text = param.rewardTitle;
           //  this.rewardType.text = param.rewardType;
             this.rewardValue.text = param.rewardValue;
-            this.background.color = (param.isSelected) ? this.selectedColor : this.normalColor;
+            this.background.color = (param.rewardState == RewardState.Receiveable) ? this.selectedColor : this.normalColor;
             this.bar.color = (param.isSelected) ? this.selectedBarColor : this.normalBarColor;
 
             switch (param.rewardState)
