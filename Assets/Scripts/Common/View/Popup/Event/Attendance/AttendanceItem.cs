@@ -150,20 +150,22 @@ public class AttendanceItem : MonoBehaviour
 
         IEnumerator Tasks(Action<int, AcquiredItemDto> cb)
         {
-            bool isEffectFinished = true;
             bool protocolFinished = false;
 
             AcquiredItemDto acquiredItemDto = null;
+            AcquiredItemDto responseDtoData = null;
             popup.RequestReward(this.itemIndex, this, responseDto =>
             {
                 protocolFinished = true;
                 acquiredItemDto = responseDto.data;
-                this.UpdateRewardedIconWithAcquiredItems(responseDto.data);
+                responseDtoData = responseDto.data;
             });
             
             this.openEffect.SetActive(true);
             
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitUntil(() => protocolFinished);
+            
+            yield return new WaitForSeconds(1.5f);
             
             mainImage.sprite = Sprite.Create(
                 this.frontCardImageTexture, 
@@ -171,8 +173,12 @@ public class AttendanceItem : MonoBehaviour
                 new Vector2(0.5f, 0.5f), 100f
             );
             
-            yield return new WaitForSeconds(1.5f);
-            yield return new WaitUntil(() => protocolFinished && isEffectFinished);
+            yield return new WaitForSeconds(0.8f);
+
+            if (responseDtoData != null)
+            {
+                this.UpdateRewardedIconWithAcquiredItems(responseDtoData);
+            }
             
             popup.UnBlockCloseButton();
             cb?.Invoke(this.itemIndex, acquiredItemDto);
