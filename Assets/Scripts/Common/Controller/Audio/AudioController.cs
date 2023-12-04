@@ -84,6 +84,8 @@ namespace Snowballs.Client.Controller
         
         public void PlayTitleLogoVoice(LogoVoiceType voiceType, float volume = 1.0f)
         {
+            if(!SoundEffectAvailable) return;
+            
             int equipProfileArtistCode = GameStorage.EquipProfileArtistCode;
             
             TitleVoiceData titleVoiceData = null;
