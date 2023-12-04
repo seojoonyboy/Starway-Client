@@ -589,6 +589,11 @@ namespace Artistar.Rhythm.Controller
                     this.DestroyNote();
                 }
 
+                if(this.nowTickNumber == BaseController.stageController.tickNumber)
+                {      
+                    return;
+                }
+
                 this.nowTickNumber = BaseController.stageController.tickNumber;
                 this.newTick = this.fastStageController.newTick;
 

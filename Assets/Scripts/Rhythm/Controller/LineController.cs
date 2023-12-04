@@ -18,10 +18,14 @@ namespace Artistar.Rhythm.Controller
         private MeshRenderer meshRenderer;
 
         [SerializeField]
-        private Material lineEnable;
+        private Material[] lineMaterials;
+
 
         [SerializeField]
-        private Material lineDisable;
+        private Material[] rendLineMaterials;
+
+        // [SerializeField]
+        //  private Material lineDisable;
 
         #endregion
 
@@ -130,6 +134,7 @@ namespace Artistar.Rhythm.Controller
         public void SetManagedPool(IObjectPool<LineController> pool)
         {
             lineManagedPool = pool;
+            rendLineMaterials = meshRenderer.materials;
         }
 
         public void SetLine(Line line)
@@ -145,7 +150,7 @@ namespace Artistar.Rhythm.Controller
 
 
             meshRenderer.enabled = true;
-            meshRenderer.sharedMaterial = lineEnable;
+          
 
             this.line = line;
 
@@ -159,20 +164,21 @@ namespace Artistar.Rhythm.Controller
 
             this.SetIsAlive(true);
 
-           // if (meshRenderer.material == lineDisable)
-           // {
+            meshRenderer.material = lineMaterials[0];
+            // if (meshRenderer.material == lineDisable)
+            // {
             //    meshRenderer.material = lineEnable;
-           // }
+            // }
 
-        //    StartCoroutine(UpdateMe());
+            //    StartCoroutine(UpdateMe());
         }
 
 
         public void SetDisabled()
         {
             SBDebug.Log("SetDisabled !!!!");
-                this.meshRenderer.sharedMaterial = lineDisable;
-           // this.meshRenderer.material = lineDisable;
+                this.meshRenderer.material = lineMaterials[1];
+            // this.meshRenderer.material = lineDisable;
         }
 
 
@@ -187,8 +193,8 @@ namespace Artistar.Rhythm.Controller
 
         public void DestroyLine()
         {
-            meshRenderer.sharedMaterial = lineEnable;
-        //    StopCoroutine(UpdateMe());
+           // meshRenderer.material = meshRenderer.materials[0];
+            //    StopCoroutine(UpdateMe());
             this.lineManagedPool.Release(this);
         }
 

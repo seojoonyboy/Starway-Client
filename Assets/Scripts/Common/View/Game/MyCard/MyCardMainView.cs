@@ -117,7 +117,7 @@ namespace Snowballs.Client.View
 
                     for (int i = 0; i < this.topButtons.Length; i++)
                     {
-                        this.topButtons[i].gameObject.SetActive(false);
+                        this.topButtons[i].gameObject.SetActive(true);
                     }
 
                     SetMainMeneButton(state);

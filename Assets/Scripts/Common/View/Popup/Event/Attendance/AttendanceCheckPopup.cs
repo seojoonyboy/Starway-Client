@@ -523,7 +523,8 @@ public class AttendanceCheckPopup : Popup
 
     private void OnClickAvailableRewardItem(DailyReward dailyReward)
     {
-        bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyReward.Item].ItemType == 3;
+        var targetItemProduction = SBDataSheet.Instance.ItemProduction[dailyReward.Item];
+        bool isBoxItem = targetItemProduction.ItemType == 3 || targetItemProduction.ItemType == 4;
         if(!isBoxItem) return;
      
         AttendanceRewardDescriptionModal.Params modalParam = new AttendanceRewardDescriptionModal.Params();
@@ -532,30 +533,55 @@ public class AttendanceCheckPopup : Popup
         CoroutineTaskManager.AddTask(_DownloadTextures(() =>
         {
             this.descriptionModal.OnOpen(modalParam);
-        }));
+        }, targetItemProduction.ItemType));
 
-        IEnumerator _DownloadTextures(Action cb)
+        IEnumerator _DownloadTextures(Action cb, int itemType)
         {
-            var boxItems = SBDataSheet.Instance.ItemProduction[dailyReward.Item].GetBoxBundle();
-            foreach (ItemBox boxItem in boxItems)
+            //랜덤 박스
+            if (itemType == 4)
             {
-                bool isFinished = false;
+                ItemResource iconImage = targetItemProduction
+                    .GetItemResourceByIconImage();
                 
-                ItemResource iconImage = SBDataSheet.Instance.ItemProduction[boxItem.ItemProduction].GetItemResourceByIconImage();
                 var downloadPath = TextureController.GetTexturePath(iconImage);
+                bool isFinished = false;
                 TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
                 {
                     modalParam.rewardItems.Add(
-                        new AttendanceRewardDescriptionModal.Item(texture, boxItem.ItemQuantity)
+                        new AttendanceRewardDescriptionModal.Item(texture, dailyReward.Value)
                     );
-
                     isFinished = true;
                 });
                 
                 yield return new WaitUntil(() => isFinished);
+                
+                cb?.Invoke();
             }
+            //일반 박스
+            else
+            {
+                var boxItems = SBDataSheet.Instance.ItemProduction[dailyReward.Item]
+                    .GetBoxBundle();
+                foreach (ItemBox boxItem in boxItems)
+                {
+                    bool isFinished = false;
+                
+                    ItemResource iconImage = SBDataSheet.Instance.ItemProduction[boxItem.ItemProduction].GetItemResourceByIconImage();
+                    var downloadPath = TextureController.GetTexturePath(iconImage);
+                    TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                    {
+                        modalParam.rewardItems.Add(
+                            new AttendanceRewardDescriptionModal.Item(texture, boxItem.ItemQuantity)
+                        );
+
+                        isFinished = true;
+                    });
+                
+                    yield return new WaitUntil(() => isFinished);
+                }
             
-            cb?.Invoke();
+                cb?.Invoke();
+            }
         }
     }
 
