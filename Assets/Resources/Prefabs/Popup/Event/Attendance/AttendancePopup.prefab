@@ -1471,8 +1471,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
-  m_sharedMaterial: {fileID: -2528510707791318548, guid: 567a135f982ea2440a2ba47e6ada1923, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_sharedMaterial: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3122,7 +3122,7 @@ PrefabInstance:
     - target: {fileID: 4974343757027788021, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: e2ea81343b709f6448353fe4a59b8918, type: 2}
+      objectReference: {fileID: 11400000, guid: 35eae940c7b31d3409986063db349095, type: 2}
     - target: {fileID: 5295304212553423109, guid: fc2399acbb2bc9f43a1d83f01c4f108c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
