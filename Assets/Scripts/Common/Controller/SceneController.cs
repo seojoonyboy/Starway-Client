@@ -196,11 +196,11 @@ public class SceneController : MonoBehaviour
 
                 if (((SelectCardScene)SceneController.SceneInstance).IsEventPage())
                 {
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketGoldDia);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketDiaMileage);
                 }
                 else
                 {
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketDiaMileage);
                 }
                 
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);

@@ -507,7 +507,7 @@ namespace Snowballs.Client.Scene
 
             if (param.type == GachaType.Basic)
             {
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketGoldDia);
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.NormalTicketDiaMileage);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.NormalTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
@@ -542,7 +542,7 @@ namespace Snowballs.Client.Scene
             }
             else
             {
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketGoldDia);
+                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.EventTicketDiaMileage);
                 /*GoodsView.ShowParam showParam = new GoodsView.ShowParam();
                 showParam.AddShowList(PaymentItem.EventTicket);
                 showParam.AddShowList(PaymentItem.FreeDiamond);
