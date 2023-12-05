@@ -132,7 +132,7 @@ public class SeasonDetailPopup : Popup
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
 
         param.type = MyCardSelectPopup.PopupType.BattleMode;
-        param.artistCount = 8; // �ӽ���.
+        param.artistCount = 6; // �ӽ���.
 
         param.noneText = LocaleController.GetSystemLocale(511);
         var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
