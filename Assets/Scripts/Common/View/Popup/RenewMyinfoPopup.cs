@@ -76,6 +76,8 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private TextMeshProUGUI noAlbum;
     [SerializeField] private TextMeshProUGUI Info_Rhythm;
     [SerializeField] private TextMeshProUGUI noticeText;
+    [SerializeField] private TextMeshProUGUI infoPuzzleTitleText;
+    [SerializeField] private TextMeshProUGUI infoRhythmTitleText;
 
     private ToggleType currentType;
     public new class Params : Popup.Params
@@ -401,6 +403,8 @@ public class RenewMyinfoPopup : Popup
         }
 
         noticeText.text = LocaleController.GetSystemLocale(10505);
+        infoPuzzleTitleText.text = LocaleController.GetSystemLocale(40705);
+        infoRhythmTitleText.text = LocaleController.GetSystemLocale(40704);
     }
 
     private void ReOpen()

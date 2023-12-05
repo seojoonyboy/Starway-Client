@@ -7546,6 +7546,8 @@ MonoBehaviour:
   noAlbum: {fileID: 4257351357828449053}
   Info_Rhythm: {fileID: 606992798031018665}
   noticeText: {fileID: 3875086495168433000}
+  infoPuzzleTitleText: {fileID: 5908215029371813799}
+  infoRhythmTitleText: {fileID: 6816258450939308462}
 --- !u!1 &6338572943828235160
 GameObject:
   m_ObjectHideFlags: 0
