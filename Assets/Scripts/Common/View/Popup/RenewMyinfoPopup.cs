@@ -43,6 +43,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private TMPro.TMP_InputField uidInputField;
     
     [SerializeField] private TextMeshProUGUI userLevel;
+    [SerializeField] private TextMeshProUGUI starwayLevel;
 
     [Header("로컬라이즈 대상 텍스트들")]
     [SerializeField] private TextMeshProUGUI nickNameHeaderText, uidHeaderText;
@@ -74,6 +75,7 @@ public class RenewMyinfoPopup : Popup
     [SerializeField] private Texture defult;
     [SerializeField] private TextMeshProUGUI noAlbum;
     [SerializeField] private TextMeshProUGUI Info_Rhythm;
+    [SerializeField] private TextMeshProUGUI noticeText;
 
     private ToggleType currentType;
     public new class Params : Popup.Params
@@ -235,7 +237,15 @@ public class RenewMyinfoPopup : Popup
         uidInputField.text = playerStorage.PlayerUID;
 
         userLevel.text = playerStorage.GetCurrentNormalStageLevel.ToString();
-
+        if(playerStorage.GetCurrentChallengeStageLevel > 0)
+        {
+            starwayLevel.text = playerStorage.GetCurrentChallengeStageLevel.ToString();
+        }
+        else
+        {
+            starwayLevel.text = "0";
+        }
+        
 
         this.SetLocales();
 
@@ -389,6 +399,8 @@ public class RenewMyinfoPopup : Popup
             string localeText = this.GetSystemLocale(pB.inventoryStatusTextLocaleCode.Value);            
             this.totalValue.text = localeText.Replace("{0}", myCardStorage.GetBestLeaderCardCount().ToString()).Replace("{1}", myCardStorage.BestLeaderCards.Count.ToString());
         }
+
+        noticeText.text = LocaleController.GetSystemLocale(10505);
     }
 
     private void ReOpen()

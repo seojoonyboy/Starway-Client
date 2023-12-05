@@ -24,6 +24,7 @@ using StageMode = Snowballs.Network.Dto.StageMode;
 using UnityEngine.Networking;
 using Cysharp.Threading.Tasks;
 using Unity.VisualScripting;
+using System.Globalization;
 
 namespace Snowballs.Client.Model
 {
@@ -10594,6 +10595,8 @@ namespace Snowballs.Client.Model
 
             public DateTime rankingEndTime;
 
+            public DateTime resetTime;
+
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
             public string RhythmAlbumSongLocale 
@@ -10635,10 +10638,8 @@ namespace Snowballs.Client.Model
                     {
                         if (GameStorage.RhythmGameStorage.TotalCount != null && GameStorage.RhythmGameStorage.TotalCount.code == song.Code)
                         {
-                            rhythmSong = song;
-                            break;
-                        }
-                        else rhythmSong = null;
+                            rhythmSong = song;                            
+                        }                        
                     }
 
                     foreach(var album in GameStorage.RhythmGameStorage.RhythmAlbum)
@@ -10646,8 +10647,7 @@ namespace Snowballs.Client.Model
                         if (rhythmSong != null && rhythmSong.RhythmAlbumSong == album.Code)
                         {
                             rhythmAlbumCoverResource = album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource();
-                        }
-                        else rhythmAlbumCoverResource = null;
+                        }                        
                     }
                     
 
@@ -10671,25 +10671,6 @@ namespace Snowballs.Client.Model
 
                 return rhythmAlbumCoverResource;
             }
-
-            //public bool isReward(int code)
-            //{
-            //    bool isActive = false;
-            //    foreach (var info in SBDataSheet.Instance.RhythmRankingInfo.Values)
-            //    {
-            //        if (code == info.RhythmSongRankingList)
-            //        {
-            //            isActive = info.RhythmRankingUse;
-            //            break;
-            //        }
-            //        else
-            //        {
-            //            isActive = false;
-            //        }
-            //    }
-
-            //    return isActive;
-            //}
 
             public RhythmDto GetRhythmData(int code)
             {
@@ -11017,11 +10998,13 @@ namespace Snowballs.Client.Model
                 Debug.Log("시간 : " + now.Hour);
                 Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);
 
+                resetTime = DateTime.ParseExact(ResetType.RhythmRankingResetTime, "hh:mm:ss", CultureInfo.InvariantCulture);
+
                 if (now >= ResetType.DT_RhythmRankingStartAt && now < ResetType.DT_RhythmRankingEndAt)
                 {
                     
                     if (ResetType.RhythmRankingResetType == 1)
-                    {
+                    {                        
                         rankingEndTime = GetNextMonthday(today, DayOfWeek.Friday);
                     }
                     else if (ResetType.RhythmRankingResetType == 2)
@@ -11199,6 +11182,37 @@ namespace Snowballs.Client.Model
                 }                
                 return clearCount;
             }
+        }
+
+        public List<RhythmDto> TotalReset
+        {
+            get
+            {
+                List<RhythmDto> reset = null;
+
+                if(rhythmSong.rhythmDtos.Count > 0)
+                {
+                    for(int i = 0; i < rhythmSong.rhythmDtos.Count; i++)
+                    {
+                        rhythmSong.rhythmDtos.RemoveAt(i);
+                    }
+                    reset = rhythmSong.rhythmDtos;
+                }
+
+                return reset;
+            }
+        }
+
+        public void SelectReset(int code)
+        {
+            if (rhythmSong.rhythmDtos.Count > 0)
+            {
+                for (int i = 0; i < rhythmSong.rhythmDtos.Count; i++)
+                {
+                    rhythmSong.rhythmDtos.RemoveAt(code);
+                }
+            }
+            
         }
 
         public double GetComboBonusRatio(int combo, out int min, out int max)
