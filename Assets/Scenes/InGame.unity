@@ -8775,6 +8775,7 @@ GameObject:
   - component: {fileID: 1301719584}
   - component: {fileID: 1301719583}
   - component: {fileID: 1301719582}
+  - component: {fileID: 1301719585}
   m_Layer: 5
   m_Name: SoundToggle
   m_TagString: Untagged
@@ -8897,6 +8898,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1301719580}
   m_CullTransparentMesh: 1
+--- !u!114 &1301719585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301719580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ebe53f8aa284c4c95b919804641867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 21300000, guid: baa15be95da07604abb5f8d20619ee06, type: 3}
+  - {fileID: 21300000, guid: 0c5c367f85b13d943a8e5d968323ed42, type: 3}
 --- !u!1 &1312133973
 GameObject:
   m_ObjectHideFlags: 0
@@ -9777,6 +9793,7 @@ GameObject:
   - component: {fileID: 1394796020}
   - component: {fileID: 1394796019}
   - component: {fileID: 1394796018}
+  - component: {fileID: 1394796021}
   m_Layer: 5
   m_Name: BgmToggle
   m_TagString: Untagged
@@ -9899,6 +9916,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1394796016}
   m_CullTransparentMesh: 1
+--- !u!114 &1394796021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394796016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ebe53f8aa284c4c95b919804641867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 21300000, guid: baa15be95da07604abb5f8d20619ee06, type: 3}
+  - {fileID: 21300000, guid: 0c5c367f85b13d943a8e5d968323ed42, type: 3}
 --- !u!1 &1403711502
 GameObject:
   m_ObjectHideFlags: 0

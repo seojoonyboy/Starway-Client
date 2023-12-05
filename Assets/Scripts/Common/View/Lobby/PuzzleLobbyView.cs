@@ -71,7 +71,7 @@ namespace Snowballs.Client.View
         }
 
         public InfiniteModeButtonView infiniteModeButtonView;
-        internal bool isScoeMode;
+        public bool isScoeMode;
 
         // Start is called before the first frame update
         void Start()

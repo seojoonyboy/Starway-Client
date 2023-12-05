@@ -104,9 +104,9 @@ public class BuyUnlimitedPopup : Popup
         }
         else
         {
-            this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
-                GoodsView.ViewMode.HeartGoldDia : 
-                GoodsView.ViewMode.CloverGoldDia;
+            this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartScoreModeDetailPopup") != null ? 
+                GoodsView.ViewMode.CloverGoldDia : 
+                GoodsView.ViewMode.HeartGoldDia;
         }
 
         Params param = (Params)this.paramBuffer;

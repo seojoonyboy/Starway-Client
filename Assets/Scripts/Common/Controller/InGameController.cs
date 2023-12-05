@@ -20,6 +20,7 @@ using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
 using Snowballs.Client.Etc;
+using Snowballs.Client.Foundation;
 using Snowballs.Network;
 using Snowballs.Network.API;
 using Snowballs.Network.Dto;
@@ -272,26 +273,19 @@ public class InGameController : BaseController
 
     void RefreshBGMButton()
     {
-        this.bgmImage.color = (AudioController.SoundBGMAvailable) ?
-            new Color32(255, 255, 255, 255) :
-            new Color32(90, 90, 90, 255);
-
-        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.SoundBGMAvailable) ?
-            new Color32(0, 0, 0, 255) :
-            new Color32(255, 255, 255, 255);
+        SpriteMulti spriteMulti = this.bgmImage.GetComponent<SpriteMulti>();
+        this.bgmImage.sprite = (AudioController.SoundBGMAvailable)
+            ? spriteMulti.GetSpriteIndex(0)
+            : spriteMulti.GetSpriteIndex(1);
     }
 
     void RefreshSoundEffectButton()
     {
-        this.soundEffectImage.color = (AudioController.SoundEffectAvailable) ?
-            new Color32(255, 255, 255, 255) :
-            new Color32(90, 90, 90, 255);
-
-        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.SoundEffectAvailable) ?
-            new Color32(0, 0, 0, 255) :
-            new Color32(255, 255, 255, 255);
+        SpriteMulti spriteMulti = this.soundEffectImage.GetComponent<SpriteMulti>();
+        this.soundEffectImage.sprite = (AudioController.SoundEffectAvailable)
+            ? spriteMulti.GetSpriteIndex(0)
+            : spriteMulti.GetSpriteIndex(1);
     }
-
 
     private float playTime = 0;
     public float PlayTime => this.playTime;
