@@ -482,7 +482,7 @@ public class AttendanceCheckPopup : Popup
         Params pB = this.paramBuffer as Params;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        if (this.todayReceivedRewards == null) this.headerText.text = LocaleController.GetEventLocale(9990);
+        if (this.todayReceivedRewards.Length == 0) this.headerText.text = LocaleController.GetEventLocale(9990);
         else { this.headerText.text = LocaleController.GetEventLocale(9997); }
 
         rewardCountHeaderText.text = LocaleController.GetEventLocale(9991);
