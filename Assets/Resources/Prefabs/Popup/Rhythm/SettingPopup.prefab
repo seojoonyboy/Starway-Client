@@ -1454,6 +1454,8 @@ MonoBehaviour:
   noteSpeedInfoText: {fileID: 278027066243655505}
   noteTimingTabText: {fileID: 5460765561112274060}
   noteTimingInfoText: {fileID: 248033562633677908}
+  ingameMusicText: {fileID: 1667708871234755450}
+  soundEffectText: {fileID: 1141102315059395947}
   cancelBtnText: {fileID: 6570047371028894541}
   confirmBtnText: {fileID: 5694140079764591856}
   note: {fileID: 8539506603736389705}
@@ -2021,7 +2023,7 @@ RectTransform:
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.464, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5699,7 +5701,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3540388775400598997
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6581,7 +6583,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4261427358372817553
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6637,8 +6639,8 @@ RectTransform:
   m_Father: {fileID: 8513178701706008470}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.464, y: 0}
-  m_AnchorMax: {x: 0.464, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 55, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}

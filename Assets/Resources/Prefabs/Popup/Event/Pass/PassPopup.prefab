@@ -2407,6 +2407,7 @@ MonoBehaviour:
   innerHeaderBg2: {fileID: 8175246501280904430}
   topGaugeHeaderIcon: {fileID: 7367342279384551476}
   topGaugeInfiniteRewardIcon: {fileID: 1527015181667365588}
+  topGaugeBackground: {fileID: 4976473788601942695}
   premiumAlreadyActivatedButton: {fileID: 6205527881032471274}
   waitPurchaseButton: {fileID: 7607638240634419853}
   receiveAllButton: {fileID: 4708111342937706370}
@@ -3218,7 +3219,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
