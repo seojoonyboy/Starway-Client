@@ -305,16 +305,19 @@ public class GachaPopup : Popup
                     .SetDelay(0.1f)
                     .AppendCallback(() => GameScene.Instance.ShowGlitch())
                     .Join(backgroundCanvas.DOFade(0, 0.2f).From().SetEase(Ease.OutSine))
-                    .AppendInterval(0.25f).AppendCallback(() =>
+                    .AppendCallback(() =>
                     {
-                        LightEffect(itemParam);
                         if (itemParam.cardEffectType == CardEffectType.Event)
                             CommonProcessController.PlayEffectSound("Card", 4);
                         else if (itemParam.openType == CardGachaOpenType.Duplication || itemParam.openType == CardGachaOpenType.Max)
                             CommonProcessController.PlayEffectSound("Card", 5);
                         else
                             CommonProcessController.PlayEffectSound("Card", 6);
-                    }).AppendInterval(0.5f)
+                    }).AppendInterval(0.25f).AppendCallback((() =>
+                    {
+                        LightEffect(itemParam);
+                    }))
+                    .AppendInterval(0.5f)
                     .Append(openCardItemCanvas.DOFade(0, 1f).From().SetEase(Ease.InQuad))
                     .Join(openInfo.transform.GetComponent<CanvasGroup>().DOFade(0, 1f).From().SetEase(Ease.OutSine))
                     .Join(openInfo.transform.DOLocalMoveY(-150f, 1f).From(true).SetEase(Ease.OutExpo)).OnComplete(() =>
