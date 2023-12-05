@@ -225,7 +225,14 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 break;
             case Scene.PuzzleLobby:
-                GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
+                if(PuzzleLobbyView.instance.isScoeMode)
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia, true);
+                }
+                else
+                {
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
+                }                
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;

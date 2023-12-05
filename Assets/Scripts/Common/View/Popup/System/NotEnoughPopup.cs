@@ -55,11 +55,11 @@ public class NotEnoughPopup : Popup
         }
         else
         {
-            if (SceneController.currentSceneSceneId == SceneController.Scene.SelectLobby)
+            if (SceneController.currentSceneSceneId == SceneController.Scene.PuzzleLobby)
             {
-                this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartPopup") != null ? 
-                    GoodsView.ViewMode.HeartGoldDia : 
-                    GoodsView.ViewMode.CloverGoldDia;
+                this.viewMode = PopupRoot.Instance.FindPopup("BeforeStartScoreModeDetailPopup") != null ? 
+                    GoodsView.ViewMode.CloverGoldDia : 
+                    GoodsView.ViewMode.HeartGoldDia;
             }
         }
     }
