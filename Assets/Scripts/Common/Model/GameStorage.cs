@@ -9799,22 +9799,22 @@ namespace Snowballs.Client.Model
                 
                 TutorialProfileResource resource3 = new TutorialProfileResource();
                 resource3.Code = 3;
-                resource3.artistCode = 3;
+                resource3.artistCode = 4;
                 resource3.tutorialProfileResourceCode = 2003000;
                 
                 TutorialProfileResource resource4 = new TutorialProfileResource();
                 resource4.Code = 4;
-                resource4.artistCode = 4;
+                resource4.artistCode = 6;
                 resource4.tutorialProfileResourceCode = 2004000;
                 
                 TutorialProfileResource resource5 = new TutorialProfileResource();
                 resource5.Code = 5;
-                resource5.artistCode = 5;
+                resource5.artistCode = 3;
                 resource5.tutorialProfileResourceCode = 2005000;
                 
                 TutorialProfileResource resource6 = new TutorialProfileResource();
                 resource6.Code = 6;
-                resource6.artistCode = 6;
+                resource6.artistCode = 5;
                 resource6.tutorialProfileResourceCode = 2006000;
                 
                 this.tutorialResources.Add(resource1.tutorialProfileResourceCode, resource1);
