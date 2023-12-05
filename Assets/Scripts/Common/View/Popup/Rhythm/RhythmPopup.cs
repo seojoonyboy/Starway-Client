@@ -173,7 +173,8 @@ public class RhythmPopup : Popup
         cardRank.text = GameStorage.MyCardStorage.RhythmLeaderCardsGrade.ToString();
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
-        leaderCardsRank.fillAmount = (vla / 5f) + 0.1f;
+        //leaderCardsRank.fillAmount = (vla / 5f) + 0.1f;
+        leaderCardsRank.fillAmount = (vla / 5f) + 0.02f;
 
        
         var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;

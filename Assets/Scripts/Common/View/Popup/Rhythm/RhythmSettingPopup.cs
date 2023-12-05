@@ -117,7 +117,7 @@ public class RhythmSettingPopup : Popup
 
         InitLocale();
         //CommonProcessController.PlayEffectSound("Lobby", 6, 0.5f, 1f);
-        GameScene.Instance.AudioController.PlayRhythmPreviewVolume(0.1f);
+        GameScene.Instance.AudioController.PlayRhythmPreviewVolume(0f);
     }
 
     void InitLocale()

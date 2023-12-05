@@ -56,6 +56,8 @@ public class ReNewPlayerInfoPopup : Popup
     [SerializeField] private Texture defult;
     [SerializeField] private TextMeshProUGUI noAlbum;
     [SerializeField] private TextMeshProUGUI Info_RhythmText;
+    [SerializeField] private TextMeshProUGUI infoPuzzleTitleText;
+    [SerializeField] private TextMeshProUGUI infoRhythmTitleText;
 
     public new class Params : Popup.Params
     {
@@ -286,7 +288,10 @@ public class ReNewPlayerInfoPopup : Popup
             rhythmAlbum.gameObject.SetActive(false);
             noAlbum.gameObject.SetActive(true);
         }
-        
+
+        infoPuzzleTitleText.text = LocaleController.GetSystemLocale(40705);
+        infoRhythmTitleText.text = LocaleController.GetSystemLocale(40704);
+
     }
 
 

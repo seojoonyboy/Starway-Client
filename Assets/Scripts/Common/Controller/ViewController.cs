@@ -403,7 +403,7 @@ public static class ViewController
         param.datas = new EnhancedUI.SmallList<Data>();
 
         int gradeCount = GameStorage.MyCardStorage.GradeMaxValue;
-        int levelSectionCount = SBDataSheet.Instance.CardLvGradeSon.Values.Count;
+        //int levelSectionCount = SBDataSheet.Instance.CardLvGradeSon.Values.Count;
         int memeberCount = GameStorage.ArtistStorage.DisplayArtistCount;
         int themeCount = GameStorage.ThemeStorage.ThemeCount;
 
@@ -414,12 +414,12 @@ public static class ViewController
             gradeDataList.Add(str);
         }
 
-        List<string> levelSectionDataList = new List<string>();
-        for (int i = 0; i < levelSectionCount; i++)
-        {
-            string str = LocaleController.GetLocale(SBDataSheet.Instance.CardLvGradeSon[i + 1].GetCardProfileLocaleByLocale());  //string.Format("{0}단계", i + 1);
-            levelSectionDataList.Add(str);
-        }
+        // List<string> levelSectionDataList = new List<string>();
+        // for (int i = 0; i < levelSectionCount; i++)
+        // {
+        //     string str = LocaleController.GetLocale(SBDataSheet.Instance.CardLvGradeSon[i + 1].GetCardProfileLocaleByLocale());  //string.Format("{0}단계", i + 1);
+        //     levelSectionDataList.Add(str);
+        // }
 
         // 멤버 On/Off 처리 추가 해야함!!!!!!!!!!!!!!!!!
 
@@ -438,7 +438,7 @@ public static class ViewController
         }
 
         List<int> gradeSelectedList = new List<int>();
-        List<int> levelSelectedList = new List<int>();
+        //List<int> levelSelectedList = new List<int>();
         // List<int> memberSelectedList = new List<int>();
         List<int> themeSelectedList = new List<int>();
 
@@ -492,11 +492,11 @@ public static class ViewController
 
                     break;
 
-                case FilterType.Level:
-
-                    levelSelectedList = list.Value;
-
-                    break;
+                // case FilterType.Level:
+                //
+                //     levelSelectedList = list.Value;
+                //
+                //     break;
 
                 case FilterType.Member:
 
@@ -515,14 +515,14 @@ public static class ViewController
 
         param.datas = new SmallList<Data>();
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(390), FilterType.Grade, gradeDataList, gradeSelectedList);
-        param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(391), FilterType.Level, levelSectionDataList, levelSelectedList);
+        //param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(391), FilterType.Level, levelSectionDataList, levelSelectedList);
         // param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row3, LocaleController.GetSystemLocale(392), FilterType.Member, memberDataList, memberSelectedList);
         param.datas = ViewController.AddSmallList(param.datas, MyCardFilterPopup.RowType.Row2, LocaleController.GetSystemLocale(393), FilterType.Theme, themeDataList, themeSelectedList);
 
 
         param.selectedList = new Dictionary<FilterType, List<int>>();
         param.selectedList.Add(FilterType.Grade, new List<int>(gradeSelectedList.ToArray()));
-        param.selectedList.Add(FilterType.Level, new List<int>(levelSelectedList.ToArray()));
+        //param.selectedList.Add(FilterType.Level, new List<int>(levelSelectedList.ToArray()));
         // param.selectedList.Add(FilterType.Member, new List<int>(memberSelectedList.ToArray()));
         param.selectedList.Add(FilterType.Theme, new List<int>(themeSelectedList.ToArray()));
 
