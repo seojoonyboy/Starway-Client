@@ -1443,7 +1443,8 @@ public static class ViewController
 
             var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
             //param.contextLocaleCode = data[0].DesLocale;
-            param.dummyHeaderText = LocaleController.GetSystemLocale(12040);
+            param.dummyHeaderText = headerText != null ? headerText : LocaleController.GetSystemLocale(12040);
+            
             param.sideContextLocaleCode = data[1].DesLocale;
 
             param.rewardParams = new List<RewardItemView.Param>();

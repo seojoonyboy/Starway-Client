@@ -297,7 +297,7 @@ public class LoginScene : Scene
                         {
                             GameStorage.ItemStorage.GetReward(result.AcquiredDto);
                             this.LoadLobbyBackground();
-                        });
+                        },false,LocaleController.GetSystemLocale(614));
                     }
                     else
                     {

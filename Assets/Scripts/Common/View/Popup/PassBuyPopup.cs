@@ -211,7 +211,7 @@ public class PassBuyPopup : Popup
 
                             this.result.isOnOk = true;
                             this.Close();
-                        });
+                        },false,LocaleController.GetSystemLocale(614));
 
                         //PlayerStorage 갱신 [프리미엄 구독 상태로 변경]
                         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();

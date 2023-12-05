@@ -741,7 +741,7 @@ namespace Snowballs.Client.Scene
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                 }
                                 // Ack 실패.
                                 else
@@ -845,7 +845,7 @@ namespace Snowballs.Client.Scene
                                     ViewController.OpenRewardPopup(result.AcquiredDto, () =>
                                     {
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                 }
                                 else
                                 {
@@ -925,7 +925,7 @@ namespace Snowballs.Client.Scene
                                     {
                                         // 얻은 상품을 셋팅한다.
                                         GameStorage.ItemStorage.GetReward(response.data);
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                     /*List<VariationItemDto> items = response.data.acquiredItems.ToList();
 
                                     List<CardDto> cards = response.data.cards.ToList();
@@ -1072,7 +1072,7 @@ namespace Snowballs.Client.Scene
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
                                         OnRecommendView(null);
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                 }
                                 else
                                 {
@@ -1109,7 +1109,7 @@ namespace Snowballs.Client.Scene
                                         GameStorage.ItemStorage.GetReward(response.data);
 
                                         OnRecommendView(null);
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                 }
                                 // Ack 실패.
                                 else

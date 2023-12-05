@@ -206,7 +206,7 @@ public class BuyCloverPopup : Popup
                             // 하트 갱신을 위한 이벤트 발생
                             BroadcastTunnel<string, int>
                                 .Notify("com.snowballs.SWHJ.AddActiveItem", (int)PaymentItem.Heart);
-                        });
+                        },false,LocaleController.GetSystemLocale(614));
                     }
                     // Ack 실패.
                     else
@@ -314,7 +314,7 @@ public class BuyCloverPopup : Popup
                                 this.packageItem.gameObject.SetActive(false);
 
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         else
                         {
@@ -352,7 +352,7 @@ public class BuyCloverPopup : Popup
                                 GameStorage.ItemStorage.GetReward(response.data);
                                 this.packageItem.gameObject.SetActive(false);
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         // Ack 실패.
                         else

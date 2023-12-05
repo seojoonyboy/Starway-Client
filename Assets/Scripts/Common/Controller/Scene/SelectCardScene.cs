@@ -872,7 +872,7 @@ namespace Snowballs.Client.Scene
                                                 this.CheckEventState();
                                             });
 
-                                        }, true, LocaleController.GetSystemLocale(613));
+                                        }, true, LocaleController.GetSystemLocale(614));
                                     });
                                 }
                                 else
@@ -895,7 +895,7 @@ namespace Snowballs.Client.Scene
 
                                                     this.CheckEventState();
                                                 });
-                                            }, true, LocaleController.GetSystemLocale(613));
+                                            }, true, LocaleController.GetSystemLocale(614));
                                         });
 
                                         // this.action = action;
@@ -1541,7 +1541,7 @@ namespace Snowballs.Client.Scene
                                                 this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
                                                 this.CheckEventState();
                                             });
-                                        }, true, LocaleController.GetSystemLocale(613));
+                                        }, true, LocaleController.GetSystemLocale(614));
                                     });
                                 }
                                 else
@@ -1563,7 +1563,7 @@ namespace Snowballs.Client.Scene
                                                     this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
                                                     this.CheckEventState();
                                                 });
-                                            }, true, "보상 획득");
+                                            }, true, LocaleController.GetSystemLocale(614));
                                         });
                                     }));
                                 }

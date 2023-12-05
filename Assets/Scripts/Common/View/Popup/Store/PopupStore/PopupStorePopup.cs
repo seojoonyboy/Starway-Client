@@ -401,7 +401,7 @@ public class PopupStorePopup : Popup
 
                                             //팝업 상점을 닫아준다.
                                             //this.OnTriggerX();
-                                        });
+                                        },false,LocaleController.GetSystemLocale(614));
                                     }
                                     //Ack 실패
                                     else
@@ -524,7 +524,7 @@ public class PopupStorePopup : Popup
                                             //팝업 상점을 닫아준다.
                                             
                                             this.OnTriggerX();
-                                        });
+                                        },false,LocaleController.GetSystemLocale(614));
                                     }
                                     // Ack 실패.
                                     else

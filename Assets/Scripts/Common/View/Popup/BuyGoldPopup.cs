@@ -176,7 +176,7 @@ public class BuyGoldPopup : Popup
                             this.Show();
                             // 얻은 상품을 셋팅한다.
                             GameStorage.ItemStorage.GetReward(response.data);
-                        });
+                        },false,LocaleController.GetSystemLocale(614));
                     }
                     // Ack 실패.
                     else
@@ -284,7 +284,7 @@ public class BuyGoldPopup : Popup
                                 this.packageItem.gameObject.SetActive(false);
 
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         else
                         {
@@ -322,7 +322,7 @@ public class BuyGoldPopup : Popup
                                 GameStorage.ItemStorage.GetReward(response.data);
                                 this.packageItem.gameObject.SetActive(false);
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         // Ack 실패.
                         else

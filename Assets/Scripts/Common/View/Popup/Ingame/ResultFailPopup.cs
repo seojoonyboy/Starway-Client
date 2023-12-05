@@ -507,7 +507,7 @@ public class ResultFailPopup : Popup
                                 this.packageItem.gameObject.SetActive(false);
 
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         else
                         {
@@ -545,7 +545,7 @@ public class ResultFailPopup : Popup
                                 GameStorage.ItemStorage.GetReward(response.data);
                                 this.packageItem.gameObject.SetActive(false);
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         // Ack 실패.
                         else

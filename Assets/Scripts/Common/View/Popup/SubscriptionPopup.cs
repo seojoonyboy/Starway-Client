@@ -339,7 +339,7 @@ public class SubscriptionPopup : Popup
                                     SBTime.Instance.UTCServerTime.ToString("o");
 
                                 GameScene.Instance.HeartAutoCharger.CheckCondition();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                             // 해당팝업 리프레시 필요.
                         });
                     }

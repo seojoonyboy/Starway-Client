@@ -256,7 +256,7 @@ public class PackageBuyPopup : Popup
 
                                 this.result.isOnOk = true;
                                 this.Close();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         else
                         {
@@ -295,7 +295,7 @@ public class PackageBuyPopup : Popup
 
                                 this.result.isOnOk = true;
                                 this.Close();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         // Ack 실패.
                         else

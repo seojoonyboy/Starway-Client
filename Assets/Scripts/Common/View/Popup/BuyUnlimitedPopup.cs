@@ -218,7 +218,7 @@ public class BuyUnlimitedPopup : Popup
 
                             this.result.isOnOk = true;
                             this.Close();
-                        });
+                        },false,LocaleController.GetSystemLocale(614));
                     }
                     // Ack 실패.
                     else
@@ -326,7 +326,7 @@ public class BuyUnlimitedPopup : Popup
                                 this.packageItem.gameObject.SetActive(false);
 
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         else
                         {
@@ -364,7 +364,7 @@ public class BuyUnlimitedPopup : Popup
                                 GameStorage.ItemStorage.GetReward(response.data);
                                 this.packageItem.gameObject.SetActive(false);
                                 this.Show();
-                            });
+                            },false,LocaleController.GetSystemLocale(614));
                         }
                         // Ack 실패.
                         else

@@ -153,7 +153,7 @@ public class BuyDiamondListPopup : Popup
                                         GameStorage.ItemStorage.GetReward(result.AcquiredDto);
 
                                         this.OnTriggerOk();
-                                    });
+                                    },false,LocaleController.GetSystemLocale(614));
                                 }
                                 else
                                 {
