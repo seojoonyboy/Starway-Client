@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using Assets.Scripts.Particle;
 using Snowballs.Client.View;
 using NaughtyAttributes;
+using TMPro;
 
 public class RewardReceivePopup : Popup
 {
@@ -38,10 +39,14 @@ public class RewardReceivePopup : Popup
 
     private const int NUM_PER_ROW = 4;
     [SerializeField] private RectTransform bgRect;                  //SWEB
+
+    [SerializeField] private TMP_Text pageText;         
     
     public new class Params : Popup.Params
     {
         public List<RewardItemView.Param> rewardParams;
+        public bool isPage;
+        public string pageText;
     }
     
     public override void OnOpen()
@@ -102,6 +107,15 @@ public class RewardReceivePopup : Popup
                 break;
         }
 
+        if(param.isPage)
+        {
+            this.pageText.text = param.pageText;
+        }
+        else
+        {
+            this.pageText.text = string.Empty;
+        }
+
 
         for(int i = 0; i < items.Count; i++)
         {
@@ -143,7 +157,7 @@ public class RewardReceivePopup : Popup
             case CommonProcessController.KWONEUNBIINFO:
                 case CommonProcessController.IKONINFO: 
                 this.bgRect.sizeDelta = param.rewardParams.Count > 4 ? 
-                    new Vector2(0, 1184.0f) : 
+                    new Vector2(0, 1384.0f) : 
                     new Vector2(0, 1384.0f);
                 break;
         }
