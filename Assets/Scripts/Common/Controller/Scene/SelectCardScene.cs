@@ -425,7 +425,7 @@ namespace Snowballs.Client.Scene
                     param.eventMediumTitleShadow = LocaleController.GetSystemLocale(systemLocaleCode).Replace(
                         "{0}", 
                         eventData[ceilingIndex].Value.ToString()
-                    ).Replace("FF8C00", "000000");
+                    ).Replace("2EFEC8", "000000");
                     
                     SBDebug.Log("eventMediumTitle2 : " + param.eventMediumTitle2);
                 }
@@ -2209,7 +2209,7 @@ namespace Snowballs.Client.Scene
                     {
                         itemParam.isCount = true;
                         
-                        itemParam.countText = LocaleController.GetSystemLocale(490);
+                        itemParam.countText = LocaleController.GetSystemLocale(40701);
                     }
                     cardParams.Add(itemParam);
                 }

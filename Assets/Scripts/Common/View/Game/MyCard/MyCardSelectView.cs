@@ -844,8 +844,6 @@ namespace Snowballs.Client.View
                     this.levelHelpButton.gameObject.SetActive(true);
                     this.blockScoreGroup.gameObject.SetActive(true);
 
-                    this.bonusScoreGroup.gameObject.SetActive(!param.isFullPartsCard);
-
                     this.expText.gameObject.SetActive(true);
 
                     this.scoreModeTitle.text = param.scoreModeTitle;

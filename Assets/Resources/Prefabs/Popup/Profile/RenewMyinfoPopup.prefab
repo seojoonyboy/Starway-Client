@@ -7515,6 +7515,7 @@ MonoBehaviour:
   nickNameInputField: {fileID: 448273916583766685}
   uidInputField: {fileID: 6594361755006984560}
   userLevel: {fileID: 3128413491820762392}
+  starwayLevel: {fileID: 9141187845328838573}
   nickNameHeaderText: {fileID: 6820147747879162912}
   uidHeaderText: {fileID: 5838204371179295392}
   leaderCardHeaderText: {fileID: 7999133980898764092}
@@ -7544,6 +7545,7 @@ MonoBehaviour:
   defult: {fileID: 2800000, guid: 2806b866759c7d2439abda6aafd97401, type: 3}
   noAlbum: {fileID: 4257351357828449053}
   Info_Rhythm: {fileID: 606992798031018665}
+  noticeText: {fileID: 3875086495168433000}
 --- !u!1 &6338572943828235160
 GameObject:
   m_ObjectHideFlags: 0
@@ -10429,7 +10431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RHYTM
+  m_text: RHYTHM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 35eae940c7b31d3409986063db349095, type: 2}
   m_sharedMaterial: {fileID: -5405393431940154907, guid: 35eae940c7b31d3409986063db349095, type: 2}

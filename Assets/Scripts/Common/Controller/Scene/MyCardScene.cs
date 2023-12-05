@@ -1024,7 +1024,7 @@ namespace Snowballs.Client.Scene
             }
 
             // 이것도 임시임. 따로 게이지만 Refresh 하도록 해야 소비가 적음.
-            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam());
+            this.myCardView.MyCardSelectView.RefreshSelectCard(this.GetSelectCardParam(), isCardRefresh: false);
             this.myCardView.MyCardSelectView.MyCardSelectLevelView.Refresh(this.GetMyCardSelectLevelView());
         }
 
@@ -3426,11 +3426,11 @@ namespace Snowballs.Client.Scene
 
                 if (preExp > 0)
                 {
-                    param.exp = string.Format("<color=#E89B15>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
+                    param.exp = string.Format("<color=#51FDFF>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
                 }
                 else
                 {
-                    param.exp = string.Format("<color=#C93C3C>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
+                    param.exp = string.Format("<color=#FFFFFF>{0}/{1}</color>", (this.selectedCard.Exp + preExp - data.CumExp).ConvertCommaString(), maxValue.ConvertCommaString());
                 }
                 param.gaugeValue = (float)((float)(this.selectedCard.Exp + preExp - data.CumExp) / maxValue);
 
@@ -3507,8 +3507,8 @@ namespace Snowballs.Client.Scene
                 param.artistText = LocaleController.GetLocale(this.selectedCard.ArtistData.GetArtistLocaleSonByNameLocle());
 
                 param.levelTitle = "LV.";
-                param.levelText = (!param.isUesExp) ? string.Format("<color=#C93C3C>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
-                                                                        string.Format("<color=#E89B15>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                param.levelText = (!param.isUesExp) ? string.Format("<color=#FFFFFF>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv) :
+                                                                        string.Format("<color=#51FDFF>{0}</color>/{1}", level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
 
                 param.levelSectionText = (this.selectedCard.LevelUpLevelSection(level) <= this.selectedCard.LevelSection) ? string.Format(LocaleController.GetSystemLocale(600), this.selectedCard.LevelSection) : string.Format("<color=#E89B15>"+ LocaleController.GetSystemLocale(600) + "</color>", this.selectedCard.LevelUpLevelSection(level));
 
@@ -3517,13 +3517,13 @@ namespace Snowballs.Client.Scene
                 param.scoreModeTitle = LocaleController.GetSystemLocale(350);
                 param.levelScoreTitle = LocaleController.GetSystemLocale(351);
                 param.levelScore = (!param.isUesExp) ? string.Format("+{0}", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString()) :
-                                                                          string.Format("<color=#E89B15>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
+                                                                          string.Format("<color=#51FDFF>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
                 param.gradeValueTitle = string.Format(LocaleController.GetSystemLocale(352), (int)this.selectedCard.grade);
                 param.gradeValue = string.Format("X{0}", this.selectedCard.GradeRatio.ConvertCommaString(1));
 
                 param.totalTitle = LocaleController.GetSystemLocale(353);
                 param.totalScore = (!param.isUesExp) ? string.Format("+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1)) :
-                                                                          string.Format("<color=#E89B15>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
+                                                                          string.Format("<color=#51FDFF>+{0}</color>", ((double)this.selectedCard.LevelUpBlockRemoveScore(level) * this.selectedCard.GradeRatio).ConvertCommaString(1));
 
 
 
@@ -3552,7 +3552,7 @@ namespace Snowballs.Client.Scene
                     param.shieldScoreText = shield.Replace("{s}", shieldPercent.ToString());
 
                     var levelPerNoteScore = this.selectedCard.GetLevelNoteScore(level);
-                    var levelPerNoteScoreStr = string.Format("<color=#E89B15>+{0}</color>", levelPerNoteScore.ToString());
+                    var levelPerNoteScoreStr = string.Format("<color=#51FDFF>+{0}</color>", levelPerNoteScore.ToString());
                     
                     param.noteLevelText = LocaleController.GetSystemLocale(40107);
                 
