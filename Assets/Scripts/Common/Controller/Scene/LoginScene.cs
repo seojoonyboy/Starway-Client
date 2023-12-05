@@ -161,6 +161,9 @@ public class LoginScene : Scene
 
                     this.InitializePurchasing();
                     //   this.GetMagazineList();
+                    
+                    //튜토리얼 매니저 설정
+                    GameScene.Instance.TutorialManager.Open(() => { });
                 }
                 else
                 {

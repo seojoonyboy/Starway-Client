@@ -200,8 +200,6 @@ namespace Snowballs.Client.Scene
 
                 this.OpenExceptionLogger();
                 
-                //튜토리얼 매니저 설정
-                yield return this.TutorialManagerOpen();
                 yield return new WaitForSeconds(0.5f);
 
                 yield return this.RedDotRecorderOpen();
@@ -305,17 +303,6 @@ namespace Snowballs.Client.Scene
             using (var version = new AndroidJavaClass("android.os.Build$VERSION")) {
                 return version.GetStatic<int>("SDK_INT");
             }
-        }
-
-        private IEnumerator TutorialManagerOpen()
-        {
-            bool isFinished = false;
-            GameScene.Instance.TutorialManager.Open(() =>
-            {
-                isFinished = true;
-            });
-
-            yield return new WaitUntil(() => isFinished);
         }
 
         private IEnumerator RedDotRecorderOpen()
