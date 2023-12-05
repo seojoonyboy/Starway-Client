@@ -156,16 +156,19 @@ namespace Snowballs.Client.View.Lobby
         void DefaultSong()
         {
             LoopListViewItem2 item = null;
-            int count = loopListView.ShownItemCount;
-            if(count > 0 && count < 4)
-            item = loopListView.GetShownItemByIndex(1);
-            else item = loopListView.GetShownItemByIndex(1);
-            RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
-            RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
-            //loopListView.SetSnapTargetItemIndex(itemScript.di);
-            Volume(itemScript);
-            ismove = false;
-            songlock.SetActive(false);
+            int count = loopListView.ShownItemCount;                        
+            if(count > 0)
+            {
+                if(count > 0 && count < 4) item = loopListView.GetShownItemByIndex(1);
+                else if(count > 4) item = loopListView.GetShownItemByIndex(1);
+
+                RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
+                RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
+                //loopListView.SetSnapTargetItemIndex(itemScript.di);
+                Volume(itemScript);
+                ismove = false;
+                songlock.SetActive(false);
+            }           
         }
         
         int val = 0;

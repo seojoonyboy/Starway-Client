@@ -10592,6 +10592,8 @@ namespace Snowballs.Client.Model
 
             public int musicCode;
 
+            public DateTime rankingEndTime;
+
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
             public string RhythmAlbumSongLocale 
@@ -11000,6 +11002,63 @@ namespace Snowballs.Client.Model
                 var scoreModeRewardCode = targetScoreModeInfo.GetRhythmRankingReward();
 
                 return scoreModeRewardCode;                
+            }
+
+
+            public void UpdateWeeklyRhythmSongData(int code)
+            {
+                DateTime now = SBTime.Instance.ServerTime;
+
+                DateTime today = new DateTime(now.Year, now.Month, now.Day);
+
+                var ResetType = GameStorage.RhythmGameStorage.rankingInfos.ToList().Find(x => x.Bundle == code);
+
+
+                Debug.Log("시간 : " + now.Hour);
+                Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);
+
+                if (now >= ResetType.DT_RhythmRankingStartAt && now < ResetType.DT_RhythmRankingEndAt)
+                {
+                    
+                    if (ResetType.RhythmRankingResetType == 1)
+                    {
+                        rankingEndTime = GetNextMonthday(today, DayOfWeek.Friday);
+                    }
+                    else if (ResetType.RhythmRankingResetType == 2)
+                    {
+                        rankingEndTime = GetNextWeekday(today, DayOfWeek.Friday);
+                    }
+                    else if (ResetType.RhythmRankingResetType == 3)
+                    {
+                        rankingEndTime =  new DateTime(now.Year, now.Month, now.Day).AddDays(1);
+                    }
+                }                
+            }
+
+            public static DateTime GetNextWeekday(DateTime today, DayOfWeek day)
+            {
+                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 7) % 7;
+
+                DateTime nextMonday = today.AddDays(daysUntilMonday);
+
+                if (nextMonday == today)
+                {
+                    nextMonday = nextMonday.AddDays(7);
+                }
+                return nextMonday;
+            }
+
+            public static DateTime GetNextMonthday(DateTime today, DayOfWeek day)
+            {
+                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 30) % 7;
+
+                DateTime nextMonday = today.AddDays(daysUntilMonday);
+
+                if (nextMonday == today)
+                {
+                    nextMonday = nextMonday.AddDays(30);
+                }
+                return nextMonday;
             }
         }
 

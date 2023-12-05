@@ -56,6 +56,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private Image innerHeaderBg2;          //무료 & 프리미엄 헤더 이미지
     [SerializeField] private Image topGaugeHeaderIcon;
     [SerializeField] private Image topGaugeInfiniteRewardIcon;
+    [SerializeField] private Image topGaugeBackground;
 
     [SerializeField] private Button premiumAlreadyActivatedButton;
     [SerializeField] private Button waitPurchaseButton;
@@ -170,8 +171,31 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
                 {
                     SBDebug.Log("Slider Image texture init failed");
                 }
-            });
-            
+            });            
+
+        }
+        {
+            //string bgPath = LocaleController.GetEventResource(pB.passInfo.Middle4Res);
+            //string backgroundPath = AssetPathController.PATH_FOLDER_ASSETS + bgPath;
+
+            //WWWFile.DownloadPath downloadPath =
+            //    new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, backgroundPath);
+
+            //TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+            //{
+            //    if (isSuccess)
+            //    {
+            //        this.topGaugeBackground.GetComponent<Image>().sprite = Sprite.Create(
+            //            texture,
+            //            new Rect(0f, 0f, texture.width, texture.height),
+            //            new Vector2(0.5f, 0.5f)
+            //        );
+            //    }
+            //    else
+            //    {
+            //        SBDebug.Log("Slider Image texture init failed");
+            //    }
+            //});
         }
 
         this.showUITask = CoroutineTaskManager.AddTask(ShowUI(0.5f));
