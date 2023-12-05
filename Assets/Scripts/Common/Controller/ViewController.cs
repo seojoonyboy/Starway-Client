@@ -1437,50 +1437,79 @@ public static class ViewController
 
         if (items != null && items.Count > 0)
         {
-            RewardReceivePopup.Params param = new RewardReceivePopup.Params();
-            param.Code = 38;
-            param.dummyYesBtnContext = LocaleController.GetSystemLocale(12041);
-
-            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-            //param.contextLocaleCode = data[0].DesLocale;
-            param.dummyHeaderText = headerText != null ? headerText : LocaleController.GetSystemLocale(12040);
-            
-            param.sideContextLocaleCode = data[1].DesLocale;
-
-            param.rewardParams = new List<RewardItemView.Param>();
-
-            for (int i = 0; i < items.Count; i++)
-            {
-                if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox
-                    || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
-                {
-                    continue;
-                }
-
-                RewardItemView.Param item = new RewardItemView.Param();
-
-                item.itemCode = items[i].code;
-                item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage());
-                item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
-                item.count = items[i].count.ConvertCommaString();
-
-                param.rewardParams.Add(item);
-            }
-
-            RewardReceivePopup rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+            OpenPageRewardPopup(items, Mathf.CeilToInt((float)items.Count / 8f), 1, () =>
             {
                 if (callback != null) callback();
-            }) as RewardReceivePopup;
-
-            //if (!string.IsNullOrEmpty(headerText))
-            //{
-            //    rewardPopup.UpdateContext(param.dummyHeaderText);
-            //}
+            }, headerText);
         }
         else
         {
             if (callback != null) callback();
         }
+    }
+
+    private static void OpenPageRewardPopup(List<VariationItemDto> items, int maxPage, int currentPage, Action callback = null, string headerText = null)
+    {
+        RewardReceivePopup.Params param = new RewardReceivePopup.Params();
+        param.Code = 38;
+        param.dummyYesBtnContext = LocaleController.GetSystemLocale(12041);
+
+        var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+        //param.contextLocaleCode = data[0].DesLocale;
+        param.dummyHeaderText = headerText != null ? headerText : LocaleController.GetSystemLocale(12040);
+
+        param.sideContextLocaleCode = data[1].DesLocale;
+
+        if(maxPage > 1)
+        {
+            param.isPage = true;
+            param.pageText = string.Format("{0} / {1}", currentPage, maxPage);
+        }
+        
+        param.rewardParams = new List<RewardItemView.Param>();
+
+        int itemCount = items.Count;
+        //  8 =리워드 팝업에 보여지는 MaxCount.
+        if (items.Count > 8)
+        {
+            itemCount = 8;
+        }
+
+        for (int i = 0; i < itemCount; i++)
+        {
+            if ((ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemBox
+                || (ItemDataItemType)SBDataSheet.Instance.ItemProduction[items[i].code].ItemType == ItemDataItemType.ItemRandomBox)
+            {
+                continue;
+            }
+
+            RewardItemView.Param item = new RewardItemView.Param();
+
+            item.itemCode = items[i].code;
+            item.itemPath = TextureController.GetTexturePath(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemResourceByIconImage());
+            item.itemName = LocaleController.GetLocale(SBDataSheet.Instance.ItemProduction[items[i].code].GetItemLocaleByNameLocale());
+            item.count = items[i].count.ConvertCommaString();
+
+            param.rewardParams.Add(item);
+        }
+
+        RewardReceivePopup rewardPopup = Popup.Load("RewardReceivePopup", param, (popup, result) =>
+        {
+            for (int i = 0; i < itemCount; i++)
+            {
+                items.RemoveAt(0);
+            }
+
+            if (items.Count > 0)
+            {
+                OpenPageRewardPopup(items, maxPage, currentPage + 1, callback, headerText);
+            }
+            else
+            {
+                if (callback != null) callback();
+            }
+
+        }) as RewardReceivePopup;
     }
 
     private static void OpenStarRewardPopup(List<VariationItemDto> items, Action callback = null, string headerText = null)
