@@ -36,7 +36,7 @@ namespace Snowballs.Client.View
                         break;
                     
                     case CommonProcessController.IKONINFO:
-                        this.mainImage.texture = Resources.Load("NewUI_StarWay/X.Common/Profile/Lobby_Profile_Dummy") as Texture2D;
+                        this.mainImage.texture = Resources.Load("NewUI_StarWay/X.Common/Profile/00") as Texture2D;
                         break;
                     
                     default:
