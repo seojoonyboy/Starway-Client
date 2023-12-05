@@ -791,19 +791,23 @@ public class LocaleController : MonoBehaviour
     public static string GetLocalePrice(PopUpStore popupStore)
     {
         string result = String.Empty;
-
+        string sku = string.Empty;
+#if UNITY_ANDROID
+        sku = popupStore.PopUpGoogleSku;
+#elif UNITY_IOS
+        sku = popupStore.PopUpAppleSku;      
+#endif
         if (SBDataSheet.Instance != null)
         {
-            if (GameStorage.PlayerStorage.Locale == "ko")
+            if (PurchaseController.GetProductInfo(sku) != null)
             {
-                result = popupStore.PopUpInAppPriceKo.ConvertCommaString() + "₩";
+                result = PurchaseController.GetProductInfo(sku).CurrencyString;
             }
             else
             {
-                result = popupStore.PopUpInAppPriceEn.ConvertCommaString() + "$";
+                result = "￦ " + popupStore.PopUpInAppPriceKo.ConvertCommaString();
             }
         }
-
         return result;
     }
 
