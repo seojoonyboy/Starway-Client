@@ -272,6 +272,7 @@ namespace Snowballs.Client.View
                     
                     this.valueOneTitle_shadow.text = param.valueOneTitle;
                     this.valueTenTitle_shadow.text = param.valueTenTitle;
+                    this.valueTenTitle_shadow.text = this.valueTenTitle_shadow.text.Replace("FFFF00", "000000");
                     break;
                 
                 default:
