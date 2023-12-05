@@ -330,6 +330,8 @@ namespace Snowballs.Client.View
                 //test code
                 //endAt = DateTime.Now.AddSeconds(30);
                 //end test code
+                
+                CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal, endAt));
             }
             //팝업 상점 아이콘
             else if (this.lobbyIconData.LobbyIconType == 9)
@@ -346,6 +348,34 @@ namespace Snowballs.Client.View
                     this.GetComponent<RedDotMarker>().enabled = true;
                 }
             }
+        }
+        
+        private IEnumerator RemainingTimeTask(CancellableSignal signal, DateTime endAt)
+        {
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+            
+            var wfef = new WaitForEndOfFrame();
+
+            DateTime now;
+            TimeSpan remainingTime;
+            
+            do
+            {
+                now = this.timerFunc();
+
+                if (now <= endAt)
+                {
+                    remainingTime = endAt - now;
+                    this.UpdateSeasonRemainingTime(remainingTime, playerStorage.Locale);
+                }
+                else
+                {
+                    this.OnEndTime();
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endAt);
         }
 
         private void OnPopupStoreChanged()
