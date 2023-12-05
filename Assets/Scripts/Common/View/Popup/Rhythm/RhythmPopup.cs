@@ -174,9 +174,13 @@ public class RhythmPopup : Popup
         //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
         int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
         //leaderCardsRank.fillAmount = (vla / 5f) + 0.1f;
-        leaderCardsRank.fillAmount = (vla / 5f) + 0.02f;
+        if(vla == 1)
+        {
+            leaderCardsRank.fillAmount = (vla / 5f + 0.05f);
+        }
+        else leaderCardsRank.fillAmount = (vla / 5f);
 
-       
+
         var lifeDecrease = GameStorage.MyCardStorage.RhythmLeaderCardsLifeDecreasePercent;
         var shield = LocaleController.GetSystemLocale(40104);
         shieldText.text = shield.Replace("{s}", lifeDecrease.ToString());
