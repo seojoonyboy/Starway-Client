@@ -388,7 +388,7 @@ namespace Snowballs.Client.View
         
         public void OnClickBorderDrawer(GameObject go)
         {
-            CommonProcessController.PlayButtonSound();
+            // CommonProcessController.PlayButtonSound();
             this.DoEvent(EVENT.BorderDrawer, go);
         }
         

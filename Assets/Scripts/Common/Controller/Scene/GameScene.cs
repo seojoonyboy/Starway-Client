@@ -1358,7 +1358,7 @@ namespace Snowballs.Client.Scene
             this.audioController.PlaySoundEffect(sheetName, id, null, volume, true);
         }
 
-        public void PlayOneShotSoundEffect(string sheetName, int id, int index, float volume = 1.0f)
+        public void PlayOneShotSoundEffect(string sheetName, int id, int index = 0, float volume = 1.0f)
         {
             this.audioController.PlayOneShotSoundEffect(sheetName, id, null, index , volume);
         }

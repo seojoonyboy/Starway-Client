@@ -161,6 +161,13 @@ namespace Snowballs.Client.Controller
             }
         }
 
+        private void OnDestroy()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            this.androidAudioController.DisposeOboeAudio();
+#endif
+        }
+
         private void InitAudioSourcePool(Channel channel, int poolSize)
         {
             if (this.audioSourcePool == null) this.audioSourcePool = new Dictionary<Channel, List<AudioSource>>();

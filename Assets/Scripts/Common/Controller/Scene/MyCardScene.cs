@@ -4294,7 +4294,7 @@ namespace Snowballs.Client.Scene
 
             var id = clickBorder ? 2 : 1;
             
-            CommonProcessController.PlayEffectSound("Card", id);
+            CommonProcessController.PlayOneShotEffectSound("Card", id);
             
             this.myCardView.SetTopButton(this.clickBorder);
             this.myCardView.MyCardMainView.RefreshDot(false);

@@ -56,9 +56,18 @@ namespace Snowballs.Client.Controller
             this.audioPlayers[channel].Add(id, audioClipPlayer);
         }
     
-        public void ClearAudioSourcePool()
+        public void DisposeOboeAudio()
         {
-            if (this.audioPlayers != null) this.audioPlayers.Clear();
+            if (this.audioPlayers != null)
+            {
+                foreach (KeyValuePair<AudioController.Channel, Dictionary<string, OboeAudioClipPlayer>> keyValuePair in this.audioPlayers)
+                {
+                    foreach (KeyValuePair<string, OboeAudioClipPlayer> innerKeyValuePair in keyValuePair.Value)
+                    {
+                        innerKeyValuePair.Value.OboeAudioClip.Dispose();
+                    }
+                }
+            }
         }
     
         public void NormalizeSounds(AudioController.Channel channel, int rawId)
