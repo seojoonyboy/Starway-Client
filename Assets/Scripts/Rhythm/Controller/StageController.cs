@@ -176,6 +176,7 @@ namespace Artistar.Rhythm.Controller
         [HideInInspector]
         public float velocity = 0.0f;
 
+        float oldTrackCurrentTime;
         float trackCurrentTime;
         double trackStartTime;
         double trackPauseTime;
@@ -530,11 +531,16 @@ namespace Artistar.Rhythm.Controller
                     */
                     #endregion
 
-                  
+                    //문제가 생길수있는 코드니 확인 필요.. #1
+                    this.oldTrackCurrentTime = this.trackCurrentTime;
 
                     this.SetTrackCurrentTime();
 
-
+                    //문제가 생길수있는 코드니 확인 필요.. #2
+                    if (oldTrackCurrentTime == this.trackCurrentTime)
+                    {
+                        return;
+                    }
 
                     //SBDebug.Log(deltaTimeTick  + " // " +  this.trackCurrentTime);
 

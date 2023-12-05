@@ -1338,12 +1338,15 @@ namespace Snowballs.Client.Controller
                     AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());                                        
                 }
 
-                audioVoice.Play(); 
-                
-                if(audioVoice.isPlaying)
+                audioVoice.Play();
+
+                if (isPlayBGM)
                 {
-                    previewAudioBGM.volume = 0.3f;
-                    StartCoroutine(ControllRhythmBGM(bgm));
+                    if (audioVoice.isPlaying)
+                    {
+                        previewAudioBGM.volume = 0.3f;
+                        StartCoroutine(ControllRhythmBGM(bgm));
+                    }
                 }
             }
             else
