@@ -31,6 +31,7 @@ namespace Snowballs.Client.View
 
         [SerializeField] private GameObject on;
         [SerializeField] private GameObject off;
+        [SerializeField] private GameObject[] stars;
 
         //사용하지 않음
         [SerializeField] Image grade;
@@ -58,6 +59,21 @@ namespace Snowballs.Client.View
                 this.off.SetActive(false);
 
                 var gradeIndex = (int)param.grade - 1;
+
+                if (this.stars != null)
+                {
+                    for (int i = 0; i < this.stars.Length; i++)
+                    {
+                        if (i < (int)param.grade)
+                        {
+                            this.stars[i].gameObject.SetActive(true);
+                        }
+                        else
+                        {
+                            this.stars[i].gameObject.SetActive(false);
+                        }
+                    }
+                }
 
                 this.grade.sprite = this.gradeSprites.GetSprite(gradeIndex);
                 this.gradeJewel.sprite = this.gradeJewelSprites.GetSprite(gradeIndex);

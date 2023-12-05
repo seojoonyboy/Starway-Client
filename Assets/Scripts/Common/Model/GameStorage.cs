@@ -372,7 +372,10 @@ namespace Snowballs.Client.Model
         // 웹뷰등 한/영 으로만 구분되어있는것을 가져올때 사용.
         public static Language UserAccountLanguage
         {
-            get { return (Language)PlayerPrefs.GetInt("UserAccountLanguage", (Application.systemLanguage == SystemLanguage.Korean) ? 1: 4); }
+            get { return (Language)PlayerPrefs.GetInt("UserAccountLanguage", 
+                (Application.systemLanguage == SystemLanguage.Korean) ? 1:
+                (Application.systemLanguage == SystemLanguage.Japanese) ? 3:
+                (Application.systemLanguage == SystemLanguage.Thai) ? 4 : 2); }
             set { PlayerPrefs.SetInt("UserAccountLanguage", (int)value); }
         }
 

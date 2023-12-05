@@ -49,7 +49,10 @@ namespace Snowballs.Client.View.MyCard
 
         public void Refresh(Params param,int equipCode)
         {
-            this.SetFlowTitle();
+            if (name.renderedWidth > 110.0f)
+            {
+                this.SetFlowTitle();
+            }
 
             this.mainIcon.SetActive(param != null);
             this.nameBg.SetActive(param != null);
