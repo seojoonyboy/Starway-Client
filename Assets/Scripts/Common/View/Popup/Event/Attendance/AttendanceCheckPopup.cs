@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -68,7 +69,7 @@ public class AttendanceCheckPopup : Popup
     private List<DailyCumReward> dailyCumRewards;
     
     private int totalAccumulateCount;
-    private int todayReceivedReward;
+    private CodeValueDto[] todayReceivedRewards;
 
     public int lobbyIconCode;
     
@@ -143,7 +144,7 @@ public class AttendanceCheckPopup : Popup
 
         //Note. Server에서 하루가 지나면 todayReceivedPos 값, todayReceivedReward 값이 초기화 될 것이다.
         int receivedPos = dailyDto.todayReceivedPos;
-        this.todayReceivedReward = dailyDto.todayReceivedReward;
+        this.todayReceivedRewards = dailyDto.todayReceivedItems;
         
         var signal = new CancellableSignal(() => { return this == null; });
         
@@ -173,6 +174,7 @@ public class AttendanceCheckPopup : Popup
                 (cardFrontTexture, cardBackTexture) =>
                 {
                     AttendanceItem.Param itemParam = new AttendanceItem.Param();
+                    itemParam.dailyID = this.dailyDto.code;
                     itemParam.frontCardImageTexture = cardFrontTexture;
                     itemParam.backCardImageTexture = cardBackTexture;
                     itemParam.itemIndex = copiedIndex;
@@ -181,8 +183,8 @@ public class AttendanceCheckPopup : Popup
                     {
                         itemParam.isOpened = true;
                             
-                        if(this.todayReceivedReward != 0)
-                            itemParam.todayReceivedReward = this.todayReceivedReward;
+                        if(this.todayReceivedRewards != null)
+                            itemParam.todayReceivedItems = this.todayReceivedRewards;
                     }
                     else
                     {
@@ -195,7 +197,7 @@ public class AttendanceCheckPopup : Popup
         );
         
         //오늘 이미 보상을 받은 상태인 경우 하루가 지나기 전까지는 보상 요청을 할 수 없음
-        attendanceItem.canOpen = todayReceivedReward == 0;
+        attendanceItem.canOpen = this.todayReceivedRewards.Length == 0;
 
         IEnumerator DownloadCardImages(Action<Texture2D, Texture2D> cb, string cardFrontPath, string cardBackPath)
         {
@@ -480,7 +482,7 @@ public class AttendanceCheckPopup : Popup
         Params pB = this.paramBuffer as Params;
         PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
         
-        if (this.todayReceivedReward == 0) this.headerText.text = LocaleController.GetEventLocale(9990);
+        if (this.todayReceivedRewards == null) this.headerText.text = LocaleController.GetEventLocale(9990);
         else { this.headerText.text = LocaleController.GetEventLocale(9997); }
 
         rewardCountHeaderText.text = LocaleController.GetEventLocale(9991);
@@ -680,7 +682,7 @@ public class AttendanceCheckPopup : Popup
             
             if (targetReward != null)
             {
-                this.todayReceivedReward = eventData.dailyDto.todayReceivedReward = targetReward.Code;
+                //this.todayReceivedRewards = eventData.dailyDto.todayReceivedItems = targetReward.Code;
             }
 
             if (acquiredItemDto != null)

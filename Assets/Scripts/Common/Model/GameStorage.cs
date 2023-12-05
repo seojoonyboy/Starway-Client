@@ -1565,6 +1565,12 @@ namespace Snowballs.Client.Model
             });
         }*/
 
+        public void UpdateDailyEventInfo(int dailyEventID, CodeValueDto[] codeValueDto)
+        {
+            var targetDailyEvent = this.PlayerSubDto.dailyEvents.ToList().Find(x => x.code == dailyEventID);
+            if(targetDailyEvent != null) targetDailyEvent.todayReceivedItems = codeValueDto;
+        }
+
         public void UpdatePlayerStageInfo(StageDto stageDto)
         {
             if (this.PlayerDto.stages != null)
