@@ -123,14 +123,18 @@ namespace Snowballs.Client.View.Lobby
                 viewRect.offsetMax = new Vector2(-(0), -(-144));
             }
 
-            if(Screen.width > 1152 && Screen.height < 2048)
+            if(Screen.width >= 1152 && Screen.height <= 2048)
             {
-                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(musicMask.GetComponent<RectTransform>().anchoredPosition.x, -965f);
-                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 540f);
+                var posY = musicMask.GetComponent<RectTransform>().anchoredPosition.y;
+                var posX = musicMask.GetComponent<RectTransform>().anchoredPosition.x;
+                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(posX, posY);
+                musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 835f);
             }
             else if(Screen.width > 1152 && Screen.height > 2048)
             {
-                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(musicMask.GetComponent<RectTransform>().anchoredPosition.x, -770f);
+                var posY = musicMask.GetComponent<RectTransform>().anchoredPosition.y;
+                var posX = musicMask.GetComponent<RectTransform>().anchoredPosition.x;
+                musicMask.GetComponent<RectTransform>().anchoredPosition = new Vector2(posX, posY);
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
             }
 
@@ -159,7 +163,7 @@ namespace Snowballs.Client.View.Lobby
             int count = loopListView.ShownItemCount;                        
             if(count > 0)
             {
-                if(count > 0 && count < 4) item = loopListView.GetShownItemByIndex(1);
+                if(count > 0 && count <= 4) item = loopListView.GetShownItemByIndex(1);
                 else if(count > 4) item = loopListView.GetShownItemByIndex(1);
 
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
