@@ -11000,11 +11000,10 @@ namespace Snowballs.Client.Model
 
                 var ResetType = GameStorage.RhythmGameStorage.rankingInfos.ToList().Find(x => x.Bundle == code);
 
-
+                resetTime = DateTime.Parse(ResetType.RhythmRankingResetTime);
                 Debug.Log("시간 : " + now.Hour);
-                Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);
-
-                resetTime = DateTime.ParseExact(ResetType.RhythmRankingResetTime, "hh:mm:ss", CultureInfo.InvariantCulture);
+                Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);                
+                Debug.Log("초기화 : " + resetTime);                
 
                 if (now >= ResetType.DT_RhythmRankingStartAt && now < ResetType.DT_RhythmRankingEndAt)
                 {
@@ -11190,22 +11189,16 @@ namespace Snowballs.Client.Model
             }
         }
 
-        public List<RhythmDto> TotalReset
+        public void TotalReset()
         {
-            get
+            List<RhythmDto> reset = null;
+
+            if (rhythmSong.rhythmDtos.Count > 0)
             {
-                List<RhythmDto> reset = null;
-
-                if(rhythmSong.rhythmDtos.Count > 0)
+                for (int i = 0; i < rhythmSong.rhythmDtos.Count; i++)
                 {
-                    for(int i = 0; i < rhythmSong.rhythmDtos.Count; i++)
-                    {
-                        rhythmSong.rhythmDtos.RemoveAt(i);
-                    }
-                    reset = rhythmSong.rhythmDtos;
-                }
-
-                return reset;
+                    rhythmSong.rhythmDtos.RemoveAt(i);
+                }                
             }
         }
 

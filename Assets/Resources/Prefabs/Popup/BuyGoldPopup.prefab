@@ -914,8 +914,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1994,6 +1994,7 @@ MonoBehaviour:
   count: {fileID: 3760743915165719925}
   bonus: {fileID: 1892634555360057494}
   price: {fileID: 1716910431395492417}
+  doubleText: {fileID: 0}
 --- !u!1 &2764995141775674762
 GameObject:
   m_ObjectHideFlags: 0
@@ -2626,8 +2627,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3227,8 +3228,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3802,6 +3803,7 @@ MonoBehaviour:
   count: {fileID: 7602512585002251778}
   bonus: {fileID: 8334536674731418200}
   price: {fileID: 7260637168569380405}
+  doubleText: {fileID: 0}
 --- !u!1 &5530673392688612971
 GameObject:
   m_ObjectHideFlags: 0
@@ -4105,6 +4107,7 @@ MonoBehaviour:
   count: {fileID: 504779493386717452}
   bonus: {fileID: 4424564483863750123}
   price: {fileID: 4601580574443031133}
+  doubleText: {fileID: 0}
 --- !u!1 &5927126777310022168
 GameObject:
   m_ObjectHideFlags: 0
@@ -4163,6 +4166,7 @@ MonoBehaviour:
   count: {fileID: 8210800531417742153}
   bonus: {fileID: 163013191317044675}
   price: {fileID: 7482754011146777818}
+  doubleText: {fileID: 0}
 --- !u!1 &6025092586423961650
 GameObject:
   m_ObjectHideFlags: 0
@@ -4966,8 +4970,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5160,6 +5164,7 @@ MonoBehaviour:
   count: {fileID: 1457010258990629694}
   bonus: {fileID: 541621351772140869}
   price: {fileID: 2889679362011205061}
+  doubleText: {fileID: 0}
 --- !u!1 &7131200017849438842
 GameObject:
   m_ObjectHideFlags: 0
@@ -5294,6 +5299,7 @@ MonoBehaviour:
   count: {fileID: 5193480791768894373}
   bonus: {fileID: 2071442176602135924}
   price: {fileID: 8978504784680670011}
+  doubleText: {fileID: 0}
 --- !u!1 &7685918851960510837
 GameObject:
   m_ObjectHideFlags: 0
@@ -5369,8 +5375,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6554,8 +6560,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
