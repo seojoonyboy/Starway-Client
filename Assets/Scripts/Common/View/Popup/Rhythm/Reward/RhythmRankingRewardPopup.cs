@@ -57,9 +57,20 @@ public class RhythmRankingRewardPopup : Popup
         var endTime = GameStorage.RhythmGameStorage.rhythmSong.rankingEndTime;
         var nowTime = SBTime.Instance.ServerTime;
         var remainingTime = endTime - nowTime;
-        var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+        if(remainingTime.TotalDays >= 1)
+        {
+            var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+            rewardTimeText.text = hearder.Replace("{0}", time);
+        }
+        else
+        {
+            var rankingResetTime = GameStorage.RhythmGameStorage.rhythmSong.resetTime;
+            remainingTime = rankingResetTime - nowTime;
 
-        rewardTimeText.text = hearder.Replace("{0}", time);
+            var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
+            rewardTimeText.text = hearder.Replace("{0}", time);
+        }
+        
     }
 
 
