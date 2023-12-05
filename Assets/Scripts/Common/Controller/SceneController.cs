@@ -208,7 +208,7 @@ public class SceneController : MonoBehaviour
             
             case Scene.SelectLobby:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial, true);
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;
             case Scene.Shop:
@@ -226,12 +226,12 @@ public class SceneController : MonoBehaviour
                 break;
             case Scene.PuzzleLobby:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;
             case Scene.RhythmLobby:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.RhythmTicketGoldDia, true);
-                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(750, 83);
+                GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
                 break;
         }

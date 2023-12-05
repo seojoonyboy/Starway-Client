@@ -66,7 +66,7 @@ namespace Snowballs.Client.View
                         var eventData = storage.GetDailyEventData(dailyEventCode);
                         if (eventData != null)
                         {
-                            if (eventData.dailyDto.todayReceivedReward == 0)
+                            if (eventData.dailyDto.todayReceivedItems.Length > 0)
                             {
                                 BroadcastTunnel<string, int>
                                     .Notify("com.snowballs.SWHJ.OnNewMark", buttonView.lobbyIconData.Code);

@@ -1,9 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Snowballs.Client.Model;
-using Snowballs.Network.API;
+using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
+using Snowballs.Sheets.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,16 +15,21 @@ public class AttendanceItem : MonoBehaviour
 {
     [SerializeField] private GameObject openEffect;
     [SerializeField] private Image mainImage;
-    [SerializeField] private Image rewardIcon;
     
     [SerializeField] private TextMeshProUGUI numberText;
     [SerializeField] private Button btn;
+
+    [SerializeField] private GameObject rewardItemObj;
+    
+    [SerializeField] private Transform singleRewardParent;
+    [SerializeField] private Transform multipleRewardsParent;
     
     private Action<int> onClick = null;
     
     private Texture2D frontCardImageTexture;
     private Texture2D backCardImageTexture;
 
+    public int dailyID;
     public int itemIndex = 0;
 
     private bool isOpened = false;
@@ -29,6 +37,7 @@ public class AttendanceItem : MonoBehaviour
     
     public void Init(Param p)
     {
+        this.dailyID = p.dailyID;
         this.itemIndex = p.itemIndex;
         
         this.isOpened = p.isOpened;
@@ -44,9 +53,9 @@ public class AttendanceItem : MonoBehaviour
                 new Vector2(0.5f, 0.5f), 100f
             );
 
-            if (p.todayReceivedReward.HasValue)
+            if (p.todayReceivedItems != null)
             {
-                this.UpdateRewardedIcon(p.todayReceivedReward.Value);
+                this.UpdateRewardedIcons(p.todayReceivedItems);
             }
         }
         else
@@ -61,57 +70,117 @@ public class AttendanceItem : MonoBehaviour
 
     public void UpdateRewardedIconWithAcquiredItems(AcquiredItemDto acquiredItemDto)
     {
-        //Note. 여러개인 가능성은 없다고 가정..
-        var acquiredItem = acquiredItemDto.acquiredItems[0];
-        
-        int itemCode = acquiredItem.code;
-        int amount = (int)acquiredItem.count;
-        
-        this.rewardIcon.gameObject.SetActive(true);
-        this.numberText.text = "x" + amount;
-        
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        string iconAddress = String.Empty;
-        
-        iconAddress = LocaleController.GetItemAddress(acquiredItem.code);
-        
-        string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
+        var acquiredItems = acquiredItemDto.acquiredItems;
+        List<CodeValueDto> codeValueDtoList = new List<CodeValueDto>();
 
-        WWWFile.DownloadPath downloadPath =
-            new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, iconPath);
-
-        TextureController.GetTexture(downloadPath, false, (isSuccess, rewardIconTexture) =>
+        for (int i = 0; i < acquiredItems.Length; i++)
         {
-            this.rewardIcon.sprite = Sprite.Create(
-                rewardIconTexture, 
-                new Rect(0.0f, 0.0f, rewardIconTexture.width, rewardIconTexture.height), 
-                new Vector2(0.5f, 0.5f), 
-                100f
-            );
-        });
+            bool isBoxItem = SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == 3 || 
+                         SBDataSheet.Instance.ItemProduction[acquiredItems[i].code].ItemType == 4;
+
+            if (!isBoxItem)
+            {
+                codeValueDtoList.Add(
+                    new CodeValueDto(acquiredItems[i].code, (int)acquiredItems[i].count)
+                );
+            }
+        }
+        
+        //1. 스토리지의 플레이어 출석 정보를 갱신해준다.
+        this.UpdateRewardedIcons(codeValueDtoList.ToArray());
+        GameStorage.PlayerStorage.UpdateDailyEventInfo(this.dailyID, codeValueDtoList.ToArray());
     }
 
-    public void UpdateRewardedIcon(int dailyRewardCode)
+    //이미 받은 상태라면, 이전에 획득한 보상을 보여주는 용도
+    public void UpdateRewardedIcons(CodeValueDto[] dailyRewardCodes)
     {
-        var itemProduction = SBDataSheet.Instance.DailyReward[dailyRewardCode].GetItemProductionByItem();
-        int amount = SBDataSheet.Instance.DailyReward[dailyRewardCode].Value;
+        if(dailyRewardCodes == null) return;
         
-        this.rewardIcon.gameObject.SetActive(true);
-        this.numberText.text = "x" + amount;
-        
-        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
-        string iconAddress = String.Empty;
+        List<CodeValueDto> codeValueDtoList = new List<CodeValueDto>();
+        for (int i = 0; i < dailyRewardCodes.Length; i++)
+        {
+            bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyRewardCodes[i].code].ItemType == 3 || 
+                             SBDataSheet.Instance.ItemProduction[dailyRewardCodes[i].code].ItemType == 4;
+            
+            if (!isBoxItem)
+            {
+                codeValueDtoList.Add(
+                    new CodeValueDto(dailyRewardCodes[i].code, (int)dailyRewardCodes[i].value)
+                );
+            }
+        }
 
+        bool isSingleReward = codeValueDtoList.Count == 1;
+        if (isSingleReward)
+        {
+            this.mainImage.gameObject.SetActive(true);
+            
+            GameObject itemRewardObj = Instantiate(this.rewardItemObj, this.singleRewardParent);
+            itemRewardObj.SetActive(true);
+            this.UpdateRewardIcon(codeValueDtoList[0], itemRewardObj);
+        }
+        else
+        {
+            this.mainImage.gameObject.SetActive(false);
+            
+            for (int i = 0; i < codeValueDtoList.Count; i++)
+            {
+                CodeValueDto codeValueDto = codeValueDtoList[i];
+                GameObject itemRewardObj = Instantiate(this.rewardItemObj, this.multipleRewardsParent);
+                itemRewardObj.SetActive(true);
+                this.UpdateRewardIcon(codeValueDto, itemRewardObj);
+            }
+        }
+    }
+
+    private void UpdateRewardIcon(CodeValueDto codeValueDto, GameObject itemObj)
+    {
+        var itemProduction = SBDataSheet.Instance.ItemProduction[codeValueDto.code];
+        int amount = codeValueDto.value;
+        
+        itemObj.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "x" + amount;
+        Image iconImage = itemObj.GetComponent<Image>();
+        
+        string iconAddress = String.Empty;
+        
         iconAddress = LocaleController.GetItemAddress(itemProduction.IconImage);
         
+        var targetItemProduction = SBDataSheet.Instance.ItemProduction[itemProduction.IconImage];
+        if (targetItemProduction != null)
+        {
+            //단일 아이템
+            if ((targetItemProduction.ItemType == (int)ItemDataItemType.UsableItem) ||
+                (targetItemProduction.ItemType == (int)ItemDataItemType.ActiveItem))
+            {
+                iconAddress = LocaleController.GetItemAddress(targetItemProduction.IconImage);
+            }
+            //박스 아이템
+            else if (targetItemProduction.ItemType == (int)ItemDataItemType.ItemBox)
+            {
+                iconAddress = LocaleController.GetItemAddress(targetItemProduction.IconImage);
+            }
+            //랜덤 박스 아이템
+            else if (targetItemProduction.ItemType == (int)ItemDataItemType.ItemRandomBox)
+            {
+                //실제 획득한 아이템의 이미지를 보여준다.
+                //서버 정보로는, 랜덤 박스라는 정보만 알려주기 때문에 구체적인 획득 결과는 클라에서 따로 저장하는 방식
+                //근데 그러면, 유저가 다른 기기로 접속하면, 결과를 알 방법이 없음...
+                iconAddress = LocaleController.GetItemAddress(targetItemProduction.IconImage);
+            }
+            else
+            {
+                iconAddress = LocaleController.GetItemAddress(targetItemProduction.IconImage);
+            }
+        }
+        
         string iconPath = AssetPathController.PATH_FOLDER_ASSETS + iconAddress;
-
+        
         WWWFile.DownloadPath downloadPath =
             new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, String.Empty, iconPath);
-
+        
         TextureController.GetTexture(downloadPath, false, (isSuccess, rewardIconTexture) =>
         {
-            this.rewardIcon.sprite = Sprite.Create(
+            iconImage.sprite = Sprite.Create(
                 rewardIconTexture, 
                 new Rect(0.0f, 0.0f, rewardIconTexture.width, rewardIconTexture.height), 
                 new Vector2(0.5f, 0.5f), 
@@ -122,8 +191,10 @@ public class AttendanceItem : MonoBehaviour
 
     public class Param
     {
+        public int dailyID;
+        
         public int itemIndex;
-        public int? todayReceivedReward;
+        public CodeValueDto[] todayReceivedItems;
         
         public bool isOpened = false;
         
