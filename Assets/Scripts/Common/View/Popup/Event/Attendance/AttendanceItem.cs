@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -210,7 +212,12 @@ public class AttendanceItem : MonoBehaviour
         return true;
     }
 
-    public void OnClick(AttendanceCheckPopup popup, Action<int, AcquiredItemDto> cb)
+    public void OnClick(
+        AttendanceCheckPopup popup, 
+        DailyDto dailyDto, 
+        List<DailyCumReward> dailyCumRewards, 
+        EventStorage.DailyEventData eventData,
+        Action<int, AcquiredItemDto> cb)
     {
         this.isOpened = true;
         this.canOpen = false;
@@ -246,9 +253,38 @@ public class AttendanceItem : MonoBehaviour
             
             yield return new WaitForSeconds(0.8f);
 
+            var targetDailyCumReward = dailyCumRewards.Find(x => x.DailyCumCount == (dailyDto.count + 1));
+
+            AcquiredItemDto copiedAcquiredItemDto = 
+                new AcquiredItemDto(acquiredItemDto.acquiredItems, null);
+            var copiedAcquiredItems = copiedAcquiredItemDto.acquiredItems.ToList();
+            
+            
+            if (targetDailyCumReward != null)
+            {
+                var targetItem = copiedAcquiredItems.ToList()
+                    .Find(x => x.code == targetDailyCumReward.Item);
+
+                if (targetItem != null)
+                {
+                    var targetAccumulateItem =
+                        copiedAcquiredItems.Find(x => x.code == targetItem.code);
+
+                    if (targetAccumulateItem != null)
+                    {
+                        copiedAcquiredItems.Remove(targetItem);
+                        copiedAcquiredItems.RemoveAll(
+                            x => (x.parent != 0) && (x.parent == targetItem.code)
+                        );
+                        
+                        copiedAcquiredItemDto.acquiredItems = copiedAcquiredItems.ToArray();
+                    }
+                }
+            }
+            
             if (responseDtoData != null)
             {
-                this.UpdateRewardedIconWithAcquiredItems(responseDtoData);
+                this.UpdateRewardedIconWithAcquiredItems(copiedAcquiredItemDto);
             }
             
             popup.UnBlockCloseButton();

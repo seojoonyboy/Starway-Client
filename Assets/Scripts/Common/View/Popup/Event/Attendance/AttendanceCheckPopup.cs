@@ -668,11 +668,16 @@ public class AttendanceCheckPopup : Popup
         this.isRewardTask = true;
 
         this.LockItemView();
+        EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
+        var eventData = eventStorage.GetDailyEventData(this.eventCode);
         
-        attendanceItem.OnClick(this, (slotIndex, acquiredItemDto) =>
+        attendanceItem.OnClick(
+            this, 
+            dailyDto, 
+            dailyCumRewards, 
+            eventData, 
+            (slotIndex, acquiredItemDto) =>
         {
-            EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
-            var eventData = eventStorage.GetDailyEventData(this.eventCode);
             eventData.dailyDto.todayReceivedPos = slotIndex;
 
             var targetReward = this.dailyRewards.Find(x => 
@@ -697,6 +702,7 @@ public class AttendanceCheckPopup : Popup
                 {
                     copiedAcquiredItems[i] = acquiredItemDto.acquiredItems[i];
                 }
+                
                 for (int i = 0; i < copiedNotReceivedItems.Length; i++)
                 {
                     copiedNotReceivedItems[i] = acquiredItemDto.notReceivedItems[i];
