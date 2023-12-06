@@ -30,6 +30,7 @@ public class CardGradeUpResultPopup : Popup
 
     [SerializeField] private TMP_Text ratioDesc;
     [SerializeField] private TMP_Text rewardDesc;
+    [SerializeField] private TMP_Text rewardDesc2;
 
     [SerializeField] private ParticleSystem particle;
 
@@ -44,6 +45,7 @@ public class CardGradeUpResultPopup : Popup
 
         public string ratioDesc;
         public string rewardDesc;
+        public string rewardDesc2;
     }
 
     public override void OnOpen()
@@ -70,6 +72,7 @@ public class CardGradeUpResultPopup : Popup
 
         this.ratioDesc.text = param.ratioDesc;
         this.rewardDesc.text = param.rewardDesc;
+        this.rewardDesc2.text = param.rewardDesc2;
         StartCoroutine(DelayAction(0.1f));
 
     }

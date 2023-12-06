@@ -590,6 +590,7 @@ namespace Snowballs.Client.Scene
             param.resultGrade = (int)this.selectedCard.grade;
             param.ratioDesc = string.Format(LocaleController.GetSystemLocale(381), this.selectedCard.GetGradeRatio(this.selectedCard.grade - 1), this.selectedCard.GradeRatio);
             param.rewardDesc = LocaleController.GetSystemLocale(377); //string.Format("{0}★ 카드 스킬, 보상 해금", (int)this.selectedCard.grade);
+            param.rewardDesc2 = LocaleController.GetSystemLocale(40710);
 
             var popup = Popup.Load("CardGradeUpResultPopup", param, (popup, result) =>
             {
@@ -623,6 +624,7 @@ namespace Snowballs.Client.Scene
 
             param.ratioDesc = string.Format(LocaleController.GetSystemLocale(381), this.selectedCard.GradeRatio, this.selectedCard.NextGradeRatio);
             param.rewardDesc = LocaleController.GetSystemLocale(377);
+            param.rewardDesc2 = LocaleController.GetSystemLocale(40710);
 
             param.countTitle = LocaleController.GetSystemLocale(612);
             param.countMaxValue = "/" + this.selectedCard.GetGradeStarUpItemCnt(this.selectedCard.grade).ToString();

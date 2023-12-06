@@ -26,6 +26,7 @@ public class RhythmSettingPopup : Popup
     [SerializeField] private TextMeshProUGUI soundEffectText;
     [SerializeField] private TextMeshProUGUI cancelBtnText;
     [SerializeField] private TextMeshProUGUI confirmBtnText;
+    [SerializeField] private TextMeshProUGUI noteTabText;
     
     [SerializeField] private RectTransform note;
 
@@ -132,6 +133,7 @@ public class RhythmSettingPopup : Popup
         confirmBtnText.text = LocaleController.GetSystemLocale(40698);
         ingameMusicText.text = LocaleController.GetSystemLocale(40702);
         soundEffectText.text = LocaleController.GetSystemLocale(40703);
+        noteTabText.text = LocaleController.GetSystemLocale(40699);
     }
 
     public void SettingSave()

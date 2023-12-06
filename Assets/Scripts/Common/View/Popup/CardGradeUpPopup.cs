@@ -38,6 +38,7 @@ public class CardGradeUpPopup : Popup
 
     [SerializeField] private TMP_Text ratioDesc;
     [SerializeField] private TMP_Text rewardDesc;
+    [SerializeField] private TMP_Text rewardDesc2;
 
     [SerializeField] private RawImage itemImage;
     [SerializeField] private TMP_Text countTitle;
@@ -54,6 +55,7 @@ public class CardGradeUpPopup : Popup
 
         public string ratioDesc;
         public string rewardDesc;
+        public string rewardDesc2;
 
         public string countTitle;
         public string countMaxValue;
@@ -102,8 +104,9 @@ public class CardGradeUpPopup : Popup
 
         this.ratioDesc.text = param.ratioDesc;
         this.rewardDesc.text = param.rewardDesc;
-        
-        
+        this.rewardDesc2.text = param.rewardDesc2;
+
+
         this.itemImage.SetTexture(param.itemPath, true);
         this.countTitle.text = param.countTitle;
 

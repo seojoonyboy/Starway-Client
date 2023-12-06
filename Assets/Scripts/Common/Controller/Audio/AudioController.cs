@@ -288,9 +288,7 @@ namespace Snowballs.Client.Controller
                         }
                         break;
                     case SceneController.Scene.Orientation:
-                    case SceneController.Scene.RhythmLobby:
-                        audioBGM.volume = 0f;
-                        break;
+                    case SceneController.Scene.RhythmLobby:                                                
                     case SceneController.Scene.RhythmInGameLoading:
                     case SceneController.Scene.RhythmInGame:
                         if (audioBGM.clip != audioBGMClips[(int)BGM.Game] || !audioBGM.isPlaying)
@@ -547,6 +545,7 @@ namespace Snowballs.Client.Controller
             if (previewAudioBGM.clip != null)
             {
                 previewAudioBGM.volume = volume;
+                audioBGM.volume = 0;
             }
         }
 
@@ -1341,8 +1340,8 @@ namespace Snowballs.Client.Controller
               
                 if (isPlayBGM)
                 {
-                    fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                    AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());                                        
+                    //fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                    //AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());                                        
                 }
 
                 audioVoice.Play();
@@ -1389,8 +1388,8 @@ namespace Snowballs.Client.Controller
                       
                         if (isPlayBGM)
                         {
-                            fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
-                            AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                            //fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                            //AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
                         }
 
                         audioVoice.Play();

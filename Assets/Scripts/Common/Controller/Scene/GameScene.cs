@@ -1479,6 +1479,11 @@ namespace Snowballs.Client.Scene
                 if (GameStorage.PopupStoreStorage == null)
                     return;
 
+                if(invokeDto.value == 0)
+                {
+                    return;
+                }
+
                 SBDebug.Log(string.Format(
                     "<color=red>PopupStore 발생! invokeDto.resource : {0}</color>", 
                     invokeDto.resource)
