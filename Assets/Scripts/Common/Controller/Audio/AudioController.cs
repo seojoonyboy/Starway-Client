@@ -1562,7 +1562,7 @@ namespace Snowballs.Client.Controller
         {
             try
             {
-                string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Intro", "Lobby" };
+                string[] filteredSheetNames = new string[] { "BGM", "Card", "Common", "Ingame", "Lobby" };
                 
 #if !UNITY_EDITOR && UNITY_ANDROID
                 this.androidAudioController = new AndroidAudioController();

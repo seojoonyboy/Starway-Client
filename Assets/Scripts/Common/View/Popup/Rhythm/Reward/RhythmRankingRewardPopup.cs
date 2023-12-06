@@ -2,6 +2,7 @@ using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using Snowballs.Sheets;
 using Snowballs.Util;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -43,7 +44,7 @@ public class RhythmRankingRewardPopup : Popup
     IEnumerator UpdateWeeklyRhythmSongData(int code)
     {
         yield return new WaitForSeconds(3);
-        GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);
+        GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);        
     }
 
     private void InitLocales()
@@ -55,24 +56,26 @@ public class RhythmRankingRewardPopup : Popup
 
         var hearder = LocaleController.GetSystemLocale(40684);
         var endTime = GameStorage.RhythmGameStorage.rhythmSong.rankingEndTime;
-        var nowTime = SBTime.Instance.ServerTime;
-        var remainingTime = endTime - nowTime;
-        if(remainingTime.TotalDays >= 1)
+        var resetTime = GameStorage.RhythmGameStorage.rhythmSong.resetTime;        
+        var nowTime = SBTime.Instance.ServerTime;        
+        var remainingTime = endTime - nowTime;        
+        if (remainingTime.TotalDays >= 1)
         {
             var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
             rewardTimeText.text = hearder.Replace("{0}", time);
         }
         else if(remainingTime.TotalHours >= 1)
         {
-            var rankingResetTime = GameStorage.RhythmGameStorage.rhythmSong.resetTime;
-            remainingTime = rankingResetTime - nowTime;
+            //var rankingResetTime = GameStorage.RhythmGameStorage.rhythmSong.resetTime;
+            //remainingTime = rankingResetTime - nowTime;
 
             var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), remainingTime.Hours, remainingTime.Minutes);
             rewardTimeText.text = hearder.Replace("{0}", time);
         }
-        else
+        else if(remainingTime.TotalMinutes >= 1)
         {
-            GameStorage.RhythmGameStorage.TotalReset();
+            var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), remainingTime.Minutes, remainingTime.Seconds);
+            rewardTimeText.text = hearder.Replace("{0}", time);
         }
         
     }

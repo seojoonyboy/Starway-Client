@@ -483,7 +483,7 @@ namespace Artistar.Rhythm.Controller
         private bool isFirstMusic = true;
 
         private bool isResume = false;
-
+        private bool isEqual = false;
         void Update()
         {
             if (StageState.Play == this._state)
@@ -492,6 +492,7 @@ namespace Artistar.Rhythm.Controller
 
                 if (null != this.musicAudioWave && null != this.musicAudioSource && this.musicAudioSource.isPlaying)
                 {
+                 
 
                     #region Deprecated
                     /////////// 임시임. 나중에 따로 처리해야함. 개발일때만 필요. 라이브에서는 필요하지 않음.
@@ -532,15 +533,16 @@ namespace Artistar.Rhythm.Controller
                     #endregion
 
                     //문제가 생길수있는 코드니 확인 필요.. #1
-                    //this.oldTrackCurrentTime = this.trackCurrentTime;
+                    this.oldTrackCurrentTime = this.trackCurrentTime;
 
                     this.SetTrackCurrentTime();
 
                     //문제가 생길수있는 코드니 확인 필요.. #2
-                    /*if (oldTrackCurrentTime == this.trackCurrentTime)
+                    if (oldTrackCurrentTime == this.trackCurrentTime)
                     {
-                        return;
-                    }*/
+                        SBDebug.Log("[SDJ] ---- isEqual !!!");
+                        isEqual = true;
+                    }
 
                     //SBDebug.Log(deltaTimeTick  + " // " +  this.trackCurrentTime);
 
@@ -562,17 +564,19 @@ namespace Artistar.Rhythm.Controller
                         isResume = false;
                     }
 
-                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);       
+                    this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
 #elif UNITY_IOS
                     // iOS 디바이스에서 AudioSettings.dspTime 로 위치조절하면 노트 움직임이 부드럽지 않음 ㅠㅠ. 왜지... 계단형식으로 받아오는듯..?
                     deltaTimeTick = delta + oldTick;
                     // 일시정지후 재개했을때 한번 시간설정을 AudioSettings.dspTime 기준으로 셋팅해준다.
-                    if (isResume)
+                    if (isResume || isEqual)
                     {
                         deltaTimeTick = this.trackCurrentTime;
                         isResume = false;
                         isFirstMusic = true;
+                        isEqual = false;
                     }
+
                     if (isFirstMusic)
                     {
                         this.SetNewTick(this.musicAudioWave.beginTime + this.trackCurrentTime + this.audioSyncValue + DeviceSyncInterpolationTime);
