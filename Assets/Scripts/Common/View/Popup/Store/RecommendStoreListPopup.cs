@@ -121,7 +121,7 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
     }
 
     //private string dummyLocaleButtonText = "상점으로";
-    private string dummyLocaleButtonText = LocaleController.GetSystemLocale(40415);
+    private string dummyLocaleButtonText = "";// LocaleController.GetSystemLocale(40415);  이렇게 바로 할당 금지...;;
     
     PackageItemView.Params GetPackageParam(StoreStorage.RecommendStoreData data)
     {
@@ -135,6 +135,8 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
         param.payment = (data.InAppBool) ? 0 : (PaymentItem)data.CurrencyItem;
 
         param.price = string.Empty;
+
+        dummyLocaleButtonText = LocaleController.GetSystemLocale(40415);
 
         if (data.InAppBool)
         {
@@ -212,6 +214,8 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
         param.timeFunc = () => { return SBTime.Instance.ServerTime; };
 
         param.isBuy = (GameStorage.PlayerStorage.GetRecommendStoreCounting(data.Code).total == 0);
+
+        dummyLocaleButtonText = LocaleController.GetSystemLocale(40415);
 
         if (param.isBuy)
         {
