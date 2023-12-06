@@ -121,7 +121,8 @@ public class AccumulateRewardItemView : MonoBehaviour
 
         IEnumerator _DownloadTextures(Action cb)
         {
-            bool isBoxItem = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].ItemType == 3;
+            bool isBoxItem = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].ItemType == 3 || 
+                             SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].ItemType == 4;
 
             if (!isBoxItem)
             {
@@ -155,39 +156,31 @@ public class AccumulateRewardItemView : MonoBehaviour
             }
             else
             {
-                var boxItems = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].GetBoxBundle();
+                bool isFinished = false;
+                var itemResource = SBDataSheet.Instance.ItemProduction[this.dailyCumReward.Item].GetItemResourceByIconImage();
                 
-                for (int i = 0; i < boxItems.Count; i++)
-                {
-                    bool isFinished = false;
-                    
-                    int itemProductionCode = boxItems[i].ItemProduction;
-                    var targetItemProduction = boxItems[i].GetItemProductionByItemProduction();
-                    var targetItemResource = targetItemProduction.GetItemResourceByIconImage();
-                    
-                    string iconImageResAddress = LocaleController
-                        .GetItemResourceLocale(targetItemResource);
+                string iconImageResAddress = LocaleController
+                    .GetItemResourceLocale(itemResource);
 
-                    string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
-                    WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
-                        WWWFile.TYPE.Bytes, 
-                        String.Empty, 
-                        iconFilePath
+                string iconFilePath = AssetPathController.PATH_FOLDER_ASSETS + iconImageResAddress;
+                WWWFile.DownloadPath downloadPath = new WWWFile.DownloadPath(
+                    WWWFile.TYPE.Bytes, 
+                    String.Empty, 
+                    iconFilePath
+                );
+
+                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                {
+                    modalParam.rewardItems.Add(
+                        new AttendanceRewardDescriptionModal.Item(
+                            texture,
+                            1)
                     );
 
-                    TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
-                    {
-                        modalParam.rewardItems.Add(
-                            new AttendanceRewardDescriptionModal.Item(
-                                texture,
-                                boxItems[i].ItemQuantity)
-                        );
-
-                        isFinished = true;
-                    });
+                    isFinished = true;
+                });
                     
-                    yield return new WaitUntil(() => isFinished);
-                }
+                yield return new WaitUntil(() => isFinished);
             }
             
             cb?.Invoke();
