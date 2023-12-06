@@ -213,6 +213,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
                 }
                 break;
         }
+        this.headerText.text = LocaleController.GetSystemLocale(40003);
     }
 
     //void InitDifficulty(Params pB)

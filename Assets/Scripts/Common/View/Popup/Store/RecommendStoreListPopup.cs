@@ -120,7 +120,8 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
         return param;
     }
 
-    private string dummyLocaleButtonText = "상점으로";
+    //private string dummyLocaleButtonText = "상점으로";
+    private string dummyLocaleButtonText = LocaleController.GetSystemLocale(40415);
     
     PackageItemView.Params GetPackageParam(StoreStorage.RecommendStoreData data)
     {
