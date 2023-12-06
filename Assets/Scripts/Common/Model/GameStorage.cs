@@ -1441,7 +1441,7 @@ namespace Snowballs.Client.Model
         {
             if (!this.popupStore.ContainsKey(code))
             {
-                CountingDto dto = new CountingDto("PopupStore", code, 0, 0, 0);
+                CountingDto dto = new CountingDto("PopUpStore", code, 0, 0, 0);
                 
                 this.popupStore.Add(code, dto);
             }
@@ -2150,7 +2150,7 @@ namespace Snowballs.Client.Model
                         this.adInfo.Add(itemDto.code, itemDto);
                         break;
                     
-                    case "PopupStore":
+                    case "PopUpStore":
                         this.popupStore.Add(itemDto.code, itemDto);
                         break;
 
@@ -9999,12 +9999,13 @@ namespace Snowballs.Client.Model
             PopupStoreData popupStoreData = new PopupStoreData(popUpStore, endTime);
             
             this.availablePopupStoreList.Add(popupStoreData);
-            this.OnPopupStoreChanged?.Invoke();
             
             //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
             this.availablePopupStoreList.Sort(
                 (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
             );
+
+            this.OnPopupStoreChanged?.Invoke();
         }
 
         public void AddVisiblePopupStoreInPuzzleLobby(PopupStoreData popupStoreCode)
