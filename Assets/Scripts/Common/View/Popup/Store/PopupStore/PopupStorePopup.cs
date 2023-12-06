@@ -166,14 +166,13 @@ public class PopupStorePopup : Popup
             //일반 구매는 텍스트 좌측 정렬
             this.priceText.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
         }
+
+        string buyCountLocaleText = LocaleController.GetSystemLocale(40532);
+        buyCountLocaleText = buyCountLocaleText
+            .Replace("{N}", selectedStoreData.BuyCount.ToString())
+            .Replace("{M}", storeData.LimitedPurchase.ToString());
         
-        StringBuilder remainCountTextSB = new StringBuilder();
-        remainCountTextSB
-            .Append("구매 횟수 ")
-            .Append(selectedStoreData.BuyCount)
-            .Append("/")
-            .Append(storeData.LimitedPurchase);
-        this.remainCountText.text = remainCountTextSB.ToString();
+        this.remainCountText.text = buyCountLocaleText;
     }
 
     private void InitPagination()
