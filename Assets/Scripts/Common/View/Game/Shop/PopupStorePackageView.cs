@@ -25,6 +25,8 @@ namespace Snowballs.Client.View.PopupStorePopup
         private Action<OnClickParams> onClickAction;
         
         [SerializeField] private TextMeshProUGUI packageNameText;
+        [SerializeField] private TextMeshProUGUI subPackageNameText;
+        
         [SerializeField] private TextMeshProUGUI remainTimeText;
         
         public class Params
@@ -59,7 +61,10 @@ namespace Snowballs.Client.View.PopupStorePopup
             
             var targetSubHeaderLocale =
                 SBDataSheet.Instance.StoreLocale[this.popUpStoreData.StoreData.PopUpDescription];
+            var targetSubHeaderLocale2 =
+                SBDataSheet.Instance.StoreLocale[this.popUpStoreData.StoreData.PopUpName];
             this.packageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale);
+            this.subPackageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale2);
             
             this.RefreshRewardItems(storeBundles);
         }
