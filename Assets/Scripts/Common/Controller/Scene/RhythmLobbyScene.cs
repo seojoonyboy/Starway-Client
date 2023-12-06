@@ -442,7 +442,7 @@ namespace Snowballs.Client.Scene
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
                     GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
 
-                    //GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(GameStorage.RhythmGameStorage.songLists[0].RhythmSongRankingBundle);
+                    GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(GameStorage.RhythmGameStorage.songLists[0].RhythmSongRankingBundle);
 
                     var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisibleRhythmLobbyPopupStoreList();
                     SBDebug.Log("GetVisibleRhythmLobbyPopupStoreList 검사합니다.");
@@ -464,11 +464,11 @@ namespace Snowballs.Client.Scene
         }
 
 
-        /*IEnumerator UpdateWeeklyRhythmSongData(int code)
+        IEnumerator UpdateWeeklyRhythmSongData(int code)
         {
             yield return new WaitForSeconds(1);
             GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);
-        }*/
+        }
 
         void ScoreModeBtn()
         {

@@ -11039,7 +11039,7 @@ namespace Snowballs.Client.Model
                 if (nextMonday == today)
                 {
                     nextMonday = nextMonday.AddDays(7);
-                    GameStorage.RhythmGameStorage.TotalReset();
+                    //GameStorage.RhythmGameStorage.TotalReset();
                 }
                 return nextMonday;
             }
