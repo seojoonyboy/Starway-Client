@@ -7,10 +7,11 @@ using UnityEngine.UI;
 
 public class PopupStorePackageRewardView : MonoBehaviour
 {
+    [SerializeField] private TextMeshProUGUI iconNameText;
     [SerializeField] private Image iconImage;
     [SerializeField] private TextMeshProUGUI amountText;
 
-    public void OnRefresh(WWWFile.DownloadPath imageDownloadPath, int amount)
+    public void OnRefresh(WWWFile.DownloadPath imageDownloadPath, string localeName, int amount)
     {
         TextureController.GetTexture(imageDownloadPath, false, (isSucess, texture) =>
         {
@@ -21,6 +22,8 @@ public class PopupStorePackageRewardView : MonoBehaviour
                 100f
             );
         });
+
+        this.iconNameText.text = localeName;
         this.amountText.text = amount.ConvertCommaString();
     }
 }

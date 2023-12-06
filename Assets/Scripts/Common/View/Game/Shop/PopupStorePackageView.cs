@@ -85,7 +85,11 @@ namespace Snowballs.Client.View.PopupStorePopup
                 GameObject rewardViewObj = Instantiate(this.rewardItemViewPoolObj, this.rewardItemsParent);
                 rewardViewObj.SetActive(true);
                 PopupStorePackageRewardView rewardView = rewardViewObj.GetComponent<PopupStorePackageRewardView>();
-                rewardView.OnRefresh(texturePath, storeBundle.Quantity);
+
+                var targetNameLocale = SBDataSheet.Instance.ItemLocale[itemProduction.NameLocale];
+                var localeName = LocaleController.GetLocale(targetNameLocale);
+                
+                rewardView.OnRefresh(texturePath, localeName, storeBundle.Quantity);
             }
         }
 
