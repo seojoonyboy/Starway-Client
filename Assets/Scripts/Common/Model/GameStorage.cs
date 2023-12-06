@@ -9951,29 +9951,29 @@ namespace Snowballs.Client.Model
         {
             if(this.availablePopupStoreList == null) this.availablePopupStoreList = new List<PopupStoreData>();
             
-            // var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
-            // foreach (StorePopUpDto storePopUpDto in storePopUps)
-            // {
-            //     var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
-            //     var endAt = storePopUpDto.expiredAt;
-            //     var endAtDt = DateTime.Parse(endAt);
-            //  
-            //     //만료된건 제외
-            //     if(endAtDt < SBTime.Instance.ServerTime) continue;
-            //     
-            //     SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
-            //     
-            //     PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
-            //     storeData.BuyCount = storePopUpDto.count;
-            //     
-            //     this.availablePopupStoreList.Add(storeData);
-            // }
-            //
-            // this.availablePopupStoreList.Sort(
-            //     (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
-            // );
+            var storePopUps = GameStorage.PlayerStorage.PlayerSubDto.storePopUps;
+            foreach (StorePopUpDto storePopUpDto in storePopUps)
+            {
+                var targetStoreSheetData = SBDataSheet.Instance.PopUpStore[storePopUpDto.code];
+                var endAt = storePopUpDto.expiredAt;
+                var endAtDt = DateTime.Parse(endAt);
+             
+                //만료된건 제외
+                if(endAtDt < SBTime.Instance.ServerTime) continue;
+                
+                SBDebug.Log("PopupStore " + targetStoreSheetData.Code + "List에 존재함");
+                
+                PopupStoreData storeData = new PopupStoreData(targetStoreSheetData, endAtDt);
+                storeData.BuyCount = storePopUpDto.count;
+                
+                this.availablePopupStoreList.Add(storeData);
+            }
             
-            this.AddDummyPopupStoreData();
+            this.availablePopupStoreList.Sort(
+                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
+            );
+            
+            // this.AddDummyPopupStoreData();
         }
         
         //Invoke에 의해 팝업 상점 추가시 호출되는 함수
