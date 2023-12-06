@@ -405,7 +405,10 @@ namespace Artistar.Rhythm.Controller
         {
             if (StageState.Pause == BaseController.stageController.state) 
             {
-                GameScene.Instance.RhythmTicketAutoCharger.StopTimer();
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+                {
+                    GameScene.Instance.RhythmTicketAutoCharger.StopTimer();
+                }
                 BaseController.stageController.state = StageState.Play;
 
                 if (BaseController.stageController.PlayState == StagePlayState.Fever)
@@ -413,9 +416,12 @@ namespace Artistar.Rhythm.Controller
                     this.tweenFeverTween.DOPlayAllById("3");
                 }
             } 
-            else if (StageState.Play == BaseController.stageController.state) 
+            else if (StageState.Play == BaseController.stageController.state)
             {
-                GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
+                if (!GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial())
+                {
+                    GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
+                }
                 BaseController.stageController.state = StageState.Pause;
 
                 BaseController.stageController.StopLongTouchSound();
@@ -935,13 +941,18 @@ namespace Artistar.Rhythm.Controller
             }
         }
 
+        Coroutine resumeCountCoroutine;
+
         public void OnClickPausePopupResume()
         {
             CommonProcessController.PlayButtonSound();
             this.pausePopup.SetActive(false);
             this.countPoup.SetActive(true);
-
-            StartCoroutine(ResumeCount());
+            if (this.resumeCountCoroutine != null)
+            {
+                StopCoroutine(this.resumeCountCoroutine);
+            }
+            this.resumeCountCoroutine = StartCoroutine(ResumeCount());
         }
 
         IEnumerator ResumeCount()
@@ -951,13 +962,13 @@ namespace Artistar.Rhythm.Controller
 
             CommonProcessController.PlayOneShotEffectSound("Ingame", 25, 8);
             yield return new WaitForSeconds(1.0f);
-
+      
             CommonProcessController.PlayOneShotEffectSound("Ingame", 25, 8);
             yield return new WaitForSeconds(1.0f);
 
             this.countPoup.SetActive(false);
-        
             OnClickPlayOrPause();
+
             BaseController.stageController.AddPauseTotalTime();
         }
 
