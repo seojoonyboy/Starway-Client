@@ -294,17 +294,10 @@ public class PopupStorePopup : Popup
         else
         {
             if (this.availablePopupStoreList[dataIndex] != null)
-            {
-                SBDebug.Log("aaaa");
-                
-                GameStorage.PopupStoreStorage
-                .RemoveAvailablePopupStore(this.availablePopupStoreList[dataIndex].Code);
-                
-                SBDebug.Log("bbbb");
-                
+            {                        
                 this.availablePopupStoreList.RemoveAt(dataIndex);
-                
-                SBDebug.Log("cccc");
+
+                GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(this.availablePopupStoreList[dataIndex].Code);
             }
         }
     }
