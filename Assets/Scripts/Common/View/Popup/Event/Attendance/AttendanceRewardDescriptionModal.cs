@@ -9,12 +9,18 @@ public class AttendanceRewardDescriptionModal : MonoBehaviour
 {
     [SerializeField] private GameObject rawPrefab;
     [SerializeField] private GameObject itemPrefab;
+    
+    [SerializeField] private GameObject randomBoxTextObj;
+    [SerializeField] private TextMeshProUGUI randomBoxText;
+    
     [SerializeField] private Transform itemParent;
     [SerializeField] private RectTransform innerBgRect;
     
     private Action onClosed;
     public class Params
     {
+        public bool isRandomBox = false;
+        
         public List<Item> rewardItems;
         public Action onClosed;
     }
@@ -33,6 +39,12 @@ public class AttendanceRewardDescriptionModal : MonoBehaviour
 
     public void OnOpen(Params p)
     {
+        this.randomBoxTextObj.SetActive(p.isRandomBox);
+        if (p.isRandomBox)
+        {
+            this.randomBoxText.text = LocaleController.GetEventLocale(9990);
+        }
+
         this.onClosed = p.onClosed;
 
         int slotNumPerRaw = 4;

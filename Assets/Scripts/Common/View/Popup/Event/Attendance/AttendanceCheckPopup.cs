@@ -542,21 +542,28 @@ public class AttendanceCheckPopup : Popup
             //랜덤 박스
             if (itemType == 4)
             {
-                ItemResource iconImage = targetItemProduction
-                    .GetItemResourceByIconImage();
+                List<ItemRandomBox> randomBoxItems = targetItemProduction.GetRandomBoxBundle();
                 
-                var downloadPath = TextureController.GetTexturePath(iconImage);
-                bool isFinished = false;
-                TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                foreach (ItemRandomBox randomBox in randomBoxItems)
                 {
-                    modalParam.rewardItems.Add(
-                        new AttendanceRewardDescriptionModal.Item(texture, dailyReward.Value)
-                    );
-                    isFinished = true;
-                });
-                
-                yield return new WaitUntil(() => isFinished);
-                
+                    bool isFinished = false;
+                    
+                    var iconImage = randomBox.GetItemProductionByItemProduction().GetItemResourceByIconImage();
+                    var downloadPath = TextureController.GetTexturePath(iconImage);
+                    TextureController.GetTexture(downloadPath, false, (isSuccess, texture) =>
+                    {
+                        modalParam.rewardItems.Add(
+                            new AttendanceRewardDescriptionModal.Item(texture, dailyReward.Value)
+                        );
+                        
+                        isFinished = true;
+                    });
+                    
+                    yield return new WaitUntil(() => isFinished);
+
+                    modalParam.isRandomBox = true;
+                }
+
                 cb?.Invoke();
             }
             //일반 박스
