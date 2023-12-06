@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 
 using Snowballs.Client.Foundation.Tutorial;
 using Snowballs.Client.Etc.Tutorial;
-
+using Snowballs.Client.Ext.Event;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
 using TMPro;
@@ -96,7 +96,14 @@ namespace Snowballs.Client.Controller.Tutorial
             this.gameSceneRootCanvasRect.rect.height + 1000
         );
         
+        BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+        
         cb?.Invoke();
+    }
+
+    private void OnDisable()
+    {
+        BroadcastTunnel<string, int>.Remove("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
     }
 
     public void UpdatePortraitTexture()
@@ -994,6 +1001,44 @@ namespace Snowballs.Client.Controller.Tutorial
     {
         CoroutineTaskManager.RemoveTask(this.prepareVideoCoroutine);
         this.onVideoFinished = null;
+    }
+    
+    private void OnProfileChanged(int profileCode)
+    {
+        var artistCode = SBDataSheet.Instance.ProfileSon[profileCode].ArtistCode;
+        GameStorage.SelectedTutorialVoiceCode = artistCode;
+
+        int resourceCode = -1;
+        switch (artistCode)
+        {
+            case 1:
+                resourceCode = 2001000;
+                break;
+            case 2:
+                resourceCode = 2002000;
+                break;
+            case 3:
+                resourceCode = 2003000;
+                break;
+            case 4:
+                resourceCode = 2004000;
+                break;
+            
+            case 5:
+                resourceCode = 2005000;
+                break;
+            
+            case 6:
+                resourceCode = 2006000;
+                break;
+        }
+
+        if (resourceCode != -1)
+        {
+            GameStorage.SelectedTutorialVoiceResourceCode = resourceCode;
+        }
+        
+        this.UpdatePortraitTexture();
     }
 }
 
