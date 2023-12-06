@@ -21,6 +21,7 @@ using Snowballs.Util;
 using TMPro;
 using UnityEngine.Networking;
 using System.Linq;
+using Snowballs.Client.Ext.Event;
 
 namespace Snowballs.Client.Scene
 {
@@ -82,6 +83,7 @@ namespace Snowballs.Client.Scene
         {
             this.BindMainViewEvents();
 
+            this.AddNotify();
             CoroutineTaskManager.AddTask(InvokeTutorial(2.0f));
         }
 
@@ -134,6 +136,18 @@ namespace Snowballs.Client.Scene
             this.musicView.BindEvent(RhythmLobbyMusicView.Event.Filter,(evt,arg) => { this.OnFilter((TMP_Dropdown)arg); });
             this.musicView.BindEvent(RhythmLobbyMusicView.Event.Order,(evt,arg) => { this.OnOrder((SwitchToggle)arg); });
         }
+
+        private void AddNotify()
+        {
+            BroadcastTunnel<string, bool>.Add("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);            
+        }
+
+        private void OnProfileChanged(int profileCode)
+        {
+            this.ProfileInit();
+        }
+
 
         public RhythmLobbyMusicCellView itemScript2 = null;
         public void OnClick(GameObject arg)

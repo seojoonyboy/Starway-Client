@@ -114,6 +114,8 @@ namespace Snowballs.Client.Scene
             BroadcastTunnel<string, int>.Add("Snowballs.Client.OpenScoreMode", this.OpenScoreModeEvent);
             BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
 
+            this.AddNotify();
+
             //test code
             // ShowStarGainEffect(3);
             //end test code
@@ -188,6 +190,19 @@ namespace Snowballs.Client.Scene
             }            
             //랭킹
         }
+
+
+        private void AddNotify()
+        {
+            BroadcastTunnel<string, bool>.Add("com.snowballs.SWAT.player.ConsumeItem", this.ResourceChanged);
+            BroadcastTunnel<string, int>.Add("com.snowballs.SWAT.ProfileChanged", this.OnProfileChanged);
+        }
+
+        private void OnProfileChanged(int profileCode)
+        {
+            this.ProfileInit();
+        }
+
 
         // ������ ���� �ʱ�ȭ
         private void ProfileInit()
