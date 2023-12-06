@@ -147,7 +147,13 @@ namespace Snowballs.Client.View.Lobby
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
             this.dropdown.value = GameStorage.MySongSortType - 1;
             songlock.SetActive(true);
-            rankingRewardText.text = LocaleController.GetSystemLocale(40682);
+            rankingRewardText.text = LocaleController.GetSystemLocale(40682);            
+        }
+
+        IEnumerator UpdateWeeklyRhythmSongData(int code)
+        {
+            yield return new WaitForSeconds(1);
+            GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);            
         }
 
         IEnumerator DefaultSelect()
@@ -172,6 +178,8 @@ namespace Snowballs.Client.View.Lobby
                 Volume(itemScript);
                 ismove = false;
                 songlock.SetActive(false);
+
+                StartCoroutine(UpdateWeeklyRhythmSongData(itemScript.bundle));
             }           
         }
         

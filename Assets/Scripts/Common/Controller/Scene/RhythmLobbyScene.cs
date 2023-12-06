@@ -422,13 +422,14 @@ namespace Snowballs.Client.Scene
                     //if (GameStorage.PlayerStorage.StageClearGoldCount > 0)
                     //{
                     //    StartCoroutine(ShowCoinEffect());
-                    //}
-
-                    ScoreModeBtn();
+                    //}                    
+                    ScoreModeBtn();                    
                     GameScene.Instance.HeartAutoCharger.CheckCondition();
                     GameScene.Instance.CloverAutoCharger.CheckCondition();
                     GameScene.Instance.RhythmTicketAutoCharger.CheckCondition();
-                    
+
+                    GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(GameStorage.RhythmGameStorage.songLists[0].RhythmSongRankingBundle);
+
                     var visiblePopupStoreList = GameStorage.PopupStoreStorage.GetVisibleRhythmLobbyPopupStoreList();
                     SBDebug.Log("GetVisibleRhythmLobbyPopupStoreList 검사합니다.");
                     
@@ -444,8 +445,15 @@ namespace Snowballs.Client.Scene
                         });
                     }
                     CommonProcessController.PlayVoice(AudioController.VoiceBundle.EntryRhythmMode, false);
-                    break;
-            }
+                    break;                    
+            }            
+        }
+
+
+        IEnumerator UpdateWeeklyRhythmSongData(int code)
+        {
+            yield return new WaitForSeconds(1);
+            GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);
         }
 
         void ScoreModeBtn()
