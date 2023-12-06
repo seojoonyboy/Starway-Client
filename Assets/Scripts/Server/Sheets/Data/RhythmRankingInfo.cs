@@ -30,6 +30,7 @@ namespace Snowballs.Sheets.Data
 		}
 		public Int32 RhythmRankingResetLocale;
 		public Int32 RhythmRankingReward;
+		public Int32 RhythmRankingRewardMailTitle;
 		public Int32 RhythmRankingRewardMailText;
 		public String MailDeleteAt;
 
@@ -42,6 +43,11 @@ namespace Snowballs.Sheets.Data
 		{
 			if (RhythmRankingReward == default) return null;
 			return SBDataSheet.Instance.GetRhythmRankingRewardListByBundle(RhythmRankingReward);
+		}
+		public ExtraLocale GetExtraLocaleByRhythmRankingRewardMailTitle()
+		{
+			if (RhythmRankingRewardMailTitle == default) return null;
+			return SBDataSheet.Instance.ExtraLocale[RhythmRankingRewardMailTitle];
 		}
 		public ExtraLocale GetExtraLocaleByRhythmRankingRewardMailText()
 		{

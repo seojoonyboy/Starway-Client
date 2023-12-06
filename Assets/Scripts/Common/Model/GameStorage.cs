@@ -10535,7 +10535,7 @@ namespace Snowballs.Client.Model
             foreach(RhythmRankingInfo info in SBDataSheet.Instance.RhythmRankingInfo.Values)
             {
                 rankingInfos.Add(info);
-            }
+            }            
         }
 
         public List<SongData> songData = new ();
@@ -10604,6 +10604,8 @@ namespace Snowballs.Client.Model
             public DateTime rankingEndTime;
 
             public DateTime resetTime;
+
+            public int RhythmRankingResetType = 2;
 
             public string TitleSongLocale { get { return LocaleController.GetLocale(SongList.GetRhythmSongLocaleByRhythmSongLocale()); } }
 
@@ -11005,9 +11007,10 @@ namespace Snowballs.Client.Model
                 resetTime = DateTime.Parse(ResetType.RhythmRankingResetTime);
                 Debug.Log("시간 : " + now.Hour);
                 Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);                
-                Debug.Log("초기화 : " + resetTime);                
+                Debug.Log("초기화 : " + resetTime);
+                RhythmRankingResetType = ResetType.RhythmRankingResetType;
 
-                if (now >= ResetType.DT_RhythmRankingStartAt && now < ResetType.DT_RhythmRankingEndAt)
+                if (now >= ResetType.DT_RhythmRankingStartAt && now <= ResetType.DT_RhythmRankingEndAt)
                 {
                     
                     if (ResetType.RhythmRankingResetType == 1)
@@ -11016,7 +11019,7 @@ namespace Snowballs.Client.Model
                     }
                     else if (ResetType.RhythmRankingResetType == 2)
                     {
-                        rankingEndTime = GetNextWeekday(today, DayOfWeek.Friday);
+                        rankingEndTime = GetNextWeekday(today, DayOfWeek.Friday, resetTime);
                     }
                     else if (ResetType.RhythmRankingResetType == 3)
                     {
@@ -11025,15 +11028,17 @@ namespace Snowballs.Client.Model
                 }                
             }
 
-            public static DateTime GetNextWeekday(DateTime today, DayOfWeek day)
+            public static DateTime GetNextWeekday(DateTime today, DayOfWeek day, DateTime resetTime)
             {
-                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 7) % 7;
+                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek) % 7;
 
                 DateTime nextMonday = today.AddDays(daysUntilMonday);
-
+                nextMonday = nextMonday.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);
+                today = today.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);
                 if (nextMonday == today)
                 {
                     nextMonday = nextMonday.AddDays(7);
+                    GameStorage.RhythmGameStorage.TotalReset();
                 }
                 return nextMonday;
             }
@@ -11192,9 +11197,7 @@ namespace Snowballs.Client.Model
         }
 
         public void TotalReset()
-        {
-            List<RhythmDto> reset = null;
-
+        {            
             if (rhythmSong.rhythmDtos.Count > 0)
             {
                 for (int i = 0; i < rhythmSong.rhythmDtos.Count; i++)
@@ -11202,6 +11205,7 @@ namespace Snowballs.Client.Model
                     rhythmSong.rhythmDtos.RemoveAt(i);
                 }                
             }
+            Debug.Log("점수 초기화");
         }
 
         public void SelectReset(int code)
