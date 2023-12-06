@@ -7267,7 +7267,7 @@ MonoBehaviour:
   numberText: {fileID: 190087224}
   gaugeText: {fileID: 963976680}
   multipleRewardAlarmObj: {fileID: 1257097732}
-  glowParticleObj: {fileID: 0}
+  glowParticleObj: {fileID: 1399404423}
 --- !u!1 &927121258
 GameObject:
   m_ObjectHideFlags: 0
@@ -10274,6 +10274,11 @@ PrefabInstance:
 --- !u!4 &1399404422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2740775927052073146, guid: 93ace35a716f7a046a983eb8884d8166, type: 3}
+  m_PrefabInstance: {fileID: 1399404421}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1399404423 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3447211631319910880, guid: 93ace35a716f7a046a983eb8884d8166, type: 3}
   m_PrefabInstance: {fileID: 1399404421}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1430934074

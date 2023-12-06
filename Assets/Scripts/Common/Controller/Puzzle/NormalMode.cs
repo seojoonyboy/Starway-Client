@@ -227,21 +227,25 @@ namespace Snowballs.Client.View.Puzzle
                     break;
                 case StageMode.INFINITE:
                     var infiniteLocaleCode = 12002;
-                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(infiniteLocaleCode);
-                    this.headerText.text = LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
-                    this.hardHeaderText.text = String.Empty;
-                    this.headerText.gameObject.SetActive(false);
+                    this.levelHeaderText.text = LocaleController.GetSystemLocale(12002);
+                    // this.headerText.text = LocaleController.GetSystemLocale(12000).Replace("{0}", "").Trim();
+                    // this.hardHeaderText.text = String.Empty;
+                    // this.headerText.gameObject.SetActive(false);
                     this.infiniteBox.SetActive(true);
                     break;
                 case StageMode.HARD:
-                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = LocaleController.GetSystemLocale(hardLocaleCode);
+                    this.levelHeaderText.text = LocaleController.GetSystemLocale(hardLocaleCode);
                     this.hardHeaderText.text = this.headerText.text;
                     this.headerText.gameObject.SetActive(false);
                     this.infiniteBox.SetActive(false);
                     break;
                 case StageMode.CHALLENGE:
                     var starwayLocaleCode = 12044;
-                    this.levelHeaderText.text = stageModeOnText.text = stageModeOffText.text = subHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
+                  
+                    this.levelHeaderText.text = string.Format(LocaleController.GetSystemLocale(12001), this._nextPlayInfo.stageLevel);
+                    //stageModeOnText.text = LocaleController.GetSystemLocale(starwayLocaleCode);  // 다른곳에서 할당중. 여기서 바꿔도 거기서 다시 바꿈. 1개만 연결필요.
+                    //stageModeOffText.text = LocaleController.GetSystemLocale(starwayLocaleCode);  // 다른곳에서 할당중. 여기서 바꿔도 거기서 다시 바꿈. 1개만 연결필요.
+                    //subHeaderText.text = LocaleController.GetSystemLocale(starwayLocaleCode);
                     //this.headerText.gameObject.SetActive(false);
                     this.infiniteBox.SetActive(false);
                     break;
