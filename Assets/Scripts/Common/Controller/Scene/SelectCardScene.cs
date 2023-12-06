@@ -2064,7 +2064,8 @@ namespace Snowballs.Client.Scene
                     }
                     else
                     {
-                        itemParam.isCount = false;
+                        itemParam.isCount = true;
+                        itemParam.countText = LocaleController.GetSystemLocale(40701);
                     }
                     cardParams.Add(itemParam);
 
