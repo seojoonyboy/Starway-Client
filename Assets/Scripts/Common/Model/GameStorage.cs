@@ -9987,7 +9987,6 @@ namespace Snowballs.Client.Model
             DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
             
             this.AddAvailablePopupStore(popupStoreCode, serverTime);
-            this.OnPopupStoreChanged?.Invoke();
         }
 
         public void AddAvailablePopupStore(int popupStoreCode, DateTime endTime)

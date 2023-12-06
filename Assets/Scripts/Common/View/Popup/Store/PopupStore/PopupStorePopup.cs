@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Snowballs.Client.Controller.Etc;
 using Snowballs.Client.Model;
@@ -14,6 +15,7 @@ using UnityEngine;
 using Snowballs.Util;
 using SuperScrollView;
 using TMPro;
+using Unity.Collections;
 using UnityEngine.UI;
 
 public class PopupStorePopup : Popup
@@ -62,7 +64,7 @@ public class PopupStorePopup : Popup
     {
         return SBTime.Instance.ServerTime;
     };
-
+    
     public override void OnOpen()
     {
         base.OnOpen();
@@ -89,12 +91,10 @@ public class PopupStorePopup : Popup
         //패키지 갯수만큼 타이머를 각각 돌린다.
         //각각에 대한 남은 시간을 보여줘야 함
         this.remainTimeTasks = new Dictionary<int, Coroutine>();
-
         for (int i = 0; i < this.availablePopupStoreList.Count; i++)
         {
             CancellableSignal signal = new CancellableSignal(() => { return this == null; });
             Coroutine task = StartCoroutine(RemainingTimeTask(i, signal, this.availablePopupStoreList[i].EndTime));
-
             if (!this.availablePopupStoreList.Exists(x => x.Code == this.availablePopupStoreList[i].Code))
             {
                 this.remainTimeTasks.Add( this.availablePopupStoreList[i].Code, task);   
@@ -106,10 +106,22 @@ public class PopupStorePopup : Popup
 
     private void OnPopupStoreChanged()
     {
+        if(this == null) return;
+        
         this.result = new Result();
         this.result.args = true;
-        
+
+        this.StopRemainTimeTasks();
+
         this.OnTriggerX();
+    }
+
+    private void StopRemainTimeTasks()
+    {
+        foreach (KeyValuePair<int, Coroutine> keyValuePair in this.remainTimeTasks)
+        {
+            StopCoroutine(keyValuePair.Value);
+        }
     }
 
     private void OnEndDrag()
@@ -223,7 +235,6 @@ public class PopupStorePopup : Popup
         PopupStorePackageView itemData = item.GetComponent<PopupStorePackageView>();
         PopupStorePackageView.Params itemParm = new PopupStorePackageView.Params();
         itemParm.popupStoreData = this.availablePopupStoreList[index];
-        itemParm.onClickAction = OnBannerAreaClicked;
         itemData.OnRefresh(itemParm);
         
         return item;
@@ -248,18 +259,14 @@ public class PopupStorePopup : Popup
             }
             else
             {
-                StartCoroutine(this.OnEndTime(dataIndex));
+                this.OnEndTime(dataIndex);
+                yield break;
             }
+            
             yield return wfef;
             if (CancellableSignal.IsCanceled(signal)) { yield break; }
         }
         while (now <= endTime);
-    }
-
-    private void OnDisable()
-    {
-        StopAllCoroutines();
-        GameStorage.PopupStoreStorage.OnPopupStoreChanged -= OnPopupStoreChanged;
     }
 
     private void UpdateRemainingTime(int dataIndex, TimeSpan timeSpan)
@@ -276,7 +283,7 @@ public class PopupStorePopup : Popup
         // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
     }
     
-    private IEnumerator OnEndTime(int dataIndex)
+    private void OnEndTime(int dataIndex)
     {
         SBDebug.Log(dataIndex + "번째 상품 만료됨");
         
@@ -286,19 +293,20 @@ public class PopupStorePopup : Popup
         }
         else
         {
-            yield return new WaitForSeconds(0.2f);
-            
-            GameStorage.PopupStoreStorage
+            if (this.availablePopupStoreList[dataIndex] != null)
+            {
+                SBDebug.Log("aaaa");
+                
+                GameStorage.PopupStoreStorage
                 .RemoveAvailablePopupStore(this.availablePopupStoreList[dataIndex].Code);
-            
-            this.availablePopupStoreList.RemoveAt(dataIndex);
+                
+                SBDebug.Log("bbbb");
+                
+                this.availablePopupStoreList.RemoveAt(dataIndex);
+                
+                SBDebug.Log("cccc");
+            }
         }
-    }
-
-    private void OnBannerAreaClicked(PopupStorePackageView.OnClickParams arg)
-    {
-        var selectedStoreData = arg.selectedPopupStoreData;
-        this.OnClickPurchaseButton();
     }
     
     //구매 버튼 클릭
@@ -313,7 +321,11 @@ public class PopupStorePopup : Popup
                 selectedStoreData.Code)
         );
         
+        SBDebug.Log("dddd");
+        
         this.Hide();
+        
+        SBDebug.Log("eeee");
         
         ViewController.OpenBuyConfirmPopup((isOk) =>
         {
@@ -324,8 +336,9 @@ public class PopupStorePopup : Popup
                 if (selectedStoreData.IsInApp)
                 {
 #if UNITY_EDITOR
-                    SBDebug.LogWarning("UNITY_EDITOR 에서는 인앱상품을 지원하지 않습니다.");
-                    this.Show();
+                    LoadingIndicator.Hide();
+                    // GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
+                    GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
                     return;
 #endif
                     string sku = selectedStoreData.Sku;
@@ -377,20 +390,13 @@ public class PopupStorePopup : Popup
                                 {
                                     if (purchaseResult.AckResponseCode == ResponseCode.OK)
                                     {
-                                        LoadingIndicator.Hide();                            //로딩 인디케이터 비활성화
-
-                                        this.Hide();
+                                        LoadingIndicator.Hide();
+                                        GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
+                                        GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
                                         
                                         ViewController.OpenRewardPopup(purchaseResult.AcquiredDto, () =>
                                         {
-                                            GameStorage.ItemStorage.GetReward(purchaseResult.AcquiredDto);
                                             
-                                            this.Show();
-
-                                            GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
-
-                                            //팝업 상점을 닫아준다.
-                                            //this.OnTriggerX();
                                         },false,LocaleController.GetSystemLocale(614));
                                     }
                                     //Ack 실패
@@ -511,9 +517,10 @@ public class PopupStorePopup : Popup
                                             GameStorage.ItemStorage.GetReward(response.data);
                                             this.Show();
                                             
-                                            //팝업 상점을 닫아준다.
+                                            var targetTask = this.remainTimeTasks.Where(x => x.Key == selectedStoreData.Code).Select(y => y.Value) as IEnumerator;
+                                            StopCoroutine(targetTask);
                                             
-                                            this.OnTriggerX();
+                                            GameStorage.PopupStoreStorage.RemoveAvailablePopupStore(selectedStoreData.Code);
                                         },false,LocaleController.GetSystemLocale(614));
                                     }
                                     // Ack 실패.
