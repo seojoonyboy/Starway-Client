@@ -180,15 +180,6 @@ public class PopupStorePopup : Popup
     {
         this.arrowLeftText.text = (this.selectedIndex + 1).ToString();
         this.arrowRightText.text = this.availablePopupStoreList.Count.ToString();
-
-        CoroutineTaskManager.AddTask(UpdateSizeFitter());
-        
-        IEnumerator UpdateSizeFitter()
-        {
-            this.textAreaSizeFitter.enabled = false;
-            yield return new WaitForEndOfFrame();
-            this.textAreaSizeFitter.enabled = true;   
-        }
     }
 
     private void InitArrowState()
