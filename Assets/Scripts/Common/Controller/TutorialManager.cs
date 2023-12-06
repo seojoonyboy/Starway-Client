@@ -69,6 +69,8 @@ namespace Snowballs.Client.Controller.Tutorial
     
     public void Open(Action cb)
     {
+        this.isOpened = true;
+        
         bool res = this.LoadTutorialRecordFile();
         if (!res)
         {
@@ -82,10 +84,7 @@ namespace Snowballs.Client.Controller.Tutorial
             cb?.Invoke();
             return;
         }
-        
-        //this.prepareVideoCoroutine = CoroutineTaskManager.AddTask(this.PrepareVideo(cb));
-        this.isOpened = true;
-        
+
         this.UpdatePortraitTexture();
 
         this.newTutorialSkipButtonText.text = LocaleController.GetSystemLocale(40077);
