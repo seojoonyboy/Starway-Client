@@ -235,6 +235,9 @@ public class BoosterItemView : MonoBehaviour
             this.btnMainImage.sprite = onImage;
             this.button.interactable = false;
 
+            this.rightBottomImage.enabled = false;
+            this.numberObj.SetActive(false);
+
             var now = p.timeFunc();
             var remainingTime = p.endTime - now;
 
@@ -267,6 +270,7 @@ public class BoosterItemView : MonoBehaviour
             else
             {
                 this.buyObj.SetActive(true);
+                this.numberObj.SetActive(true);
                 this.numberValue.text = "0";
                 
                 this.shadowObj.SetActive(true);

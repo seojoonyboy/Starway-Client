@@ -2503,6 +2503,7 @@ MonoBehaviour:
   starBoxObj: {fileID: 1143603055}
   starBoxTailTargetObj: {fileID: 1042339238}
   infiniteModeButtonView: {fileID: 917088892}
+  isScoeMode: 0
 --- !u!114 &243933713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11464,10 +11465,10 @@ RectTransform:
   m_Father: {fileID: 2048948131}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: -480, y: 220}
+  m_SizeDelta: {x: 680, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1558569754
 MonoBehaviour:
