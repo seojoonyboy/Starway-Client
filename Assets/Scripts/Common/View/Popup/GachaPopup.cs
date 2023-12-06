@@ -308,11 +308,11 @@ public class GachaPopup : Popup
                     .AppendCallback(() =>
                     {
                         if (itemParam.cardEffectType == CardEffectType.Event)
-                            CommonProcessController.PlayEffectSound("Card", 4);
+                            CommonProcessController.PlayOneShotEffectSound("Card", 4);
                         else if (itemParam.openType == CardGachaOpenType.Duplication || itemParam.openType == CardGachaOpenType.Max)
-                            CommonProcessController.PlayEffectSound("Card", 5);
+                            CommonProcessController.PlayOneShotEffectSound("Card", 5);
                         else
-                            CommonProcessController.PlayEffectSound("Card", 6);
+                            CommonProcessController.PlayOneShotEffectSound("Card", 6);
                     }).AppendInterval(0.25f).AppendCallback((() =>
                     {
                         LightEffect(itemParam);
