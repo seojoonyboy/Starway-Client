@@ -6741,6 +6741,8 @@ namespace Snowballs.Client.Model
 
         public List<RecommendStoreData> GetRecommendStorePackagesByPopupCode(int popupCode)
         {
+            this.UpdateRecommendStoreDataList();
+
             List<RecommendStoreData> result = new List<RecommendStoreData>();
 
             if (SBDataSheet.Instance.PackagePopUp == null) return result;
