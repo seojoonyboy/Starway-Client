@@ -344,7 +344,7 @@ namespace Snowballs.Client.View.Lobby
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreHard == 0)
                             itemScript.highScorText.text = "-";
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard);
+                        else itemScript.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreHard.ConvertCommaString();
                     }
                     else if (GameStorage.RhythmDifficulty == 3)
                     {

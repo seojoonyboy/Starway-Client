@@ -117,8 +117,10 @@ namespace Snowballs.Client.View.Lobby
             albumSong = data.alumCode;
             if(data.isfavorite == 1) action = true;
             else action = false;
-            musicView = data.view;            
-                         
+            musicView = data.view;
+
+            highScorText.text = "-";
+
             isMv = data.MV;
             isNormal = data.Normal;
             isStage = data.Stage;
