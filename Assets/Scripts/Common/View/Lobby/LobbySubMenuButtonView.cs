@@ -435,6 +435,10 @@ namespace Snowballs.Client.View
                     )
                 );
             }
+            else
+            {
+                this.gameObject.SetActive(false);
+            }
         }
 
         private Func<DateTime> timerFunc;
