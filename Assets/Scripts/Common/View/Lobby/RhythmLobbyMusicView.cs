@@ -150,11 +150,11 @@ namespace Snowballs.Client.View.Lobby
             rankingRewardText.text = LocaleController.GetSystemLocale(40682);            
         }
 
-        IEnumerator UpdateWeeklyRhythmSongData(int code)
+        /*IEnumerator UpdateWeeklyRhythmSongData(int code)
         {
             yield return new WaitForSeconds(1);
             GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(code);            
-        }
+        }*/
 
         IEnumerator DefaultSelect()
         {
@@ -179,7 +179,7 @@ namespace Snowballs.Client.View.Lobby
                 ismove = false;
                 songlock.SetActive(false);
 
-                StartCoroutine(UpdateWeeklyRhythmSongData(itemScript.bundle));
+                /*StartCoroutine(UpdateWeeklyRhythmSongData(itemScript.bundle));*/
             }           
         }
         

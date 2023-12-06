@@ -119,7 +119,7 @@ namespace Snowballs.Client.View.Lobby
             else action = false;
             musicView = data.view;
 
-            highScorText.text = "-";
+           // highScorText.text = data.highScore;
 
             isMv = data.MV;
             isNormal = data.Normal;
