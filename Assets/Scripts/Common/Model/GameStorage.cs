@@ -10527,7 +10527,7 @@ namespace Snowballs.Client.Model
 
         public List<RhythmRankingInfo> rankingInfos = new List<RhythmRankingInfo>();
 
-        public Dictionary<int, DateTime> songRankEndTime = new Dictionary<int, DateTime>();
+        public Dictionary<RhythmDto, DateTime> songRankEndTime = new Dictionary<RhythmDto, DateTime>();
 
         public RhythmGameStorage(RhythmDto[] dtos, long[] rhythmfavorite = null)
         {
@@ -10549,7 +10549,7 @@ namespace Snowballs.Client.Model
             foreach(RhythmDto rhythmdto in dtos)
             {
                 rhythmSong.rhythmDtos.Add(rhythmdto);
-                songRankEndTime.Add(rhythmdto.code, EndTime(rhythmdto.code));
+                songRankEndTime.Add(rhythmdto, EndTime(rhythmdto.code));
             }
 
             foreach(RhythmPlayPreviewMusic privew in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
@@ -10607,7 +10607,7 @@ namespace Snowballs.Client.Model
             DateTime now = SBTime.Instance.ServerTime;
             for(int i = 0; i < songRankEndTime.Count; i++)
             {
-                if(songRankEndTime[rhythmSong.rhythmDtos[i].code] < now)
+                if(songRankEndTime[rhythmSong.rhythmDtos[i]] < now)
                 {
                     rhythmSong.rhythmDtos.RemoveAt(i);
                 }
@@ -10795,7 +10795,7 @@ namespace Snowballs.Client.Model
                 if(valueDto == null)
                 {
                     rhythmDtos.Add(dto);
-                    //GameStorage.RhythmGameStorage.songRankEndTime.Add(dto.code, GameStorage.RhythmGameStorage.EndTime(dto.code));
+                    GameStorage.RhythmGameStorage.songRankEndTime.Add(dto, GameStorage.RhythmGameStorage.EndTime(dto.code));
                 }
                 else
                 {
@@ -10804,7 +10804,7 @@ namespace Snowballs.Client.Model
                         if (rhythmDtos[i].mode == mode && rhythmDtos[i].code == code)
                         {
                             rhythmDtos[i] = dto;
-                            //GameStorage.RhythmGameStorage.songRankEndTime[dto.code] = GameStorage.RhythmGameStorage.EndTime(dto.code);
+                            GameStorage.RhythmGameStorage.songRankEndTime[dto] = GameStorage.RhythmGameStorage.EndTime(dto.code);
                             break;
                         }
                     }
