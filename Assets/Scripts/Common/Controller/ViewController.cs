@@ -795,6 +795,7 @@ public static class ViewController
             if (result.isOnOk)
             {
                 LoadingIndicator.Show();
+                GameStorage.ShopPageType = ShopPageType.Recommend;
                 SceneController.OpenScene(SceneController.Scene.Shop, () =>
                 {
                     LoadingIndicator.Hide();
