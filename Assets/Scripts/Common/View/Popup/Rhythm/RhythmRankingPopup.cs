@@ -198,7 +198,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
 
     private void InitLocalizeTextSettings()
     {
-        this.overallRanking.text = LocaleController.GetSystemLocale(40003);
+        this.overallRanking.text = LocaleController.GetSystemLocale(40711);
         //switch (CommonProcessController.GetNameString())
         //{
         //    case CommonProcessController.KWONEUNBIINFO:
