@@ -303,6 +303,16 @@ namespace Snowballs.Client.Controller
                     case SceneController.Scene.MyCard:
                     case SceneController.Scene.ArtBook:
                     case SceneController.Scene.SelectLobby:
+                        audioBGM.volume = 0.8f;
+                        
+                        ClosePreviewBGM();
+                        
+                        if (audioBGM.clip != audioBGMClips[(int)BGM.Game] || !audioBGM.isPlaying)
+                        {
+                            audioBGM.clip = audioBGMClips[(int)BGM.Game];
+                            audioBGM.Play();
+                        }
+                        break;
                     case SceneController.Scene.PuzzleLobby:                
                     case SceneController.Scene.SelectCard:
                     case SceneController.Scene.Shop:
@@ -497,7 +507,8 @@ namespace Snowballs.Client.Controller
                 this.previewAudioBGM.clip = null;   
             }
 
-            this.previewAudioClips.Clear();
+            if(this.previewAudioClips != null) 
+                this.previewAudioClips.Clear();
         }
 
         /// <summary>

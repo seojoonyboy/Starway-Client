@@ -174,6 +174,8 @@ namespace Snowballs.Client.View
 
         public void DeActiveNewMark()
         {
+            if(this == null) return;
+            
             this.newMarkNumberText.text = String.Empty;
             this.newMark.SetActive(false);
             this.innerNewMark.SetActive(false);           
@@ -631,6 +633,7 @@ namespace Snowballs.Client.View
 
         private void OnDestroy()
         {
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
