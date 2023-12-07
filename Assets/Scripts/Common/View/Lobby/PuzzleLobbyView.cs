@@ -1,3 +1,4 @@
+using Snowballs.Client.Controller;
 using Snowballs.Client.Scene;
 using UnityEngine;
 using Snowballs.Client.View;
@@ -225,7 +226,8 @@ namespace Snowballs.Client.View
 
         public void OnScoreModeStartBtn()
         {
-            CommonProcessController.PlayButtonSound();
+            // CommonProcessController.PlayButtonSound();
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
             this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
         }
 
