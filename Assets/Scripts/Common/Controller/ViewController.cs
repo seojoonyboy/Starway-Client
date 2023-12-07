@@ -1865,7 +1865,8 @@ public static class ViewController
 
         popup.recommendStoreData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
         var recommendData = GameStorage.StoreStorage.GetRecommendProductData(recommendInPopupType);
-        popup.packageParam = ViewController.GetPackageParam(recommendData);
+        //popup.packageParam = ViewController.GetPackageParam(recommendData);
+        popup.packageParam = ViewController.GetPackageParam(popup.recommendStoreData);
 
         popup.iconPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[popup.Code].GetSystemResourceByDesImage());
 
