@@ -94,20 +94,21 @@ public class AttendanceItem : MonoBehaviour
     }
 
     //이미 받은 상태라면, 이전에 획득한 보상을 보여주는 용도
-    public void UpdateRewardedIcons(CodeValueDto[] dailyRewardCodes)
+    public void UpdateRewardedIcons(CodeValueDto[] itemCodes)
     {
-        if(dailyRewardCodes == null) return;
+        if(itemCodes == null) return;
         
         List<CodeValueDto> codeValueDtoList = new List<CodeValueDto>();
-        for (int i = 0; i < dailyRewardCodes.Length; i++)
+        for (int i = 0; i < itemCodes.Length; i++)
         {
-            bool isBoxItem = SBDataSheet.Instance.ItemProduction[dailyRewardCodes[i].code].ItemType == 3 || 
-                             SBDataSheet.Instance.ItemProduction[dailyRewardCodes[i].code].ItemType == 4;
+            //이미 받은 상태이면 itemProduction 코드를 전달받는다.
+            ItemProduction itemProduction = SBDataSheet.Instance.ItemProduction[itemCodes[i].code];
+            bool isBoxItem = itemProduction.ItemType == 3 || itemProduction.ItemType == 4;
             
             if (!isBoxItem)
             {
                 codeValueDtoList.Add(
-                    new CodeValueDto(dailyRewardCodes[i].code, (int)dailyRewardCodes[i].value)
+                    new CodeValueDto(itemProduction.Code, (int)itemCodes[i].value)
                 );
             }
         }
@@ -137,7 +138,7 @@ public class AttendanceItem : MonoBehaviour
 
     private void UpdateRewardIcon(CodeValueDto codeValueDto, GameObject itemObj)
     {
-        var itemProduction = SBDataSheet.Instance.ItemProduction[codeValueDto.code];
+        ItemProduction targetItemProduction = SBDataSheet.Instance.ItemProduction[codeValueDto.code];
         int amount = codeValueDto.value;
         
         itemObj.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "x" + amount;
@@ -145,9 +146,8 @@ public class AttendanceItem : MonoBehaviour
         
         string iconAddress = String.Empty;
         
-        iconAddress = LocaleController.GetItemAddress(itemProduction.IconImage);
+        iconAddress = LocaleController.GetItemAddress(targetItemProduction.IconImage);
         
-        var targetItemProduction = SBDataSheet.Instance.ItemProduction[itemProduction.IconImage];
         if (targetItemProduction != null)
         {
             //단일 아이템
