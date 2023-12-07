@@ -169,17 +169,15 @@ namespace Snowballs.Client.View.Lobby
             int count = loopListView.ShownItemCount;                        
             if(count > 0)
             {
-                if(count > 0 && count <= 4) item = loopListView.GetShownItemByIndex(1);
-                else if(count > 4) item = loopListView.GetShownItemByIndex(1);
+                if(count > 0 && count <= 4) item = loopListView.GetShownItemByIndex(GameStorage.RhythmSongPos);
+                else if(count > 4) item = loopListView.GetShownItemByIndex(GameStorage.RhythmSongPos);
 
                 RhythmLobbyMusicCellView itemScript = item.GetComponent<RhythmLobbyMusicCellView>();
                 RhythmLobbyScene.instance.OnClick(itemScript.gameObject);
                 //loopListView.SetSnapTargetItemIndex(itemScript.di);
                 Volume(itemScript);
                 ismove = false;
-                songlock.SetActive(false);
-
-                StartCoroutine(UpdateWeeklyRhythmSongData(itemScript.bundle));
+                songlock.SetActive(false);                
             }           
         }
         
@@ -333,8 +331,10 @@ namespace Snowballs.Client.View.Lobby
                         if (GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
                         else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
 
-                        if (GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal == 0) 
+                        if (GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal == 0)
+                        {
                             itemScript.highScorText.text = "-";
+                        }                            
                         else itemScript.highScorText.text = GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal.ConvertCommaString();
                     }
                     else if (GameStorage.RhythmDifficulty == 2)
@@ -381,6 +381,7 @@ namespace Snowballs.Client.View.Lobby
         {
             albumcode = index;
             GameStorage.MySongSortType = 3;
+            GameStorage.RhythmSongPos = 1;
             this.dropDownText.text = LocaleController.GetSystemLocale(40530);
             this.dropdown.value = GameStorage.MySongSortType - 1;
 
@@ -412,6 +413,8 @@ namespace Snowballs.Client.View.Lobby
             yield return new WaitForEndOfFrame();            
             DefaultSong();
             Grad();
+            //StartCoroutine(UpdateWeeklyRhythmSongData(cellView.bundle));
+            GameStorage.RhythmGameStorage.RankingReset();
         }
 
 
