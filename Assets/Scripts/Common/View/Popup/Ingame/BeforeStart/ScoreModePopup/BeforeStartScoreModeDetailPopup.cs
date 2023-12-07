@@ -316,6 +316,8 @@ public class BeforeStartScoreModeDetailPopup : Popup
         this.blockPanel.SetActive(true);
         GoodsView.Instance.canChangeView = false;
         
+        CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
+        
         GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
         goodsEffects.GoodsAnimate(
             1,

@@ -227,7 +227,6 @@ namespace Snowballs.Client.View
         public void OnScoreModeStartBtn()
         {
             // CommonProcessController.PlayButtonSound();
-            CommonProcessController.PlayVoice(AudioController.VoiceBundle.StageStart);
             this.DoEvent(EVENT.ScoreModeStartBtnClicked, this);
         }
 
