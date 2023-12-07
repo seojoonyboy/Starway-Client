@@ -220,7 +220,7 @@ namespace Snowballs.Client.Scene
                 }
                 else
                 {
-                    detailPopup.price = "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+                    detailPopup.price = "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
                 }
             }
             else
@@ -365,7 +365,7 @@ namespace Snowballs.Client.Scene
 
                     popup.monthButtonText = LocaleController.GetSystemLocale(12404);//"구독하기";
 #if UNITY_EDITOR
-                    popup.monthPrice = "￦ " + SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).InAppPriceKo.ConvertCommaString();
+                    popup.monthPrice = "₩ " + SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).InAppPriceKo.ConvertCommaString();
 #else
                     popup.monthPrice = PurchaseController.GetProductInfo(skuMonth).CurrencyString;
 #endif
@@ -373,8 +373,8 @@ namespace Snowballs.Client.Scene
                     popup.yearButtonText = LocaleController.GetSystemLocale(12405);// "구독하기 (12개월)";
 
 #if UNITY_EDITOR
-                    popup.yearOriginalPrice = "￦ " +  (SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).InAppPriceKo * 12).ConvertCommaString();
-                    popup.yearPrice = "￦ " +   (SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(12)).InAppPriceKo).ConvertCommaString();
+                    popup.yearOriginalPrice = "₩ " +  (SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(1)).InAppPriceKo * 12).ConvertCommaString();
+                    popup.yearPrice = "₩ " +   (SBDataSheet.Instance.GetMembershipInfoListByBundle(item.StoreData.MembershipCode).Find(x => x.BillingCycleMonth.Equals(12)).InAppPriceKo).ConvertCommaString();
 #else
                     popup.yearOriginalPrice = string.Format("{0}{1}", PurchaseController.GetProductInfo(skuMonth).Symbol, (PurchaseController.GetProductInfo(skuMonth).Amount * 12d).ConvertCommaString(2));
                     popup.yearPrice = PurchaseController.GetProductInfo(skuYear).CurrencyString;
@@ -425,9 +425,9 @@ namespace Snowballs.Client.Scene
                     sku = item.Sku;
 
 #if UNITY_EDITOR
-                    passPopup.price = "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+                    passPopup.price = "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
 #else
-                    passPopup.price = (PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+                    passPopup.price = (PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
 #endif
 
                     passPopup.isBuyAvaliable = (GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).total == 0);
@@ -1294,7 +1294,7 @@ namespace Snowballs.Client.Scene
                 }
                 else
                 {
-                    param.price = "￦ " + data.StoreData.InAppPriceKo.ConvertCommaString();
+                    param.price = "₩ " + data.StoreData.InAppPriceKo.ConvertCommaString();
                 }
             }
             else
@@ -1414,7 +1414,7 @@ namespace Snowballs.Client.Scene
 #elif UNITY_IOS
                 sku = data.StoreData.AppleSku;
 #endif
-                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + data.InAppPriceKo.ConvertCommaString(); 
+                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "₩ " + data.InAppPriceKo.ConvertCommaString(); 
 
                 if (isEvent)
                 {

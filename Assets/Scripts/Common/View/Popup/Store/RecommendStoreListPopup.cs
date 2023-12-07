@@ -147,7 +147,7 @@ public class RecommendStoreListPopup : Popup, IEnhancedScrollerDelegate
             }
             else
             {
-                // param.price = "￦ " + data.StoreData.InAppPriceKo.ConvertCommaString();
+                // param.price = "₩ " + data.StoreData.InAppPriceKo.ConvertCommaString();
                 param.price = this.dummyLocaleButtonText;
             }
         }
