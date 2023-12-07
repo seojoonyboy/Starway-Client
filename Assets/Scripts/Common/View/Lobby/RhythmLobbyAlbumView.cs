@@ -69,6 +69,8 @@ namespace Snowballs.Client.View.Lobby
             loopListView.mOnEndDragAction += () => { state = State.Move; };
             loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };
 
+            GameStorage.RhythmGameStorage.RankingReset();
+
             rhythmLobbyMusic.InitMusic();
 
             loopListView.mOnSnapItemFinished += (arg, _) => 

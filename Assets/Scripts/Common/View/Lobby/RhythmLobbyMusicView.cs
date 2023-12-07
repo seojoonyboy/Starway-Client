@@ -413,8 +413,7 @@ namespace Snowballs.Client.View.Lobby
             yield return new WaitForEndOfFrame();            
             DefaultSong();
             Grad();
-            //StartCoroutine(UpdateWeeklyRhythmSongData(cellView.bundle));
-            GameStorage.RhythmGameStorage.RankingReset();
+            //StartCoroutine(UpdateWeeklyRhythmSongData(cellView.bundle));            
         }
 
 
