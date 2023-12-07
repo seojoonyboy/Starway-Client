@@ -257,9 +257,9 @@ public class AttendanceItem : MonoBehaviour
 
             AcquiredItemDto copiedAcquiredItemDto = 
                 new AcquiredItemDto(acquiredItemDto.acquiredItems, null);
-            var copiedAcquiredItems = copiedAcquiredItemDto.acquiredItems.ToList();
-            
-            
+            List<VariationItemDto> copiedAcquiredItems = new List<VariationItemDto>();
+            copiedAcquiredItems.AddRange(copiedAcquiredItemDto.acquiredItems.ToList());
+
             if (targetDailyCumReward != null)
             {
                 var targetItem = copiedAcquiredItems.ToList()
