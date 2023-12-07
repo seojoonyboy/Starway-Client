@@ -9,6 +9,7 @@ using Assets.Scripts.Particle;
 using Snowballs.Client.View;
 using NaughtyAttributes;
 using TMPro;
+using Snowballs.Client.Model;
 
 public class RewardReceivePopup : Popup
 {
@@ -161,6 +162,7 @@ public class RewardReceivePopup : Popup
                     new Vector2(0, 1384.0f);
                 break;
         }
+        this.ToastMessage(82);
     }
 
     public void UpdateContext(string contextMsg)
@@ -171,5 +173,21 @@ public class RewardReceivePopup : Popup
     private bool IsNormalType(Int32 itemCode)
     {
         return itemCode != 2;
+    }
+
+
+    public void ToastMessage(Int32 code)
+    {
+        string message = GetLocaleText(code);
+        Toast.Active(message, 0.8f);
+
+        string GetLocaleText(Int32? localeCode)
+        {
+            if (!localeCode.HasValue) return String.Empty;
+
+            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+
+            return LocaleController.GetSystemLocale(localeCode.Value);
+        }
     }
 }
