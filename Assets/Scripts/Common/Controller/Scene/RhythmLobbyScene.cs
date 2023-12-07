@@ -294,10 +294,10 @@ namespace Snowballs.Client.Scene
         public void OnRhythmStart()
         {
 
-            var data = SBDataSheet.Instance.RhythmUseItemInfo[1];
-            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RythmUseItem].ConnectCode;
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 
-            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RythmUseItemCnt)
+            if (GameStorage.PlayerStorage.GetCurrencyItemValue(item) >= data.RhythmRestartItemCnt)
             {
                 var networkManager = GameScene.Instance.NetworkManager;
 
