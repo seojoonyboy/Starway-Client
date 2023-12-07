@@ -49,6 +49,11 @@ namespace Snowballs.Client.View.Lobby
 
         int isClick = 0;
 
+        private void Awake()
+        {
+            GameStorage.RhythmGameStorage.RankingReset();
+        }
+
         private void Start()
         {
 
@@ -67,9 +72,7 @@ namespace Snowballs.Client.View.Lobby
 
 
             loopListView.mOnEndDragAction += () => { state = State.Move; };
-            loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };
-
-            GameStorage.RhythmGameStorage.RankingReset();
+            loopListView.mOnBeginDragAction += () => { state = State.Move; ismove = true; };            
 
             rhythmLobbyMusic.InitMusic();
 
