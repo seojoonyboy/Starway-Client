@@ -743,6 +743,8 @@ public class AttendanceCheckPopup : Popup
 
                     eventData.dailyDto.receivedCumRewards = tmp2;
                     eventData.dailyDto.count += 1;
+                    
+                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.UpdateDailyNewMark", 0);
             
                     //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
                     if (this.dailyCumRewards != null)
@@ -786,6 +788,10 @@ public class AttendanceCheckPopup : Popup
                                         ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
                                         itemStorage.GetReward(acquiredItemDto);
                                     });
+                                }
+                                else
+                                {
+                                    
                                 }
                             }
                             //박스 보상이 아닌 경우
@@ -862,9 +868,7 @@ public class AttendanceCheckPopup : Popup
             Guid.NewGuid().ToString(),
             SBTime.Instance.ISOServerTime
         );
-        
-        BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.OffNewMark", this.lobbyIconCode);
-        
+
         GameDaily.Receive(requestDto, (responseDto) =>
         {
             if (responseDto.code == (int)ResponseCode.OK)

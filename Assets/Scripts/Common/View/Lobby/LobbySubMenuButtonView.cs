@@ -55,23 +55,29 @@ namespace Snowballs.Client.View
             public Action<int> callback;
         }
 
-        private void OnNewMarkAll(int arg)
-        {
-            OnNewMark(this.lobbyIconData.Code);
-        }
+        private void OnNewMarkAll(int arg) { }
 
-        private void OnNewMark(int lobbyIconCode)
+        private void UpdateAttendancePopupNewMarks(int dailyID)
         {
-            if(lobbyIconData.LobbyIconType != 3) return;
-            if(lobbyIconData.Code != lobbyIconCode) return;
-            this.ActiveNewMarkWithNoNumber();
-        }
+            if(this.lobbyIconData.LobbyIconType != 3) return;
+            
+            EventStorage.DailyEventData targetEventData = GameStorage.EventStorage.GetDailyEventData(this.lobbyIconData.DaillyBonusID);
 
-        private void OffNewMark(int lobbyIconCode)
-        {
-            if(lobbyIconData.LobbyIconType != 3) return;
-            if(lobbyIconData.Code != lobbyIconCode) return;
-            this.DeActiveNewMark();
+            if (targetEventData != null)
+            {
+                bool isReceivedItems = targetEventData.dailyDto.todayReceivedItems == null ||
+                                       targetEventData.dailyDto.todayReceivedItems.Length == 0;
+
+
+                if (isReceivedItems)
+                {
+                    this.ActiveNewMarkWithNoNumber();
+                }
+                else
+                {
+                    this.DeActiveNewMark();
+                }
+            }
         }
 
         private void OffMailBoxNewMark(int lobbyIconCode)
@@ -112,8 +118,7 @@ namespace Snowballs.Client.View
 
         public void AddListener()
         {
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
 
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
@@ -124,8 +129,7 @@ namespace Snowballs.Client.View
 
         public void RemoveListener()
         {
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
 
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
@@ -627,8 +631,6 @@ namespace Snowballs.Client.View
 
         private void OnDestroy()
         {
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMark", this.OnNewMark);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffNewMark", this.OffNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
