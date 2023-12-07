@@ -805,7 +805,7 @@ public class LocaleController : MonoBehaviour
             }
             else
             {
-                result = "￦ " + popupStore.PopUpInAppPriceKo.ConvertCommaString();
+                result = "₩ " + popupStore.PopUpInAppPriceKo.ConvertCommaString();
             }
         }
         return result;

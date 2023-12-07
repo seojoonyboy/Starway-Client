@@ -102,7 +102,7 @@ public static class ViewController
             }
             else
             {
-                param.price = "￦ " + data.StoreData.InAppPriceKo.ConvertCommaString();
+                param.price = "₩ " + data.StoreData.InAppPriceKo.ConvertCommaString();
             }
         }
         else
@@ -223,7 +223,7 @@ public static class ViewController
 #elif UNITY_IOS
                 sku = data.StoreData.AppleSku;
 #endif
-                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + data.InAppPriceKo.ConvertCommaString();
+                itemParam.price = (PurchaseController.GetProductInfo(sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "₩ " + data.InAppPriceKo.ConvertCommaString();
 
                 if (isEvent)
                 {
@@ -847,7 +847,7 @@ public static class ViewController
             }
             else
             {
-                detailPopup.price = "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+                detailPopup.price = "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
             }
         }
         else

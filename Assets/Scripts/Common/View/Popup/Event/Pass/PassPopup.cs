@@ -989,9 +989,9 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         sku = item.Sku;
 
 #if UNITY_EDITOR
-        passBuyPopup.price = "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+        passBuyPopup.price = "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
 #else
-        passBuyPopup.price = (PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "￦ " + item.StoreData.InAppPriceKo.ConvertCommaString();
+        passBuyPopup.price = (PurchaseController.GetProductInfo(item.Sku) != null) ? PurchaseController.GetProductInfo(sku).CurrencyString : "₩ " + item.StoreData.InAppPriceKo.ConvertCommaString();
 #endif
         passBuyPopup.isBuyAvaliable = (GameStorage.PlayerStorage.GetRecommendStoreCounting(item.Code).total == 0);
         passBuyPopup.alreadyActiveText = LocaleController.GetSystemLocale(81);
