@@ -104,6 +104,7 @@ namespace Snowballs.Client.View
         [SerializeField] private Animation getHeartAnim;
 
 
+
         [SerializeField] private Canvas goodsCanvas;
         [SerializeField] private CanvasGroup goodsCanvasGroup;
 
@@ -124,6 +125,9 @@ namespace Snowballs.Client.View
         public Image HeartIconImage => this.heartIconImage;
 
         [SerializeField] private long totalGoldChangeAmount = 0;
+
+        [SerializeField] Sprite showImage;
+        [SerializeField] Sprite hideImage;
 
         public void AddGoldChangeAmount(long count)
         {
@@ -150,21 +154,21 @@ namespace Snowballs.Client.View
 
         public void HidePlusIcon()
         {
-            this.heart.transform.Find("Plus").gameObject.SetActive(false);
-            this.gold.transform.Find("Plus").gameObject.SetActive(false);
-            this.diamond.transform.Find("Plus").gameObject.SetActive(false);
-            
+            this.heart.transform.Find("Background").GetComponent<Image>().sprite = hideImage;
+            this.gold.transform.Find("Background").GetComponent<Image>().sprite = hideImage;
+            this.diamond.transform.Find("Background").GetComponent<Image>().sprite = hideImage;
+
             this.heart.GetComponent<Button>().interactable = false;
             this.gold.GetComponent<Button>().interactable = false;
-            this.diamond.GetComponent<Button>().interactable = false;
+            this.diamond.GetComponent<Button>().interactable = false;                                 
         }
 
         public void ShowPlusIcon()
         {
-            this.heart.transform.Find("Plus").gameObject.SetActive(true);
-            this.gold.transform.Find("Plus").gameObject.SetActive(true);
-            this.diamond.transform.Find("Plus").gameObject.SetActive(true);
-            
+            this.heart.transform.Find("Background").GetComponent<Image>().sprite = showImage;
+            this.gold.transform.Find("Background").GetComponent<Image>().sprite = showImage;
+            this.diamond.transform.Find("Background").GetComponent<Image>().sprite = showImage;
+
             this.heart.GetComponent<Button>().interactable = true;
             this.gold.GetComponent<Button>().interactable = true;
             this.diamond.GetComponent<Button>().interactable = true;
