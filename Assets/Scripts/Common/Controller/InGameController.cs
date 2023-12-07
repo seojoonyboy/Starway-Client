@@ -277,6 +277,9 @@ public class InGameController : BaseController
         this.bgmImage.sprite = (AudioController.SoundBGMAvailable)
             ? spriteMulti.GetSpriteIndex(0)
             : spriteMulti.GetSpriteIndex(1);
+
+        this.bgmImage.transform.GetChild(0).GetComponent<Image>().color =
+            (AudioController.SoundBGMAvailable) ? Color.white : Color.black;
     }
 
     void RefreshSoundEffectButton()
@@ -285,6 +288,9 @@ public class InGameController : BaseController
         this.soundEffectImage.sprite = (AudioController.SoundEffectAvailable)
             ? spriteMulti.GetSpriteIndex(0)
             : spriteMulti.GetSpriteIndex(1);
+        
+        this.soundEffectImage.transform.GetChild(0).GetComponent<Image>().color = (AudioController.SoundEffectAvailable) 
+            ? Color.white : Color.black;
     }
 
     private float playTime = 0;
