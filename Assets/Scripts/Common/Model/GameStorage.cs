@@ -267,6 +267,18 @@ namespace Snowballs.Client.Model
             set { PlayerPrefs.SetInt("RhythmSoundEffect", value); }
         }
 
+        public static int IsFirstSelectProfile
+        {
+            get
+            {
+                return PlayerPrefs.GetInt("IsFirstSelectedProfile", 1);
+            }
+            set
+            {
+                PlayerPrefs.SetInt("IsFirstSelectedProfile", value);
+            }
+        } 
+
         public static int SelectedTutorialVoiceCode
         {
             get { return PlayerPrefs.GetInt("SelectedTutorialVoiceCode", -1); }
@@ -1549,6 +1561,9 @@ namespace Snowballs.Client.Model
             this.UpdatePlayerResource(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.UsableItem).ToArray());//(this.playerDto.usableItems);
             this.UpdateActiveItemInfo(this.playerSubDto.items.ToList().FindAll(x => x.type == (int)ItemDataItemType.ActiveItem).ToArray());//(this.playerDto.activeItems);
             this.LoadCountings(this.playerSubDto.countings);
+            
+            //프로필 기본세팅을 튜토리얼에서 선택한 기본 프로필로 세팅
+            
         }
 
         /*public void UpdatePlayerInfo(Action callback = null)
@@ -9839,6 +9854,15 @@ namespace Snowballs.Client.Model
                 .FirstOrDefault();
             
             return targetItem != null;
+        }
+
+        public int GetSelectedArtistCode()
+        {
+            var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceResourceCode;
+            var selectedTutorialResource =
+                this.tutorialResources.Where(x => x.Value.tutorialProfileResourceCode == selectedTutorialVoiceCode)
+                    .Select(x => x.Value).First();
+            return selectedTutorialResource.artistCode;
         }
 
         public WWWFile.DownloadPath GetTutorialDowloadPath(int targetCode)
