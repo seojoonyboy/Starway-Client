@@ -43,6 +43,11 @@ namespace Artistar.Rhythm.Core
         public UInt32 badCount = 0;
         public UInt32 missCount = 0;
 
+        public UInt32 normalNoteClearCount = 0;
+        public UInt32 longNoteClearCount = 0;
+        public UInt32 flickNoteClearCount = 0;
+        public UInt32 boosterNoteClearCount = 0;
+
         // Get/Set
         public string name
         {
@@ -104,6 +109,11 @@ namespace Artistar.Rhythm.Core
             this.score = 0;
             this.maxScore = 0;
             this.scoreGradeScore = 0;
+
+            this.normalNoteClearCount = 0;
+            this.longNoteClearCount = 0;
+            this.flickNoteClearCount = 0;
+            this.boosterNoteClearCount = 0;
         }
 
         public void Restart()
@@ -117,6 +127,11 @@ namespace Artistar.Rhythm.Core
             this.badCount = 0;
             this.missCount = 0;
             this.scoreGradeScore = 0;
+
+            this.normalNoteClearCount = 0;
+            this.longNoteClearCount = 0;
+            this.flickNoteClearCount = 0;
+            this.boosterNoteClearCount = 0;
         }
 
         public void Ready(StageMode mode)

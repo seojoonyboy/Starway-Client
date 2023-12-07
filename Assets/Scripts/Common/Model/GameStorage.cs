@@ -10527,6 +10527,8 @@ namespace Snowballs.Client.Model
 
         public List<RhythmRankingInfo> rankingInfos = new List<RhythmRankingInfo>();
 
+        public Dictionary<int, DateTime> songRankEndTime = new Dictionary<int, DateTime>();
+
         public RhythmGameStorage(RhythmDto[] dtos, long[] rhythmfavorite = null)
         {
             foreach(RhythmSongList rhythmSongList in SBDataSheet.Instance.RhythmSongList.Values)
@@ -10547,6 +10549,7 @@ namespace Snowballs.Client.Model
             foreach(RhythmDto rhythmdto in dtos)
             {
                 rhythmSong.rhythmDtos.Add(rhythmdto);
+                songRankEndTime.Add(rhythmdto.code, EndTime(rhythmdto.code));
             }
 
             foreach(RhythmPlayPreviewMusic privew in SBDataSheet.Instance.RhythmPlayPreviewMusic.Values)
@@ -10565,8 +10568,7 @@ namespace Snowballs.Client.Model
             }            
         }
 
-        public List<SongData> songData = new ();
-
+        public List<SongData> songData = new ();        
 
         public void AddSongData(int code)
         {
@@ -10600,6 +10602,23 @@ namespace Snowballs.Client.Model
         }
 
 
+        public void RankingReset()
+        {
+            DateTime now = SBTime.Instance.ServerTime;
+            for(int i = 0; i < songRankEndTime.Count; i++)
+            {
+                if(songRankEndTime[rhythmSong.rhythmDtos[i].code] < now)
+                {
+                    rhythmSong.rhythmDtos.RemoveAt(i);
+                }
+                else
+                {
+                    Debug.Log("아직");
+                }
+            }
+        }
+
+
         //public RhythmGameStorage(long[] rhythmFavorite)
         //{
         //   foreach(long val in rhythmFavorite)
@@ -10607,6 +10626,38 @@ namespace Snowballs.Client.Model
         //        rhythmSong.favorite.Add(val);
         //    }
         //}
+
+        public DateTime EndTime(int code)
+        {
+            var bundle = SBDataSheet.Instance.RhythmSongList.Values.ToList().Find(x => x.Code == code).RhythmSongRankingBundle;
+
+            var ResetType = SBDataSheet.Instance.RhythmRankingInfo.Values.ToList().Find(x => x.Bundle == bundle);
+
+            DateTime resetTime = DateTime.Parse(ResetType.RhythmRankingResetTime);
+            DateTime now = SBTime.Instance.ServerTime;
+            DateTime endTime = new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second);
+            DateTime today = new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second);
+
+            if (now >= ResetType.DT_RhythmRankingStartAt && now <= ResetType.DT_RhythmRankingEndAt)
+            {
+                if (ResetType.RhythmRankingResetType == 1)
+                {
+                    endTime = new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second).AddMonths(1);
+                }
+                else if (ResetType.RhythmRankingResetType == 2)
+                {
+                    endTime = rhythmSong.GetNextWeekday(today, DayOfWeek.Friday);
+                }
+                else if (ResetType.RhythmRankingResetType == 3)
+                {
+                    endTime = new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second).AddDays(1);
+                }
+            }
+
+
+            return endTime;
+        }
+
 
         public class RhythmSong
         {
@@ -10744,6 +10795,7 @@ namespace Snowballs.Client.Model
                 if(valueDto == null)
                 {
                     rhythmDtos.Add(dto);
+                    GameStorage.RhythmGameStorage.songRankEndTime.Add(dto.code, GameStorage.RhythmGameStorage.EndTime(dto.code));
                 }
                 else
                 {
@@ -10752,6 +10804,7 @@ namespace Snowballs.Client.Model
                         if (rhythmDtos[i].mode == mode && rhythmDtos[i].code == code)
                         {
                             rhythmDtos[i] = dto;
+                            GameStorage.RhythmGameStorage.songRankEndTime[dto.code] = GameStorage.RhythmGameStorage.EndTime(dto.code);
                             break;
                         }
                     }
@@ -11022,20 +11075,24 @@ namespace Snowballs.Client.Model
                 return scoreModeRewardCode;                
             }
 
-
             public void UpdateWeeklyRhythmSongData(int code)
             {
-                DateTime now = SBTime.Instance.ServerTime;
-
-                DateTime today = new DateTime(now.Year, now.Month, now.Day);
+                DateTime now = SBTime.Instance.ServerTime;                
 
                 var ResetType = GameStorage.RhythmGameStorage.rankingInfos.ToList().Find(x => x.Bundle == code);
 
                 resetTime = DateTime.Parse(ResetType.RhythmRankingResetTime);
+
+                DateTime today = new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second);
+                
                 Debug.Log("시간 : " + now.Hour);
                 Debug.Log("초기화 : " + ResetType.RhythmRankingResetTime);                
                 Debug.Log("초기화 : " + resetTime);
                 RhythmRankingResetType = ResetType.RhythmRankingResetType;
+
+
+                Debug.Log("GetNextMonthday : " + GetNextMonthday(today, DayOfWeek.Friday));
+                Debug.Log("GetNextMonthdayNow : " + now);
 
                 if (now >= ResetType.DT_RhythmRankingStartAt && now <= ResetType.DT_RhythmRankingEndAt)
                 {
@@ -11046,33 +11103,31 @@ namespace Snowballs.Client.Model
                     }
                     else if (ResetType.RhythmRankingResetType == 2)
                     {
-                        rankingEndTime = GetNextWeekday(today, DayOfWeek.Friday, resetTime);
+                        rankingEndTime = GetNextWeekday(today, DayOfWeek.Friday);
                     }
                     else if (ResetType.RhythmRankingResetType == 3)
                     {
-                        rankingEndTime =  new DateTime(now.Year, now.Month, now.Day).AddDays(1);
+                        rankingEndTime =  new DateTime(now.Year, now.Month, now.Day, resetTime.Hour, resetTime.Minute, resetTime.Second).AddDays(1);
                     }
                 }                
             }
 
-            public static DateTime GetNextWeekday(DateTime today, DayOfWeek day, DateTime resetTime)
+            public DateTime GetNextWeekday(DateTime today, DayOfWeek day)
             {
-                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek) % 7;
+                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 7) % 7;
 
                 DateTime nextMonday = today.AddDays(daysUntilMonday);
-                nextMonday = nextMonday.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);
-                today = today.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);
+                //nextMonday = nextMonday.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);                
                 if (nextMonday == today)
                 {
-                    nextMonday = nextMonday.AddDays(7);
-                    //GameStorage.RhythmGameStorage.TotalReset();
+                    nextMonday = nextMonday.AddDays(7);                    
                 }
                 return nextMonday;
             }
 
-            public static DateTime GetNextMonthday(DateTime today, DayOfWeek day)
+            public DateTime GetNextMonthday(DateTime today, DayOfWeek day)
             {
-                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 30) % 7;
+                int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 30);
 
                 DateTime nextMonday = today.AddDays(daysUntilMonday);
 

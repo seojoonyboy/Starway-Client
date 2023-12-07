@@ -709,7 +709,7 @@ namespace Artistar.Rhythm.Controller
 #region Public Methods
         public void CheatClear()
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || CHEAT
             this.musicAudioSource.Stop();
 
             this.stage.score += 34500;
@@ -1621,15 +1621,19 @@ namespace Artistar.Rhythm.Controller
             {
                 case NoteType.A:
                     noteScore = (playState == StagePlayState.Fever) ? this.normalNoteHitFeverScore : this.normalNoteHitScore;
+                    this.stage.normalNoteClearCount++;
                     break;
                 case NoteType.B:
                     noteScore = (playState == StagePlayState.Fever) ? this.longNoteHitFeverScore : this.longNoteHitScore;
+                    this.stage.longNoteClearCount++;
                     break;
                 case NoteType.C:
                     noteScore = (playState == StagePlayState.Fever) ? this.flickNoteHitFeverScore : this.flickNoteHitScore;
+                    this.stage.flickNoteClearCount++;
                     break;
                 case NoteType.D:
                     noteScore = (playState == StagePlayState.Fever) ? this.boosterNoteHitFeverScore : this.boosterNoteHitScore;
+                    this.stage.boosterNoteClearCount++;
                     break;
             }
 
@@ -2597,11 +2601,31 @@ namespace Artistar.Rhythm.Controller
         }
 
 
+        public RhythmNoteDto[] GetRhythmNoteDto()
+        {
+            List<RhythmNoteDto> noteDto = new List<RhythmNoteDto>();
+
+            RhythmNoteDto normalDto = new RhythmNoteDto(1, GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.normalNoteClearCount);
+            noteDto.Add(normalDto);
+
+            RhythmNoteDto longDto = new RhythmNoteDto(2, GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.longNoteClearCount);
+            noteDto.Add(longDto);
+
+            RhythmNoteDto flickDto = new RhythmNoteDto(3, GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.flickNoteClearCount);
+            noteDto.Add(flickDto);
+
+            RhythmNoteDto boostDto = new RhythmNoteDto(7, GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.boosterNoteClearCount);
+            noteDto.Add(boostDto);
+
+            return noteDto.ToArray();
+        }
+
+
 
         public void RhythmSubmit(Action<bool> callback)
         {
             var networkManager = GameScene.Instance.NetworkManager;
-
+ 
             RhythmResultDto dto = new RhythmResultDto(
                 GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo, 
                 RhythmState.COMPLETE, 
@@ -2613,6 +2637,7 @@ namespace Artistar.Rhythm.Controller
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                this.GetRhythmNoteDto(),
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                 Convert.ToInt32(newTick));
 
@@ -2707,6 +2732,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  this.GetRhythmNoteDto(),
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
 
@@ -2756,6 +2782,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  this.GetRhythmNoteDto(),
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
 

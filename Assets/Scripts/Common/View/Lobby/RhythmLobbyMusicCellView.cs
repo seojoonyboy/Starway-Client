@@ -202,6 +202,7 @@ namespace Snowballs.Client.View.Lobby
         
         public void OnSelectSong(GameObject arg)
         {
+            GameStorage.RhythmSongPos = di;
             CommonProcessController.PlayEffectSound("Common", 1);
             var itemView = arg.GetComponent<RhythmLobbyMusicCellView>();
             RhythmPopup.Params param = new RhythmPopup.Params();
@@ -248,7 +249,7 @@ namespace Snowballs.Client.View.Lobby
                 if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                 {
                     RhythmRankingPopup.Params param = new RhythmRankingPopup.Params();
-                    param.headerText = "랭킹";
+                    param.headerText = LocaleController.GetSystemLocale(40003);
                     param.songTitleText = musicTitle.text;
                     param.RhythmAlbumSong = albumSong;
                     param.difficultyLock = difficulty;
