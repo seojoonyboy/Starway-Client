@@ -734,6 +734,11 @@ namespace Artistar.Rhythm.Controller
             result.badCount = (int)stage.badCount;
             result.missCount = (int)stage.missCount;
 
+            result.normalNoteClearCount = (int)this.stage.normalNoteClearCount;
+            result.longNoteClearCount = (int)this.stage.longNoteClearCount;
+            result.flickNoteClearCount = (int)this.stage.flickNoteClearCount;
+            result.boosterNoteClearCount = (int)this.stage.boosterNoteClearCount;
+
             result.maxComboCount = (int)stage.maxCombo;
 
             result.totalScore = (int)stage.score;

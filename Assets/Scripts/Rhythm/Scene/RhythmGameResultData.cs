@@ -19,6 +19,11 @@ namespace Artistar.Rhythm.Core
             public int badCount;
             public int missCount;
 
+            public int normalNoteClearCount = 0;
+            public int longNoteClearCount = 0;
+            public int flickNoteClearCount = 0;
+            public int boosterNoteClearCount = 0;
+
             public int maxComboCount;
 
             public double totalScore;
