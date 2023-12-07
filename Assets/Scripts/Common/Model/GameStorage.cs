@@ -10795,7 +10795,7 @@ namespace Snowballs.Client.Model
                 if(valueDto == null)
                 {
                     rhythmDtos.Add(dto);
-                    GameStorage.RhythmGameStorage.songRankEndTime.Add(dto.code, GameStorage.RhythmGameStorage.EndTime(dto.code));
+                    //GameStorage.RhythmGameStorage.songRankEndTime.Add(dto.code, GameStorage.RhythmGameStorage.EndTime(dto.code));
                 }
                 else
                 {
@@ -10804,7 +10804,7 @@ namespace Snowballs.Client.Model
                         if (rhythmDtos[i].mode == mode && rhythmDtos[i].code == code)
                         {
                             rhythmDtos[i] = dto;
-                            GameStorage.RhythmGameStorage.songRankEndTime[dto.code] = GameStorage.RhythmGameStorage.EndTime(dto.code);
+                            //GameStorage.RhythmGameStorage.songRankEndTime[dto.code] = GameStorage.RhythmGameStorage.EndTime(dto.code);
                             break;
                         }
                     }
