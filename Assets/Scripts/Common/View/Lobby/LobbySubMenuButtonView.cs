@@ -93,7 +93,7 @@ namespace Snowballs.Client.View
             
             if(count > 0)
             {
-                this.ActiveNewMark(count);
+                this.ActiveNewMarkWithNoNumber();
             }
             else
             {
@@ -107,7 +107,7 @@ namespace Snowballs.Client.View
 
             if (count > 0)
             {
-                this.ActiveNewMark(count);
+                this.ActiveNewMarkWithNoNumber();
             }
             else
             {

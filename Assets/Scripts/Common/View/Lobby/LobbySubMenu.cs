@@ -156,7 +156,7 @@ namespace Snowballs.Client.View
                             }
                             else
                             {
-                                buttonView.ActiveNewMark(missionCompleteCount);
+                                buttonView.ActiveNewMarkWithNoNumber();
                             }
                         }
                         break;
