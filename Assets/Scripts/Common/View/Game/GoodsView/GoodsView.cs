@@ -174,6 +174,12 @@ namespace Snowballs.Client.View
             this.diamond.GetComponent<Button>().interactable = true;
         }
 
+        public void ShowDiamondPlusIcon()
+        {
+            this.diamond.transform.Find("Background").GetComponent<Image>().sprite = showImage;
+            this.diamond.GetComponent<Button>().interactable = true;
+        }
+
         public void ShowGetGold(string count)
         {
             this.getGoldCount.text = count;
@@ -414,8 +420,8 @@ namespace Snowballs.Client.View
                     sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
                 case ViewMode.RhythmTicketGoldDia:
-                    sP.AddShowList(PaymentItem.RhythmTicket);
-                    sP.AddShowList(PaymentItem.Gold);
+                    sP.AddShowList(PaymentItem.None);
+                    sP.AddShowList(PaymentItem.RhythmTicket);                    
                     sP.AddShowList(PaymentItem.FreeDiamond);
                     break;
             }
