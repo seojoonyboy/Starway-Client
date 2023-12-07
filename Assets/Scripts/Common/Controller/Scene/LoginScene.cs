@@ -11,6 +11,8 @@ using System.Collections;
 using System.Diagnostics;
 using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Type;
+using Snowballs.Sheets;
+using Snowballs.Util;
 using Debug = UnityEngine.Debug;
 
 public class LoginScene : Scene
@@ -164,6 +166,33 @@ public class LoginScene : Scene
                     
                     //튜토리얼 매니저 설정
                     GameScene.Instance.TutorialManager.Open(() => { });
+
+                    //최초 플레이시 튜토리얼 보이스 장착한 프로필 이미지로 기본 세팅
+                    //Note. 방식이 좀 애매한데...갑작스러운 추가 사항이라서 급조하기는 했음.. 추후 수정 계획
+                    if (GameStorage.IsFirstSelectProfile == 1)
+                    {
+                        {
+                            var networkManager = GameScene.Instance.NetworkManager;
+
+                            var selectedTutorialArtistCode = GameStorage.TutorialProfileStorage.GetSelectedArtistCode();
+                            var targetProfileSon = SBDataSheet.Instance.ProfileSon.Values.First(
+                                x => x.ArtistCode == selectedTutorialArtistCode);
+
+                            GameStorage.PlayerStorage.PlayerDto.profile = targetProfileSon.Code;
+                            
+                            var codeValueDto = new[]
+                            {
+                                new CodeIndexDto(GameStorage.PlayerStorage.PlayerDto.profile, 0)
+                            };
+                            var codeDto = new SonPlayerEquipDto(false, EquipType.PROFILE, EquipKind.SON_PROFILE, codeValueDto);
+                            var req = new RequestDto<SonPlayerEquipDto>(0, codeDto, Guid.NewGuid().ToString(),
+                                SBTime.Instance.ISOServerTime);
+                            networkManager.Equip(req, dto =>
+                            {
+                                GameStorage.IsFirstSelectProfile = 0;
+                            });
+                        }
+                    }
                 }
                 else
                 {
