@@ -633,7 +633,7 @@ namespace Snowballs.Client.View.Puzzle
                 else
                 {
                     GameScene.Instance.GoodsView.gameObject.SetActive(true);
-                    GoodsView.Instance.ShowHeartPlusIcon();
+                    GoodsView.Instance.ShowPlusIcon();
                 }
             }));
 

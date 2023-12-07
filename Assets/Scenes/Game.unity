@@ -1143,7 +1143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &129089343
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11913,7 +11913,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &841282725
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20328,7 +20328,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1207143749
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20871,7 +20871,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1237798431
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21972,6 +21972,8 @@ MonoBehaviour:
   - {fileID: 1755693223}
   - {fileID: 147429187}
   totalGoldChangeAmount: 0
+  showImage: {fileID: 21300000, guid: bdd7924b96f56ec46ab1ae48dab21068, type: 3}
+  hideImage: {fileID: 21300000, guid: f94ae8ff04886fb4789294cf1a248015, type: 3}
   canChangeView: 1
 --- !u!223 &1401161131
 Canvas:
@@ -34233,7 +34235,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2146218849
 RectTransform:
   m_ObjectHideFlags: 0
