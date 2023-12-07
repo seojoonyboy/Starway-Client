@@ -709,7 +709,7 @@ namespace Artistar.Rhythm.Controller
 #region Public Methods
         public void CheatClear()
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || CHEAT
             this.musicAudioSource.Stop();
 
             this.stage.score += 34500;
@@ -2613,6 +2613,7 @@ namespace Artistar.Rhythm.Controller
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                null,
                 GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                 Convert.ToInt32(newTick));
 
@@ -2707,6 +2708,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  null,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
 
@@ -2756,6 +2758,7 @@ namespace Artistar.Rhythm.Controller
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.goodCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.badCount,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.missCount,
+                  null,
                   GameStorage.RhythmGameStorage.RhythmGameResultData.resultData.maxComboCount,
                   Convert.ToInt32(newTick));
 
