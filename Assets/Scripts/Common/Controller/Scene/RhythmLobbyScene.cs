@@ -96,10 +96,10 @@ namespace Snowballs.Client.Scene
                 GameScene.Instance.AudioController.ChangeRhythmPreviewVolume(1.0f);
                 
                 YesNoPopup.Params yesNoPopupParm = new YesNoPopup.Params();
-                yesNoPopupParm.headerText = "안내";
-                yesNoPopupParm.context = "튜토리얼 스테이지를 진행하시겠습니까?";
-                yesNoPopupParm.yesBtnText = "진행하기";
-                yesNoPopupParm.noBtnText = "건너뛰기";
+                yesNoPopupParm.headerText = LocaleController.GetSystemLocale(15501);
+                yesNoPopupParm.context = LocaleController.GetSystemLocale(40076);
+                yesNoPopupParm.yesBtnText = LocaleController.GetSystemLocale(40078);
+                yesNoPopupParm.noBtnText = LocaleController.GetSystemLocale(40077);
                 YesNoPopup popup = Popup.Load(
                     "System/YesNoPopup", 
                     yesNoPopupParm, 
