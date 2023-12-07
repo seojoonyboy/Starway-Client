@@ -161,8 +161,7 @@ public class RewardReceivePopup : Popup
                     new Vector2(0, 1384.0f) : 
                     new Vector2(0, 1384.0f);
                 break;
-        }
-        this.ToastMessage(82);
+        }        
     }
 
     public void UpdateContext(string contextMsg)
@@ -176,18 +175,18 @@ public class RewardReceivePopup : Popup
     }
 
 
-    public void ToastMessage(Int32 code)
-    {
-        string message = GetLocaleText(code);
-        Toast.Active(message, 0.8f);
+    //public void ToastMessage(Int32 code)
+    //{
+    //    string message = GetLocaleText(code);
+    //    Toast.Active(message, 0.8f);
 
-        string GetLocaleText(Int32? localeCode)
-        {
-            if (!localeCode.HasValue) return String.Empty;
+    //    string GetLocaleText(Int32? localeCode)
+    //    {
+    //        if (!localeCode.HasValue) return String.Empty;
 
-            PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
+    //        PlayerStorage playerStorage = GameStorage.Instance.GetStorage<PlayerStorage>();
 
-            return LocaleController.GetSystemLocale(localeCode.Value);
-        }
-    }
+    //        return LocaleController.GetSystemLocale(localeCode.Value);
+    //    }
+    //}
 }
