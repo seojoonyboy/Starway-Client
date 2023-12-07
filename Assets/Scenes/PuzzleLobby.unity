@@ -2499,9 +2499,15 @@ MonoBehaviour:
   normalOff: {fileID: 28342616}
   normal: {fileID: 500246533}
   score: {fileID: 1151660896}
-  rankButtonObj: {fileID: 1906385500}
   starBoxObj: {fileID: 1143603055}
   starBoxTailTargetObj: {fileID: 1042339238}
+  scoreRankImage:
+  - {fileID: 21300000, guid: 8f5027356cdb113448eef6de32911c0d, type: 3}
+  - {fileID: 21300000, guid: 01afc553bd9feb947a1c4b481c29a9b6, type: 3}
+  rankImage:
+  - {fileID: 21300000, guid: 6a7e2301a292c10498d6e17ea3e15712, type: 3}
+  - {fileID: 21300000, guid: 397e6aea2c45f4e49a9545e78cb82910, type: 3}
+  rank_img: {fileID: 361265164}
   infiniteModeButtonView: {fileID: 917088892}
   isScoeMode: 0
 --- !u!114 &243933713

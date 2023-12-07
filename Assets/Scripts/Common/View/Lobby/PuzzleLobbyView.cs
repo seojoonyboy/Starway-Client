@@ -6,6 +6,7 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using TMPro;
 using Snowballs.Client.Model;
+using Snowballs.Client.Type;
 
 namespace Snowballs.Client.View
 {
@@ -54,9 +55,13 @@ namespace Snowballs.Client.View
         [SerializeField] private Image normal;
         [SerializeField] private Image score;
 
-        [SerializeField] public GameObject rankButtonObj;
+        //[SerializeField] public GameObject rankButtonObj;
         [SerializeField] public GameObject starBoxObj;
         [SerializeField] public GameObject starBoxTailTargetObj;
+
+        public Sprite[] scoreRankImage;
+        public Sprite[] rankImage;
+        public Image rank_img;
 
         public class MissionData
         {
@@ -82,6 +87,14 @@ namespace Snowballs.Client.View
             normalOn.text = LocaleController.GetSystemLocale(40060);
             normalOff.text = LocaleController.GetSystemLocale(40060);
             Debug.Log(LocaleController.GetSystemLocale(40060));
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:
+                    LanguageRank(GameStorage.UserAccountLanguage);
+                    break;
+            }
+
         }
 
         // Update is called once per frame
@@ -100,6 +113,32 @@ namespace Snowballs.Client.View
         {
             CommonProcessController.PlayEffectSound("Lobby", 3);
             this.DoEvent(EVENT.RankingBtnClicked);
+        }
+
+        public void LanguageRank(Language language)
+        {
+            if (language == Language.ko)
+            {
+                if(isScoeMode)
+                {
+                    rank_img.sprite = scoreRankImage[0];
+                }
+                else
+                {
+                    rank_img.sprite = rankImage[0];
+                }
+            }
+            else
+            {
+                if (isScoeMode)
+                {
+                    rank_img.sprite = scoreRankImage[1];
+                }
+                else
+                {
+                    rank_img.sprite = rankImage[1];
+                }
+            }
         }
 
         public void OnPuzzleMode(bool isMode)
@@ -173,7 +212,15 @@ namespace Snowballs.Client.View
 
                 score.transform.SetSiblingIndex(0);
                 normal.transform.SetSiblingIndex(-1);
-            }            
+            }
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:
+                    LanguageRank(GameStorage.UserAccountLanguage);
+                    break;
+            }
         }
 
         public void OnScoreModeStartBtn()

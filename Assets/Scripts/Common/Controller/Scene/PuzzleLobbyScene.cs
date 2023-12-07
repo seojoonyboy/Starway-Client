@@ -72,7 +72,7 @@ namespace Snowballs.Client.Scene
         public ScoreMode scoreMode;
         
 
-        public Sprite[] rankImage;
+        public Sprite[] rankImage;        
         public Image rank_img;
 
 
@@ -115,6 +115,15 @@ namespace Snowballs.Client.Scene
             BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshStarBox", this.RefreshStarBox);
 
             this.AddNotify();
+
+
+            switch (CommonProcessController.GetNameString())
+            {
+                case CommonProcessController.KWONEUNBIINFO:
+                case CommonProcessController.IKONINFO:
+                    LanguageRank(GameStorage.UserAccountLanguage);
+                    break;
+            }
 
             //test code
             // ShowStarGainEffect(3);
@@ -1332,7 +1341,14 @@ namespace Snowballs.Client.Scene
         {
             if (language == Language.ko)
             {
-                rank_img.sprite = rankImage[0];
+                if(PuzzleLobbyView.instance.isScoeMode)
+                {
+
+                }
+                else
+                {
+                    rank_img.sprite = rankImage[0];
+                }                
             }
             else
             {
