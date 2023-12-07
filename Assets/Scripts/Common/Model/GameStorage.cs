@@ -10605,7 +10605,7 @@ namespace Snowballs.Client.Model
         public void RankingReset()
         {
             DateTime now = SBTime.Instance.ServerTime;
-            for(int i = 0; i < songRankEndTime.Count; i++)
+            for(int i = songRankEndTime.Count - 1; i >= 0; i--)
             {
                 if(songRankEndTime[rhythmSong.rhythmDtos[i]] < now)
                 {
@@ -11115,12 +11115,15 @@ namespace Snowballs.Client.Model
             public DateTime GetNextWeekday(DateTime today, DayOfWeek day)
             {
                 int daysUntilMonday = ((int)DayOfWeek.Friday - (int)today.DayOfWeek + 7) % 7;
-
+                DateTime now = SBTime.Instance.ServerTime;
                 DateTime nextMonday = today.AddDays(daysUntilMonday);
                 //nextMonday = nextMonday.AddHours(resetTime.Hour).AddMinutes(resetTime.Minute).AddSeconds(resetTime.Second);                
                 if (nextMonday == today)
                 {
-                    nextMonday = nextMonday.AddDays(7);                    
+                    if(now > nextMonday)
+                    {
+                        nextMonday = nextMonday.AddDays(7);
+                    }                    
                 }
                 return nextMonday;
             }
