@@ -30,6 +30,8 @@ namespace Snowballs.Network.Dto
 		public Int32 bad;
 		/// <summary>미스 수</summary>
 		public Int32 miss;
+		/// <summary>노트 터치 수</summary>
+		public RhythmNoteDto[] notes;
 		/// <summary>피버 수</summary>
 		public Int32 fever;
 		/// <summary>최대 콤보 수</summary>
@@ -49,9 +51,10 @@ namespace Snowballs.Network.Dto
 		/// <param name="good">굿 수</param>
 		/// <param name="bad">배드 수</param>
 		/// <param name="miss">미스 수</param>
+		/// <param name="notes">노트 터치 수</param>
 		/// <param name="maxCombo">최대 콤보 수</param>
 		/// <param name="playTime">곡 플레이 타임</param>
-		public RhythmResultDto(Int32 rhythmStartNo, RhythmState resultKind, Int32 continueCnt, Int32 score, Int32 grade, Int32 perfect, Int32 great, Int32 good, Int32 bad, Int32 miss, Int32 maxCombo, Int32 playTime)
+		public RhythmResultDto(Int32 rhythmStartNo, RhythmState resultKind, Int32 continueCnt, Int32 score, Int32 grade, Int32 perfect, Int32 great, Int32 good, Int32 bad, Int32 miss, RhythmNoteDto[] notes, Int32 maxCombo, Int32 playTime)
 		{
 			this.rhythmStartNo = rhythmStartNo;
 			this.resultKind = resultKind;
@@ -63,6 +66,7 @@ namespace Snowballs.Network.Dto
 			this.good = good;
 			this.bad = bad;
 			this.miss = miss;
+			this.notes = notes;
 			this.maxCombo = maxCombo;
 			this.playTime = playTime;
 		}
