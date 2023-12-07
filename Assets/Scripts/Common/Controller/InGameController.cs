@@ -210,10 +210,10 @@ public class InGameController : BaseController
             var signal = new CancellableSignal(() => { return this == null; });
             CoroutineTaskManager.AddTask(UpdateRemainTimeUITask(signal));
         }
-        
+
         //test code
         //this.stage.skillFever = this.stage.skillFeverMax;
-#if ENABLE_SELECT_SERVER
+#if CHEAT //ENABLE_SELECT_SERVER. 일단 임시로 CHEAT 로 바꿈. ENABLE_SELECT_SERVER 로 인하여 게임이 꺼지는 이슈때문에..
         bool isLiveServer = SBConfigs.Instance.AccessInfoUrl.ToLower().Contains("live");
         this.testButtonGroup.SetActive(!isLiveServer);
         if (!isLiveServer)

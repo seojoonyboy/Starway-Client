@@ -220,6 +220,19 @@ namespace Artistar.Rhythm.Controller
         [SerializeField]
         private Image scoreGradeGauge;
 
+
+        [SerializeField]
+        private Button noDieButton;
+
+
+        [SerializeField]
+        private Button autoButton;
+
+
+        [SerializeField]
+        private Button clearButton;
+
+
         // 실행할 스테이지 파일을 여기에 넣어주고 실행하면 됨
         static public string stageResourceName = "STAGEs/0003";
         public static TestUIController instance;
@@ -288,8 +301,22 @@ namespace Artistar.Rhythm.Controller
 
             this.StartGame(stageResourceName);
 
+#if CHEAT
+            this.CheatInit();
+#endif
+
             StartCoroutine(StartGame());
         }
+
+#if CHEAT
+        private void CheatInit()
+        {
+            this.clearButton.gameObject.SetActive(true);
+
+            this.noDieButton.interactable = true;
+            this.autoButton.interactable = true;
+        }
+#endif
 
         IEnumerator StartGame()
         {
@@ -441,26 +468,22 @@ namespace Artistar.Rhythm.Controller
 
        public void OnClickAutoPlay()
        {
-           bool isAuto = BaseController.stageController.SetAutoPlayToggle();
-
-           if(isAuto)
-           {
-               //this.imageAutoType.color = this.autoOnColor;
-           }
-           else
-           {
-               //this.imageAutoType.color = this.autoOffColor;
-           }
+#if CHEAT
+            bool isAuto = BaseController.stageController.SetAutoPlayToggle();
+#endif
         }
 
         public void OnClickClear()
         {
+#if CHEAT
             BaseController.stageController.CheatClear();
+#endif
         }
 
 
         public void OnClickContinuePlay()
         {
+#if CHEAT
             bool isFailPopup = InGameLoadingScene.LoadDatas.IsSceneStatus;
 
             if (isFailPopup)
@@ -473,6 +496,7 @@ namespace Artistar.Rhythm.Controller
                 //this.imageContinue.color = this.autoOffColor;
                 InGameLoadingScene.LoadDatas.IsSceneStatus = true;
             }
+#endif
         }
 
 
@@ -1221,17 +1245,13 @@ namespace Artistar.Rhythm.Controller
             // 버튼이나 타이틀 셋팅해줘야함.
             CommonProcessController.PlayButtonSound();
             this.failPopup.SetActive(false);
+
+            var data = SBDataSheet.Instance.RhythmHPInfo[1];
+            PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmContinueItem].ConnectCode;
+
+            this.askContinueHaveValue.text = GameStorage.PlayerStorage.GetCurrencyItemValue(item).ConvertCommaString();
+
             this.askContinuePopup.SetActive(true);
-           // this.countPoup.SetActive(true);
-
-
-
-         /*   health = InGameLoadingScene.LoadDatas.Variables.initialHP;
-            Gauge.fillAmount = 1f;
-
-            LifeGauge.text = string.Format("{0} / {1}", BaseController.stageController.InitialHP, BaseController.stageController.InitialHP);
-
-            StartCoroutine(ResumeCount());*/
         }
 
         public void OnClickAskContinueOK()
