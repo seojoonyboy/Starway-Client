@@ -330,8 +330,16 @@ namespace Snowballs.Client.View.Lobby
                     GameStorage.RhythmGameStorage.rhythmSong.musicCode = itemScript.idCode;
                     if (GameStorage.RhythmDifficulty == 1)
                     {
-                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal == Type.RhythmLeaderCardsGrade.None)
+                        {
+                            itemScript.rankImage.gameObject.SetActive(false);
+                            itemScript.rank_count = 0;
+                        }
+                        else
+                        {
+                            itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal);
+                            itemScript.rank_count = (int)GameStorage.RhythmGameStorage.rhythmSong.ClaerNormal;
+                        }
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreNormal == 0)
                         {
@@ -341,8 +349,16 @@ namespace Snowballs.Client.View.Lobby
                     }
                     else if (GameStorage.RhythmDifficulty == 2)
                     {
-                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard);
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerHard == Type.RhythmLeaderCardsGrade.None)
+                        {
+                            itemScript.rankImage.gameObject.SetActive(false);
+                            itemScript.rank_count = 0;
+                        }
+                        else
+                        {
+                            itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard);
+                            itemScript.rank_count = (int)GameStorage.RhythmGameStorage.rhythmSong.ClaerHard;
+                        }
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreHard == 0)
                             itemScript.highScorText.text = "-";
@@ -350,8 +366,16 @@ namespace Snowballs.Client.View.Lobby
                     }
                     else if (GameStorage.RhythmDifficulty == 3)
                     {
-                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard);
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard == Type.RhythmLeaderCardsGrade.None)
+                        {
+                            itemScript.rankImage.gameObject.SetActive(false);
+                            itemScript.rank_count = 0;
+                        }
+                        else
+                        {
+                            itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard);
+                            itemScript.rank_count = (int)GameStorage.RhythmGameStorage.rhythmSong.ClaerVerHard;
+                        }
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreVerHard == 0)
                             itemScript.highScorText.text = "-";
@@ -359,8 +383,16 @@ namespace Snowballs.Client.View.Lobby
                     }
                     else if (GameStorage.RhythmDifficulty == 4)
                     {
-                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme == Type.RhythmLeaderCardsGrade.None) itemScript.rankImage.gameObject.SetActive(false);
-                        else itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme);
+                        if (GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme == Type.RhythmLeaderCardsGrade.None)
+                        {
+                            itemScript.rankImage.gameObject.SetActive(false);
+                            itemScript.rank_count = 0;
+                        }
+                        else
+                        {
+                            itemScript.SetRankImage((int)GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme);
+                            itemScript.rank_count = (int)GameStorage.RhythmGameStorage.rhythmSong.ClaerExtreme;
+                        }
 
                         if (GameStorage.RhythmGameStorage.rhythmSong.highScoreExtreme == 0)
                             itemScript.highScorText.text = "-";
