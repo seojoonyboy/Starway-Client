@@ -146,7 +146,7 @@ namespace Artistar.Rhythm.Core
             var rhythmGameStorageStartStageInfo = GameStorage.RhythmGameStorage.StartStageInfo;
             if (rhythmGameStorageStartStageInfo.IsTutorial())
             {
-                var song = SBDataSheet.Instance.RhythmSongList[1011];
+                var song = SBDataSheet.Instance.RhythmSongList[1021];
                 var album = song.GetRhythmAlbumThemeByRhythmAlbumSong();
 
                 this.album.SetTexture(TextureController.GetTexturePath(album.GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource()));
