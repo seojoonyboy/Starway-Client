@@ -11230,12 +11230,15 @@ namespace Snowballs.Client.Model
                 {
                     if (l.rhythmData == null)
                     {
-                        return r.rhythmData == null ? String.CompareOrdinal(LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()), LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale())) : 1;
+                        return r.rhythmData == null 
+                        ? String.CompareOrdinal(
+                            LocaleController.GetLocale(l.songData.GetRhythmSongLocaleByRhythmSongLocale()), 
+                            LocaleController.GetLocale(r.songData.GetRhythmSongLocaleByRhythmSongLocale())) : 1;
                     }
                     else
                     {
                         return r.rhythmData == null ? -1 :
-                            l.rhythmData.grade > r.rhythmData.grade ? 1 :
+                            l.rhythmData.grade < r.rhythmData.grade ? 1 :
                             l.rhythmData.highRecord < r.rhythmData.highRecord ? 1 : -1;
                     }
                 });                              
