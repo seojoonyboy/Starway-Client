@@ -4138,8 +4138,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 184160139709583708}
-        m_TargetAssemblyTypeName: MissionItemView, Assembly-CSharp
+      - m_Target: {fileID: 1365932923746850811}
+        m_TargetAssemblyTypeName: MissionPopup, Assembly-CSharp
         m_MethodName: OnClickShowReward
         m_Mode: 1
         m_Arguments:
