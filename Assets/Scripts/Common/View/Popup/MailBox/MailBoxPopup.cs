@@ -113,7 +113,7 @@ public class MailBoxPopup : Popup, IEnhancedScrollerDelegate
             //    this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, 0f);
             //this.scroller.GetComponent<RectTransform>().sizeDelta = new Vector2(this.scroller.GetComponent<RectTransform>().sizeDelta.x, value);
             //this.scroller.transform.localPosition = new Vector3(0, 410f, 0);
-            this.contents.GetComponent<RectTransform>().offsetMax = new Vector2(this.contents.GetComponent<RectTransform>().offsetMax.x, 240);
+            this.contents.GetComponent<RectTransform>().offsetMax = new Vector2(this.contents.GetComponent<RectTransform>().offsetMax.x, -210);
         }
         else
         {
