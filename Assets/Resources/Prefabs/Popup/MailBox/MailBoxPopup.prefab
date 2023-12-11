@@ -1426,6 +1426,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8475522170487299267}
     m_Modifications:
+    - target: {fileID: 1004601492272643537, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
     - target: {fileID: 3381436522864822311, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1510,9 +1514,89 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3629278402205395937, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4051272411076520592, guid: 75974762717516741acee5c749ae709e, type: 3}
       propertyPath: m_Name
       value: ADItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391536076270640775, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391536076270640775, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391536076270640775, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1870475323626301067}
+    - target: {fileID: 5391536076270640775, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4614825891856286790}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickADShow
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MailBoxPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554192866893247418, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4614825891856286790}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickADShow
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MailBoxPopup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217127607430142761, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8699726310938560251, guid: 75974762717516741acee5c749ae709e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
