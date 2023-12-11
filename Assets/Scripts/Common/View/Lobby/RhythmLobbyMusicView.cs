@@ -74,6 +74,8 @@ namespace Snowballs.Client.View.Lobby
         [SerializeField] GameObject rankingRewardBtn;
         [SerializeField] TextMeshProUGUI rankingRewardText;
 
+        [SerializeField] GameObject settingBtn;
+
         public static RhythmLobbyMusicView Instance = null;
 
         int albumcode = 0;
@@ -121,6 +123,10 @@ namespace Snowballs.Client.View.Lobby
                 var viewRect = viewPort.GetComponent<RectTransform>();
                 viewRect.offsetMin = new Vector2(0, (0));
                 viewRect.offsetMax = new Vector2(-(0), -(-144));
+
+                var settingPosX = settingBtn.GetComponent<RectTransform>().anchoredPosition.x;
+                var settingPosY = settingBtn.GetComponent<RectTransform>().anchoredPosition.y;
+                settingBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(settingPosX, settingPosY - 30f);
             }
 
             if(Screen.width >= 1152 && Screen.height <= 2048)

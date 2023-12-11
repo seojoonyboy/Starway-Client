@@ -30,10 +30,12 @@ public class RhythmSettingPopup : Popup
     
     [SerializeField] private RectTransform note;
 
-    [SerializeField] private GameObject[] btnLeft;
+    [SerializeField] private GameObject btnLeft;
+    [SerializeField] private GameObject[] btnLefts;
     [SerializeField] private GameObject settingNote;
 
-    [SerializeField] private GameObject[] btnRight;
+    [SerializeField] private GameObject btnRight;
+    [SerializeField] private GameObject[] btnRights;
     [SerializeField] private GameObject settingSound;
 
     [SerializeField] private Sprite[] effectOnOff;
@@ -73,6 +75,18 @@ public class RhythmSettingPopup : Popup
 
     public override void OnOpen()
     {
+        if(Screen.width > 1152)
+        {
+            var notePosX = btnLeft.GetComponent<RectTransform>().anchoredPosition.x;
+            var notePosY = btnLeft.GetComponent<RectTransform>().anchoredPosition.y;
+            btnLeft.GetComponent<RectTransform>().anchoredPosition = new Vector2(notePosX + 80f, notePosY);
+
+            var soundPosX = btnRight.GetComponent<RectTransform>().anchoredPosition.x;
+            var soundPosY = btnRight.GetComponent<RectTransform>().anchoredPosition.y;
+            btnRight.GetComponent<RectTransform>().anchoredPosition = new Vector2(soundPosX - 80f, soundPosY);
+        }
+
+
         if(GameStorage.RhythmNoteSpeed == 0)
         {
             speedValue.text = "7.0";            
@@ -173,20 +187,21 @@ public class RhythmSettingPopup : Popup
     {
         if(isSelect)
         {
-            btnLeft[0].SetActive(true);
-            btnLeft[1].SetActive(false);
+            btnLefts[0].SetActive(true);
+            btnLefts[1].SetActive(false);
             settingNote.SetActive(true);
-            btnRight[0].SetActive(false);
-            btnRight[1].SetActive(true);
+            btnRights[0].SetActive(false);
+            btnRights[1].SetActive(true);
             settingSound.SetActive(false);
+            GameScene.Instance.AudioController.PlayRhythmPreviewVolume(0f);
         }
         else
         {
-            btnLeft[0].SetActive(false);
-            btnLeft[1].SetActive(true);
+            btnLefts[0].SetActive(false);
+            btnLefts[1].SetActive(true);
             settingNote.SetActive(false);
-            btnRight[0].SetActive(true);
-            btnRight[1].SetActive(false);
+            btnRights[0].SetActive(true);
+            btnRights[1].SetActive(false);
             settingSound.SetActive(true);
         }
     }

@@ -1460,11 +1460,13 @@ MonoBehaviour:
   confirmBtnText: {fileID: 5694140079764591856}
   noteTabText: {fileID: 5958085001959206880}
   note: {fileID: 8539506603736389705}
-  btnLeft:
+  btnLeft: {fileID: 9054113178326272623}
+  btnLefts:
   - {fileID: 6448503803287066647}
   - {fileID: 1429064366808318238}
   settingNote: {fileID: 6702520279644908892}
-  btnRight:
+  btnRight: {fileID: 4549662859220837638}
+  btnRights:
   - {fileID: 9006165835797391140}
   - {fileID: 1666840993097076437}
   settingSound: {fileID: 8005430427689894015}
@@ -3735,11 +3737,11 @@ RectTransform:
   m_Father: {fileID: 5494919179647105170}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 235, y: 40}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -79.6, y: 49}
   m_SizeDelta: {x: 280, y: 90}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &6484523168457319451
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7827,11 +7829,11 @@ RectTransform:
   m_Father: {fileID: 5494919179647105170}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -235, y: 40}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 80, y: 45}
   m_SizeDelta: {x: 280, y: 90}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5400999675671301845
 CanvasRenderer:
   m_ObjectHideFlags: 0

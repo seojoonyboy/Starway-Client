@@ -8675,6 +8675,7 @@ MonoBehaviour:
   - {fileID: 1022376673}
   rankingRewardBtn: {fileID: 240991406}
   rankingRewardText: {fileID: 848121239}
+  settingBtn: {fileID: 1035384188}
   songLevelName: 
   ismove: 1
   musicMask: {fileID: 1921907647}
