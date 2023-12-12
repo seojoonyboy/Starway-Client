@@ -2394,9 +2394,11 @@ namespace Snowballs.Client.Scene
         
         void OnNormalDeckAutoEquip(GameObject go)
         {
-            if (GameStorage.MyCardStorage.GetLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetLeaderCardEmptyIndex());
+
+            if (code != 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
                 return;
             }
 
@@ -2484,9 +2486,11 @@ namespace Snowballs.Client.Scene
         
         void OnRhythmDeckAutoEquip(GameObject go)
         {
-            if (GameStorage.MyCardStorage.GetRhythmLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetRhythmLeaderCardEmptyIndex());
+
+            if (code != 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
                 return;
             }
 
@@ -2605,9 +2609,11 @@ namespace Snowballs.Client.Scene
 
         void OnBattleDeckAutoEquip(GameObject go)
         {
-            if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex());
+
+            if (code != 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
                 return;
             }
 
@@ -2742,6 +2748,16 @@ namespace Snowballs.Client.Scene
         void OnBattleDeckBlockScore(GameObject go)
         {
             this.myCardView.MyCardDeckView.MyCardDeckBattleView.ChangeView(MyCardDeckBattleView.ViewState.BlockScore);
+        }
+
+        private int ActiveAutoEquipToast(int equipCount)
+        {
+            var code = 0;
+
+            if (GameStorage.MyCardStorage.MyCardCount == 0) code = 20;
+            else if (equipCount == -1) code = 40712;
+            
+            return code;
         }
 
 
