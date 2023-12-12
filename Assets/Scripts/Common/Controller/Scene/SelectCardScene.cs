@@ -189,6 +189,13 @@ namespace Snowballs.Client.Scene
             if (this._newOpenedPopupStoreEventInfos == null)
                 this._newOpenedPopupStoreEventInfos = new List<EventStackStorage.OpenPopupStoreEventInfo>();
             
+            if(this._newOpenedPopupStoreEventInfos.Exists(x => x.popupStoreCode == popupStoreEventInfo.popupStoreCode))
+            {
+                return;
+            }
+            
+            SBDebug.Log("Select Card 에서 발생한 Popup Invoke 누적시킴!! code : " + popupStoreEventInfo.popupStoreCode);
+            
             this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
         }
 
@@ -2141,7 +2148,8 @@ namespace Snowballs.Client.Scene
 
                                             this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
-                                        //    GameScene.Instance.GoodsView.Show();
+                                            this.OpenPopupStorePopup(() => { });
+                                            //GameScene.Instance.GoodsView.Show();
                                         });
                                     }
                                     else
@@ -2280,7 +2288,9 @@ namespace Snowballs.Client.Scene
 
                                         this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
-                                       // GameScene.Instance.GoodsView.Show();
+                                        this.OpenPopupStorePopup(() => { });
+                                        
+                                        // GameScene.Instance.GoodsView.Show();
                                     });
                                 }
                                 else
