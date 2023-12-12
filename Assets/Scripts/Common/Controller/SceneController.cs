@@ -210,6 +210,7 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.GoldDial, true);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
             case Scene.Shop:
                 ShopScene shopScene = SceneInstance as ShopScene;
