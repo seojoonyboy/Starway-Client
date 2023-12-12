@@ -658,7 +658,9 @@ public static class CommonProcessController
 
     public static void MuteEffectSoundNoneNull(string sheetName, int id)
     {
+#if !RHYTHM_TEST
         GameScene.Instance.MuteSoundEffectNoneNull(sheetName, id);
+#endif
     }
 
     public static void ResetEffectSound()
@@ -693,7 +695,9 @@ public static class CommonProcessController
 
     public static void PlayOneShotEffectSound(string sheetName, int id, int index = 0,  float volume = 1.0f)
     {
+#if !RHYTHM_TEST
         GameScene.Instance.PlayOneShotSoundEffect(sheetName, id, index, volume);
+#endif
     }
 
     public static void FadeInOutBGM(float duration, float startVolume, float minVolume)

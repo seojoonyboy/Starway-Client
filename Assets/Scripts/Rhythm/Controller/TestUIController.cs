@@ -305,7 +305,9 @@ namespace Artistar.Rhythm.Controller
             this.CheatInit();
 #endif
 
+#if !RHYTHM_TEST
             StartCoroutine(StartGame());
+#endif
         }
 
 #if CHEAT
@@ -341,6 +343,9 @@ namespace Artistar.Rhythm.Controller
 
         void InitAllPopup()
         {
+#if RHYTHM_TEST
+            return;
+#endif
             // -------Pause Popup -------
             this.pauseTitle.text = LocaleController.GetSystemLocale(40650);
             this.pauseResume.text = LocaleController.GetSystemLocale(40653);
@@ -624,7 +629,11 @@ namespace Artistar.Rhythm.Controller
 
         public void CheckTutorialHealth()
         {
-            if(GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial() &&  health <= BaseController.stageController.InitialHP * 0.5d)
+#if RHYTHM_TEST
+            return;
+#endif
+
+            if (GameStorage.RhythmGameStorage.StartStageInfo.IsTutorial() &&  health <= BaseController.stageController.InitialHP * 0.5d)
             {
                 isTutorialDamageStop = true;
                 Gauge.fillAmount = 0.5f;
@@ -716,7 +725,7 @@ namespace Artistar.Rhythm.Controller
         {
             //this.textCompleted.gameObject.SetActive(true);
             //this.buttonRestart.gameObject.SetActive(true);
-
+#if !RHYTHM_TEST
             this.check.gameObject.SetActive(false);
             this.noteCombo.gameObject.SetActive(false);
             this.textComboScore.gameObject.SetActive(false);
@@ -765,7 +774,35 @@ namespace Artistar.Rhythm.Controller
             //this.textCompleted.text = string.Format("{0:0.00}%", (float)this.stage.score / (float)this.stage.maxScore * 100f);
 
             StartCoroutine(PlayCompleteEffect());
+#else
+            StartCoroutine(RhythmTestInGameLoading());
+#endif
         }
+
+#if RHYTHM_TEST
+        IEnumerator RhythmTestInGameLoading()
+        {
+            InGameTestLoadingScene.perfectCount = 0;
+            InGameTestLoadingScene.greatCount = 0;
+            InGameTestLoadingScene.goodCount = 0;
+            InGameTestLoadingScene.badCount = 0;
+            InGameTestLoadingScene.missCount = 0;
+            InGameTestLoadingScene.comboCount = 0;
+
+            InGameTestLoadingScene.perfectCount = (int)this.stage.perfectCount;
+            InGameTestLoadingScene.greatCount = (int)this.stage.greatCount;
+            InGameTestLoadingScene.goodCount = (int)this.stage.goodCount;
+            InGameTestLoadingScene.badCount = (int)this.stage.badCount;
+            InGameTestLoadingScene.missCount = (int)this.stage.missCount;
+            InGameTestLoadingScene.comboCount = (int)this.stage.maxCombo;
+
+            Destroy(GameObject.Find("AudioListener"));
+
+            yield return new WaitForSeconds(1f);
+
+            UnityEngine.SceneManagement.SceneManager.LoadScene("RhythmTestInGameLoading");
+        }
+#endif
 
         IEnumerator PlayCompleteEffect()
         { 

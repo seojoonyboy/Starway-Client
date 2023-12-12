@@ -46,7 +46,7 @@ namespace Artistar.Rhythm.Core
 
         public class GamePlayVariables
         {
-            public int initialHP;
+            public int initialHP = 1000;
 
             //노트별 점수
             public int normalNoteHitScore = 0;

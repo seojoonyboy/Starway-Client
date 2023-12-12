@@ -712,12 +712,14 @@ namespace Artistar.Rhythm.Controller
 #if UNITY_EDITOR || CHEAT
             this.musicAudioSource.Stop();
 
+#if !RHYTHM_TEST
             this.stage.score += 34500;
             this.stage.perfectCount = 100;
             this.stage.goodCount = 50;
             this.stage.badCount = 3;
             this.stage.missCount = 3;
             this.stage.maxCombo = 84;
+#endif
 
             this.UpdateStageState(StageState.Completed);
             if (null != this.delegateCompleted)
@@ -755,14 +757,16 @@ namespace Artistar.Rhythm.Controller
 
             this.Init();
 
-         //   if (null != this.delegateUpdateDashboard)
-         //       this.delegateUpdateDashboard();
+            //   if (null != this.delegateUpdateDashboard)
+            //       this.delegateUpdateDashboard();
 
+#if !RHYTHM_TEST
             // 스테이지 백그라운드 관련 셋팅.
             this.SetBackgroundSetting();
+#endif
 
             // 조명 이펙트 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
-           // this.SetBackgroundLight();
+            // this.SetBackgroundLight();
 
             // 상단 좌우측 UI 셋팅. 프로토 타입에 사용했던 함수. 수정 필요함.
             this.SetStatusUI();
@@ -1612,6 +1616,10 @@ namespace Artistar.Rhythm.Controller
         // 스태이지 스코어 계산. 임시임.
         private void ScoreCalculator(NoteController note)
         {
+#if RHYTHM_TEST
+            this.stage.score += 100;
+            TestUIController.instance.RefreshScore();
+#else
             noteScore = 0d;
             judgmentValue = 1d;
             allScore = 0;
@@ -1702,6 +1710,7 @@ namespace Artistar.Rhythm.Controller
             {
                 TestUIController.instance.RefresGradeScoreGauge((int)this.stage.scoreGradeScore, gradeGaugeMaxValue);
             }
+#endif
         }
 
         private void UpdateScoreGrade()
@@ -1794,6 +1803,7 @@ namespace Artistar.Rhythm.Controller
 
         private void PlayNoteTouchSound(Note note)
         {
+#if !RHYTHM_TEST
             if (!this.isNoteSoundPlay)
                 return;
 
@@ -1823,6 +1833,7 @@ namespace Artistar.Rhythm.Controller
                     CommonProcessController.PlayOneShotEffectSound(INGAME_CONST, 21, 3, 0.6f);
                     break;
             }
+#endif
         }
 
 

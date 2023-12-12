@@ -1813,8 +1813,10 @@ public class Reporter : MonoBehaviour
 
 	void Update()
 	{
+		/* gc로 인한 주석. [SDJ]
 		fpsText = fps.ToString("0.000");
 		gcTotalMemory = (((float)System.GC.GetTotalMemory(false)) / 1024 / 1024);
+		*/
 		//addSample();
 
 #if UNITY_CHANGE3
@@ -1861,12 +1863,15 @@ public class Reporter : MonoBehaviour
 			return;
 		}
 		frames++;
+
+		/* gc로 인한 주석. [SDJ]
 		float dt = Time.realtimeSinceStartup - lastUpdate;
 		if (dt > updateInterval && frames > requiredFrames) {
 			fps = (float)frames / dt;
 			lastUpdate = Time.realtimeSinceStartup;
 			frames = 0;
 		}
+		*/
 	}
 
 

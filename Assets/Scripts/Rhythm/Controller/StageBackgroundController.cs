@@ -158,6 +158,9 @@ namespace Artistar.Rhythm.Controller
 
         public async UniTask ChangeVideo(int type, string name)
         {
+#if RHYTHM_TEST
+            return;
+#endif
             switch (type)
             {
                 case 1:

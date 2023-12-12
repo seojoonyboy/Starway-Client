@@ -17,6 +17,7 @@ using Snowballs.Client.View;
 using Snowballs.Client.Foundation;
 using Snowballs.Client.Model;
 using Snowballs.Client.Controller;
+using Artistar.Rhythm.Core;
 
 namespace Snowballs.Client.Scene
 {
@@ -176,76 +177,90 @@ namespace Snowballs.Client.Scene
             if (!this.rhythmResultView.ScoreView.IsComplete)
                 return;
 
-            CommonProcessController.PlayButtonSound();
-
-            var data = SBDataSheet.Instance.RhythmHPInfo[1];
-
-            RhythmRetryConfirmPopup.Params param = new RhythmRetryConfirmPopup.Params();
-
-            param.dummyHeaderText = LocaleController.GetSystemLocale(40522);
-            param.dummyContext = string.Format(LocaleController.GetSystemLocale(40523), data.RhythmRestartItemCnt);
-
-            param.dummyYesBtnContext = LocaleController.GetSystemLocale(40522);
-            param.dummyNoBtnContext = LocaleController.GetSystemLocale(40527);
-
-            param.needTitle = LocaleController.GetSystemLocale(40524);
-            param.needValue = data.RhythmRestartItemCnt.ToString();
-
-            param.haveTitle = LocaleController.GetSystemLocale(40525);
-            param.haveValue = GameStorage.PlayerStorage.RhythmTicket.ToString();
-
-            param.isRetryAvaliable = GameStorage.PlayerStorage.RhythmTicket >= data.RhythmRestartItemCnt;
-
-            Popup.Load("RhythmRetryConfirmPopup", param, (popup, result) =>
+            if (InGameLoadingScene.IsTestPlay)
             {
-                if (result.isOnOk)
+                BlackNormalFade.FadeOut(() =>
                 {
-                    var networkManager = GameScene.Instance.NetworkManager;
-
-                    RhythmStartDto dto = new RhythmStartDto(
-                        GameStorage.RhythmGameStorage.StartStageInfo.musicCode,
-                        (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty,
-                        false,
-                        (int)GameStorage.PlayerStorage.RhythmTicket,
-                        GameStorage.RhythmNoteSpeed);
-
-                    RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-
-                    LoadingIndicator.Show();
-
-                    networkManager.RhythmStart(requestDto, (response) =>
+                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
                     {
-                        if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                        LoadingIndicator.Hide();
+                    });
+                });
+            }
+            else
+            {
+                CommonProcessController.PlayButtonSound();
+
+                var data = SBDataSheet.Instance.RhythmHPInfo[1];
+
+                RhythmRetryConfirmPopup.Params param = new RhythmRetryConfirmPopup.Params();
+
+                param.dummyHeaderText = LocaleController.GetSystemLocale(40522);
+                param.dummyContext = string.Format(LocaleController.GetSystemLocale(40523), data.RhythmRestartItemCnt);
+
+                param.dummyYesBtnContext = LocaleController.GetSystemLocale(40522);
+                param.dummyNoBtnContext = LocaleController.GetSystemLocale(40527);
+
+                param.needTitle = LocaleController.GetSystemLocale(40524);
+                param.needValue = data.RhythmRestartItemCnt.ToString();
+
+                param.haveTitle = LocaleController.GetSystemLocale(40525);
+                param.haveValue = GameStorage.PlayerStorage.RhythmTicket.ToString();
+
+                param.isRetryAvaliable = GameStorage.PlayerStorage.RhythmTicket >= data.RhythmRestartItemCnt;
+
+                Popup.Load("RhythmRetryConfirmPopup", param, (popup, result) =>
+                {
+                    if (result.isOnOk)
+                    {
+                        var networkManager = GameScene.Instance.NetworkManager;
+
+                        RhythmStartDto dto = new RhythmStartDto(
+                            GameStorage.RhythmGameStorage.StartStageInfo.musicCode,
+                            (int)GameStorage.RhythmGameStorage.StartStageInfo.difficulty,
+                            false,
+                            (int)GameStorage.PlayerStorage.RhythmTicket,
+                            GameStorage.RhythmNoteSpeed);
+
+                        RequestDto<RhythmStartDto> requestDto = new RequestDto<RhythmStartDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+
+                        LoadingIndicator.Show();
+
+                        networkManager.RhythmStart(requestDto, (response) =>
                         {
-                            GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
-
-                            TextureController.ClearTextures();
-                            Resources.UnloadUnusedAssets();
-                            GC.Collect();
-
-                            GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
-
-                            BlackNormalFade.FadeOut(() =>
+                            if (response != null && (ResponseCode)response.code == ResponseCode.OK)
                             {
-                                SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
-                                SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                GameStorage.PlayerStorage.UpdateItem(response.data.item.items);
+
+                                TextureController.ClearTextures();
+                                Resources.UnloadUnusedAssets();
+                                GC.Collect();
+
+                                GameStorage.RhythmGameStorage.StartStageInfo.rhythmStartNo = response.data.rhythmStartNo;
+
+                                BlackNormalFade.FadeOut(() =>
                                 {
-                                    LoadingIndicator.Hide();
+                                    SceneController.nextSceneSceneId = SceneController.Scene.RhythmInGameLoading;
+                                    SceneController.OpenScene(SceneController.Scene.Orientation, () =>
+                                    {
+                                        LoadingIndicator.Hide();
+                                    });
                                 });
-                            });
-                        }
-                        else
-                        {
-                            LoadingIndicator.Hide();
+                            }
+                            else
+                            {
+                                LoadingIndicator.Hide();
                             // 실패.
                         }
-                    });
-                }
-                else
-                {
+                        });
+                    }
+                    else
+                    {
 
-                }
-            });
+                    }
+                });
+            }
         }
 
 
