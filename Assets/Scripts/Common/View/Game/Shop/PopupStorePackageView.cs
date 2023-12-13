@@ -28,9 +28,12 @@ namespace Snowballs.Client.View.PopupStorePopup
         [SerializeField] private TextMeshProUGUI subPackageNameText;
         
         [SerializeField] private TextMeshProUGUI remainTimeText;
-        
+        [SerializeField] private GameObject timerObj;
+
+        private int dataIndex = 0;
         public class Params
         {
+            public int dataIndex = 0;
             public PopupStoreStorage.PopupStoreData popupStoreData;
             public Action<OnClickParams> onClickAction;
         }
@@ -45,8 +48,14 @@ namespace Snowballs.Client.View.PopupStorePopup
             }
         }
 
+        public void ToggleTimerObj(bool isVisible)
+        {
+            this.timerObj.transform.localScale = isVisible ? Vector3.one : Vector3.zero;
+        }
+
         public void OnRefresh(PopupStorePackageView.Params p)
         {
+            this.dataIndex = p.dataIndex;
             this.popUpStoreData = p.popupStoreData;
             
             var popupStoreType = p.popupStoreData.StoreData.GetPopUpStoreTypeByPopUpType();

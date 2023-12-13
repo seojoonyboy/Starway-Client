@@ -217,6 +217,14 @@ public class PopupStorePopup : Popup
 
         this.leftArrowObj.SetActive(dataIndex > 0);
         this.rightArrowObj.SetActive(dataIndex < this.availablePopupStoreList.Count - 1);
+
+        //Note. OnGetItemByIndex 에서 전달받는 index 와 실제 index가 맞지 않는 경우가 있어서
+        //아래와 같이 보여지는 ItemList 중에서 수동으로 찾는 방식으로 함
+        foreach (LoopListViewItem2 item in this.loopListView.ItemList)
+        {
+            PopupStorePackageView packageView = item.GetComponent<PopupStorePackageView>();
+            packageView.ToggleTimerObj(item.ItemIndex == dataIndex);
+        }
     }
 
     private LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -256,6 +264,8 @@ public class PopupStorePopup : Popup
             {
                 remainingTime = endTime - now;
                 this.UpdateRemainingTime(dataIndex, remainingTime);
+
+                int currentIndex = this.loopListView.CurSnapNearestItemIndex;
             }
             else
             {

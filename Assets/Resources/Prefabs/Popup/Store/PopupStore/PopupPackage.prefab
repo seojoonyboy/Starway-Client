@@ -1592,6 +1592,7 @@ MonoBehaviour:
   packageNameText: {fileID: 8548552581089953686}
   subPackageNameText: {fileID: 9006527073571604585}
   remainTimeText: {fileID: 7015886328672407152}
+  timerObj: {fileID: 7721693291453563307}
 --- !u!114 &2798240352206787855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1842,8 +1843,8 @@ RectTransform:
   m_GameObject: {fileID: 7721693291453563307}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 976369646094705862}
   - {fileID: 1670312972559284636}
