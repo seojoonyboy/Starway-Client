@@ -163,8 +163,7 @@ namespace Snowballs.Client.View.Lobby
                     this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x - 120f, this.GetComponent<RectTransform>().anchoredPosition.y + 35f);
                     this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-735, 47);
                 }
-                Debug.Log("click");
-                //this.GetComponent<RectTransform>().localPosition = new Vector3(5f, this.transform.localPosition.y + 35f, 0);
+                Debug.Log("click");                
                 this.MainIcon.GetComponent<Image>().sprite = musicView.selectImage;                
                 this.selectSong.SetActive(true);
                 this.ranking.SetActive(true);                
@@ -181,8 +180,7 @@ namespace Snowballs.Client.View.Lobby
                 {
                     this.GetComponent<RectTransform>().anchoredPosition = new Vector2(this.GetComponent<RectTransform>().anchoredPosition.x + 120f, this.GetComponent<RectTransform>().anchoredPosition.y - 35f);
                     this.highScorText.GetComponent<RectTransform>().anchoredPosition = new Vector2(-473f, 9);
-                }                
-                //this.GetComponent<RectTransform>().localPosition = new Vector3(125f, this.transform.localPosition.y - 35f, 0);
+                }                                
                 this.MainIcon.GetComponent<Image>().sprite = musicView.initImage;                
                 this.selectSong.SetActive(false);
                 this.ranking.SetActive(false);
@@ -267,27 +265,11 @@ namespace Snowballs.Client.View.Lobby
                     } ));
                     
                 }
-            });
-            
-
-
-
-            //Popup.Load("Rhythm/RhythmRankingPopup", param, (popup, result) => { });
+            });                        
         }
 
         void initFavorite()
-        {
-            //if (musicView.musicFavorite[idCode] == 0)
-            //{
-            //    playListOff.SetActive(true);
-            //    playListOn.SetActive(false);
-            //}
-            //else
-            //{
-            //    playListOff.SetActive(false);
-            //    playListOn.SetActive(true);
-            //}
-
+        {            
             if(isFavorite)
             {
                 playListOn.SetActive(true);

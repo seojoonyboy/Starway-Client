@@ -10609,23 +10609,10 @@ namespace Snowballs.Client.Model
             {
                 if(songRankEndTime[rhythmSong.rhythmDtos[i]] < now)
                 {
-                    rhythmSong.rhythmDtos.RemoveAt(i);
-                }
-                else
-                {
-                    Debug.Log("아직");
-                }
-            }
+                    rhythmSong.rhythmDtos.RemoveAt(i);                    
+                }               
+            }            
         }
-
-
-        //public RhythmGameStorage(long[] rhythmFavorite)
-        //{
-        //   foreach(long val in rhythmFavorite)
-        //    {
-        //        rhythmSong.favorite.Add(val);
-        //    }
-        //}
 
         public DateTime EndTime(int code)
         {
