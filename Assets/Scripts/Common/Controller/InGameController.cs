@@ -133,6 +133,8 @@ public class InGameController : BaseController
     // Start is called before the first frame update
     void Start()
     {
+        GameStorage.EventStackStorage.ResetStageClearEventInfo();
+        
         switch (CommonProcessController.GetNameString())
         {
             case CommonProcessController.KWONEUNBIINFO:

@@ -1724,8 +1724,8 @@ namespace Snowballs.Client.Scene
                 {
                     if (clearInfo.stageMode == StageMode.NORMAL)
                     {
-                        GameStorage.MagazineStorage.CheckMagazineReward(clearInfo.stageNum + 1);
-                        GameStorage.MagazineStorage.CheckPictureReward(clearInfo.stageNum + 1);
+                        GameStorage.MagazineStorage.CheckMagazineReward(clearInfo.stageNum);
+                        GameStorage.MagazineStorage.CheckPictureReward(clearInfo.stageNum);
                     }
 
                     eventStackStorage.RemoveEvent(stageClearEvent);
