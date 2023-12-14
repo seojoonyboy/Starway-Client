@@ -48,6 +48,16 @@ public static class AssetController
             else
             {
                 SBDebug.Log("Download title image done!");
+
+                string[] versionString = downloadPath.GetUrl().Split("?v=");
+                int version = (versionString.Length > 1) ? Convert.ToInt32(versionString[1]) : 1;
+
+                string prefsString = "background_" + Path.GetFileName(path);
+
+                SBDebug.Log("prefsString Set : " + prefsString + " / Version : " + version);
+
+                PlayerPrefs.SetInt(prefsString, version);
+
                 isFinished = true;
             }
         }
