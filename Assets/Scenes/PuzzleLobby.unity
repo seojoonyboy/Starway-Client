@@ -1742,6 +1742,7 @@ MonoBehaviour:
   rightTopHeaderText: {fileID: 1761805761}
   footerMissionText: {fileID: 32984253}
   footerMissionButtonText: {fileID: 32984253}
+  ReceivedText: {fileID: 514503009}
   mainSceneView: {fileID: 243933712}
   puzzleScene: {fileID: 500358144}
 --- !u!1 &173921860
