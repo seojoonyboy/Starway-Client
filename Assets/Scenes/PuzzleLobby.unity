@@ -7788,8 +7788,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1331923133}
-  - {fileID: 346112117}
   - {fileID: 2078388885}
+  - {fileID: 346112117}
   m_Father: {fileID: 927121259}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -10722,7 +10722,6 @@ MonoBehaviour:
   subHeaderText: {fileID: 108973655}
   normalButtonText: {fileID: 252118651}
   plusButtonSubText: {fileID: 179203682}
-  plusButtonSub2Text: {fileID: 0}
   autoEquipText: {fileID: 1900016228}
   levelHeaderText: {fileID: 1192230571}
   stageModeOnText: {fileID: 858303129}
@@ -13788,7 +13787,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -17, y: 265.5}
+  m_AnchoredPosition: {x: -17, y: 234}
   m_SizeDelta: {x: 234, y: 143}
   m_Pivot: {x: 1, y: 1}
 --- !u!225 &1906385502

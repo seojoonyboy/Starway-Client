@@ -588,13 +588,19 @@ public class BeforeStartScoreModeDetailPopup : Popup
 
     public void OnAutoEquipButton()
     {
-        if (GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+        if (GameStorage.MyCardStorage.MyCardCount == 0)
         {
             Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
             return;
         }
 
         GameStorage.MyCardStorage.PreAutoBattleEuqip();
+
+        if (GameStorage.MyCardStorage.IsSameLeaderCards(2))
+        {
+            Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+            return;
+        }
         
         var networkManager = GameScene.Instance.NetworkManager;
 

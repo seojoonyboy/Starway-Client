@@ -2394,15 +2394,19 @@ namespace Snowballs.Client.Scene
         
         void OnNormalDeckAutoEquip(GameObject go)
         {
-            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetLeaderCardEmptyIndex());
-
-            if (code != 0)
+            if (GameStorage.MyCardStorage.MyCardCount == 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
                 return;
             }
 
             GameStorage.MyCardStorage.PreAutoEuqip();
+
+            if (GameStorage.MyCardStorage.IsSameLeaderCards(1))
+            {
+                Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+                return;
+            }
 
             var networkManager = GameScene.Instance.NetworkManager;
 
@@ -2486,15 +2490,19 @@ namespace Snowballs.Client.Scene
         
         void OnRhythmDeckAutoEquip(GameObject go)
         {
-            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetRhythmLeaderCardEmptyIndex());
-
-            if (code != 0)
+            if (GameStorage.MyCardStorage.MyCardCount == 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
                 return;
             }
 
             GameStorage.MyCardStorage.PreAutoRhythmEquip();
+
+            if (GameStorage.MyCardStorage.IsSameLeaderCards(3))
+            {
+                Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+                return;
+            }
 
             var networkManager = GameScene.Instance.NetworkManager;
 
@@ -2609,15 +2617,19 @@ namespace Snowballs.Client.Scene
 
         void OnBattleDeckAutoEquip(GameObject go)
         {
-            int code = this.ActiveAutoEquipToast(GameStorage.MyCardStorage.GetBattleLeaderCardEmptyIndex());
-
-            if (code != 0)
+            if (GameStorage.MyCardStorage.MyCardCount == 0)
             {
-                Toast.Active(LocaleController.GetSystemLocale(code), 0.5f);
+                Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
                 return;
             }
 
             GameStorage.MyCardStorage.PreAutoBattleEuqip();
+
+            if (GameStorage.MyCardStorage.IsSameLeaderCards(2))
+            {
+                Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+                return;
+            }
         
             var networkManager = GameScene.Instance.NetworkManager;
 
