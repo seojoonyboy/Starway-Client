@@ -4906,6 +4906,32 @@ namespace Snowballs.Client.Model
                     l.CardData.UpdateIndex.CompareTo(r.CardData.UpdateIndex);
             });
         }
+
+        public bool IsSameLeaderCards(int code)
+        {
+            switch (code)
+            {
+                case 1:
+                    return IsEqualList(this.LeaderCards, this.PreLeaderCards);
+                    break;
+                case 2:
+                    return IsEqualList(this.BattleLeaderCards, this.PreBattleLeaderCards);
+                    break;
+                case 3:
+                    return IsEqualList(this.RhythmLeaderCards, this.PreRhythmLeaderCards);
+                    break;
+                default:
+                    return false;
+            }
+        }
+        
+        public bool IsEqualList<T>(List<T> list1, List<T> list2)
+        {
+            var set1 = new HashSet<T>(list1);
+            var set2 = new HashSet<T>(list2);
+
+            return set1.SetEquals(set2);
+        }
         
         public void PreAutoEuqip()
         {
@@ -4920,23 +4946,13 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-            for (int i = 0; i < list.Count; i++)
+            if (this.PreLeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.PreLeaderCards.Count; j++)
                 {
-                    if (!IsEquipCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.PreLeaderCards != null)
-                        {
-                            for (int j = 0; j < this.PreLeaderCards.Count; j++)
-                            {
-                                if (this.PreLeaderCards[j] == null)
-                                {
-                                    this.PreLeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.PreLeaderCards[j] = list[j];
                     }
                 }
             }
@@ -4956,23 +4972,13 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-            for (int i = 0; i < list.Count; i++)
+            if (this.PreBattleLeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.PreBattleLeaderCards.Count; j++)
                 {
-                    if (!IsEquipBattleCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.PreBattleLeaderCards != null)
-                        {
-                            for (int j = 0; j < this.PreBattleLeaderCards.Count; j++)
-                            {
-                                if (this.PreBattleLeaderCards[j] == null)
-                                {
-                                    this.PreBattleLeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.PreBattleLeaderCards[j] = list[j];
                     }
                 }
             }
@@ -4991,23 +4997,13 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-            for (int i = 0; i < list.Count; i++)
+            if (this.PreRhythmLeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.PreRhythmLeaderCards.Count; j++)
                 {
-                    if (!IsRhythmEquipCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.PreRhythmLeaderCards != null)
-                        {
-                            for (int j = 0; j < this.PreRhythmLeaderCards.Count; j++)
-                            {
-                                if (this.PreRhythmLeaderCards[j] == null)
-                                {
-                                    this.PreRhythmLeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.PreRhythmLeaderCards[j] = list[j];
                     }
                 }
             }
@@ -5082,26 +5078,16 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-             for (int i = 0; i < list.Count; i++)
+            if (this.LeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.LeaderCards.Count; j++)
                 {
-                    if (!IsEquipCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.LeaderCards != null)
-                        {
-                            for (int j = 0; j < this.LeaderCards.Count; j++)
-                            {
-                                if (this.LeaderCards[j] == null)
-                                {
-                                    this.LeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.LeaderCards[j] = list[j];
                     }
                 }
-             }
+            }
         }
 
         public void AutoBattleEquip()
@@ -5115,23 +5101,13 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-            for (int i = 0; i < list.Count; i++)
+            if (this.BattleLeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.BattleLeaderCards.Count; j++)
                 {
-                    if (!IsEquipBattleCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.BattleLeaderCards != null)
-                        {
-                            for (int j = 0; j < this.BattleLeaderCards.Count; j++)
-                            {
-                                if (this.BattleLeaderCards[j] == null)
-                                {
-                                    this.BattleLeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.BattleLeaderCards[j] = list[j];
                     }
                 }
             }
@@ -5184,23 +5160,13 @@ namespace Snowballs.Client.Model
 
             this.GetSortingCardList(ref list);
 
-            for (int i = 0; i < list.Count; i++)
+            if (this.RhythmLeaderCards != null)
             {
-                if (list[i].grade > CardGradeType.None)
+                for (int j = 0; j < this.RhythmLeaderCards.Count; j++)
                 {
-                    if (!IsRhythmEquipCard(list[i]))
+                    if (list[j].grade > CardGradeType.None)
                     {
-                        if (this.RhythmLeaderCards != null)
-                        {
-                            for (int j = 0; j < this.RhythmLeaderCards.Count; j++)
-                            {
-                                if (this.RhythmLeaderCards[j] == null)
-                                {
-                                    this.RhythmLeaderCards[j] = list[i];
-                                    break;
-                                }
-                            }
-                        }
+                        this.RhythmLeaderCards[j] = list[j];
                     }
                 }
             }

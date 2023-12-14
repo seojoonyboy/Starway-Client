@@ -350,13 +350,19 @@ public class RhythmPopup : Popup
 
     public void OnRhythmDeckAutoEquip(GameObject go)
     {
-        if (GameStorage.MyCardStorage.GetRhythmLeaderCardEmptyIndex() == -1 || GameStorage.MyCardStorage.MyCardCount == 0)
+        if (GameStorage.MyCardStorage.MyCardCount == 0)
         {
             Toast.Active(LocaleController.GetSystemLocale(20), 0.5f);
             return;
         }
 
         GameStorage.MyCardStorage.PreAutoRhythmEquip();
+
+        if (GameStorage.MyCardStorage.IsSameLeaderCards(3))
+        {
+            Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+            return;
+        }
 
         var networkManager = GameScene.Instance.NetworkManager;
 
