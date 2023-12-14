@@ -174,6 +174,7 @@ public class AttendanceCheckPopup : Popup
                 (cardFrontTexture, cardBackTexture) =>
                 {
                     AttendanceItem.Param itemParam = new AttendanceItem.Param();
+                    itemParam.isEventPopup = pB.dailyBonusInfoData.EndAt != 0;
                     itemParam.dailyID = this.dailyDto.code;
                     itemParam.frontCardImageTexture = cardFrontTexture;
                     itemParam.backCardImageTexture = cardBackTexture;
