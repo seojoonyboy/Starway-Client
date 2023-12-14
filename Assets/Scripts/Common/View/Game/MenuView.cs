@@ -62,6 +62,11 @@ namespace Snowballs.Client.View
                 case SceneController.Scene.ArtBook:
                     if (this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(false);
+                    if (!this.gameObject.activeSelf)
+                    {
+                        this.selectMode.SetActive(false);
+                        this.touchPanel.SetActive(false);
+                    }                        
                     this.artBookItem.RefreshState(MenuItemView.STATE.On);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
@@ -73,6 +78,11 @@ namespace Snowballs.Client.View
                 case SceneController.Scene.MyCard:
                     if (this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(false);
+                    if (!this.gameObject.activeSelf)
+                    {
+                        this.selectMode.SetActive(false);
+                        this.touchPanel.SetActive(false);
+                    }
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.On);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
@@ -100,6 +110,11 @@ namespace Snowballs.Client.View
                 case SceneController.Scene.SelectCard:
                     if (this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(false);
+                    if (!this.gameObject.activeSelf)
+                    {
+                        this.selectMode.SetActive(false);
+                        this.touchPanel.SetActive(false);
+                    }
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
@@ -110,6 +125,11 @@ namespace Snowballs.Client.View
                 case SceneController.Scene.Shop:
                     if (this.gameObject.activeInHierarchy)
                         this.gameObject.SetActive(false);
+                    if (!this.gameObject.activeSelf)
+                    {
+                        this.selectMode.SetActive(false);
+                        this.touchPanel.SetActive(false);
+                    }
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.lobbyItem.RefreshState(MenuItemView.STATE.Off);
@@ -118,8 +138,7 @@ namespace Snowballs.Client.View
                     break;
 
                 case SceneController.Scene.PuzzleLobby:
-                    this.gameObject.SetActive(true);
-                    
+                    this.gameObject.SetActive(true);                    
                     // 퍼즐씬으로 돌아올 때 원복
                     this.artBookItem.RefreshState(MenuItemView.STATE.Off);
                     this.myCardItem.RefreshState(MenuItemView.STATE.Off);
