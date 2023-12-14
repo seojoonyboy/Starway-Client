@@ -36,6 +36,8 @@ namespace Snowballs.Client.View.Puzzle
         [SerializeField] private TextMeshProUGUI rightTopHeaderText;
         [SerializeField] private TextMeshProUGUI footerMissionText;
         [SerializeField] private TextMeshProUGUI footerMissionButtonText;
+        [SerializeField] private TextMeshProUGUI ReceivedText;
+
 
         [SerializeField] private PuzzleLobbyView mainSceneView;
         [SerializeField] private PuzzleLobbyScene puzzleScene;
@@ -284,6 +286,8 @@ namespace Snowballs.Client.View.Puzzle
             this.footerMissionText.text = LocaleController.GetEventLocale(eventLocaleCode);
             this.footerMissionButtonText.text = LocaleController.GetSystemLocale(416);
             this.finishText.text = LocaleController.GetSystemLocale(406);
+            this.ReceivedText.text = LocaleController.GetEventLocale(21002);
+
         }
 
         public void SetStageData(int pB)
