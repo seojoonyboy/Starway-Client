@@ -738,6 +738,12 @@ namespace Snowballs.Client.Model
             this.eventList = new List<EventInfo>();
         }
 
+        public void ResetStageClearEventInfo()
+        {
+            if(this.eventList == null) return;
+            this.eventList.RemoveAll(x => x.GetType() == typeof(StageClearEventInfo));
+        }
+
         public void AddEvent(EventInfo eventInfo)
         {
             this.eventList.Add(eventInfo);
