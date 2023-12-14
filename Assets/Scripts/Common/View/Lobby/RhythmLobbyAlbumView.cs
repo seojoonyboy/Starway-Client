@@ -37,8 +37,7 @@ namespace Snowballs.Client.View.Lobby
         public Texture2D testImage;
 
         public Texture2D[] images;
-
-        //List<RhythmAlbumTheme> rhythmAlbumTheme = new List<RhythmAlbumTheme>();
+        
         List<RhythmAlbumTheme> rhythmAlbumTheme;
                
         private State state;
@@ -60,14 +59,7 @@ namespace Snowballs.Client.View.Lobby
             state = State.Idle;
 
             rhythmAlbumTheme = GameStorage.RhythmGameStorage.RhythmAlbum;
-            //foreach (RhythmAlbumTheme rhythmAlbum in SBDataSheet.Instance.RhythmAlbumTheme.Values)
-            //{
-            //    rhythmAlbumTheme.Add(rhythmAlbum);
-            //}
-
-            //dataMaxCount = rhythmAlbumTheme.Count;            
-            //dataMaxCount = dataMaxCount - 2;
-            // 기존 데이터 갯수 + 4 무조건
+                        
             loopListView.InitListView((rhythmAlbumTheme.Count) + 2, OnGetItemByIndex);
 
 
@@ -78,8 +70,7 @@ namespace Snowballs.Client.View.Lobby
 
             loopListView.mOnSnapItemFinished += (arg, _) => 
             { 
-                state = state == State.Idle ? State.Start : State.Stop;
-                //musicIndex = musicIndex + 1;
+                state = state == State.Idle ? State.Start : State.Stop;                
                 if (state == State.Stop)
                 {
                     rhythmLobbyMusic.ismove = true;
@@ -88,9 +79,7 @@ namespace Snowballs.Client.View.Lobby
                     rhythmLobbyMusic.songlock.SetActive(true);                                  
                 }                    
             };
-
-            //StartCoroutine(SelectMusic());
-                                 
+                                             
             StartSettingAlbum().Forget();
         }
 
@@ -141,13 +130,7 @@ namespace Snowballs.Client.View.Lobby
                 item.IsInitHandlerCalled = true;
                 // 여기서 만들어진 셀의 대한 Event처리를 해준다.
                 itemScript.BindEvent(RhythmLobbyAlbumCellView.EVENT.Click, (evt, arg) => 
-                {
-                    //albumTitleText.text = itemScript.title;
-                    //musicIndex = itemScript.code;
-                    //itemScript.BG.SetActive(true);
-                    //CommonProcessController.PlayEffectSound("Lobby", 5, 1f);
-                    //itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = 1;
-                    //itemScript.MainIcon.transform.localScale = new Vector3(1, 1, 1);
+                {                   
                     loopListView.SetSnapTargetItemIndex(itemScript.di);
                     isClick = itemScript.di;
                     AlbumClick(isClick);
@@ -199,8 +182,7 @@ namespace Snowballs.Client.View.Lobby
             data.data = "비버";
             index = index - 1;            
             data.albumTitle = LocaleController.GetLocale(rhythmAlbumTheme[index].GetRhythmAlbumLocaleByRhythmAlbumLocale());
-            data.texture = TextureController.GetTexturePath(GameStorage.RhythmGameStorage.rhythmSong.AlbumCover);
-            //musicIndex = index;
+            data.texture = TextureController.GetTexturePath(GameStorage.RhythmGameStorage.rhythmSong.AlbumCover);            
             return data;
         }
 
@@ -231,23 +213,7 @@ namespace Snowballs.Client.View.Lobby
                     scale = Mathf.Clamp(scale, 0.75f, 1);                   
                     itemScript.MainIcon.GetComponent<CanvasGroup>().alpha = scale;
                     itemScript.MainIcon.transform.localScale = new Vector3(scale, scale, 1);
-                    itemScript.BG.SetActive(false);
-                    //if(itemScript.di == 1)
-                    //{
-                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[0];
-                    //    //itemScript.MainIcon.GetComponent<RawImage>() = TextureController.GetTexturePath(rhythmAlbumTheme[i].GetRhythmAlbumCoverResourceByRhythmAlbumCoverResource());
-                    //}
-                    //else if(itemScript.di == 2)
-                    //{
-                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.images[1];
-                    //}
-                    //else
-                    //{
-                    //    itemScript.MainIcon.GetComponent<RawImage>().texture = this.testImage;
-                    //}                    
-                    //itemScript.albumTitle.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    //itemScript.albumBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
-                    //itemScript.albumTitleBG.gameObject.SetActive((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging);
+                    itemScript.BG.SetActive(false);                   
 
                     if ((loopListView.CurSnapNearestItemIndex == itemScript.di) && !loopListView.IsDraging)
                     {
@@ -270,8 +236,7 @@ namespace Snowballs.Client.View.Lobby
                             break;
                         case State.Stop:
                             var loopMusic = rhythmLobbyMusic.GetComponent<LoopListView2>();
-                            loopMusic.RefreshAllShownItem();
-                            //ismove = true;
+                            loopMusic.RefreshAllShownItem();                            
                             break;
                         case State.Idle:                            
                             break;

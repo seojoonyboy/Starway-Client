@@ -51,7 +51,12 @@ namespace Snowballs.Client.View.MyCard
         {
             if (name.renderedWidth > 110.0f)
             {
+                this.name.transform.localPosition = new Vector3(-50.0f, 18.0f, 0.0f);
                 this.SetFlowTitle();
+            }
+            else
+            {
+                this.name.transform.localPosition = new Vector3(-(this.name.preferredWidth*0.5f), 18.0f, 0.0f);
             }
 
             this.mainIcon.SetActive(param != null);
@@ -85,7 +90,7 @@ namespace Snowballs.Client.View.MyCard
             else
             {
                 this.flowTitle.ReSet();
-                this.name.transform.localPosition = new Vector3(0, 18.0f, 0.0f);
+                this.name.transform.localPosition = new Vector3(-50.0f, 18.0f, 0.0f);
                 isMove = false;
                 
                 StartCoroutine(NotMoveSeconds());

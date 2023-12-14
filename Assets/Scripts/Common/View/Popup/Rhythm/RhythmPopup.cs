@@ -112,9 +112,7 @@ public class RhythmPopup : Popup
         songCode = pB.code;
         songAlbum.text = pB.albumName;
         difficultyName.text = pB.difficultyLock;
-        songSpeed.text = GameStorage.RhythmNoteSpeed.ToString("F1");
-        //if(pB.rank != null) claerRank.text = pB.rank;
-        //else claerRank.text = "-";
+        songSpeed.text = GameStorage.RhythmNoteSpeed.ToString("F1");        
         if(pB.rank != 0)
         {
             rankImage.gameObject.SetActive(true);
@@ -170,10 +168,8 @@ public class RhythmPopup : Popup
 
     void InitLeaderCardsBuff()
     {
-        cardRank.text = GameStorage.MyCardStorage.RhythmLeaderCardsGrade.ToString();
-        //leaderCardsRank.fillAmount = GameStorage.MyCardStorage.RhythmLeaderCardsGradeValue;
-        int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;
-        //leaderCardsRank.fillAmount = (vla / 5f) + 0.1f;
+        cardRank.text = GameStorage.MyCardStorage.RhythmLeaderCardsGrade.ToString();        
+        int vla = (int)GameStorage.MyCardStorage.RhythmLeaderCardsGrade;        
         if(vla == 1)
         {
             leaderCardsRank.fillAmount = (vla / 5f + 0.05f);
@@ -211,27 +207,9 @@ public class RhythmPopup : Popup
         headerBackGroundTypeText.text = LocaleController.GetSystemLocale(40116);
 
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+       
     public void OnRhythmStart()
     {
-        /*LoadingIndicator.Show();
-
-        // 이거때문에 안됨. 공용으로 호출하게 수정필요.
-        GoodsView.Instance.canChangeView = true;
-
-        SceneController.OpenScene(SceneController.Scene.RhythmInGameLoading, () =>
-        {
-            this.Close();
-            LoadingIndicator.Hide();
-        });*/
-
-
         var data = SBDataSheet.Instance.RhythmHPInfo[1];
         PaymentItem item = (PaymentItem)SBDataSheet.Instance.ItemProduction[data.RhythmRestartItem].ConnectCode;
 

@@ -29,7 +29,7 @@ public class FlowTitleDotween : MonoBehaviour
     {
         initSequence = DOTween.Sequence();
             
-        initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 120.0f, pos.y, 0), 3.0f)
+        initSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - (mainText.preferredWidth+20.0f), pos.y, 0), 3.0f)
             .SetEase(Ease.Linear)).OnComplete(() =>
         {
             isInit = true;
@@ -44,9 +44,9 @@ public class FlowTitleDotween : MonoBehaviour
     {
         loopSequence = DOTween.Sequence();
         
-        mainText.transform.localPosition = new Vector3(pos.x + 120.0f, pos.y, 0);
+        mainText.transform.localPosition = new Vector3(pos.x + (mainText.preferredWidth+5.0f), pos.y, 0);
         
-        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - 120.0f, pos.y, 0), 5.0f).SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
+        loopSequence.Append(mainText.transform.DOLocalMove(new Vector3(pos.x - (mainText.preferredWidth+5.0f), pos.y, 0), 5.0f).SetEase(Ease.Linear)).SetLoops(-1, LoopType.Restart);
     }
 
     public void ReSet()

@@ -586,14 +586,31 @@ namespace Snowballs.Client.Scene
             
             foreach (string imageUrl in SBConfigs.Instance.BgImages)
             {
-                string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(imageUrl);
+                string[] versionString = imageUrl.Split("?v=");
+
+                string fileUrl = (versionString.Length > 1) ? versionString[0] : imageUrl;
+
+                string filePath = AssetPathController.PATH_FOLDER_TITLE_IMAGE + Path.GetFileName(fileUrl);
+
                 WWWFile.DownloadPath path = new WWWFile.DownloadPath(
                     WWWFile.TYPE.Bytes, 
                     imageUrl, 
                     filePath
                 );
 #if !BUILTIN_RESOURCE
-                if (!File.Exists(filePath)) needToDownloadList.Add(path);
+
+                int version = (versionString.Length > 1) ? Convert.ToInt32(versionString[1]) : 1;
+
+                string prefsString = "background_" + Path.GetFileName(fileUrl);
+
+                SBDebug.Log("prefsString Get : " + prefsString + " : " + PlayerPrefs.GetInt(prefsString));
+
+                int installVersion = PlayerPrefs.GetInt(prefsString, 0);
+
+                if (!File.Exists(filePath) || version > installVersion)
+                {
+                    needToDownloadList.Add(path);
+                }
 #endif
                 this.backgroundPaths.Add(path);
             }
@@ -607,15 +624,18 @@ namespace Snowballs.Client.Scene
                     videoUrl, 
                     filePath
                 );
-                
-                if (!File.Exists(filePath)) needToDownloadList.Add(path);
+
+                if (!File.Exists(filePath))
+                {
+                    needToDownloadList.Add(path);
+                }
                 this.backgroundPaths.Add(path);
             }
             
             CancellableSignal signal = new CancellableSignal();
             yield return AssetController.OnDownloadFiles(
                 signal,
-                backgroundPaths,
+                needToDownloadList,
                 null
             );
 #endif

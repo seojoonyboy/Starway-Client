@@ -39,9 +39,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
     [SerializeField] private GameObject[] normalOnOff;
     [SerializeField] private GameObject[] hardOnOff;
     [SerializeField] private GameObject[] veryHardOnOff;
-    [SerializeField] private TextMeshProUGUI overallRanking;
-    
-    //[SerializeField] private Sprite[] albumBG;
+    [SerializeField] private TextMeshProUGUI overallRanking;        
 
     public static RhythmRankPlayerDto _player = null;
     public new class Params : Popup.Params
@@ -179,16 +177,7 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
                 otherPlayerItem.grade = (RhythmLeaderCardsGrade)players[i].grade;       //클리어한 등급
                 otherPlayerItem.score = players[i].score; // 클리어한 최고 높은 점수
                 otherPlayerItem.profileCode = players[i].profile;
-                //if (otherPlayerItem.nickName == myItem.nickName)
-                //{
-                //    otherPlayerItem.myRankNum = true;
-                //    otherPlayerItem.myRankBG = true;
-                //}
-                //else
-                //{
-                //    otherPlayerItem.myRankNum = false;
-                //    otherPlayerItem.myRankBG = false;
-                //}
+                
                 _data.Add(otherPlayerItem);
             }
         }
@@ -199,27 +188,9 @@ public class RhythmRankingPopup : Popup, IEnhancedScrollerDelegate
     private void InitLocalizeTextSettings()
     {
         this.overallRanking.text = LocaleController.GetSystemLocale(40711);
-        //switch (CommonProcessController.GetNameString())
-        //{
-        //    case CommonProcessController.KWONEUNBIINFO:
-        //    case CommonProcessController.IKONINFO:
-        //        if (GameStorage.PlayerStorage.Locale == "jp" || GameStorage.PlayerStorage.Locale == "en")
-        //        {
-        //            this.overallRanking.fontSize = 30;
-        //        }
-        //        else
-        //        {
-        //            this.overallRanking.fontSize = 46;
-        //        }
-        //        break;
-        //}
+       
         this.headerText.text = LocaleController.GetSystemLocale(40003);
     }
-
-    //void InitDifficulty(Params pB)
-    //{
-    //    //difficulty[0].gameObject.SetActive((0 <= pB.difficultyLock - 1));                
-    //}
 
     public int GetNumberOfCells(EnhancedScroller scroller)
     {

@@ -64,20 +64,86 @@ public class RhythmRankingRewardPopup : Popup
             var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.DayHour), remainingTime.Days, remainingTime.Hours);
             rewardTimeText.text = hearder.Replace("{0}", time);
         }
-        else if(remainingTime.TotalHours >= 1)
+        else
         {
-            //var rankingResetTime = GameStorage.RhythmGameStorage.rhythmSong.resetTime;
-            //remainingTime = rankingResetTime - nowTime;
+            var signal = new CancellableSignal(() =>
+            {
+                return this == null;
+            });
 
-            var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), remainingTime.Hours, remainingTime.Minutes);
-            rewardTimeText.text = hearder.Replace("{0}", time);
+            CoroutineTaskManager.AddTask(this.RemainingTimeTask(signal));
         }
-        else if(remainingTime.TotalMinutes >= 1)
+        //else if(remainingTime.TotalHours >= 1)
+        //{
+            
+        //    var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), remainingTime.Hours, remainingTime.Minutes);
+        //    rewardTimeText.text = hearder.Replace("{0}", time);
+        //}
+        //else if(remainingTime.TotalMinutes >= 1)
+        //{
+        //    var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), remainingTime.Minutes, remainingTime.Seconds);
+        //    rewardTimeText.text = hearder.Replace("{0}", time);
+        //}
+        
+    }
+
+    IEnumerator RemainingTimeTask(CancellableSignal signal)
+    {
+        Params pB = this.paramBuffer as Params;
+        var wfef = new WaitForEndOfFrame();
+
+        DateTime now;
+        TimeSpan remainingTime;
+
+        if(GameStorage.RhythmGameStorage.rhythmSong.rhythmDtos.Count > 0)
         {
-            var time = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), remainingTime.Minutes, remainingTime.Seconds);
-            rewardTimeText.text = hearder.Replace("{0}", time);
+            var keys = GameStorage.RhythmGameStorage.rhythmSong.rhythmDtos.Find(x => x.code == GameStorage.RhythmCode);
+            var endTime = GameStorage.RhythmGameStorage.songRankEndTime[keys];
+            do
+            {
+                now = SBTime.Instance.ServerTime;
+
+                if (now <= endTime)
+                {
+                    remainingTime = endTime - now;
+                    this.UpdateSeasonRemainingTime(remainingTime);
+                }
+                else
+                {
+                    //this.SetEndTime();
+                }
+                yield return wfef;
+                if (CancellableSignal.IsCanceled(signal)) { yield break; }
+            }
+            while (now <= endTime);
+
+            if (now > endTime)
+            {
+                GameStorage.RhythmGameStorage.RankingReset();
+                OnTriggerOk();
+            }
         }
         
+        // this.SetEndTime();
+    }
+
+    void UpdateSeasonRemainingTime(TimeSpan time)
+    {
+        if (time.Hours >= 1)
+        {
+            this.rewardTimeText.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.HourMinute), time.Hours, time.Minutes);
+        }
+        else
+        {
+            if (time.Minutes >= 1)
+            {
+                this.rewardTimeText.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.MinuteSecond), time.Minutes, time.Seconds);
+            }
+            else
+            {
+                this.rewardTimeText.text = string.Format(CommonProcessController.GetRemainingString(CommonProcessController.TimeStringType.Second), time.Seconds);
+            }
+        }
     }
 
 
@@ -89,12 +155,10 @@ public class RhythmRankingRewardPopup : Popup
         param.isCloseBtnNeed = SBDataSheet.Instance.PopupInfo[param.Code].CloseBtnBool;
         param.helpPath = TextureController.GetTexturePath(SBDataSheet.Instance.PopupInfo[param.Code].GetSystemResourceByDesImage());
 
-        Params pB = this.paramBuffer as Params;
-        //pB.parentPopup.Hide();
+        Params pB = this.paramBuffer as Params;        
         this.Hide();
         var popup = Popup.Load("HelpPopup", param, (popup, result) =>
-        {
-            //pB.parentPopup.Show();
+        {            
             this.Show();
         });
     }

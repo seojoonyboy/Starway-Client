@@ -211,8 +211,7 @@ public class PopupStorePopup : Popup
 
     private void OnScrollChanged(LoopListView2 arg1, LoopListViewItem2 arg2)
     {
-        this.currentItemView = arg2.GetComponent<PopupStorePackageView>();
-        
+        this.currentItemView = arg2.GetComponent<PopupStorePackageView>();        
         int dataIndex = this.selectedIndex = arg1.CurSnapNearestItemIndex;
 
         this.leftArrowObj.SetActive(dataIndex > 0);
@@ -287,7 +286,9 @@ public class PopupStorePopup : Popup
         var remainTime = this.availablePopupStoreList[dataIndex].RemainTime;
         
         if(this.currentItemView != null)
-            this.currentItemView.UpdateRemainTimeUI(remainTime);
+        {
+            this.currentItemView.UpdateRemainTimeUI(remainTime);            
+        }            
         
         this.UpdatePurchaseButtonCondition();
         // this.remainTimeText.text = remainTime.ToString("HH:mm:ss");
