@@ -1264,12 +1264,14 @@ public class InGameController : BaseController
         {
             playTime = (long)this.stage.lastSeconds;
         }
+        
+        var usedTurn = this.stage.turn;
 
         StageScoreResultDto stageScoreResultDto = new StageScoreResultDto(
             InGameController.selectedStageNo.Value,
             StageScoreState.FAIL,
-            0,
-            finalScore,
+            score: finalScore,
+            move: usedTurn,
             BlockLog.Instance.GetRemovedBlocks(),
             playTime
         );
