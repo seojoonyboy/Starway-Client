@@ -47,6 +47,9 @@ public class AttendanceItem : MonoBehaviour
         this.frontCardImageTexture = p.frontCardImageTexture;
         this.backCardImageTexture = p.backCardImageTexture;
 
+        var mainImageRect = this.mainImage.GetComponent<RectTransform>();
+        mainImageRect.sizeDelta = p.isEventPopup ? new Vector2(421.0f, 421.0f) : new Vector2(480.0f, 480.0f);
+        
         if (this.isOpened)
         {
             mainImage.sprite = Sprite.Create(
@@ -194,7 +197,8 @@ public class AttendanceItem : MonoBehaviour
     public class Param
     {
         public int dailyID;
-        
+        public bool isEventPopup;
+
         public int itemIndex;
         public CodeValueDto[] todayReceivedItems;
         
