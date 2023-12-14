@@ -171,7 +171,7 @@ namespace Snowballs.Client.View.ingame
                 score: this.parm.finalScore,
                 move: usedTurn,
                 BlockLog.Instance.GetRemovedBlocks(),
-                playTime : playTime
+                playTime : playTime * 1000
             );
         
             RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(

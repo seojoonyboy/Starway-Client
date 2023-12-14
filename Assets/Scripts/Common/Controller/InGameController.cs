@@ -1273,7 +1273,7 @@ public class InGameController : BaseController
             score: finalScore,
             move: usedTurn,
             BlockLog.Instance.GetRemovedBlocks(),
-            playTime
+            playTime * 1000
         );
 
         RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
@@ -1620,7 +1620,7 @@ public class InGameController : BaseController
                             finalScore,
                             0,
                             BlockLog.Instance.GetRemovedBlocks(),
-                            playTime
+                            playTime * 1000
                         );
 
                         RequestDto<StageScoreResultDto> requestDto = new RequestDto<StageScoreResultDto>(
