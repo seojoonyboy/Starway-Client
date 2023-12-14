@@ -297,9 +297,16 @@ namespace Snowballs.Client.Controller.Tutorial
         this.canTextTyping = true;
         
         this.cancelTextAnimToken = new CancellationTokenSource();
+        
         this.TextTyping(tutorialText, commonData.LocaleTime, cancelTextAnimToken).Forget();
+        
+        this.cancelTextAnimToken.Token.ThrowIfCancellationRequested();
+        this._tutorialCancellationToken.Token.ThrowIfCancellationRequested();
 
         await UniTask.Delay(TimeSpan.FromSeconds(commonData.RhythmIngameTime));
+        
+        this.cancelTextAnimToken.Cancel();
+        this.textUICanvasText.text = String.Empty;
     }
 
     public void OnClickCanvas()
