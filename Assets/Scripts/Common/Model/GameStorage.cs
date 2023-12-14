@@ -7751,7 +7751,7 @@ namespace Snowballs.Client.Model
 
         private void AddCardItem(SonCardDto[] items)
     {
-        GameStorage.MyCardStorage.AddCard(items,false);
+        GameStorage.MyCardStorage.AddCard(items,true);
     }
 
     private void AddProfileItem(int itemCode)
