@@ -37,7 +37,7 @@ public class RhythmRankingRewardPopup : Popup
         this.rewardView.InitScroller(rewardViewParam);
 
         GameStorage.RhythmGameStorage.rhythmSong.UpdateWeeklyRhythmSongData(pB.rhythmCode);
-        StartCoroutine(UpdateWeeklyRhythmSongData(pB.rhythmCode));
+        //StartCoroutine(UpdateWeeklyRhythmSongData(pB.rhythmCode));
         this.InitLocales();
     }
 
@@ -98,30 +98,33 @@ public class RhythmRankingRewardPopup : Popup
         if(GameStorage.RhythmGameStorage.rhythmSong.rhythmDtos.Count > 0)
         {
             var keys = GameStorage.RhythmGameStorage.rhythmSong.rhythmDtos.Find(x => x.code == GameStorage.RhythmCode);
-            var endTime = GameStorage.RhythmGameStorage.songRankEndTime[keys];
-            do
+            if(keys != null)
             {
-                now = SBTime.Instance.ServerTime;
-
-                if (now <= endTime)
+                var endTime = GameStorage.RhythmGameStorage.songRankEndTime[keys];
+                do
                 {
-                    remainingTime = endTime - now;
-                    this.UpdateSeasonRemainingTime(remainingTime);
-                }
-                else
-                {
-                    //this.SetEndTime();
-                }
-                yield return wfef;
-                if (CancellableSignal.IsCanceled(signal)) { yield break; }
-            }
-            while (now <= endTime);
+                    now = SBTime.Instance.ServerTime;
 
-            if (now > endTime)
-            {
-                GameStorage.RhythmGameStorage.RankingReset();
-                OnTriggerOk();
-            }
+                    if (now <= endTime)
+                    {
+                        remainingTime = endTime - now;
+                        this.UpdateSeasonRemainingTime(remainingTime);
+                    }
+                    else
+                    {
+                        //this.SetEndTime();
+                    }
+                    yield return wfef;
+                    if (CancellableSignal.IsCanceled(signal)) { yield break; }
+                }
+                while (now <= endTime);
+
+                if (now > endTime)
+                {
+                    GameStorage.RhythmGameStorage.RankingReset();
+                    OnTriggerOk();
+                }
+            }                        
         }
         
         // this.SetEndTime();
