@@ -228,7 +228,7 @@ public class PassEffect : MonoBehaviour
 
             LobbySubMenuButtonView buttonView = this.toObj.GetComponent<LobbySubMenuButtonView>();
             if(receivableCount == 0) buttonView.DeActiveNewMark();
-            else buttonView.ActiveNewMark(receivableCount);
+            else buttonView.ActiveNewMarkWithNoNumber();
             
             SBDebug.Log(string.Format("Receivable Count : {0}", receivableCount));
             yield return null;

@@ -155,22 +155,22 @@ namespace Snowballs.Client.View
         {
             if(this == null) return;
             this.newMark.SetActive(true);
-            this.innerNewMark.SetActive(true);                                 
+            this.innerNewMark.SetActive(true);            
         }
 
-        public void ActiveNewMark(int amount)
-        {
-            this.newMark.SetActive(true);
-            this.innerNewMark.SetActive(false);
+        //public void ActiveNewMark(int amount)
+        //{
+        //    this.newMark.SetActive(true);
+        //    this.innerNewMark.SetActive(false);
 
-            // Canvas 삭제해서 사용하지 않아도 됨.
-            /*Canvas canvas = this.newMark.GetComponent<Canvas>();
-            canvas.overrideSorting = true;
-            canvas.sortingLayerName = "ParticleEffect";
-            canvas.sortingOrder = 10000;*/
+        //    // Canvas 삭제해서 사용하지 않아도 됨.
+        //    /*Canvas canvas = this.newMark.GetComponent<Canvas>();
+        //    canvas.overrideSorting = true;
+        //    canvas.sortingLayerName = "ParticleEffect";
+        //    canvas.sortingOrder = 10000;*/
 
-            this.newMarkNumberText.text = amount.ToString();
-        }
+        //    this.newMarkNumberText.text = amount.ToString();
+        //}
 
         public void DeActiveNewMark()
         {

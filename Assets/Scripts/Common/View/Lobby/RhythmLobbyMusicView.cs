@@ -150,7 +150,7 @@ namespace Snowballs.Client.View.Lobby
             this.dropDownText.text = LocaleController.GetSystemLocale(40528 + GameStorage.MySongSortType);
             this.dropdown.value = GameStorage.MySongSortType - 1;
             songlock.SetActive(true);
-            rankingRewardText.text = LocaleController.GetSystemLocale(40682);            
+            rankingRewardText.text = LocaleController.GetSystemLocale(40682);           
         }
 
         IEnumerator DefaultSelect()
