@@ -10577,12 +10577,15 @@ namespace Snowballs.Client.Model
         public void RankingReset()
         {
             DateTime now = SBTime.Instance.ServerTime;
-            for(int i = songRankEndTime.Count - 1; i >= 0; i--)
+            if(rhythmSong.rhythmDtos.Count > 0)
             {
-                if(songRankEndTime[rhythmSong.rhythmDtos[i]] < now)
+                for (int i = songRankEndTime.Count - 1; i >= 0; i--)
                 {
-                    rhythmSong.rhythmDtos.RemoveAt(i);                    
-                }               
+                    if (songRankEndTime[rhythmSong.rhythmDtos[i]] < now)
+                    {
+                        rhythmSong.rhythmDtos.RemoveAt(i);
+                    }
+                }
             }            
         }
 
