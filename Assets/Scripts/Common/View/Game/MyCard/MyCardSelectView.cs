@@ -803,6 +803,11 @@ namespace Snowballs.Client.View
 
         public void RefreshSelectCard(Params param, bool isScroll = true, bool isCardRefresh = true)
         {
+            if (isCardRefresh)
+            {
+                this.value.fillAmount = 0;
+            }
+            
             this.RefreshGauge(param);
 
             this.artistName.SetTexture(param.artistNamePath, true);
