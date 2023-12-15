@@ -124,7 +124,34 @@ public class RhythmRankingRewardPopup : Popup
                     GameStorage.RhythmGameStorage.RankingReset();
                     OnTriggerOk();
                 }
-            }                        
+            }
+            else
+            {
+                var endTime = GameStorage.RhythmGameStorage.rhythmSong.rankingEndTime;
+                do
+                {
+                    now = SBTime.Instance.ServerTime;
+
+                    if (now <= endTime)
+                    {
+                        remainingTime = endTime - now;
+                        this.UpdateSeasonRemainingTime(remainingTime);
+                    }
+                    else
+                    {
+                        //this.SetEndTime();
+                    }
+                    yield return wfef;
+                    if (CancellableSignal.IsCanceled(signal)) { yield break; }
+                }
+                while (now <= endTime);
+
+                if (now > endTime)
+                {
+                    GameStorage.RhythmGameStorage.RankingReset();
+                    OnTriggerOk();
+                }
+            }
         }
         
         // this.SetEndTime();
