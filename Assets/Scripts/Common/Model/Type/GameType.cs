@@ -40,7 +40,7 @@ namespace Snowballs.Client.Type
 		SlotItem3 = 7,          //미러볼 아이템 고정
 		NormalTicket = 8,       //일반 뽑기 티켓
 		EventTicket = 9,        //이벤트 뽑기 티켓
-		DecoTicket = 10,   //꾸미기 티켓
+		DecoTicket = 10,   //꾸미기 티켓(사용안함).
 		MoveTicket = 11, // 이동 횟수 티켓
 
 

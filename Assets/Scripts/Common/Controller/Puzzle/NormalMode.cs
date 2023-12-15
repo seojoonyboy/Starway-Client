@@ -468,7 +468,10 @@ namespace Snowballs.Client.View.Puzzle
                 {
                     isADMoveUse = true;
                     adMoveCount = GameStorage.PlayerStorage.MoveTicket;
-                    StageItemDto dtd = new StageItemDto((int)PaymentItem.MoveTicket, false);
+
+                    var itemProduct = SBDataSheet.Instance.ItemProduction.Values.FirstOrDefault(x => x.ItemType == 1 && x.ConnectCode == (int)PaymentItem.MoveTicket);
+
+                    StageItemDto dtd = new StageItemDto(itemProduct.Code, false);
                     usedItems.Add(dtd);
                 }
 
@@ -547,7 +550,7 @@ namespace Snowballs.Client.View.Puzzle
                         goodsEffects.GoodsAnimate(
                             1,
                             TailEffectType.Heart,
-                            2.0f,
+                            2.2f,
                             from,
                             goal,
                             () =>

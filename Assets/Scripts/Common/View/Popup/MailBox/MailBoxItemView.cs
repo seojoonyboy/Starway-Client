@@ -14,6 +14,7 @@ using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Util;
 using Snowballs.Client.Scene;
+using Snowballs.Client.Ext.Event;
 #if UNITY_IOS
 //using UnityEditor.iOS;
 #endif
@@ -415,6 +416,9 @@ public class MailBoxItemView : EnhancedScrollerCellView
                                 {
                                     // 얻은 상품을 셋팅한다.
                                     GameStorage.ItemStorage.GetReward(responseDto.data);
+
+                                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshStarBox", 0);
+
                                     _popup.Show();
                                     cb?.Invoke();
                                 });

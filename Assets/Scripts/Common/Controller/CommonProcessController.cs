@@ -1780,21 +1780,20 @@ public static class CommonProcessController
 #endif
                 break;
             case IKON:
-                // 아직없어서 권은비로 되어있음.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 생기면 제발 바꿔주셈.
 #if !SBDebug && !ENABLE_SELECT_SERVER
 #if UNITY_ANDROID
-        appKey = "1bbd34655";  // [Live] AOS_STARWAY KWONEUNBI
+        appKey = "1bbd34655";  // [Live] AOS_STARWAY iKON
 #elif UNITY_IOS
-        appKey = "1bbd2d345";  // [Live] iOS_STARWAY KWONEUNBI
+        appKey = "1bbd2d345";  // [Live] iOS_STARWAY iKON
 #else
         appKey = "unexpected_platform";
 #endif
 
 #else   // 개발.
 #if UNITY_ANDROID
-                appKey = "1bbd30ccd";  // [Dev] AOS_STARWAY KWONEUNBI
+                appKey = "1bbd30ccd";  // [Dev] AOS_STARWAY iKON
 #elif UNITY_IOS
-                appKey = "1bbd299bd";  // [Dev] iOS_STARWAY KWONEUNBI
+                appKey = "1bbd299bd";  // [Dev] iOS_STARWAY iKON
 #else
                 appKey = "unexpected_platform";
 #endif

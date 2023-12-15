@@ -37,6 +37,19 @@ public static class ApiExceptionController
 
                         return;
                     }
+                    else if (resData.code == (int)ResponseCode.AccessDenied)
+                    {
+                        if (LoadingIndicator.IsShow)
+                        {
+                            LoadingIndicator.Hide();
+                        }
+                        ViewController.OpenConfirmPopup(134, (isOk) =>
+                        {
+                            GameScene.Instance.OnRestart();
+                        });
+
+                        return;
+                    }
                     else if (resData.code == (int)ResponseCode.NeedUpdateStore)
                     {
                         if (LoadingIndicator.IsShow)

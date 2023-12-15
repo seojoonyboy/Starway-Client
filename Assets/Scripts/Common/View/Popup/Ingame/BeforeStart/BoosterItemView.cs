@@ -238,6 +238,8 @@ public class BoosterItemView : MonoBehaviour
             this.rightBottomImage.enabled = false;
             this.numberObj.SetActive(false);
 
+            this.isSelected = true; 
+
             var now = p.timeFunc();
             var remainingTime = p.endTime - now;
 
