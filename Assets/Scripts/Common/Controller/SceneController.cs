@@ -177,6 +177,7 @@ public class SceneController : MonoBehaviour
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(620, 83);
                 GoodsView.Instance.HidePlusIcon();
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
             
             case Scene.MyCard:
@@ -190,6 +191,7 @@ public class SceneController : MonoBehaviour
                     GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.None);
                 }
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
 
             case Scene.SelectCard:
@@ -204,6 +206,7 @@ public class SceneController : MonoBehaviour
                 }
                 
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
             
             case Scene.SelectLobby:
@@ -225,6 +228,7 @@ public class SceneController : MonoBehaviour
                 }
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(650, 83);
                 GoodsView.Instance.ShowPlusIcon();
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
             case Scene.PuzzleLobby:
                 if(PuzzleLobbyView.instance.isScoeMode)
@@ -237,6 +241,7 @@ public class SceneController : MonoBehaviour
                 }                
                 GoodsView.Instance.PanelBgRect.sizeDelta = new Vector2(780, 83);
                 GoodsView.Instance.ShowPlusIcon();
+                GameScene.Instance.AudioController.ClosePreviewBGM();
                 break;
             case Scene.RhythmLobby:
                 GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.RhythmTicketGoldDia, true);
