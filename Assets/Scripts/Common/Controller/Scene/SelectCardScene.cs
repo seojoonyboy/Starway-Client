@@ -1273,6 +1273,12 @@ namespace Snowballs.Client.Scene
                                         {
                                             // 얻은 상품을 셋팅한다.
                                             GameStorage.ItemStorage.GetReward(response.data);
+
+                                            this.OpenPopupStorePopup(() =>
+                                            {
+                                                this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                this.CheckEventState();
+                                            });
                                         });
                                     }
                                     else
@@ -1287,6 +1293,12 @@ namespace Snowballs.Client.Scene
                                             {
                                                 // 얻은 상품을 셋팅한다.
                                                 GameStorage.ItemStorage.GetReward(response.data);
+
+                                                this.OpenPopupStorePopup(() =>
+                                                {
+                                                    this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
+                                                    this.CheckEventState();
+                                                });
                                             });
                                         }));
                                     }
