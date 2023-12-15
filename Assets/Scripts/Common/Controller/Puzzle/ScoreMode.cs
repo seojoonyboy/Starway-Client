@@ -76,7 +76,7 @@ namespace Snowballs.Client.View.Puzzle
             }
         }
 
-        public void SetSeasonData()
+        public void SetSeasonData(Action callback)
         {
 
             //안전장치.
@@ -88,6 +88,7 @@ namespace Snowballs.Client.View.Puzzle
 
                 if (state == 2 || state == 3)
                 {
+                    callback();
                     return;
                 }
             }
@@ -116,6 +117,8 @@ namespace Snowballs.Client.View.Puzzle
                                 this.SetStageData(pB.Code);
                                 this.SetRewardButton(pB.Code);
                                 this.InitLocales(pB.Code);
+
+                                SetSeasonInfoScrollView();
                             }
                             else
                             {
@@ -130,9 +133,12 @@ namespace Snowballs.Client.View.Puzzle
                                         this.SetRewardButton(pB.Code);
                                         this.InitLocales(pB.Code);
                                         GameScene.Instance.GoodsView.gameObject.SetActive(true);
+
+                                        SetSeasonInfoScrollView();
                                     }
                                     else
                                     {
+                                        callback();
                                         SBDebug.Log("실패.");
                                     }
                                 });
@@ -140,6 +146,7 @@ namespace Snowballs.Client.View.Puzzle
                         }
                         else
                         {
+                            callback();
                             LoadingIndicator.Hide();
                             SBDebug.Log("실패.");
                         }
@@ -154,10 +161,24 @@ namespace Snowballs.Client.View.Puzzle
                         //this.CheckScoreModeButtonState();
                     });
 
+                    callback();
                     return;
                 }
+            }
+            else
+            {
+                callback();
+                //ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                //{
+                //    //진행중인 스코어모드 다시 계산하고 View Refresh.
+                //    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                //    //this.CheckScoreModeButtonState();
+                //});
+            }            
+            
 
-                LoadingIndicator.Hide();
+            void SetSeasonInfoScrollView()
+            {
 
                 int seasonCount = (GameStorage.ScoreModeStorage.LastExpiredSeason != null) ? 2 : 1;
 
@@ -185,37 +206,17 @@ namespace Snowballs.Client.View.Puzzle
                     {
                         currentInfoDataIndex = dataIndex;
                         this.CheckArrowButton(currentInfoDataIndex);
-                    //this.RefreshSeasonInfo(currentInfoDataIndex);
-                });
-
-                var networkManager2 = GameScene.Instance.NetworkManager;
-                CodeDto dto = new CodeDto(pB.Code);
-                RequestDto<CodeDto> requestDto =
-                   new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
-                networkManager2.GetScoreRank100(requestDto, (response) =>
-                {
-                    LoadingIndicator.Hide();
-                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
-                    {
-                        GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
-                    }
-                });
+                        //this.RefreshSeasonInfo(currentInfoDataIndex);
+                    });
 
                 this.CheckArrowButton(currentInfoDataIndex);
 
-
                 StartCoroutine(JumpIndex());
+
+                callback();
             }
-            else
-            {
-                //ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
-                //{
-                //    //진행중인 스코어모드 다시 계산하고 View Refresh.
-                //    GameStorage.ScoreModeStorage.UpdateDisplayList();
-                //    //this.CheckScoreModeButtonState();
-                //});
-            }                                              
         }
+
 
         public void SetRewardButton(int p)
         {

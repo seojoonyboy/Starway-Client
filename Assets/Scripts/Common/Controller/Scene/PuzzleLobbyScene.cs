@@ -177,9 +177,24 @@ namespace Snowballs.Client.Scene
                 //rankingViewParam.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
                 //rankingViewParam.detailPopup = this;
                 //rankingView.InitScroller(rankingViewParam);
-                SeasonRankingPopup.Param p = new SeasonRankingPopup.Param();
-                p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
-                Popup.Load("Ranking/SeasonRankingPopup", p, (popup, result) => { });
+
+                var networkManager2 = GameScene.Instance.NetworkManager;
+                CodeDto dto = new CodeDto(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
+                RequestDto<CodeDto> requestDto =
+                   new RequestDto<CodeDto>(0, dto, Guid.NewGuid().ToString(), SBTime.Instance.ISOServerTime);
+                LoadingIndicator.Show();
+                networkManager2.GetScoreRank100(requestDto, (response) =>
+                {
+                    LoadingIndicator.Hide();
+                    if (response != null && (ResponseCode)response.code == ResponseCode.OK)
+                    {
+                        GameStorage.ScoreModeStorage.SeasonRank100 = response.data;
+                        SeasonRankingPopup.Param p = new SeasonRankingPopup.Param();
+                        p.scoreModeInfoCode = GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code;
+                        Popup.Load("Ranking/SeasonRankingPopup", p, (popup, result) => { });
+
+                    }
+                });       
             }
             else
             {
@@ -267,29 +282,36 @@ namespace Snowballs.Client.Scene
                     //        new Vector2(this.BeforeStart.GetComponent<RectTransform>().sizeDelta.x, -1000);
                     //}
 
+               
+                    break;
+
+                case STATE.ResizingCanvasFinished:
                     this.InitStartButton(lobbyView);
                     //일반 모드                    
                     normalMode.BeforeStartDate();
                     normalMode.RefreshStarBoxButton(this.GetStarBoxParam());
-    
+
                     //일반 모드
                     // 스코어 모드
                     //scoreMode.SetSeasconInit();
-                    scoreMode.SetSeasonData();
+                    
                     //scoreMode.SetRewardButton(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     //scoreMode.InitLocales(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);
                     //scoreMode.SetStageData(GameStorage.ScoreModeStorage.NotExpiredSeasons[0].Code);                    
                     // 스코어 모드
-                    lobbyView.OnPuzzleMode(puzzleForcedState==ViewState.ClickScore);
-                    break;
+                    lobbyView.OnPuzzleMode(puzzleForcedState == ViewState.ClickScore);
+                    this.ProfileInit();
+                    scoreMode.SetSeasonData(() =>
+                    {
+                        this.StateChange(STATE.UpdatePlayerInfo);
+                    });
 
-                case STATE.ResizingCanvasFinished:
-                    this.StateChange(STATE.UpdatePlayerInfo);
+                    //   this.StateChange(STATE.UpdatePlayerInfo);
                     break;
 
                 case STATE.UpdatePlayerInfo:
                     lobbyView.Refresh();
-                    this.ProfileInit();
+
                     //this.SetSideMenus();
 
                     GameStorage.ScoreModeStorage.InitImageSetDataDict();
@@ -298,7 +320,10 @@ namespace Snowballs.Client.Scene
                     {
                         ShowStarGainEffect(1, 3);
                         GameStorage.PlayerStorage.StageClearGetStar = false;
-                    }                    
+                    }
+
+                    this.StateChange(STATE.AckCheck);
+
                     break;
 
                 case STATE.CheckStageModeChangeEvent:
@@ -615,7 +640,7 @@ namespace Snowballs.Client.Scene
             playerStorage.prevIngameResult = null;
             playerStorage.newStageInfo = null;
 
-            this.StateChange(STATE.AckCheck);
+         //   this.StateChange(STATE.AckCheck);
         }
 
         private Coroutine _requestUnReceivedRewardsCoroutine;
