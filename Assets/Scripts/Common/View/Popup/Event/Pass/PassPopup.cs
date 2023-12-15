@@ -1041,7 +1041,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
             {
                 LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
                 if(receivableCount == 0) buttonView.DeActiveNewMark();
-                else buttonView.ActiveNewMark(receivableCount);
+                else buttonView.ActiveNewMarkWithNoNumber();
             }
 
             this.LoadData(pB);
@@ -1078,7 +1078,7 @@ public class PassPopup : Popup, IEnhancedScrollerDelegate
         {
             LobbySubMenuButtonView buttonView = this.passIconObj.GetComponent<LobbySubMenuButtonView>();
             if(receivableCount == 0) buttonView.DeActiveNewMark();
-            else buttonView.ActiveNewMark(receivableCount);
+            else buttonView.ActiveNewMarkWithNoNumber();
         }
 
         this.TogglePremiumButton(pB.passDto);

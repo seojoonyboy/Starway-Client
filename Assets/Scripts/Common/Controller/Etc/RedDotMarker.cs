@@ -7,6 +7,7 @@ namespace Snowballs.Client.Controller.Etc
     public class RedDotMarker : MonoBehaviour
     {
         public GameObject redDotObj;
+        public GameObject innerNew;
 
         public string[] args;
         
@@ -57,12 +58,16 @@ namespace Snowballs.Client.Controller.Etc
         {
             if(this.redDotObj == null) return;
             this.redDotObj.SetActive(true);
+            if(this.innerNew != null)
+            this.innerNew.SetActive(true);
         }
 
         private void DoDeactive()
         {
             if(this.redDotObj == null) return;
             this.redDotObj.SetActive(false);
+            if (this.innerNew != null)
+            this.innerNew.SetActive(false);
         }
     }
 }
