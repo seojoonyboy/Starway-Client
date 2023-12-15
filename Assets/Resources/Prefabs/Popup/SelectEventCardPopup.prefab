@@ -147,7 +147,6 @@ GameObject:
   - component: {fileID: 6570867955566460407}
   - component: {fileID: 5710824059817458120}
   - component: {fileID: 8937604617220537592}
-  - component: {fileID: 629133886812519177}
   m_Layer: 5
   m_Name: SubContents
   m_TagString: Untagged
@@ -173,7 +172,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 25, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_SizeDelta: {x: 517.53, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5710824059817458120
 CanvasRenderer:
@@ -238,7 +237,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 30
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
   m_characterSpacing: -4
@@ -273,20 +272,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &629133886812519177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1429106540620225426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HorizontalFit: 2
-  m_VerticalFit: 0
 --- !u!1 &1870475323626301067
 GameObject:
   m_ObjectHideFlags: 0
@@ -762,7 +747,6 @@ GameObject:
   - component: {fileID: 2868059809047482294}
   - component: {fileID: 9207941461255263437}
   - component: {fileID: 7646560031077736223}
-  - component: {fileID: 8072355719183115888}
   m_Layer: 5
   m_Name: Contents
   m_TagString: Untagged
@@ -789,7 +773,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 155, y: -230}
-  m_SizeDelta: {x: 0, y: 100}
+  m_SizeDelta: {x: 230, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &9207941461255263437
 CanvasRenderer:
@@ -888,20 +872,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &8072355719183115888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4306718283553630285}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HorizontalFit: 2
-  m_VerticalFit: 0
 --- !u!1 &5881550971408507567
 GameObject:
   m_ObjectHideFlags: 0
