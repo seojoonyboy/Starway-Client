@@ -133,7 +133,7 @@ namespace Snowballs.Client.View
 
                             int receivableCount = eventStorage.GetPassUnReceivedRewardCount(lobbyIconData.PassID);
                             if (receivableCount == 0) buttonView.DeActiveNewMark();
-                            else buttonView.ActiveNewMarkWithNoNumber();
+                            else buttonView.ActiveNewMark(receivableCount);
                         }
 
                         ButtonViewRefresh();
@@ -176,7 +176,7 @@ namespace Snowballs.Client.View
                             }
                             else
                             {
-                                buttonView.ActiveNewMarkWithNoNumber();
+                                buttonView.ActiveNewMark(eventMissionCompleteCount);
                             }
                         }
                         break;
