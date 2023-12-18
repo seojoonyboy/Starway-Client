@@ -1514,12 +1514,13 @@ namespace Snowballs.Client.Scene
 
                 int.TryParse(invokeDto.resource, out var popupStoreCode);
                 int exposurePos = SBDataSheet.Instance.PopUpStore[popupStoreCode].ExposurePos;
+                int popUpStoreTypeCnt = SBDataSheet.Instance.PopUpStore[popupStoreCode].PopUpStoreTypeCnt;
 
                 //서버에서 1000나눠서 Value값을 보내주기 때문에 다시 1000을 곱함
                 ulong invokeValue = (ulong)invokeDto.value * 1000;     //ecma262 format
                 DateTime serverTime = SBTime.Instance.ecma262ToServerTime(invokeValue);
                 EventStackStorage.OpenPopupStoreEventInfo openPopupStoreEventInfo = 
-                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime, exposurePos);
+                    new EventStackStorage.OpenPopupStoreEventInfo(popupStoreCode, serverTime, exposurePos, popUpStoreTypeCnt);
 
                 var currentAvailablePopupStore = GameStorage.PopupStoreStorage
                     .GetAvailablePopupStore();

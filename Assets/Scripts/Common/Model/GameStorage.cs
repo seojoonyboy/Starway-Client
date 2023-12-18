@@ -815,12 +815,14 @@ namespace Snowballs.Client.Model
             public DateTime endAt;
             public int popupStoreCode;
             public int exposurePos;
+            public int popUpStoreTypeCnt;   //2순위 정렬을 위함
             
-            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt, int exposurePos)
+            public OpenPopupStoreEventInfo(int popupStoreCode, DateTime endAt, int exposurePos, int popUpStoreTypeCnt)
             {
                 this.popupStoreCode = popupStoreCode;
                 this.endAt = endAt;
                 this.exposurePos = exposurePos;
+                this.popUpStoreTypeCnt = popUpStoreTypeCnt;
             }
         }
 
@@ -10018,9 +10020,7 @@ namespace Snowballs.Client.Model
                 this.availablePopupStoreList.Add(storeData);
             }
             
-            this.availablePopupStoreList.Sort(
-                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
-            );
+            this.availablePopupStoreList.Sort(SortPopupStoreDisplayList);
             
             // this.AddDummyPopupStoreData();
         }
@@ -10050,9 +10050,7 @@ namespace Snowballs.Client.Model
             this.availablePopupStoreList.Add(popupStoreData);
             
             //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
-            this.availablePopupStoreList.Sort(
-                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
-            );
+            this.availablePopupStoreList.Sort(SortPopupStoreDisplayList);
 
             this.OnPopupStoreChanged?.Invoke();
         }
@@ -10097,9 +10095,16 @@ namespace Snowballs.Client.Model
             this.visiblePopupStoreCodeListInRhythmLobby.Clear();
         }
 
-        private int SortByEndTimeAscending(DateTime endTime1, DateTime endTime2)
+        private int SortPopupStoreDisplayList(PopupStoreData popupStoreData1, PopupStoreData popupStoreData2)
         {
-            return DateTime.Compare(endTime1, endTime2);
+            int dateCompare = popupStoreData1.EndTime.CompareTo(popupStoreData1.EndTime);
+
+            if (dateCompare != 0)
+            {
+                return dateCompare;
+            }
+
+            return popupStoreData1.PopUpStoreTypeCnt.CompareTo(popupStoreData2.PopUpStoreTypeCnt);
         }
 
         public void RemoveAvailablePopupStore(int popupStoreCode)
@@ -10126,15 +10131,18 @@ namespace Snowballs.Client.Model
             }
             
             //가장 남은시간이 적은 패키지부터 보여주도록 순서 정렬
-            this.availablePopupStoreList.Sort(
-                (x, y) => SortByEndTimeAscending(x.EndTime, y.EndTime)
-            );
+            this.availablePopupStoreList.Sort(SortPopupStoreDisplayList);
         }
 
         public class PopupStoreData
         {
             public int Code { get { return this.StoreData.Code; } }
             public bool IsInApp { get { return this.StoreData.BuyItemCnt == 0; } }
+            
+            public int PopUpStoreTypeCnt
+            {
+                get { return this.StoreData.PopUpStoreTypeCnt; }
+            }
 
             private DateTime endTime;
             public DateTime EndTime

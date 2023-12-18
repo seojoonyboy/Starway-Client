@@ -237,9 +237,19 @@ namespace Snowballs.Client.Scene
                 this._newOpenedPopupStoreEventInfos = new List<EventStackStorage.OpenPopupStoreEventInfo>();
             
             this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
-            this._newOpenedPopupStoreEventInfos.Sort(
-                (x, y) => x.endAt.CompareTo(y.endAt)
-            );
+            this._newOpenedPopupStoreEventInfos.Sort(SortPopupStoreEventInfo);
+        }
+        
+        private int SortPopupStoreEventInfo(EventStackStorage.OpenPopupStoreEventInfo x, EventStackStorage.OpenPopupStoreEventInfo y)
+        {
+            int dateCompare = x.endAt.CompareTo(y.endAt);
+
+            if (dateCompare != 0)
+            {
+                return dateCompare;
+            }
+
+            return x.popUpStoreTypeCnt.CompareTo(y.popUpStoreTypeCnt);
         }
         
         public void OpenPopupStorePopup(Action cb)
