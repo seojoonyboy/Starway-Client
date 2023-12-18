@@ -208,11 +208,16 @@ namespace Snowballs.Client.View
                 normalOn.gameObject.SetActive(true);
                 score.sprite = tabsRight[1];
                 normal.sprite = tabsLeft[0];
-
-
-
+                
                 score.transform.SetSiblingIndex(0);
                 normal.transform.SetSiblingIndex(-1);
+
+                var stageClearEventInfo = this.PeekStageClearEventInfo();
+                if (stageClearEventInfo != null)
+                {
+                    this.UpdateMagazineReceivePopupInfo(stageClearEventInfo);
+                    this.OpenStageClearEventPopups();
+                }
             }
 
             switch (CommonProcessController.GetNameString())
@@ -222,6 +227,38 @@ namespace Snowballs.Client.View
                     LanguageRank(GameStorage.UserAccountLanguage);
                     break;
             }
+        }
+
+        private EventStackStorage.StageClearEventInfo PeekStageClearEventInfo()
+        {
+            EventStackStorage eventStackStorage = GameStorage.Instance.GetStorage<EventStackStorage>();
+            var stageClearEvent = eventStackStorage.GetEvent(EventStackStorage.EventType.StageClear);
+            if (stageClearEvent == null) { SBDebug.Log("쌓인 이벤트가 없음"); }
+            else
+            {
+                var clearInfo = stageClearEvent as EventStackStorage.StageClearEventInfo;
+                return clearInfo;
+            }
+            return null;
+        }
+
+        private void UpdateMagazineReceivePopupInfo(EventStackStorage.StageClearEventInfo stageClearEventInfo)
+        {
+            EventStackStorage eventStackStorage = GameStorage.EventStackStorage;
+            if (stageClearEventInfo.stageMode == StageMode.NORMAL)
+            {
+                //Note. 클리어한 스테이지가 아닌, 해당 레벨에 도달 했을 때 해금되기 때문에 클리어 레벨에 + 1을 해준다.
+                //아직 클리어 하지 않은 다음 스테이지
+                GameStorage.MagazineStorage.StackMagazineReceiveInfo(stageClearEventInfo.stageNum + 1);
+                GameStorage.MagazineStorage.StackMagazinePictureReceiveInfo(stageClearEventInfo.stageNum + 1);
+            }
+                    
+            eventStackStorage.RemoveEvent(stageClearEventInfo);
+        }
+
+        private void OpenStageClearEventPopups()
+        {
+            GameStorage.MagazineStorage.OpenMagaZineRewardPopup();
         }
 
         public void OnScoreModeStartBtn()

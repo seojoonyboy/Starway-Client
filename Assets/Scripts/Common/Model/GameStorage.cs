@@ -25,6 +25,7 @@ using UnityEngine.Networking;
 using Cysharp.Threading.Tasks;
 using Unity.VisualScripting;
 using System.Globalization;
+using Snowballs.Client.Controller;
 
 namespace Snowballs.Client.Model
 {
@@ -6868,32 +6869,6 @@ namespace Snowballs.Client.Model
         {
             MagazineMessageDictionary = new Dictionary<int, string>();
             SpecialMagazineMessageDictionary = new Dictionary<int, string>();
-            /*MagazineMessageDictionary = new Dictionary<int, string>();
-
-            if (magazines != null)
-            {
-                if (magazines.stages.Length > 0)
-                {
-                    for (int i = 0; i < magazines.stages.Length; i++)
-                    {
-                        MagazineMessageDictionary.Add(magazines.stages[i].code, magazines.stages[i].message);
-                    }
-                }
-            }
-
-            // 스페셜 매거진 딕셔너리.
-            SpecialMagazineMessageDictionary = new Dictionary<int, string>();
-
-            if (magazines != null)
-            {
-                if (magazines.specials.Length > 0)
-                {
-                    for (int i = 0; i < magazines.specials.Length; i++)
-                    {
-                        SpecialMagazineMessageDictionary.Add(magazines.specials[i].code, magazines.specials[i].message);
-                    }
-                }
-            }*/
         }
 
         public string GetMagazinePictureMessage(int code)
@@ -6920,9 +6895,93 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public void OpenMagaZineRewardPopup()
+        {
+            if (MagazineRewards.Count == 0)
+            {
+                OpenPictureRewardPopup();
+                return;
+            }
+            
+            MagazineReceivePopup.Params param = new MagazineReceivePopup.Params();
+            param.Code = 51;
 
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            var magazineData = SBDataSheet.Instance.StageMagazineInfo[GameStorage.MagazineStorage.MagazineRewards[0]];
 
+            //param.dummyHeaderText = String.Format(LocaleController.GetSystemLocale(34), magazineData.DesMinLevel, magazineData.DesMaxLevel);
 
+            param.contextLocaleCode = data[0].DesLocale;
+            param.contextArgs = new string[] { magazineData.DesMinLevel.ToString(), magazineData.DesMaxLevel.ToString(), LocaleController.GetLocale(magazineData.GetMagazineLocaleByNameLocale()) };
+            param.yesBtnLocaleCode = data[1].DesLocale;
+
+            param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());//  new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + magazineData.GetMagazineResourceByCoverImage().KoKRAddress);
+
+            CommonProcessController.PlayVoice(AudioController.VoiceBundle.GetMagazine);
+
+            Popup.Load("Album/MagazineReceivePopup", param, (pop, result) =>
+            {
+                GameStorage.MagazineStorage.MagazineRewards.RemoveAt(0);
+                OpenMagaZineRewardPopup();
+            });
+        }
+        
+        private void OpenPictureRewardPopup()
+        {
+            if (GameStorage.MagazineStorage.PictureRewards.Count == 0) { return; }
+
+            // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
+            PictureReceivePopup.Params param = new PictureReceivePopup.Params();
+            param.Code = 52;
+
+            var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
+            var pictureData = SBDataSheet.Instance.StageMagazinePicture[GameStorage.MagazineStorage.PictureRewards[0]];
+
+            param.dummyHeaderText = String.Format(LocaleController.GetSystemLocale(411), pictureData.OpenLevel);
+
+            param.contextLocaleCode = data[0].DesLocale;
+            param.contextArgs = new string[] { pictureData.OpenLevel.ToString() };
+            param.yesBtnLocaleCode = data[1].DesLocale;
+            param.noBtnLocaleCode = data[2].DesLocale;
+
+            param.imagePath = TextureController.GetTexturePath(pictureData.GetMagazineResourceBySmallImage());
+
+            param.Enjoy = (pop) =>
+            {
+                GameStorage.SelectedMagazineCode = pictureData.Group;
+                GameStorage.SelectedPictureDataIndex = pictureData.OrderIndex - 1;
+
+                List<WWWFile.DownloadPath> pathList = new List<WWWFile.DownloadPath>();
+
+                var path = TextureController.GetTexturePath(pictureData.GetMagazineResourceByLargeImage());
+
+                pathList.Add(path);
+
+                LoadingIndicator.Show();
+                TextureController.PreloadTexture(pathList, (result) =>
+                {
+                    GameStorage.MagazineStorage.PictureRewards.RemoveAt(0);
+
+                    pop.Close();
+
+                    GameStorage.MagazinePageType = MagazineType.Level;
+
+                    SceneController.OpenScene(SceneController.Scene.ArtBook, () =>
+                    {
+                        LoadingIndicator.Hide();
+                    });
+                });
+            };
+
+            Popup.Load("Album/PictureReceivePopup", param, (pop, result) =>
+            {
+                if (result.isOnOk)
+                {
+                    GameStorage.MagazineStorage.PictureRewards.RemoveAt(0);
+                    OpenPictureRewardPopup();
+                }
+            });
+        }
 
         public bool CheckSpecialMagazinePicture(int code)
         {
@@ -6956,44 +7015,36 @@ namespace Snowballs.Client.Model
 
 
 
-        // 스테이지 깬후에 체크하는 로직.
-        public bool CheckMagazineReward(int level)
+        //매거진 획득 이벤트(예정)를 갱신한다.
+        public void StackMagazineReceiveInfo(int level)
         {
-            bool isReward = false;
-            var datas = SBDataSheet.Instance.StageMagazineInfo.Values.ToList()
-                .Where(x => x.OpenLevel.Equals(level))
-                .ToList();
+            SBDebug.Log("StackMagazineReceiveInfo target level : " + level);
+            
+            var targetData = SBDataSheet.Instance.StageMagazineInfo.Values
+                .ToList()
+                .Find(x => x.OpenLevel == level);
 
-            if (datas != null)
+            if (targetData != null)
             {
-                for (int i = 0; i < datas.Count; i++)
-                {
-                    MagazineRewards.Add(datas[i].Code);
-                    DotController.AddMagazine(datas[i].Code);
-                }
+                MagazineRewards.Add(targetData.Code);
+                DotController.AddMagazine(targetData.Code);
             }
-
-            return isReward;
         }
 
-        // 스테이지 깬후에 체크하는 로직.
-        public bool CheckPictureReward(int level)
+        //매거진 사진 획득 이벤트(예정)를 갱신한다.
+        public void StackMagazinePictureReceiveInfo(int level)
         {
-            bool isReward = false;
+            SBDebug.Log("StackMagazinePictureReceiveInfo target level : " + level);
+            
+            var targetData = SBDataSheet.Instance.StageMagazinePicture.Values
+                .ToList()
+                .Find(x => x.OpenLevel == level);
 
-            var datas = SBDataSheet.Instance.StageMagazinePicture.Values.ToList()
-                .Where(x => x.OpenLevel.Equals(level))
-                .ToList();
-
-            if (datas != null)
+            if (targetData != null)
             {
-                for (int i = 0; i < datas.Count; i++)
-                {
-                    PictureRewards.Add(datas[i].Code);
-                    DotController.AddPicture(datas[i].Code);
-                }
+                PictureRewards.Add(targetData.Code);
+                DotController.AddPicture(targetData.Code);
             }
-            return isReward;
         }
 
         public int CurrentMagazineIndex

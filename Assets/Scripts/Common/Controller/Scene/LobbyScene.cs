@@ -1164,8 +1164,6 @@ namespace Snowballs.Client.Scene
                     LoadingIndicator.Hide();
                     this.InitBanner();
                     this.PeekStageClearEvents();
-
-                    this.OpenMagaZineRewardPopup();
                     break;
                 
                 case STATE.CheckStageModeChangeEvent:
@@ -1711,27 +1709,7 @@ namespace Snowballs.Client.Scene
         private void PeekStageClearEvents()
         {
             EventStackStorage eventStackStorage = GameStorage.Instance.GetStorage<EventStackStorage>();
-            var stageClearEvent = eventStackStorage.GetEvent(EventStackStorage.EventType.StageClear);
-            if (stageClearEvent == null)
-            {
-                Debug.Log("쌓인 이벤트가 없음");
-            }
-            else
-            {
-                var clearInfo = stageClearEvent as EventStackStorage.StageClearEventInfo;
-
-                if (clearInfo != null)
-                {
-                    if (clearInfo.stageMode == StageMode.NORMAL)
-                    {
-                        GameStorage.MagazineStorage.CheckMagazineReward(clearInfo.stageNum+1);
-                        GameStorage.MagazineStorage.CheckPictureReward(clearInfo.stageNum+1);
-                    }
-
-                    eventStackStorage.RemoveEvent(stageClearEvent);
-                }
-            }
-
+            
             var popupStoreOpenEvents = eventStackStorage.GetEvents(EventStackStorage.EventType.OpenPopupStore);
             if (popupStoreOpenEvents != null && popupStoreOpenEvents.Count > 0)
             {
@@ -1777,81 +1755,6 @@ namespace Snowballs.Client.Scene
                 });
             }
         }
-
-
-        private void OpenMagaZineRewardPopup()
-        {
-            if (GameStorage.MagazineStorage.MagazineRewards.Count == 0)
-            {
-                GameStorage.MagazineStorage.CheckSpecialMagazinePopup();
-                this.OpenSpecialMagaZineRewardPopup();
-            }
-            else
-            {
-                // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
-                MagazineReceivePopup.Params param = new MagazineReceivePopup.Params();
-                param.Code = 51;
-
-                var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-                var magazineData = SBDataSheet.Instance.StageMagazineInfo[GameStorage.MagazineStorage.MagazineRewards[0]];
-
-                param.dummyHeaderText = String.Format(LocaleController.GetSystemLocale(34), magazineData.DesMinLevel, magazineData.DesMaxLevel);
-
-                param.contextLocaleCode = data[0].DesLocale;
-                param.contextArgs = new string[] { magazineData.DesMinLevel.ToString(), magazineData.DesMaxLevel.ToString(), LocaleController.GetLocale(magazineData.GetMagazineLocaleByNameLocale()) };
-                param.yesBtnLocaleCode = data[1].DesLocale;
-
-                param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());//  new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + magazineData.GetMagazineResourceByCoverImage().KoKRAddress);
-
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.GetMagazine);
-
-                Popup.Load("Album/MagazineReceivePopup", param, (pop, result) =>
-                {
-                    if (result.isOnOk)
-                    {
-                        GameStorage.MagazineStorage.MagazineRewards.RemoveAt(0);
-                        OpenMagaZineRewardPopup();
-                    }
-                });
-            }
-        }
-
-
-        private void OpenSpecialMagaZineRewardPopup()
-        {
-            if (GameStorage.MagazineStorage.SpecialMagazinePopupCodes.Count == 0)
-            {
-                this.OpenPictureRewardPopup();
-            }
-            else
-            {
-                // 로비 처음 들어올때 체크해서 있으면 띄우는 형식으로 구현하면 됨.
-                MagazineReceivePopup.Params param = new MagazineReceivePopup.Params();
-                param.Code = 51;
-
-                var data = SBDataSheet.Instance.PopupInfo[param.Code].GetPopUpLocale();
-                var magazineData = SBDataSheet.Instance.SpecialMagazineInfo[GameStorage.MagazineStorage.SpecialMagazinePopupCodes[0]];
-
-                param.dummyContext = string.Format(LocaleController.GetMagazineLocale(9999), LocaleController.GetLocale(magazineData.GetMagazineLocaleByTitleLocale()));
-                param.yesBtnLocaleCode = data[1].DesLocale;
-
-                param.imagePath = TextureController.GetTexturePath(magazineData.GetMagazineResourceByCoverImage());
-
-                CommonProcessController.PlayVoice(AudioController.VoiceBundle.GetMagazine);
-
-                string playerPrefsString = string.Format("SpecialMagazine_{0}", magazineData.Code);
-
-                PlayerPrefs.SetString(playerPrefsString, "1");
-
-                Popup.Load("Album/MagazineReceivePopup", param, (pop, result) =>
-                {
-                    GameStorage.MagazineStorage.SpecialMagazinePopupCodes.RemoveAt(0);
-                    OpenSpecialMagaZineRewardPopup();
-                });
-            }
-        }
-
-
 
         private void CheckSubscriptionPopup()
         {
@@ -2077,7 +1980,7 @@ namespace Snowballs.Client.Scene
 
             if (Input.GetKeyDown(KeyCode.T))
             {
-                Toast.Active("테스트 토스트 메시지", 1.0f);
+                Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
             }
 #endif
         }

@@ -1003,25 +1003,9 @@ public class BeforeStartPopup : Popup
 
     private void Update()
     {
-        //게임 시작 시 하트 이동 테스트
-        //if(Input.GetKeyDown(KeyCode.Alpha7))
-        //{
-
-        //    GoodsEffects goodsEffects = GameScene.Instance.GoodsEffects;
-
-        //    Transform from = GameScene.Instance.GoodsView.HeartIconPos;
-        //    Transform to = confirmButton.transform;
-
-        //    Transform fromto = middle.transform;
-
-        //    goodsEffects.StageHeartUseEffect(
-        //                1,
-        //                PaymentItem.Heart,
-        //                100,
-        //                ease,
-        //                from.position,
-        //                to.position,
-        //                true);
-        //}
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            Toast.Active(LocaleController.GetSystemLocale(40712), 0.5f);
+        }
     }
 }
