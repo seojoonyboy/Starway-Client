@@ -1164,6 +1164,7 @@ namespace Snowballs.Client.Scene
                     LoadingIndicator.Hide();
                     this.InitBanner();
                     this.PeekStageClearEvents();
+                    this.StateChange(STATE.CheckStageModeChangeEvent);
                     break;
                 
                 case STATE.CheckStageModeChangeEvent:
