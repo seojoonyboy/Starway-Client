@@ -197,6 +197,9 @@ namespace Snowballs.Client.Scene
             SBDebug.Log("Select Card 에서 발생한 Popup Invoke 누적시킴!! code : " + popupStoreEventInfo.popupStoreCode);
             
             this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
+            this._newOpenedPopupStoreEventInfos.Sort(
+                (x, y) => x.endAt.CompareTo(y.endAt)
+            );
         }
 
         public void OpenPopupStorePopup(Action cb)
@@ -2301,6 +2304,7 @@ namespace Snowballs.Client.Scene
                                         this.selectCardView.ScrollerView.Scroller.RefreshActiveCellViews();
 
                                         this.OpenPopupStorePopup(() => { });
+                                        
                                         
                                         // GameScene.Instance.GoodsView.Show();
                                     });

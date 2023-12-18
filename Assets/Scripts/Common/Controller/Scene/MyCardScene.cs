@@ -237,6 +237,9 @@ namespace Snowballs.Client.Scene
                 this._newOpenedPopupStoreEventInfos = new List<EventStackStorage.OpenPopupStoreEventInfo>();
             
             this._newOpenedPopupStoreEventInfos.Add(popupStoreEventInfo);
+            this._newOpenedPopupStoreEventInfos.Sort(
+                (x, y) => x.endAt.CompareTo(y.endAt)
+            );
         }
         
         public void OpenPopupStorePopup(Action cb)
