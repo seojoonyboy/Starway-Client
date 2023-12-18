@@ -75,7 +75,7 @@ public class RhythmSettingPopup : Popup
 
     public override void OnOpen()
     {
-        if(Screen.width > 1152)
+        if(Screen.width > 1440)
         {
             var notePosX = btnLeft.GetComponent<RectTransform>().anchoredPosition.x;
             var notePosY = btnLeft.GetComponent<RectTransform>().anchoredPosition.y;
