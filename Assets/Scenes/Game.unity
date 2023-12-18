@@ -179,7 +179,7 @@ MonoBehaviour:
   background: {fileID: 1242673525}
   message: {fileID: 1649249449}
   whiteBackground: {fileID: 1421935341}
-  fadeTime: 0.05
+  fadeTime: 1
 --- !u!223 &4434408
 Canvas:
   m_ObjectHideFlags: 0
@@ -24493,8 +24493,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 35eae940c7b31d3409986063db349095, type: 2}
-  m_sharedMaterial: {fileID: -5405393431940154907, guid: 35eae940c7b31d3409986063db349095, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
+  m_sharedMaterial: {fileID: -2809297022136099350, guid: f3eee21fbb87ca44e8a7b2cdba61bdcc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
