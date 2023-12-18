@@ -36,7 +36,7 @@ namespace Snowballs.Client.View
                 Toast.instance = this;
                 this.gameObject.SetActive(false);
                 this.transform.localScale = Vector3.one;
-            }
+            }            
         }
         public static bool IsActive
         {
@@ -48,7 +48,7 @@ namespace Snowballs.Client.View
             if (!Toast.IsActive)
                 return;
 
-            this.message.canvasRenderer.SetAlpha(1);
+            //this.message.canvasRenderer.SetAlpha(1);
             this.progress = (0 < this.timeLength) ? Mathf.Clamp01((Time.unscaledTime - this.timeStart) / this.timeLength) : 1f;
 
             if (progress > fadeTime)
@@ -62,7 +62,7 @@ namespace Snowballs.Client.View
 
                 this.background.canvasRenderer.SetAlpha(alpha);
                 this.message.canvasRenderer.SetAlpha(alpha);
-                
+
 
                 if (Math.Abs(this.progress - 1f) < 0.01f)
                     this.Complete();
@@ -87,6 +87,7 @@ namespace Snowballs.Client.View
             Toast.instance.isFade = false;
 
             Toast.instance.background.canvasRenderer.SetAlpha(1f);
+            Toast.instance.message.canvasRenderer.SetAlpha(1f);
             Toast.instance.message.text = text;
 
             Toast.instance.timeStart = Time.unscaledTime;
