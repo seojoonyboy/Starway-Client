@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 7507a3f332d9fb44ba288ec1562be425
+labels:
+- gpsr
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
