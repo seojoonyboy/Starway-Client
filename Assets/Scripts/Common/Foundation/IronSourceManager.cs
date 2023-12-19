@@ -61,6 +61,8 @@ public class IronSourceManager : MonoBehaviour
         // SDK init
         SBDebug.Log("unity-script: IronSource.Agent.init");
         IronSource.Agent.init(appKey);
+
+        IronSource.Agent.SetPauseGame(true);
     }
 
     public void AddEvent()
