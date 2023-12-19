@@ -130,10 +130,6 @@ namespace Snowballs.Client.View
                                     maxExp
                                 );
                             }
-
-                            int receivableCount = eventStorage.GetPassUnReceivedRewardCount(lobbyIconData.PassID);
-                            if (receivableCount == 0) buttonView.DeActiveNewMark();
-                            else buttonView.ActiveNewMark(receivableCount);
                         }
 
                         ButtonViewRefresh();
@@ -148,16 +144,6 @@ namespace Snowballs.Client.View
                             ButtonViewRefresh();
 
                             buttonView.AddListener();
-
-                            int missionCompleteCount = GameStorage.MissionStorage.RewardableNormalMissionCount;
-                            if (missionCompleteCount == 0)
-                            {
-                                buttonView.DeActiveNewMark();
-                            }
-                            else
-                            {
-                                buttonView.ActiveNewMark(missionCompleteCount);
-                            }
                         }
                         break;
 
@@ -168,16 +154,6 @@ namespace Snowballs.Client.View
                             ButtonViewRefresh();
 
                             buttonView.AddListener();
-
-                            int eventMissionCompleteCount = GameStorage.MissionStorage.RewardableEventMissionCount;
-                            if (eventMissionCompleteCount == 0)
-                            {
-                                buttonView.DeActiveNewMark();
-                            }
-                            else
-                            {
-                                buttonView.ActiveNewMark(eventMissionCompleteCount);
-                            }
                         }
                         break;
 #endregion

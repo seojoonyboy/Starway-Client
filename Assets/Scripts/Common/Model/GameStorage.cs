@@ -21,10 +21,6 @@ using Snowballs.Util;
 using Snowballs.Client.Ext.Event;
 using Artistar.Rhythm.Core;
 using StageMode = Snowballs.Network.Dto.StageMode;
-using UnityEngine.Networking;
-using Cysharp.Threading.Tasks;
-using Unity.VisualScripting;
-using System.Globalization;
 using Snowballs.Client.Controller;
 
 namespace Snowballs.Client.Model
@@ -257,6 +253,18 @@ namespace Snowballs.Client.Model
         {
             get { return PlayerPrefs.GetFloat("RhythmBGM", 1.0f); }
             set { PlayerPrefs.SetFloat("RhythmBGM", value); }
+        }
+
+        public static int LobbyRedDotExist
+        {
+            get
+            {
+                return PlayerPrefs.GetInt("LobbyRedDotExist", 0);
+            }
+            set
+            {
+                PlayerPrefs.SetInt("LobbyRedDotExist", value);
+            }
         }
 
         //사운드 이펙트 On/Off
@@ -8798,12 +8806,12 @@ namespace Snowballs.Client.Model
         public void SetThemeRewardList(int[] rewards)
         {
            if(rewards != null && rewards.Length > 0)
-            {
+           {
                 for(int i = 0; i < rewards.Length; i++)
                 {
                     ThemeInfoMap[rewards[i]].isRewardReceived = true;
                 }        
-            }
+           }
         }
 
         public void AddThemeRewardList(int code)
@@ -8936,7 +8944,7 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", RewardableNormalMissionCount);
         }
 
         // 셋팅된 일일미션 데이터에 유저 데이터를 업데이트 한다.
@@ -9061,7 +9069,7 @@ namespace Snowballs.Client.Model
                 }
             }
 
-            BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", RewardableEventMissionCount);
 
         }
 
@@ -9643,9 +9651,6 @@ namespace Snowballs.Client.Model
                             DailyMissionData.SetIsReceivedAllClear(true);
                         }
                     }
-
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
-
                     break;
 
 
@@ -9664,9 +9669,6 @@ namespace Snowballs.Client.Model
                             WeeklyMissionData.SetIsReceivedAllClear(true);
                         }
                     }
-
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
-
                     break;
 
 
@@ -9687,11 +9689,10 @@ namespace Snowballs.Client.Model
                             missionInfo.SetIsReceivedAllClear(true);
                         }
                     }
-
-                    BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
-
                     break;
             }
+            
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
         }
 
         public void UpdateMissionCount(int missionBundle, int value)
@@ -9715,8 +9716,6 @@ namespace Snowballs.Client.Model
                         data.status = MissionStatusType.NotAchieve;
                     }
                 }
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 주간 미션 체크.
@@ -9737,8 +9736,6 @@ namespace Snowballs.Client.Model
                         data.status = MissionStatusType.NotAchieve;
                     }
                 }
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", RewardableNormalMissionCount);
             }
 
             // 이벤트 미션 체크.
@@ -9765,10 +9762,9 @@ namespace Snowballs.Client.Model
                         }
                     }
                 }
-
-                BroadcastTunnel<string, int>.Notify("com.snowballs.SWHJ.RefreshEventMissionMark", RewardableEventMissionCount);
-
             }
+            
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
         }
 
         // 일반 미션을 완료하여 보상 받을 수 있는 미션 수. (일일 + 주간)
@@ -9945,6 +9941,8 @@ namespace Snowballs.Client.Model
         private List<PopupStoreData> visiblePopupStoreCodeListInPuzzleLobby;
         private List<PopupStoreData> visiblePopupStoreCodeListInRhythmLobby;
 
+        public bool IsActiveNewMark;
+        
         public PopupStoreStorage()
         {
             this.AddProductSku();

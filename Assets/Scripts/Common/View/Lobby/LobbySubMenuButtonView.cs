@@ -41,6 +41,8 @@ namespace Snowballs.Client.View
         public LobbyIcon lobbyIconData;
         
         private int maxGaugeValue;
+
+        private RedDotMarker redDotMarker;
         public class Params
         {
             public LobbyIcon lobbyIconData;
@@ -60,24 +62,6 @@ namespace Snowballs.Client.View
         private void UpdateAttendancePopupNewMarks(int dailyID)
         {
             if(this.lobbyIconData.LobbyIconType != 3) return;
-            
-            EventStorage.DailyEventData targetEventData = GameStorage.EventStorage.GetDailyEventData(this.lobbyIconData.DaillyBonusID);
-
-            if (targetEventData != null)
-            {
-                bool isReceivedItems = targetEventData.dailyDto.todayReceivedItems == null ||
-                                       targetEventData.dailyDto.todayReceivedItems.Length == 0;
-
-
-                if (isReceivedItems)
-                {
-                    this.ActiveNewMarkWithNoNumber();
-                }
-                else
-                {
-                    this.DeActiveNewMark();
-                }
-            }
         }
 
         private void OffMailBoxNewMark(int lobbyIconCode)
@@ -87,55 +71,16 @@ namespace Snowballs.Client.View
             this.DeActiveNewMark();
         }
 
-        private void RefreshDailyWeeklyMissionMark(int count)
-        {
-            if (lobbyIconData.LobbyIconType != 7) return;
-            
-            if(count > 0)
-            {
-                this.ActiveNewMarkWithNoNumber();
-            }
-            else
-            {
-                this.DeActiveNewMark();
-            }  
-        }
-
-        private void RefreshEventMissionMark(int count)
-        {
-            if (lobbyIconData.LobbyIconType != 8) return;
-
-            if (count > 0)
-            {
-                this.ActiveNewMarkWithNoNumber();
-            }
-            else
-            {
-                this.DeActiveNewMark();
-            }
-        }
-
-
         public void AddListener()
         {
-            BroadcastTunnel<string, int>.Add("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
-
             BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
-
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
-            BroadcastTunnel<string, int>.Add("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
 
         public void RemoveListener()
         {
-            BroadcastTunnel<string, int>.Remove("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
-
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
-
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
         public void Refresh(Params p)
         {
@@ -149,6 +94,138 @@ namespace Snowballs.Client.View
             this.SetTimerIconImage();
             this.SetTimerBarImage();
             this.ToggleGauge();
+
+            RedDotMarker.Param redDotParm = new RedDotMarker.Param(
+                gameObject, 
+                this.lobbyIconData.LobbyIconType, 
+                CheckRedDotCondition);
+
+            this.redDotMarker = GetComponent<RedDotMarker>();
+            this.redDotMarker.RegisterConditionListener(redDotParm);
+            
+            //최초 한번 갱신
+            this.CheckRedDotCondition(redDotParm);
+            GameStorage.LobbyRedDotExist = 0;
+        }
+
+        private void CheckRedDotCondition(RedDotMarker.Param p)
+        {
+            switch (p.lobbyIconType)
+            {
+                //출석
+                case 3:
+                    CheckAttendanceCondition();
+                    break;
+                
+                //패스
+                case 4:
+                    CheckPassCondition();
+                    break;
+                
+                //일일 미션, 주간 미션
+                case 7:
+                    CheckNormalMissionCondition();
+                    break;
+                
+                //이벤트 미션
+                case 8:
+                    CheckEventMissionCondition();
+                    break;
+                
+                //팝업 스토어
+                case 9:
+                    CheckPopupStoreCondition();
+                    break;
+            }
+
+
+            void CheckAttendanceCondition()
+            {
+                EventStorage.DailyEventData targetEventData = GameStorage.EventStorage
+                    .GetDailyEventData(this.lobbyIconData.DaillyBonusID);
+                
+                if (targetEventData != null)
+                {
+                    bool isReceivedItems = targetEventData.dailyDto.todayReceivedItems != null &&
+                                           targetEventData.dailyDto.todayReceivedItems.Length > 0;
+                    
+                    
+                    if (isReceivedItems)
+                    {
+                        this.DeActiveNewMark();
+                        if (GameStorage.LobbyRedDotExist != 0) GameStorage.LobbyRedDotExist = 0;
+                    }
+                    else
+                    {
+                        this.ActiveNewMarkWithNoNumber();
+                        if (GameStorage.LobbyRedDotExist != 1) GameStorage.LobbyRedDotExist = 1;
+                    }
+                }
+            }
+
+            void CheckNormalMissionCondition()
+            {
+                int rewardableCount = GameStorage.MissionStorage.RewardableNormalMissionCount;
+
+                if (rewardableCount == 0)
+                {
+                    this.DeActiveNewMark();
+                    if (GameStorage.LobbyRedDotExist != 0) GameStorage.LobbyRedDotExist = 0;
+                }
+                else
+                {
+                    this.ActiveNewMark(rewardableCount);
+                    if (GameStorage.LobbyRedDotExist != 1) GameStorage.LobbyRedDotExist = 1;
+                }
+            }
+
+            void CheckEventMissionCondition()
+            {
+                int rewardableCount = GameStorage.MissionStorage.RewardableEventMissionCount;
+
+                if (rewardableCount == 0)
+                {
+                    this.DeActiveNewMark();
+                    if (GameStorage.LobbyRedDotExist != 0) GameStorage.LobbyRedDotExist = 0;
+                }
+                else
+                {
+                    this.ActiveNewMark(rewardableCount);
+                    if (GameStorage.LobbyRedDotExist != 1) GameStorage.LobbyRedDotExist = 1;
+                }
+            }
+
+            void CheckPassCondition()
+            {
+                var passID = this.lobbyIconData.PassID;
+                int receivableCount = GameStorage.EventStorage.GetPassUnReceivedRewardCount(passID);
+
+                if (receivableCount == 0)
+                {
+                    this.DeActiveNewMark();
+                    if (GameStorage.LobbyRedDotExist != 0) GameStorage.LobbyRedDotExist = 0;
+                }
+                else
+                {
+                    this.ActiveNewMark(receivableCount);
+                    if (GameStorage.LobbyRedDotExist != 1) GameStorage.LobbyRedDotExist = 1;
+                }
+            }
+
+            void CheckPopupStoreCondition()
+            {
+                bool needNewMark = GameStorage.PopupStoreStorage.IsActiveNewMark;
+                if (needNewMark)
+                {
+                    this.ActiveNewMarkWithNoNumber();
+                    if (GameStorage.LobbyRedDotExist != 1) GameStorage.LobbyRedDotExist = 1;
+                }
+                else
+                {
+                    this.DeActiveNewMark();
+                    if (GameStorage.LobbyRedDotExist != 0) GameStorage.LobbyRedDotExist = 0;
+                }
+            }
         }
 
         public void ActiveNewMarkWithNoNumber()
@@ -633,16 +710,18 @@ namespace Snowballs.Client.View
 
         private void OnDestroy()
         {
-            BroadcastTunnel<string, int>.Add("Snowballs.Client.UpdateDailyNewMark", this.UpdateAttendancePopupNewMarks);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OnNewMarkAll", this.OnNewMarkAll);
             BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.OffMailBoxNewMark", this.OffMailBoxNewMark);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshDailyWeeklyMissionMark", this.RefreshDailyWeeklyMissionMark);
-            BroadcastTunnel<string, int>.Remove("com.snowballs.SWHJ.RefreshEventMissionMark", this.RefreshEventMissionMark);
         }
 
         private void OnDisable()
         {
             GameStorage.PopupStoreStorage.OnPopupStoreChanged -= OnPopupStoreChanged;
+            if (this.redDotMarker != null)
+            {
+                this.redDotMarker.RemoveConditionListener(CheckRedDotCondition);
+            }
+            
             DOTween.Kill(this);
         }
     }

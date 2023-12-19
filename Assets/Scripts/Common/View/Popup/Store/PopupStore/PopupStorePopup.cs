@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Snowballs.Client.Controller.Etc;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Client.Model;
 using Snowballs.Client.Scene;
 using Snowballs.Client.Type;
@@ -82,11 +83,8 @@ public class PopupStorePopup : Popup
         this.InitArrowState();
 
         //유저가 직접 팝업 로비 아이콘을 클릭해서 오픈했을 때 레드닷을 제거한다.
-        if (!pB.isAutoOpened)
-        {
-            string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" };
-            RedDotRecorder.Instance.RemoveRedDot(redDotArgs);
-        }
+        GameStorage.PopupStoreStorage.IsActiveNewMark = pB.isAutoOpened;
+        BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
         
         //패키지 갯수만큼 타이머를 각각 돌린다.
         //각각에 대한 남은 시간을 보여줘야 함

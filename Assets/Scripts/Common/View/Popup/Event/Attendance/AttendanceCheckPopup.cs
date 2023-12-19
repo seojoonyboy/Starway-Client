@@ -745,7 +745,7 @@ public class AttendanceCheckPopup : Popup
                     eventData.dailyDto.receivedCumRewards = tmp2;
                     eventData.dailyDto.count += 1;
                     
-                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.UpdateDailyNewMark", 0);
+                    BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
             
                     //도달된 누적보상이 있다면, 해당 누적보상 index값을 찾는다.
                     if (this.dailyCumRewards != null)

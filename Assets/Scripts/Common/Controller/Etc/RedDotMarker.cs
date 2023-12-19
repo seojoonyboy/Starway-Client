@@ -1,5 +1,6 @@
 using Snowballs.Client.Ext.Event;
-using Unity.VisualScripting;
+using Snowballs.Client.Model;
+using Snowballs.Client.Scene;
 using UnityEngine;
 
 namespace Snowballs.Client.Controller.Etc
@@ -7,61 +8,66 @@ namespace Snowballs.Client.Controller.Etc
     public class RedDotMarker : MonoBehaviour
     {
         public GameObject redDotObj;
+        
+        private Param _param;
+        
+        public class Param
+        {
+            public GameObject lobbyIconObj;
+            public int lobbyIconType;
+            
+            public Condition condition;
 
-        public string[] args;
+            public RedDotMarker redDotMarker;
+            
+            public Param(GameObject lobbyIconObj, int lobbyIconType, Condition condition)
+            {
+                this.lobbyIconObj = lobbyIconObj;
+                this.lobbyIconType = lobbyIconType;
+                this.condition = condition;
+            }
+        }
+        
+        public delegate void Condition(Param p);
+        private Condition _condition;
+        public void RegisterConditionListener(Param p)
+        {
+            this._param = p;
+            this._param.redDotMarker = this;
+            this._condition = p.condition;
+        }
+
+        public void RemoveConditionListener(Condition condition)
+        {
+            this._condition -= condition;
+        }
         
         private void Awake()
         {
-            BroadcastTunnel<string, string[]>.Add("Snowballs.Client.RefreshRedDot", OnRefresh);
+            BroadcastTunnel<string, int>.Add("Snowballs.Client.RefreshRedDot", OnRefresh);
         }
 
-        private void OnEnable()
+        public void OnRefresh(int arg)
         {
-            SBDebug.Log("RedDotMarker from : " + transform.name);
-            this.OnRefresh();
-        }
-
-        public void OnRefresh()
-        {
-            if (RedDotRecorder.Instance.IsRedDotExist(args))
-            {
-                this.DoActive();
-            }
-            else
-            {
-                this.DoDeactive();
-            }
-        }
-
-        public void OnRefresh(string[] args)
-        {
-            this.OnRefresh();
+            this._condition?.Invoke(this._param);
+            
+            //홈 버튼 레드닷 갱신
+            GameScene.Instance.UpdateHomeButtonNewMark();
         }
 
         private void OnDisable()
         {
-            BroadcastTunnel<string, string[]>.Remove("Snowballs.Client.RefreshRedDot", OnRefresh);
+            this._condition = null;
+            BroadcastTunnel<string, int>.Remove("Snowballs.Client.RefreshRedDot", OnRefresh);
         }
 
-        private void OnAddRedDotEvent(string[] args)
+        public void ActiveRedDotMarker()
         {
-            this.OnRefresh();
-        }
-        
-        private void OnRemoveRedDotEvent(string[] args)
-        {
-            this.OnRefresh();
-        }
-
-        private void DoActive()
-        {
-            if(this.redDotObj == null) return;
             this.redDotObj.SetActive(true);
         }
 
-        private void DoDeactive()
+        public void DeactiveRedDotMarker()
         {
-            if(this.redDotObj == null) return;
             this.redDotObj.SetActive(false);
         }
     }

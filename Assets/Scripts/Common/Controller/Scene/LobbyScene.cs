@@ -202,13 +202,7 @@ namespace Snowballs.Client.Scene
             var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceResourceCode;
             SBDebug.Log("<color=yellow>Finally selected tutorialVoiceCode : " + selectedTutorialVoiceCode + "</color>");
             
-            BroadcastTunnel<string, int>.Notify("Snowballs.Client.UpdateDailyNewMark", 0);
-            
-            //test code
-            //string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby" , "NewPopupPackage" };
-            //RedDotRecorder.Instance.AddRedDot(redDotArgs);
-            // CommonProcessController.OpenTutorialVoiceSelectPopup((isSuccess) => { });
-            //RedDot 강제 활성화
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
         }
 
         public void CheckScoreModeButtonState()

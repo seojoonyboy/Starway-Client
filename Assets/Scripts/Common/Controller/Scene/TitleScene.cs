@@ -202,7 +202,6 @@ namespace Snowballs.Client.Scene
                 
                 yield return new WaitForSeconds(0.5f);
 
-                yield return this.RedDotRecorderOpen();
                 GameScene.Instance.ActiveGameSceneNewMarks();
 
                 // 문제가 생긴다면 삭제<<<<해야함. 일단 빠르게 구현하기 위해... (2)
@@ -303,17 +302,6 @@ namespace Snowballs.Client.Scene
             using (var version = new AndroidJavaClass("android.os.Build$VERSION")) {
                 return version.GetStatic<int>("SDK_INT");
             }
-        }
-
-        private IEnumerator RedDotRecorderOpen()
-        {
-            bool isFinished = false;
-            GameScene.Instance.RedDotRecorder.LoadRedDotRecordFile((isSuccess) =>
-            {
-                isFinished = true;
-            });
-
-            yield return new WaitUntil(() => isFinished);
         }
 
         private void OpenExceptionLogger()

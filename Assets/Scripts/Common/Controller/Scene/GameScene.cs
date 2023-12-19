@@ -38,9 +38,8 @@ namespace Snowballs.Client.Scene
         [SerializeField] private MaskController maskController;
         [SerializeField] private FirebaseManager firebaseManager;
         [SerializeField] private TutorialManager _tutorialManager;
-        [SerializeField] private RedDotRecorder _redDotRecorder;
+        
         public TutorialManager TutorialManager => this._tutorialManager;
-        public RedDotRecorder RedDotRecorder => this._redDotRecorder;
 
         [SerializeField] private VideoPlayer _videoPlayer;
         public VideoPlayer VideoPlayer => this._videoPlayer;
@@ -1508,9 +1507,6 @@ namespace Snowballs.Client.Scene
                     "<color=red>PopupStore 발생! invokeDto.resource : {0}</color>", 
                     invokeDto.resource)
                 );
-                
-                string[] redDotArgs = new string[] { "Game", "MainMenu:SelectLobby", "NewPopupPackage" };
-                RedDotRecorder.Instance.AddRedDot(redDotArgs);
 
                 int.TryParse(invokeDto.resource, out var popupStoreCode);
                 int exposurePos = SBDataSheet.Instance.PopUpStore[popupStoreCode].ExposurePos;
@@ -1745,5 +1741,22 @@ namespace Snowballs.Client.Scene
             }
         }
 
+        public void UpdateHomeButtonNewMark()
+        {
+            var homeButtonRedDotMarker = this.menuView.redDotMarkers[0];
+            var selectLobbyButtonRedDotMarker = this.menuView.redDotMarkers[1];
+
+            bool isRedDotExist = GameStorage.LobbyRedDotExist == 1;
+            if (isRedDotExist)
+            {
+                homeButtonRedDotMarker.ActiveRedDotMarker();
+                selectLobbyButtonRedDotMarker.ActiveRedDotMarker();
+            }
+            else
+            {
+                homeButtonRedDotMarker.DeactiveRedDotMarker();
+                selectLobbyButtonRedDotMarker.DeactiveRedDotMarker();
+            }
+        }
     }
 }

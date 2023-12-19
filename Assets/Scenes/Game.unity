@@ -10532,7 +10532,6 @@ MonoBehaviour:
   maskController: {fileID: 2720685333493776832}
   firebaseManager: {fileID: 685822661}
   _tutorialManager: {fileID: 1524058688}
-  _redDotRecorder: {fileID: 8658737040968644137}
   _videoPlayer: {fileID: 1115266416}
   rhythmBackgroundVideoPlayer: {fileID: 1266553479}
   rhythmBoardVideoPlayers:
@@ -19166,16 +19165,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1051302448}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   redDotObj: {fileID: 619972375}
-  args:
-  - Game
-  - MainMenu:SelectLobby
-  - NewPopupPackage
 --- !u!1 &1073382612
 GameObject:
   m_ObjectHideFlags: 0
@@ -21743,15 +21738,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1341796001}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a8e7a472ccbc68469ee556b5380b5a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   redDotObj: {fileID: 413036650}
-  args:
-  - Game
-  - MainMenu
 --- !u!1 &1346791874
 GameObject:
   m_ObjectHideFlags: 0

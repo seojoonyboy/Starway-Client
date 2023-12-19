@@ -5,6 +5,7 @@ using System.Linq;
 using Snowballs.Client.Model;
 using Snowballs.Client.View;
 using DG.Tweening;
+using Snowballs.Client.Ext.Event;
 using Snowballs.Network.Dto;
 using UnityEngine;
 using UnityEngine.UI;
@@ -225,10 +226,8 @@ public class PassEffect : MonoBehaviour
         {
             EventStorage eventStorage = GameStorage.Instance.GetStorage<EventStorage>();
             int receivableCount = eventStorage.GetPassUnReceivedRewardCount(this.eventInfo.nextPassDto.code);
-
-            LobbySubMenuButtonView buttonView = this.toObj.GetComponent<LobbySubMenuButtonView>();
-            if(receivableCount == 0) buttonView.DeActiveNewMark();
-            else buttonView.ActiveNewMark(receivableCount);
+            
+            BroadcastTunnel<string, int>.Notify("Snowballs.Client.RefreshRedDot", 0);
             
             SBDebug.Log(string.Format("Receivable Count : {0}", receivableCount));
             yield return null;
