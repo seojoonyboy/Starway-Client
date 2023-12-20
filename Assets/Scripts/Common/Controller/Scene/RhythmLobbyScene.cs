@@ -364,12 +364,11 @@ namespace Snowballs.Client.Scene
                     resolutionController.Open((() => { this.StateChange(STATE.ResizingCanvasFinished); }));
                     break;
 
-                case STATE.ResizingCanvasFinished:
-                    this.StateChange(STATE.UpdatePlayerInfo);
-                    this.StateChange(STATE.Done);
+                case STATE.ResizingCanvasFinished:                    
+                    //this.StateChange(STATE.Done);
                     BlackNormalFade.FadeIn(() =>
                     {
-
+                        this.StateChange(STATE.UpdatePlayerInfo);
                     });
 
                     break;
@@ -380,6 +379,7 @@ namespace Snowballs.Client.Scene
                     //this.SetSideMenus();
 
                     GameStorage.ScoreModeStorage.InitImageSetDataDict();
+                    this.StateChange(STATE.CheckTutorialVideo);
                     break;
 
                 case STATE.CheckTutorialVideo:
