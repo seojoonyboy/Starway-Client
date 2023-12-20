@@ -40,7 +40,9 @@ public class PopupStorePopup : Popup
 
     [SerializeField] 
     private ContentSizeFitter textAreaSizeFitter;
-    
+
+    public AttendanceRewardDescriptionModal descriptionModal;
+
     [Space(10)] 
     [SerializeField] private GameObject purchaseButton;
     [SerializeField] private Button purchaseButtonComp;
@@ -240,7 +242,7 @@ public class PopupStorePopup : Popup
         PopupStorePackageView itemData = item.GetComponent<PopupStorePackageView>();
         PopupStorePackageView.Params itemParm = new PopupStorePackageView.Params();
         itemParm.popupStoreData = this.availablePopupStoreList[index];
-        itemData.OnRefresh(itemParm);
+        itemData.OnRefresh(itemParm, descriptionModal);
         
         return item;
     }
@@ -573,4 +575,6 @@ public class PopupStorePopup : Popup
         
         this.arrowLeftText.text = (itemIndex + 1).ToString();
     }
+
+
 }

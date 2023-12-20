@@ -28,14 +28,14 @@ namespace Snowballs.Client.View.PopupStorePopup
         [SerializeField] private TextMeshProUGUI subPackageNameText;
         
         [SerializeField] private TextMeshProUGUI remainTimeText;
-        [SerializeField] private GameObject timerObj;
+        [SerializeField] private GameObject timerObj;        
 
         private int dataIndex = 0;
         public class Params
         {
             public int dataIndex = 0;
             public PopupStoreStorage.PopupStoreData popupStoreData;
-            public Action<OnClickParams> onClickAction;
+            public Action<OnClickParams> onClickAction;            
         }
 
         public class OnClickParams
@@ -53,7 +53,7 @@ namespace Snowballs.Client.View.PopupStorePopup
             this.timerObj.transform.localScale = isVisible ? Vector3.one : Vector3.zero;
         }
 
-        public void OnRefresh(PopupStorePackageView.Params p)
+        public void OnRefresh(PopupStorePackageView.Params p, AttendanceRewardDescriptionModal modal)
         {
             this.dataIndex = p.dataIndex;
             this.popUpStoreData = p.popupStoreData;
@@ -75,17 +75,17 @@ namespace Snowballs.Client.View.PopupStorePopup
             this.packageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale);
             this.subPackageNameText.text = LocaleController.GetStoreLocale(targetSubHeaderLocale2);
             
-            this.RefreshRewardItems(storeBundles);
+            this.RefreshRewardItems(storeBundles, modal);
         }
 
-        private void RefreshRewardItems(List<PackageBundle> storeBundles)
+        private void RefreshRewardItems(List<PackageBundle> storeBundles, AttendanceRewardDescriptionModal descriptionModal)
         {
             foreach (Transform reward in this.rewardItemsParent) { Destroy(reward.gameObject); }
 
             foreach (PackageBundle storeBundle in storeBundles)
             {
-                ItemProduction itemProduction = storeBundle.GetItemProductionByItem();
-                if(itemProduction == null) continue;
+                ItemProduction itemProduction = storeBundle.GetItemProductionByItem();                
+                if (itemProduction == null) continue;
                 
                 int itemResourceCode = itemProduction.IconImage;
                 ItemResource itemResource = SBDataSheet.Instance.ItemResource[itemResourceCode];
@@ -98,7 +98,7 @@ namespace Snowballs.Client.View.PopupStorePopup
                 var targetNameLocale = SBDataSheet.Instance.ItemLocale[itemProduction.NameLocale];
                 var localeName = LocaleController.GetLocale(targetNameLocale);
                 
-                rewardView.OnRefresh(texturePath, localeName, storeBundle.Quantity);
+                rewardView.OnRefresh(texturePath, localeName, storeBundle.Quantity, itemProduction, descriptionModal);
             }
         }
 
@@ -130,6 +130,6 @@ namespace Snowballs.Client.View.PopupStorePopup
                 this.remainTimeText.text = remainTime.ToString(@"hh\:mm\:ss");
             }
             catch (ArgumentOutOfRangeException ex) { }
-        }
+        }                
     }
 }
