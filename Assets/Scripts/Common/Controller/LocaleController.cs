@@ -845,6 +845,11 @@ public class LocaleController : MonoBehaviour
             result = AssetPathController.PATH_FOLDER_ASSETS +
                      SBDataSheet.Instance.StoreResource[storeResource.Code].KoKRAddress;
         }
+        else if(GameStorage.PlayerStorage.Locale == "jp")
+        {
+            result = AssetPathController.PATH_FOLDER_ASSETS +
+                    SBDataSheet.Instance.StoreResource[storeResource.Code].JaJPAddress;
+        }
         else {
             result = AssetPathController.PATH_FOLDER_ASSETS +
                      SBDataSheet.Instance.StoreResource[storeResource.Code].EnUSAddress;
