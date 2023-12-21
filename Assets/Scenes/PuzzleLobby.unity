@@ -1904,8 +1904,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 168772936}
+        m_TargetAssemblyTypeName: Snowballs.Client.View.Puzzle.ScoreMode, Assembly-CSharp
         m_MethodName: SeasonInfoLeft
         m_Mode: 1
         m_Arguments:
@@ -5103,7 +5103,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -30}
-  m_SizeDelta: {x: 1150, y: 245}
+  m_SizeDelta: {x: 980, y: 245}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &526628364
 MonoBehaviour:
@@ -5120,7 +5120,7 @@ MonoBehaviour:
   scroller: {fileID: 1848867253}
   cellViewPrefab: {fileID: 6905876469163642455, guid: f38ced0c7b16c0d4896a47fe57b2776f, type: 3}
   flickSnap: {fileID: 1848867251}
-  cellWidth: 1100
+  cellWidth: 990
 --- !u!1 &542941852
 GameObject:
   m_ObjectHideFlags: 0
@@ -12905,8 +12905,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 500358144}
-        m_TargetAssemblyTypeName: PuzzleLobbyScene, Assembly-CSharp
+      - m_Target: {fileID: 168772936}
+        m_TargetAssemblyTypeName: Snowballs.Client.View.Puzzle.ScoreMode, Assembly-CSharp
         m_MethodName: SeasonInfoRight
         m_Mode: 1
         m_Arguments:
@@ -12998,7 +12998,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1161, y: 420}
+  m_SizeDelta: {x: 980, y: 420}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1848867249
 MonoBehaviour:

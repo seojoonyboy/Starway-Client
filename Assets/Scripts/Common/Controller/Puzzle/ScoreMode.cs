@@ -154,14 +154,16 @@ namespace Snowballs.Client.View.Puzzle
                 }
                 else
                 {
-                    ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
+                    /*ViewController.OpenConfirmPopup("알림", "시즌중이 아닙니다.\n다음 시즌을 기다려주세요.", (isOk) =>
                     {
                         //진행중인 스코어모드 다시 계산하고 View Refresh.
                         GameStorage.ScoreModeStorage.UpdateDisplayList();
+                        SceneController.LoadScene(SceneController.Scene.PuzzleLobby);
                         //this.CheckScoreModeButtonState();
-                    });
+                    });*/
 
-                    callback();
+                    GameStorage.ScoreModeStorage.UpdateDisplayList();
+                    SetSeasonData(callback);
                     return;
                 }
             }
@@ -194,7 +196,7 @@ namespace Snowballs.Client.View.Puzzle
                     this.CheckArrowButton(currentInfoDataIndex);
                 }
 
-                this.seasonInfoScrollView.SetData(seasonCount, 1161,
+                this.seasonInfoScrollView.SetData(seasonCount, 980,
                     (cell, dataIndex) => { return this.GetSeasonInfoParam(dataIndex); },
                     (cell, dataIndex) => { this.OnClickSeasonReward(); }, (cell, dataIndex) =>
                     {
