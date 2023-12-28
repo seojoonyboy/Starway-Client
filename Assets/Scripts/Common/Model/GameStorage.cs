@@ -9880,9 +9880,16 @@ namespace Snowballs.Client.Model
         public int GetSelectedArtistCode()
         {
             var selectedTutorialVoiceCode = GameStorage.SelectedTutorialVoiceResourceCode;
+
+            if (selectedTutorialVoiceCode == -1)
+            {
+                return -1;
+            }
+
             var selectedTutorialResource =
                 this.tutorialResources.Where(x => x.Value.tutorialProfileResourceCode == selectedTutorialVoiceCode)
                     .Select(x => x.Value).First();
+
             return selectedTutorialResource.artistCode;
         }
 

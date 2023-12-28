@@ -175,6 +175,12 @@ public class LoginScene : Scene
                             var networkManager = GameScene.Instance.NetworkManager;
 
                             var selectedTutorialArtistCode = GameStorage.TutorialProfileStorage.GetSelectedArtistCode();
+
+                            if(selectedTutorialArtistCode == -1)
+                            {
+                                return;
+                            }
+
                             var targetProfileSon = SBDataSheet.Instance.ProfileSon.Values.First(
                                 x => x.ArtistCode == selectedTutorialArtistCode);
 
