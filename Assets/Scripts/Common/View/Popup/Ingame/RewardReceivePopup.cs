@@ -71,10 +71,7 @@ public class RewardReceivePopup : Popup
             id : 4, 
             delay: 0.15f
         );
-
-        popup.GetComponent<Canvas>().overrideSorting = true;
-        popup.GetComponent<Canvas>().sortingLayerID = SortingLayer.NameToID("PopupEffect_Front");
-
+        
         switch (param.rewardParams.Count)
         {
             case 1:
