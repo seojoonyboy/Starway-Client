@@ -5,6 +5,7 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using Snowballs.Client.Model;
 using Snowballs.Client.Type;
+using Snowballs.Client.View;
 using Snowballs.Network.Dto;
 using Snowballs.Sheets;
 using Snowballs.Sheets.Data;
@@ -52,7 +53,7 @@ public class AttendanceItem : MonoBehaviour
 
         rewardItemObj.GetComponent<Canvas>().overrideSorting = true;
         rewardItemObj.GetComponent<Canvas>().sortingLayerID = SortingLayer.NameToID("IngameModal");
-        rewardItemObj.GetComponent<Canvas>().sortingOrder = 1000;
+        rewardItemObj.GetComponent<Canvas>().sortingOrder = 202;
 
 
         if (this.isOpened)
@@ -247,11 +248,13 @@ public class AttendanceItem : MonoBehaviour
                 acquiredItemDto = responseDto.data;
                 responseDtoData = responseDto.data;
             });
-            
+
+            yield return new WaitUntil(() => protocolFinished && acquiredItemDto != null);
+
+            LoadingIndicator.Hide();
+
             this.openEffect.SetActive(true);
-            
-            yield return new WaitUntil(() => protocolFinished);
-            
+      
             yield return new WaitForSeconds(1.0f);
             
             mainImage.sprite = Sprite.Create(

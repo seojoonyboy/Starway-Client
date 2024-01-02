@@ -58,6 +58,7 @@ public class AttendanceCheckPopup : Popup
     [SerializeField] private Transform availableRewardItemExObjParent;
 
     [SerializeField] private GameObject timerObj;
+
     //현재 팝업 상태
     private STATE _currentState = STATE.None;
     public STATE CurrentState => this._currentState;
@@ -76,6 +77,7 @@ public class AttendanceCheckPopup : Popup
     public override void OnOpen()
     {
         base.OnOpen();
+        this.SetCanvasSorting();
         this.LoadingData();
     }
 
@@ -162,7 +164,7 @@ public class AttendanceCheckPopup : Popup
         }
         
         this.SetLocales();
-        
+
         this.SetState(STATE.LoadingDataDone);
 
         string cardFrontImagePath = AssetPathController.PATH_FOLDER_ASSETS + cardFrontImageLocaleAddress;
@@ -371,7 +373,8 @@ public class AttendanceCheckPopup : Popup
         }
 
         popup.isCloseBtnNeed = true;
-        
+
+        this.Hide();
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
         {
             this.result.args = true;
@@ -412,7 +415,8 @@ public class AttendanceCheckPopup : Popup
                 : "Event period has ended.";
         }
         popup.isCloseBtnNeed = true;
-        
+
+        this.Hide();
         Popup.Load("System/ConfirmPopup", popup, (pop, result) =>
         {
             base.OnTriggerX();
@@ -731,8 +735,9 @@ public class AttendanceCheckPopup : Popup
                 this.rewardPopupDimmedObj.SetActive(true);
                 
                 CommonProcessController.PlayEffectSound("Common", 2);
-                
+
                 //1단계...보상 획득 팝업 처리
+                this.Hide();
                 ViewController.OpenRewardPopup(copiedAcquiredItemDto, () =>
                 {
                     Int32[] tmp;
@@ -783,6 +788,7 @@ public class AttendanceCheckPopup : Popup
                                     isCloseBlack = false;
                                     ViewController.OpenRewardPopup(itemDto, () =>
                                     {
+                                        this.Show();
                                         this.accumulateRewardItemViews[i1].SetStateOpen();
                                         this.rewardPopupDimmedObj.SetActive(false);
                                         
@@ -822,6 +828,7 @@ public class AttendanceCheckPopup : Popup
                                     isCloseBlack = false;
                                     ViewController.OpenRewardPopup(itemDto, () =>
                                     {
+                                        this.Show();
                                         this.accumulateRewardItemViews[i1].SetStateOpen();
                                         this.rewardPopupDimmedObj.SetActive(false);
                                         
@@ -834,6 +841,7 @@ public class AttendanceCheckPopup : Popup
 
                         if(isCloseBlack)
                         {
+                            this.Show();
                             this.rewardPopupDimmedObj.SetActive(false);
 
                             ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
@@ -842,6 +850,7 @@ public class AttendanceCheckPopup : Popup
                     }
                     else
                     {
+                        this.Show();
                         this.rewardPopupDimmedObj.SetActive(false);
                         
                         ItemStorage itemStorage = GameStorage.Instance.GetStorage<ItemStorage>();
@@ -923,6 +932,17 @@ public class AttendanceCheckPopup : Popup
                 break;
         }
         this._currentState = newState;
+    }
+
+    private void SetCanvasSorting()
+    {
+        descriptionModal.gameObject.SetActive(true);
+        var canvas = descriptionModal.gameObject.GetComponent<Canvas>();
+        canvas.overrideSorting = true;
+        var sortingLayerID = SortingLayer.NameToID("IngameModal");
+        canvas.sortingLayerID = sortingLayerID;
+        canvas.sortingOrder = 210;
+        descriptionModal.gameObject.SetActive(false);
     }
     
     public enum STATE
