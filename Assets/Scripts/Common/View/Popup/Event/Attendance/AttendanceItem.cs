@@ -49,7 +49,11 @@ public class AttendanceItem : MonoBehaviour
 
         var mainImageRect = this.mainImage.GetComponent<RectTransform>();
         mainImageRect.sizeDelta = p.isEventPopup ? new Vector2(421.0f, 421.0f) : new Vector2(480.0f, 480.0f);
-        
+
+        rewardItemObj.GetComponent<Canvas>().overrideSorting = true;
+        rewardItemObj.GetComponent<Canvas>().sortingLayerID = SortingLayer.NameToID("PopupEffect_Front");
+
+
         if (this.isOpened)
         {
             mainImage.sprite = Sprite.Create(
