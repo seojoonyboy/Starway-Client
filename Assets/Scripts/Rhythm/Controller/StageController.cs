@@ -2725,6 +2725,10 @@ namespace Artistar.Rhythm.Controller
                     data.totalCount += 1;
                     data.grade = (int)this.currentScoreGrade;
                 }
+                else
+                {
+                    data.totalCount += 1;
+                }
             }
         }
 

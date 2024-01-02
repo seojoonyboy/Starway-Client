@@ -99,10 +99,10 @@ namespace Snowballs.Client.View.Lobby
         private void Start()
         {
 
-            if(GameStorage.RhythmGameStorage.TotalCount != null)
-            {
-                Debug.Log("totalcount : " + GameStorage.RhythmGameStorage.TotalCount.code);
-            }
+            //if(GameStorage.RhythmGameStorage.TotalCount != null)
+            //{
+            //    Debug.Log("totalcount : " + GameStorage.RhythmGameStorage.TotalCount.code);
+            //}
             
             Instance = this;
 

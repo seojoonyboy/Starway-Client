@@ -10026,8 +10026,8 @@ namespace Snowballs.Client.Model
             }
             
             this.availablePopupStoreList.Sort(SortPopupStoreDisplayList);
-            
-            // this.AddDummyPopupStoreData();
+
+            this.AddDummyPopupStoreData();
         }
         
         //Invoke에 의해 팝업 상점 추가시 호출되는 함수
@@ -11301,9 +11301,17 @@ namespace Snowballs.Client.Model
                 {                    
                     rhythmSong.rhythmDtos.Sort((l, r) =>
                     {
-                        if (l.totalCount == 0) return -1;
-                        return l.totalCount < r.totalCount ? 1 : -1;
+                        //if (l.totalCount == 0) return -1;
+                        ////else 
+                        //return l.totalCount < r.totalCount ? 1 : -1;                        
+                        DateTime lTime = DateTime.Parse(l.highRecordedAt);
+                        DateTime rTime = DateTime.Parse(r.highRecordedAt);
+                        //int lHightRecordedAt = int.Parse(l.highRecordedAt);
+                        //int rHightRecordedAt = int.Parse(r.highRecordedAt);
+                        return l.totalCount < r.totalCount ? 1 : DateTime.Compare(lTime, rTime) == 1 ? 1 : -1;
+                        //return l.totalCount < r.totalCount ? 1 : r.totalCount;
                     });
+                    Debug.Log(rhythmSong.rhythmDtos);
                     clearCount = rhythmSong.rhythmDtos[0];
                 }                
                 return clearCount;
