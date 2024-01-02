@@ -133,7 +133,7 @@ PlayerSettings:
   vulkanEnableLateAcquireNextImage: 0
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
-  bundleVersion: 1.2.100
+  bundleVersion: 1.2.101
   preloadedAssets:
   - {fileID: 11400000, guid: aea00e07c24ab514388edd541e55b1eb, type: 2}
   metroInputSource: 0
@@ -788,7 +788,7 @@ PlayerSettings:
   webGLMemoryGeometricGrowthCap: 96
   webGLPowerPreference: 2
   scriptingDefineSymbols:
-    Android: UNITY_POST_PROCESSING_STACK_V2;AMPLIFY_SHADER_EDITOR;SBDebug;ENABLE_SELECT_SERVER
+    Android: UNITY_POST_PROCESSING_STACK_V2;AMPLIFY_SHADER_EDITOR;SBDebug;ENABLE_SELECT_SERVER;CHEAT
     CloudRendering: UNITY_POST_PROCESSING_STACK_V2
     EmbeddedLinux: UNITY_POST_PROCESSING_STACK_V2
     GameCoreScarlett: UNITY_POST_PROCESSING_STACK_V2

@@ -26,6 +26,8 @@ namespace Snowballs.Client.Controller
         [SerializeField] private AudioSource audioVoice;
         [SerializeField] private AudioClip[] audioVoiceClips;
 
+        [SerializeField] private AudioClip[] audioCardVoiceClips;
+
         List<VoiceResource> voiceList;
         const string TitleDefaultBGM = "Sounds/download_ikon_master";
 
@@ -1228,7 +1230,7 @@ namespace Snowballs.Client.Controller
                 cardVoiceList.Add(data);
             }
 
-            //audioVoiceClips = new AudioClip[count];
+            audioCardVoiceClips = new AudioClip[SBDataSheet.Instance.CardVoiceBundle.Values.Count];
 
             audioVoiceClips = new AudioClip[SBDataSheet.Instance.VoiceResource.Values.Count];
 
@@ -1294,7 +1296,7 @@ namespace Snowballs.Client.Controller
 
             Infolist = Infolist.FindAll(x => x.Bundle == cardBundleCode);
             
-            int index = Random.Range(0, Infolist.Count-1);
+            int index = Random.Range(0, Infolist.Count);
             var data = Infolist[index];
 
             string path = AssetPathController.PATH_FOLDER_ASSETS + data.Address;
@@ -1305,7 +1307,7 @@ namespace Snowballs.Client.Controller
 
             int voiceIndex = cardVoiceList.FindIndex(x => x.Code == data.Code);
 
-            CoroutineTaskManager.AddTask(GetAudioClip(path, voiceIndex));
+            CoroutineTaskManager.AddTask(GetCardVoiceAudioClip(path, voiceIndex));
         }
         
         public float GetRhythmBGM(VoiceBundle voiceBundle)
@@ -1410,6 +1412,96 @@ namespace Snowballs.Client.Controller
             if(!audioVoice.isPlaying)
             GameStorage.RhythmBGM = bgm;
         }
+
+
+
+        IEnumerator GetCardVoiceAudioClip(string uri, int index, bool isPlayBGM = true)
+        {
+            float bgm = 0;
+            bgm = GameStorage.RhythmBGM;
+            if (audioCardVoiceClips[index] != null)
+            {
+                audioVoice.clip = audioCardVoiceClips[index];
+
+                if (fadeInCoroutine != null)
+                {
+                    StopCoroutine(fadeInCoroutine);
+                }
+                if (AutofadeInCoroutine != null)
+                {
+                    StopCoroutine(AutofadeInCoroutine);
+                }
+                if (rhythmBGM != null)
+                {
+                    StopCoroutine(rhythmBGM);
+                }
+                if (fadeOutCoroutine != null)
+                {
+                    StopCoroutine(fadeOutCoroutine);
+                }
+
+                if (isPlayBGM)
+                {
+                    //fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                    //AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());                                        
+                }
+
+                audioVoice.Play();
+
+                if (isPlayBGM)
+                {
+                    if (audioVoice.isPlaying)
+                    {
+                        previewAudioBGM.volume = 0.3f;
+                        StartCoroutine(ControllRhythmBGM(bgm));
+                    }
+                }
+            }
+            else
+            {
+                using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.OGGVORBIS))
+                {
+                    yield return www.SendWebRequest();
+
+                    if (www.result == UnityWebRequest.Result.ConnectionError)
+                    {
+                        Debug.Log(www.error);
+                    }
+                    else
+                    {
+                        if (www.result != UnityWebRequest.Result.Success) yield break;
+
+                        AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+
+                        audioVoice.clip = audioCardVoiceClips[index] = myClip;
+
+                        if (fadeInCoroutine != null)
+                        {
+                            StopCoroutine(fadeInCoroutine);
+                        }
+                        if (AutofadeInCoroutine != null)
+                        {
+                            StopCoroutine(AutofadeInCoroutine);
+                        }
+                        if (fadeOutCoroutine != null)
+                        {
+                            StopCoroutine(fadeOutCoroutine);
+                        }
+
+                        if (isPlayBGM)
+                        {
+                            //fadeOutCoroutine = StartCoroutine(BGMFadeOut(audioBGM, 0.35f));
+                            //AutofadeInCoroutine = StartCoroutine(ControllVoiceVolume());
+                        }
+
+                        audioVoice.Play();
+                    }
+                }
+            }
+            if (!audioVoice.isPlaying)
+                GameStorage.RhythmBGM = bgm;
+        }
+
 
 
         IEnumerator ControllVoiceVolume()
