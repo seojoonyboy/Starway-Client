@@ -49,15 +49,20 @@ public class AttendanceItem : MonoBehaviour
 
         var mainImageRect = this.mainImage.GetComponent<RectTransform>();
         mainImageRect.sizeDelta = p.isEventPopup ? new Vector2(421.0f, 421.0f) : new Vector2(480.0f, 480.0f);
-        
+
+        rewardItemObj.GetComponent<Canvas>().overrideSorting = true;
+        rewardItemObj.GetComponent<Canvas>().sortingLayerID = SortingLayer.NameToID("IngameModal");
+        rewardItemObj.GetComponent<Canvas>().sortingOrder = 1000;
+
+
         if (this.isOpened)
         {
-            mainImage.sprite = Sprite.Create(
-                this.frontCardImageTexture, 
-                new Rect(0.0f, 0.0f, this.frontCardImageTexture.width, this.frontCardImageTexture.height), 
-                new Vector2(0.5f, 0.5f), 100f
-            );
-
+            //mainImage.sprite = Sprite.Create(
+            //    this.frontCardImageTexture, 
+            //    new Rect(0.0f, 0.0f, this.frontCardImageTexture.width, this.frontCardImageTexture.height), 
+            //    new Vector2(0.5f, 0.5f), 100f
+            //);
+            mainImage.enabled = false;
             if (p.todayReceivedItems != null)
             {
                 this.UpdateRewardedIcons(p.todayReceivedItems);
@@ -290,9 +295,21 @@ public class AttendanceItem : MonoBehaviour
             {
                 this.UpdateRewardedIconWithAcquiredItems(copiedAcquiredItemDto);
             }
-            
-            popup.UnBlockCloseButton();
+
+            Color tempColor = mainImage.color;
+           
+            popup.UnBlockCloseButton();           
             cb?.Invoke(this.itemIndex, acquiredItemDto);
+            yield return new WaitForSeconds(0.8f);
+
+            while (mainImage.color.a > 0)
+            {
+                tempColor.a -= Time.deltaTime / 0.5f;
+                mainImage.color = tempColor;
+
+                if (tempColor.a <= 0f) tempColor.a = 0f;
+                yield return null;
+            }
         }
     }
 }
