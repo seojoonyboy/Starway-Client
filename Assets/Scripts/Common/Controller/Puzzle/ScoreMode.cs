@@ -126,7 +126,7 @@ namespace Snowballs.Client.View.Puzzle
                                 {
                                     LoadingIndicator.Hide();
 
-                                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
+                                    //GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.CloverGoldDia);
                                     if (success)
                                     {
                                         this.SetStageData(pB.Code);

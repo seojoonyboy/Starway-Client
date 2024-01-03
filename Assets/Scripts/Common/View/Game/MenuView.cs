@@ -146,7 +146,7 @@ namespace Snowballs.Client.View
                     this.selectCardItem.RefreshState(MenuItemView.STATE.Off);
                     this.shopItem.RefreshState(MenuItemView.STATE.Off);
                     
-                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia);
+                    GoodsView.Instance.ChangeTopView(GoodsView.ViewMode.HeartGoldDia, true);
                     this.selectLobby.sprite = selectLobbyOnOff[1];
                     this.puzzleLobby.sprite = puzzleLobbyOnOff[0];
                     this.rhythmLobby.sprite = rhythmLobbyOnOff[1];
