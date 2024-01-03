@@ -10027,7 +10027,7 @@ namespace Snowballs.Client.Model
             
             this.availablePopupStoreList.Sort(SortPopupStoreDisplayList);
 
-            this.AddDummyPopupStoreData();
+            //this.AddDummyPopupStoreData();
         }
         
         //Invoke에 의해 팝업 상점 추가시 호출되는 함수
