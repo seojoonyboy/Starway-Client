@@ -280,6 +280,9 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
 }
 
 - (void)rewardedVideoDidOpen {
+    
+    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nil];
+    
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdOpened", "");
     if (pauseGame) {
         UnityPause(1);
@@ -292,6 +295,8 @@ char *const IRONSOURCE_BANNER_EVENTS = "IronSourceBannerEvents";
     }
     [self centerBanner];
     UnitySendMessage(IRONSOURCE_EVENTS, "onRewardedVideoAdClosed", "");
+    
+    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:nil];
 }
 
 - (void)rewardedVideoDidStart {
