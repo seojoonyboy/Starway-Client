@@ -1585,6 +1585,10 @@ public static class CommonProcessController
         PlayerPrefs.DeleteKey("IsPushNotification");
         PlayerPrefs.DeleteKey("CardGachaTodayDate");
         PlayerPrefs.DeleteKey("FrameGachaTodayDate");
+
+        PlayerPrefs.DeleteKey("IsFirstSelectedProfile");
+        PlayerPrefs.DeleteKey("SelectedTutorialVoiceCode");
+        PlayerPrefs.DeleteKey("SelectedTutorialVoiceResourceCode");
     }
     
     public static void OpenTutorialVoiceSelectPopup(Action<bool> cb)
