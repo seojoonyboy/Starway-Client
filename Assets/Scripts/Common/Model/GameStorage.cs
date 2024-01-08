@@ -11304,14 +11304,13 @@ namespace Snowballs.Client.Model
                         //if (l.totalCount == 0) return -1;
                         ////else 
                         //return l.totalCount < r.totalCount ? 1 : -1;                        
-                        DateTime lTime = (string.IsNullOrEmpty(l.highRecordedAt)) ? DateTime.MaxValue : DateTime.Parse(l.highRecordedAt);
-                        DateTime rTime = (string.IsNullOrEmpty(r.highRecordedAt)) ? DateTime.MaxValue : DateTime.Parse(r.highRecordedAt);
+                        DateTime lTime = (string.IsNullOrEmpty(l.highRecordedAt)) ? DateTime.MaxValue : SBTime.Instance.dtoTimeToServerTime(l.highRecordedAt);
+                        DateTime rTime = (string.IsNullOrEmpty(r.highRecordedAt)) ? DateTime.MaxValue : SBTime.Instance.dtoTimeToServerTime(r.highRecordedAt);
                         //int lHightRecordedAt = int.Parse(l.highRecordedAt);
                         //int rHightRecordedAt = int.Parse(r.highRecordedAt);
                         return l.totalCount < r.totalCount ? 1 : DateTime.Compare(lTime, rTime);
                         //return l.totalCount < r.totalCount ? 1 : r.totalCount;
                     });
-                    Debug.Log(rhythmSong.rhythmDtos);
                     clearCount = rhythmSong.rhythmDtos[0];
                 }                
                 return clearCount;
