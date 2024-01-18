@@ -4269,21 +4269,19 @@ namespace Snowballs.Client.Model
             return themeBonusSon.ThemeCriticalRatio;
         }
 
-        public float RhythmLeaderCardsAllBonusScore
+        public int RhythmLeaderCardsAllBonusScore
         {
             get
             {
-                float allBonusScore = 0;
+                int allBonusScore = 0;
 
                 for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
                 {
                     if (this.RhythmLeaderCards[i] != null)
                     {
                         // 맞는지 확인 필요.
-                        int value = this.RhythmLeaderCards[i].CardNoteScore;
-                        float rate = (float)this.RhythmLeaderCards[i].LvScoreRate;
-                        var total = (value * rate);
-                        allBonusScore += total;
+                        int value = this.RhythmLeaderCards[i].CardNoteScore;                                                
+                        allBonusScore += value;
                     }
                 }
 

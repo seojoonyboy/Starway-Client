@@ -3559,7 +3559,7 @@ namespace Snowballs.Client.Scene
 
                 param.scoreModeTitle = LocaleController.GetSystemLocale(350);
                 param.levelScoreTitle = LocaleController.GetSystemLocale(351);
-                param.lvScoreRate = string.Format(LocaleController.GetSystemLocale(40803), selectedCard.LvScoreRate);
+                param.lvScoreRate = string.Format(LocaleController.GetSystemLocale(40804), selectedCard.LvScoreRate);
                 param.levelScore = (!param.isUesExp) ? string.Format("+{0}", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString()) :
                                                                           string.Format("<color=#51FDFF>+{0}</color>", this.selectedCard.LevelUpBlockRemoveScore(level).ConvertCommaString());
                 param.gradeValueTitle = string.Format(LocaleController.GetSystemLocale(352), (int)this.selectedCard.grade);
