@@ -4281,8 +4281,9 @@ namespace Snowballs.Client.Model
                     {
                         // 맞는지 확인 필요.
                         int value = this.RhythmLeaderCards[i].CardNoteScore;
-
-                        allBonusScore += value;
+                        float rate = (float)this.RhythmLeaderCards[i].LvScoreRate;
+                        var total = (value * rate);
+                        allBonusScore += (int)total;
                     }
                 }
 

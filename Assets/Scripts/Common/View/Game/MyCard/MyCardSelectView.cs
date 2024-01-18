@@ -115,6 +115,7 @@ namespace Snowballs.Client.View
             public string scoreModeTitle;
             public string levelScoreTitle;
             public string levelScore;
+            public string lvScoreRate;
 
             public string gradeValueTitle;
             public string gradeValue;
@@ -852,7 +853,7 @@ namespace Snowballs.Client.View
                     this.expText.gameObject.SetActive(true);
 
                     this.scoreModeTitle.text = param.scoreModeTitle;
-                    this.levelScoreTitle.text = param.levelScoreTitle;
+                    this.levelScoreTitle.text = param.levelScoreTitle + "(" + param.lvScoreRate  + ")";
                     this.levelScore.text = param.levelScore;
 
                     this.gradeValueTitle.text = param.gradeValueTitle;
