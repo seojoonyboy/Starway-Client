@@ -37,7 +37,9 @@ public class AvailableAttendanceItemView : MonoBehaviour
                 new Vector2(0.5f, 0.5f), 100f
             );
 
-            this.amountText.text = "x " + p.amount;
+            var hearder = LocaleController.GetSystemLocale(40803);
+            //this.amountText.text = "x " + p.amount;
+            this.amountText.text = string.Format(LocaleController.GetSystemLocale(40803), p.amount);
         }));
 
         this.dailyReward = p.dailyReward;
