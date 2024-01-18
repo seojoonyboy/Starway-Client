@@ -1372,7 +1372,7 @@ public static class CommonProcessController
         int.TryParse(subUri, out index);
         
         if(index == -1) return;
-        index = 0;
+        //index = 0;
         
         var eventMissionInfoDataList = missionStorage.EventMissionDisplayList;
         if(eventMissionInfoDataList.Count == 0) return;
