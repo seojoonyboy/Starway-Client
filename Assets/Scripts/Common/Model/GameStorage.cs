@@ -4269,11 +4269,11 @@ namespace Snowballs.Client.Model
             return themeBonusSon.ThemeCriticalRatio;
         }
 
-        public int RhythmLeaderCardsAllBonusScore
+        public float RhythmLeaderCardsAllBonusScore
         {
             get
             {
-                int allBonusScore = 0;
+                float allBonusScore = 0;
 
                 for (int i = 0; i < this.RhythmLeaderCards.Count; i++)
                 {
@@ -4283,7 +4283,7 @@ namespace Snowballs.Client.Model
                         int value = this.RhythmLeaderCards[i].CardNoteScore;
                         float rate = (float)this.RhythmLeaderCards[i].LvScoreRate;
                         var total = (value * rate);
-                        allBonusScore += (int)total;
+                        allBonusScore += total;
                     }
                 }
 
