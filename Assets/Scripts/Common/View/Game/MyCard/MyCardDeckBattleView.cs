@@ -80,6 +80,7 @@ namespace Snowballs.Client.View
 
             public string levelUpScoreTitle;
             public string levelUpScore;
+            public string levelUpScoreRate;
         }
         public void Start()
         {
@@ -169,7 +170,7 @@ namespace Snowballs.Client.View
             // this.totalTitle.text = param.totalTitle;
             // this.totalScore.text = param.totalScore;
 
-            this.levelUpScoreTitle.text = param.levelUpScoreTitle;
+            this.levelUpScoreTitle.text = param.levelUpScoreTitle + "(" + string.Format(LocaleController.GetSystemLocale(40804), param.levelUpScoreRate) + ")";
             this.levelUpScore.text = param.levelUpScore;
         }
 

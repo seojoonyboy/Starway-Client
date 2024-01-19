@@ -3694,6 +3694,23 @@ namespace Snowballs.Client.Model
             }
         }
 
+        public double BattleLeaderCardTotalRate
+        {
+            get
+            {
+                double totalRate = 1;
+                for (int i = 0; i < this.BattleLeaderCards.Count; i++)
+                {
+                    if (this.BattleLeaderCards[i] != null)
+                    {
+                        totalRate *= BattleLeaderCards[i].LvScoreRate;
+                    }
+                }
+
+                return totalRate;
+            }
+        }
+
         // 인게임에서 사용하는 최종적인 점수
         public double BattleLeaderCardTotalLevelScoreWithEventScore(int scoreModeInfoCode)
         {

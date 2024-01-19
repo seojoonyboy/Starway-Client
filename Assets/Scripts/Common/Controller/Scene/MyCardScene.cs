@@ -3313,7 +3313,7 @@ namespace Snowballs.Client.Scene
             MyCardDeckBattleView.Param param = new MyCardDeckBattleView.Param();
 
             List<MyCardMainLeaderView.Param> cardParams = new List<MyCardMainLeaderView.Param>();
-
+            
             // 8바꿔야함.
             for (int i = 0; i < 6; i++)
             {
@@ -3331,7 +3331,7 @@ namespace Snowballs.Client.Scene
                         leader.grade = cards[i].grade;
                         leader.cardParam = this.GetSmallCardParam(cards[i]);
                         leader.skillIcon = cards[i].GetSkillIconPath(cards[i].grade);
-                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);
+                        leader.level = string.Format("{0}/{1}", cards[i].Level, SBDataSheet.Instance.CardExpSon.Values.Last().CardLv);                        
                     }
                     else
                     {
@@ -3366,10 +3366,13 @@ namespace Snowballs.Client.Scene
             param.totalTitle = LocaleController.GetSystemLocale(158);
             param.totalScore = (totalDecoScore + totalThemeScore).ConvertCommaString();
 
-            var totalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;
+            var totalLevelScore = GameStorage.MyCardStorage.BattleLeaderCardTotalLevelScore;            
 
             param.levelUpScoreTitle = LocaleController.GetSystemLocale(351);
             param.levelUpScore = totalLevelScore.ConvertCommaString(1);
+
+            var totalrate = GameStorage.MyCardStorage.BattleLeaderCardTotalRate;
+            param.levelUpScoreRate = totalrate.ToString();
 
             return param;
         }
