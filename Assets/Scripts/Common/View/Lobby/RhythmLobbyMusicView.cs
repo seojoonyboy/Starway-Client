@@ -106,7 +106,7 @@ namespace Snowballs.Client.View.Lobby
             
             Instance = this;
 
-            if (Screen.height > 2048)
+            if (Screen.height > 2900)
             {                
                 musicMask.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 1300f);
                 var viewRect = viewPort.GetComponent<RectTransform>();
@@ -126,7 +126,7 @@ namespace Snowballs.Client.View.Lobby
                 settingBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(settingPosX, settingPosY - 30f);
             }
 
-            if(Screen.width >= 1152 && Screen.height <= 2048)
+            if(Screen.width >= 1152 && Screen.height <= 2900)
             {
                 var posY = musicMask.GetComponent<RectTransform>().anchoredPosition.y;
                 var posX = musicMask.GetComponent<RectTransform>().anchoredPosition.x;
