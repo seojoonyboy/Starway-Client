@@ -592,7 +592,7 @@ public static class TextureController
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
         var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
-        //var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);
+        var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);
 
         if (GameStorage.PlayerStorage != null)
         {
@@ -604,10 +604,10 @@ public static class TextureController
             {
                 return pathEnUS;
             }
-            //else if(GameStorage.PlayerStorage.Locale.Equals("jp"))
-            //{
-            //    return pathJaJP;
-            //}
+            else if (GameStorage.PlayerStorage.Locale.Equals("jp"))
+            {
+                return pathJaJP;
+            }
         }
         else
         {
