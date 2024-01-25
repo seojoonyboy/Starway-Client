@@ -591,6 +591,8 @@ public static class TextureController
     public static WWWFile.DownloadPath GetTexturePath(MissionResource resource)
     {
         var pathKoKR = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.KoKRAddress);
+        var pathEnUS = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.EnUSAddress);
+        //var pathJaJP = new WWWFile.DownloadPath(WWWFile.TYPE.Bytes, string.Empty, AssetPathController.PATH_FOLDER_ASSETS + resource.JaJPAddress);
 
         if (GameStorage.PlayerStorage != null)
         {
@@ -598,6 +600,14 @@ public static class TextureController
             {
                 return pathKoKR;
             }
+            else if(GameStorage.PlayerStorage.Locale.Equals("en"))
+            {
+                return pathEnUS;
+            }
+            //else if(GameStorage.PlayerStorage.Locale.Equals("jp"))
+            //{
+            //    return pathJaJP;
+            //}
         }
         else
         {
