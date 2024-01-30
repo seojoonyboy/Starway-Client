@@ -2080,18 +2080,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mItemPrefabDataList:
   - mItemPrefab: {fileID: 1027018423}
-    mPadding: 280
+    mPadding: 110
     mInitCreateCount: 1
-    mStartPosOffset: 0
+    mStartPosOffset: 35
   - mItemPrefab: {fileID: 5383316120092928791, guid: 9eae6c50c4390b14b95c205588c10c5f, type: 3}
-    mPadding: 280
-    mInitCreateCount: 3
+    mPadding: 110
+    mInitCreateCount: 1
     mStartPosOffset: 35
   mArrangeType: 2
   mSupportScrollBar: 1
   mItemSnapEnable: 1
-  mViewPortSnapPivot: {x: 0.5, y: 0.5}
-  mItemSnapPivot: {x: 0.665, y: 0.5}
+  mViewPortSnapPivot: {x: 0.5, y: 0}
+  mItemSnapPivot: {x: 0.58, y: 0}
 --- !u!114 &475101313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2175,10 +2175,7 @@ MonoBehaviour:
   loopListView: {fileID: 475101312}
   rhythmLobbyMusic: {fileID: 2074019827}
   albumTitleText: {fileID: 1411210655}
-  testImage: {fileID: 2800000, guid: 49dc801764b1b064eb422ed73a9243d7, type: 3}
-  images:
-  - {fileID: 2800000, guid: 215e66931999f804a82a19b28df0f841, type: 3}
-  - {fileID: 2800000, guid: 09ca8cb37ed6b5b41876de87658e0f98, type: 3}
+  state: 0
 --- !u!1 &482871508
 GameObject:
   m_ObjectHideFlags: 0
@@ -4155,7 +4152,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 200}
+  m_SizeDelta: {x: 300, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1029124614
 GameObject:

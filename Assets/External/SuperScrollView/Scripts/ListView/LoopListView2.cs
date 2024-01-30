@@ -99,7 +99,7 @@ namespace SuperScrollView
         int mLastItemIndex = 0;
         float mLastItemPadding = 0;
         float mSmoothDumpVel = 0;
-        float mSmoothDumpRate = 0.3f;
+        float mSmoothDumpRate = 0.1f;
         float mSnapFinishThreshold = 0.1f;
         float mSnapVecThreshold = 145;
         float mSnapMoveDefaultMaxAbsVec = 3400f;
