@@ -2063,8 +2063,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -88, y: -41}
-  m_SizeDelta: {x: 1110, y: 540}
+  m_AnchoredPosition: {x: -103, y: -41}
+  m_SizeDelta: {x: 1127, y: 540}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &475101312
 MonoBehaviour:
@@ -2080,11 +2080,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mItemPrefabDataList:
   - mItemPrefab: {fileID: 1027018423}
-    mPadding: 120
+    mPadding: 70
     mInitCreateCount: 1
     mStartPosOffset: 35
   - mItemPrefab: {fileID: 5383316120092928791, guid: 9eae6c50c4390b14b95c205588c10c5f, type: 3}
-    mPadding: 120
+    mPadding: 70
     mInitCreateCount: 1
     mStartPosOffset: 35
   mArrangeType: 2
