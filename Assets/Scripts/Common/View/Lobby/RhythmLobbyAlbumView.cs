@@ -38,8 +38,8 @@ namespace Snowballs.Client.View.Lobby
 
         public Texture2D[] images;
         
-        List<RhythmAlbumTheme> rhythmAlbumTheme;
-               
+        List<RhythmAlbumTheme> rhythmAlbumTheme;        
+
         private State state;
 
         int musicIndex = 1;
@@ -80,7 +80,7 @@ namespace Snowballs.Client.View.Lobby
                 }                    
             };
                                              
-            StartSettingAlbum().Forget();
+            StartSettingAlbum().Forget();            
         }
 
         IEnumerator SelectMusic()
@@ -92,18 +92,19 @@ namespace Snowballs.Client.View.Lobby
         // SuperScroll 기본함수
         LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
         {
+            Debug.Log("index : " + index);
             if (index < 0)
             {
                 return null;
             }
-            
+            Debug.Log("index2 : " + index);
             // index == 1 추가하면 앞쪽에 빈 오브젝트 추가됨 // 셀의 앞쪽 오브젝트 추가용
-            if(index == 0 )
+            if (index == 0 )
             {
                 LoopListViewItem2 itemEmpty = listView.NewListViewItem("dummy");
                 return itemEmpty;
             }
-            
+            Debug.Log("index3 : " + index);
             // index == dataMaxCount 추가하면 뒤쪽에 빈 오브젝트 추가됨 // 셀의 뒤쪽 오브젝트 추가용
             if (index == rhythmAlbumTheme.Count + 1 )
             {
