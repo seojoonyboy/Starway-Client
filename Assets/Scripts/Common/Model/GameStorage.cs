@@ -2876,7 +2876,8 @@ namespace Snowballs.Client.Model
                 {
                     var dataList = SBDataSheet.Instance.CardExpSon.Values.ToList();
 
-                    return dataList.Find(x => x.Code == this.Level).LvScoreRate;
+                    if(dataList.Find(x => x.Code == this.Level) != null) return dataList.Find(x => x.Code == this.Level).LvScoreRate;
+                    else return 1;
                 }
             }
 
