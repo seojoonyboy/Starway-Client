@@ -1815,7 +1815,7 @@ public class StageController : BaseController
             // 카드스킬블록
             case BlockType.CardSkill: {
                 CardSkillMatch match2 = new CardSkillMatch(this.stage, excludedBlocks);
-                CardSkillMatchResult result2 = match2.Analyse3(me);
+                CardSkillMatchResult result2 = match2.MakeCardSkillResult(me);
                 if (AudioController.IsSoundEffect)
                     this.audioUseSpecialBlock.Play();
                 _AttackBottomBlock(me);

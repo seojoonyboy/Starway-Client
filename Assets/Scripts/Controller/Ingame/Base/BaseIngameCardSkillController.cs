@@ -174,7 +174,7 @@ public class BaseIngameCardSkillController : BaseController
     {
         CardSkillType cktype = (CardSkillType)type;
         CardSkillMatch match = new CardSkillMatch(this.stage);
-        CardSkillMatchResult result = 2 == method ? match.Analyse2(cktype) : match.Analyse(cktype);
+        CardSkillMatchResult result = 2 == method ? match.CardSkillAnalyse(cktype) : match.Analyse(cktype);
         return result;
     }
 
